@@ -75,6 +75,7 @@ module.exports = {
     { name: "Atelier Trente Trois", file: "atelier-trente-trois.png" },
     { name: "Morocco Welcome", file: "morocco-welcome.png" },
     { name: "Ajialouna", file: "ajialouna.png" },
+    { name: "Kapitano", file: "kapitano.png" },
     // Projects delivered together with a delivery partner.
     { name: "PIF", file: "pif.png" },
     { name: "Prestige Regency Car Wash", file: "prestige-regency.png" },
