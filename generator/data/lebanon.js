@@ -12,9 +12,10 @@
 // If an entry cannot clear that bar, it should not be published.
 //
 // Two rules that apply to every page in this file, without exception:
-//   1. CSP4TECH has ONE office, in Beirut Digital District. No page may imply
-//      a branch, local staff or a local entity anywhere else. Every city page
-//      states this in plain words rather than burying it.
+//   1. CSP4TECH's Lebanon office is in Beirut Digital District (its other
+//      office is in Riyadh). No page may imply a branch, local staff or a
+//      local entity anywhere else in Lebanon. Every city page states this in
+//      plain words rather than burying it.
 //   2. No invented client counts, named clients or testimonials. The "sectors"
 //      list describes what dominates business in that city, NOT a claim about
 //      who our clients are - the note under it says so on every page.
@@ -76,7 +77,7 @@ const LEBANON = [
     local: [
       {
         title: "We are actually here",
-        text: "One office, in Beirut Digital District — that is our only office anywhere. For Beirut clients it means on-site discovery, in-person training and someone physically present on go-live day, which is the single biggest difference between a system people adopt and one they quietly abandon.",
+        text: "Our head office is in Beirut Digital District. For Beirut clients it means on-site discovery, in-person training and someone physically present on go-live day, which is the single biggest difference between a system people adopt and one they quietly abandon.",
       },
       {
         title: "Two currencies in one set of books",
@@ -99,7 +100,7 @@ const LEBANON = [
     faqs: [
       {
         q: "Do you actually have an office in Beirut?",
-        a: "Yes — in Beirut Digital District, and it is our only office anywhere. Everything we deliver in Lebanon and across the region is delivered from there.",
+        a: "Yes — our head office is in Beirut Digital District, and everything we deliver in Lebanon is delivered from there. Our other office is in Riyadh, Saudi Arabia.",
       },
       {
         q: "Can you come to our office in Beirut?",
@@ -150,7 +151,7 @@ const LEBANON = [
     onTheGround: {
       cities: ["Tripoli", "El Mina", "Tripoli Special Economic Zone", "Zgharta", "Koura", "Batroun", "Halba and Akkar"],
       citiesNote:
-        "Our only office is in Beirut Digital District. For the north we schedule on-site days rather than claiming a branch we do not have.",
+        "Our Lebanon office is in Beirut Digital District. For the north we schedule on-site days rather than claiming a branch we do not have.",
       sectors: ["Manufacturing", "Soap and traditional crafts", "Furniture and woodwork", "Food processing", "Wholesale and trade", "Port and logistics"],
       sectorsNote: SECTORS_NOTE,
     },
@@ -161,7 +162,7 @@ const LEBANON = [
     local: [
       {
         title: "No office here, and we say so",
-        text: "Our only office is in Beirut Digital District. For Tripoli we schedule concentrated on-site days — discovery, data work, training — and run the rest remotely. That is a deliberate choice and it is cheaper for you than paying for a branch that would sit empty most of the week.",
+        text: "Our Lebanon office is in Beirut Digital District. For Tripoli we schedule concentrated on-site days — discovery, data work, training — and run the rest remotely. That is a deliberate choice and it is cheaper for you than paying for a branch that would sit empty most of the week.",
       },
       {
         title: "Stock you can actually trust",
@@ -184,7 +185,7 @@ const LEBANON = [
     faqs: [
       {
         q: "Do you have an office in Tripoli?",
-        a: "No. Our only office is in Beirut Digital District. We serve Tripoli clients with scheduled on-site visits plus remote delivery, and we would rather say that plainly than list an address we do not occupy.",
+        a: "No. Our Lebanon office is in Beirut Digital District. We serve Tripoli clients with scheduled on-site visits plus remote delivery, and we would rather say that plainly than list an address we do not occupy.",
       },
       {
         q: "Will you actually come to Tripoli, or is it all remote?",
@@ -235,7 +236,7 @@ const LEBANON = [
     onTheGround: {
       cities: ["Sidon", "Port of Sidon", "Ghazieh", "Jezzine", "Nabatieh", "Zahrani"],
       citiesNote:
-        "Our only office is in Beirut Digital District. Southern clients get scheduled on-site days rather than a branch that does not exist.",
+        "Our Lebanon office is in Beirut Digital District. Southern clients get scheduled on-site days rather than a branch that does not exist.",
       sectors: ["Wholesale and distribution", "Citrus and agriculture", "Retail", "Fuel and trading", "Port and transport", "Construction supply"],
       sectorsNote: SECTORS_NOTE,
     },
@@ -246,7 +247,7 @@ const LEBANON = [
     local: [
       {
         title: "No office in Sidon",
-        text: "Our only office is in Beirut Digital District. Sidon is close enough that on-site discovery and training days are straightforward to schedule, and we do them — but we will not list a southern address we do not have.",
+        text: "Our Lebanon office is in Beirut Digital District. Sidon is close enough that on-site discovery and training days are straightforward to schedule, and we do them — but we will not list a southern address we do not have.",
       },
       {
         title: "Receivables you can see",
@@ -269,7 +270,7 @@ const LEBANON = [
     faqs: [
       {
         q: "Do you have an office in Sidon?",
-        a: "No. Our only office is in Beirut Digital District. We work with southern clients through scheduled on-site days and remote delivery.",
+        a: "No. Our Lebanon office is in Beirut Digital District. We work with southern clients through scheduled on-site days and remote delivery.",
       },
       {
         q: "Can Zoho track what customers owe us?",
@@ -304,7 +305,7 @@ const LEBANON = [
     ],
     onTheGround: {
       cities: ["Tyre", "Sour port", "Qana", "Bint Jbeil", "Naqoura", "Nabatieh"],
-      citiesNote: "Our only office is in Beirut Digital District. The far south is the longest drive we make regularly, so on-site time is planned as whole days.",
+      citiesNote: "Our Lebanon office is in Beirut Digital District. The far south is the longest drive we make regularly, so on-site time is planned as whole days.",
       sectors: ["Hospitality and tourism", "Agriculture", "Fishing", "Retail and trade", "NGOs and development", "Transport"],
       sectorsNote: SECTORS_NOTE,
     },
@@ -315,7 +316,7 @@ const LEBANON = [
     local: [
       {
         title: "No office in Tyre",
-        text: "Our only office is in Beirut Digital District. Tyre is the furthest we travel routinely, so we plan on-site work as full days rather than short visits — and we say plainly that there is no branch in the south.",
+        text: "Our Lebanon office is in Beirut Digital District. Tyre is the furthest we travel routinely, so we plan on-site work as full days rather than short visits — and we say plainly that there is no branch in the south.",
       },
       {
         title: "Seasonal businesses need seasonal reporting",
@@ -336,7 +337,7 @@ const LEBANON = [
       "Where something genuinely does not fit — a booking rule, a seasonal price structure, a catch or harvest log — we build it in Zoho Creator alongside the suite. For smaller southern businesses we are also quick to say when custom work is not worth the money yet.",
     zohoApps: ["books", "inventory", "bookings", "people", "crm"],
     faqs: [
-      { q: "Do you have an office in Tyre?", a: "No. Our only office is in Beirut Digital District. We serve clients in Tyre and the far south with scheduled on-site days and remote delivery." },
+      { q: "Do you have an office in Tyre?", a: "No. Our Lebanon office is in Beirut Digital District. We serve clients in Tyre and the far south with scheduled on-site days and remote delivery." },
       { q: "Is Zoho worth it for a small seasonal business?", a: "Sometimes, and sometimes not. If invoicing and VAT are already handled cleanly and the team is small, the honest answer may be to wait. Where it does pay off is when the season creates more transactions than a spreadsheet can carry without errors." },
       { q: "Will it work when our internet is unreliable?", a: "Zoho is cloud-based, so a connection is needed — but the mobile apps cope with intermittent coverage far better than a browser, and we design the day-to-day processes so a dropped connection does not lose work." },
       { q: "Can it handle staff who only work in summer?", a: "Yes. Zoho People manages joiners and leavers, contract types and leave balances, so seasonal staff are recorded properly rather than tracked informally and then reconstructed at year end." },
@@ -361,7 +362,7 @@ const LEBANON = [
     ],
     onTheGround: {
       cities: ["Zahle", "Chtaura", "Ksara", "Baalbek", "Rayak", "West Bekaa"],
-      citiesNote: "Our only office is in Beirut Digital District. The Bekaa is reached over the mountain road, so on-site days are planned ahead and scheduled around the weather.",
+      citiesNote: "Our Lebanon office is in Beirut Digital District. The Bekaa is reached over the mountain road, so on-site days are planned ahead and scheduled around the weather.",
       sectors: ["Agriculture", "Wine and arak production", "Food processing", "Poultry and dairy", "Agricultural trade", "Logistics"],
       sectorsNote: SECTORS_NOTE,
     },
@@ -372,7 +373,7 @@ const LEBANON = [
     local: [
       {
         title: "No office in the Bekaa",
-        text: "Our only office is in Beirut Digital District. We schedule on-site days in Zahle and the wider Bekaa and run everything else remotely — and we plan those days around the mountain road rather than promising same-day attendance we could not reliably deliver in winter.",
+        text: "Our Lebanon office is in Beirut Digital District. We schedule on-site days in Zahle and the wider Bekaa and run everything else remotely — and we plan those days around the mountain road rather than promising same-day attendance we could not reliably deliver in winter.",
       },
       {
         title: "Batch and harvest costing",
@@ -393,7 +394,7 @@ const LEBANON = [
       "This is the part of Lebanon where custom work earns its keep most often. Harvest logs, batch yields, grading, tank or silo tracking and seasonal labour records rarely fit a standard module, and building those in Zoho Creator — connected to Books and Inventory — is usually cheaper and far more useful than bending an off-the-shelf process.",
     zohoApps: ["books", "inventory", "creator", "crm", "people"],
     faqs: [
-      { q: "Do you have an office in Zahle?", a: "No. Our only office is in Beirut Digital District. We schedule on-site days in Zahle and across the Bekaa, with the rest delivered remotely." },
+      { q: "Do you have an office in Zahle?", a: "No. Our Lebanon office is in Beirut Digital District. We schedule on-site days in Zahle and across the Bekaa, with the rest delivered remotely." },
       { q: "Can Zoho handle agricultural or production costing?", a: "Partly, and we are specific about where the line is. Zoho Inventory covers purchasing, stock, assemblies and landed cost well. Yield variation, grading and multi-stage production are beyond it — we build those as Creator applications connected to Books and Inventory." },
       { q: "We hire a lot of seasonal workers — can it cope?", a: "Yes. Zoho People handles temporary contracts, joiners and leavers and leave records. Payroll itself needs a Lebanon-specific build, because Zoho Payroll does not cover Lebanon — we explain how we handle that on our payroll page." },
       { q: "Is it worth it for a family farm or small producer?", a: "Not always, and we will say so. The point at which it pays is usually when you are selling to multiple buyers on credit, or when nobody can answer what a batch cost without a long afternoon of arithmetic." },
@@ -418,7 +419,7 @@ const LEBANON = [
     ],
     onTheGround: {
       cities: ["Jounieh", "Kaslik", "Zouk Mosbeh", "Adma", "Ghazir", "Harissa"],
-      citiesNote: "Our only office is in Beirut Digital District. Keserwan is close enough that on-site visits are straightforward to schedule.",
+      citiesNote: "Our Lebanon office is in Beirut Digital District. Keserwan is close enough that on-site visits are straightforward to schedule.",
       sectors: ["Restaurants and hospitality", "Hotels and guesthouses", "Retail", "Clinics and aesthetics", "Marine and leisure", "Events"],
       sectorsNote: SECTORS_NOTE,
     },
@@ -429,7 +430,7 @@ const LEBANON = [
     local: [
       {
         title: "Close enough to visit properly",
-        text: "Our only office is in Beirut Digital District, but Keserwan is a short drive up the coast. On-site discovery, staff training and go-live support are all practical here, which matters in hospitality where the people using the system are rarely at a desk.",
+        text: "Our Lebanon office is in Beirut Digital District, but Keserwan is a short drive up the coast. On-site discovery, staff training and go-live support are all practical here, which matters in hospitality where the people using the system are rarely at a desk.",
       },
       {
         title: "Bookings and appointments that reach the books",
@@ -450,7 +451,7 @@ const LEBANON = [
       "Where an existing till, property-management or booking platform has to stay, the useful work is often integration rather than replacement: getting that system's daily output into Zoho Books cleanly so nobody re-keys it. We build those connections rather than insisting everything move at once.",
     zohoApps: ["books", "bookings", "inventory", "crm", "people"],
     faqs: [
-      { q: "Do you have an office in Jounieh?", a: "No. Our only office is in Beirut Digital District, but Keserwan is a short drive, so on-site work here is routine." },
+      { q: "Do you have an office in Jounieh?", a: "No. Our Lebanon office is in Beirut Digital District, but Keserwan is a short drive, so on-site work here is routine." },
       { q: "Can Zoho replace our restaurant till?", a: "Usually we would not try. A specialised point-of-sale system is often better at the counter than anything in Zoho, and the higher-value work is connecting it to Zoho Books so daily takings and VAT land correctly without re-keying." },
       { q: "We run a clinic — can it handle appointments?", a: "Yes. Zoho Bookings covers scheduling, reminders and staff availability, and connects to Zoho Books for invoicing. For patient records specifically, any build has to respect confidentiality obligations, and we scope that carefully rather than treating it as ordinary CRM data." },
       { q: "Can it handle both walk-ins and reservations?", a: "Yes, though they are different flows and worth configuring separately rather than forcing one process to cover both. We would look at how your floor actually runs before deciding." },
@@ -475,7 +476,7 @@ const LEBANON = [
     ],
     onTheGround: {
       cities: ["Byblos", "Jbeil old town", "Amchit", "Halat", "Blat", "Jbeil district"],
-      citiesNote: "Our only office is in Beirut Digital District. Byblos is close enough up the coast that on-site visits are straightforward.",
+      citiesNote: "Our Lebanon office is in Beirut Digital District. Byblos is close enough up the coast that on-site visits are straightforward.",
       sectors: ["Tourism and heritage", "Hospitality", "Boutique retail", "Restaurants", "Education", "Professional services"],
       sectorsNote: SECTORS_NOTE,
     },
@@ -486,7 +487,7 @@ const LEBANON = [
     local: [
       {
         title: "No office in Byblos",
-        text: "Our only office is in Beirut Digital District. Byblos is a straightforward drive up the coast, so on-site discovery and training are practical — but there is no branch here and we will not say otherwise.",
+        text: "Our Lebanon office is in Beirut Digital District. Byblos is a straightforward drive up the coast, so on-site discovery and training are practical — but there is no branch here and we will not say otherwise.",
       },
       {
         title: "Seasonal trade, honestly handled",
@@ -507,7 +508,7 @@ const LEBANON = [
       "Custom work is rarely the right call at this size, and we say so. Where it does make sense it is usually a connection — getting an existing booking platform or till to feed Zoho Books — rather than building something new from scratch.",
     zohoApps: ["books", "bigin", "bookings", "crm", "inventory"],
     faqs: [
-      { q: "Do you have an office in Byblos?", a: "No. Our only office is in Beirut Digital District. Byblos is close enough that on-site days are easy to arrange." },
+      { q: "Do you have an office in Byblos?", a: "No. Our Lebanon office is in Beirut Digital District. Byblos is close enough that on-site days are easy to arrange." },
       { q: "We are a small guesthouse — is this overkill?", a: "Possibly, and we would rather tell you that than take the project. For a small operation the useful combination is usually Zoho Books plus a light customer record, and nothing more until there is a reason." },
       { q: "What is the difference between Bigin and Zoho CRM?", a: "Bigin is the smaller, simpler product: pipelines, contacts and not much else, which suits a small team that wants to start today. Zoho CRM is far more configurable and worth it once you need custom fields, automation and reporting depth. We will recommend whichever genuinely fits." },
       { q: "Can we keep using our current booking site?", a: "Usually yes. If it works and your guests know it, replacing it is rarely the best use of the budget — connecting it so bookings reach your books without re-keying normally is." },
@@ -532,7 +533,7 @@ const LEBANON = [
     ],
     onTheGround: {
       cities: ["Baabda", "Hazmieh", "Furn el Chebbak", "Chiyah", "Aley", "Broummana", "Mount Lebanon"],
-      citiesNote: "Our only office is in Beirut Digital District, which borders this district — on-site work here is routine.",
+      citiesNote: "Our Lebanon office is in Beirut Digital District, which borders this district — on-site work here is routine.",
       sectors: ["Contracting and engineering", "Healthcare and hospitals", "Professional services", "Education", "Real estate", "Retail"],
       sectorsNote: SECTORS_NOTE,
     },
@@ -543,7 +544,7 @@ const LEBANON = [
     local: [
       {
         title: "Effectively on our doorstep",
-        text: "Our only office is in Beirut Digital District, which borders this district. There is no Baabda branch, but on-site discovery, training and go-live support are as practical here as anywhere in the capital.",
+        text: "Our Lebanon office is in Beirut Digital District, which borders this district. There is no Baabda branch, but on-site discovery, training and go-live support are as practical here as anywhere in the capital.",
       },
       {
         title: "Billing against projects, not products",
@@ -564,7 +565,7 @@ const LEBANON = [
       "Contracting is one of the areas where Zoho stops short. Retention schedules, variation orders, subcontractor certificates and progress valuations usually need a purpose-built piece in Zoho Creator, connected to Books so the accounting stays in one place rather than running in parallel on a spreadsheet.",
     zohoApps: ["books", "creator", "crm", "people", "bookings"],
     faqs: [
-      { q: "Do you have an office in Baabda?", a: "No. Our only office is in Beirut Digital District, which borders the district — close enough that on-site work here is routine." },
+      { q: "Do you have an office in Baabda?", a: "No. Our Lebanon office is in Beirut Digital District, which borders the district — close enough that on-site work here is routine." },
       { q: "Can Zoho handle contracting and progress billing?", a: "Zoho Projects and Zoho Books cover job costing, stages and retainers. Retention, variation orders and progress valuations are usually beyond the standard modules, and we build those in Zoho Creator connected to Books rather than claiming they are covered." },
       { q: "We run a clinic — how is patient data handled?", a: "Carefully, and scoped explicitly. Zoho supports roles, profiles and field-level permissions, and we configure them deliberately for practices holding confidential records. Where a dedicated clinical system is the right answer, we will say so rather than stretching a CRM to fit." },
       { q: "Can you support us in person?", a: "Yes. Baabda is adjacent to our Beirut office, so on-site discovery, training and go-live support are all practical and are part of how we would normally run the project." },

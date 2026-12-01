@@ -40,6 +40,18 @@ module.exports = {
     // The one-line form used in visible copy and in directory listings.
     lebanon: "Beirut Digital District, Block 1499, Floor 1, Beirut, Lebanon",
   },
+  // Second office, in Riyadh. Same rule as above: the one-line form is the
+  // owner's own wording and must match the Business Profile and directories
+  // character for character.
+  riyadh: {
+    street: "7235 Asma Bint Malik, 2492, Al Olaya",
+    locality: "Riyadh",
+    postalCode: "12244",
+    country: "SA",
+    line: "7235, Asma Bint Malik, 2492, Al Olaya, 12244, Riyadh, KSA",
+  },
+  // How the two offices are named in running text.
+  officesLine: "Beirut (head office) and Riyadh",
   social: {
     linkedin: "https://www.linkedin.com/in/mohamad-zeib-23052621a",
     facebook: "https://www.facebook.com/share/19cuA5S8ZB/",

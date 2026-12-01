@@ -40,7 +40,7 @@ module.exports = function home(products, blogPosts) {
       <div class="hero-text">
         <img src="/images/zoho-partner-badge.png" alt="Zoho Authorized Partner badge" class="partner-badge" width="220" height="61">
         <h1>Zoho Consulting &amp; Implementation <em>Your Team Will Actually Use</em></h1>
-        <p class="lead">A Zoho Authorized Partner headquartered in Beirut — implementation, migration, integrations and ongoing support across the full Zoho suite, for clients in Lebanon, the Gulf, Iraq and North Africa, in Arabic or English.</p>
+        <p class="lead">A Zoho Authorized Partner headquartered in Beirut, with an office in Riyadh — implementation, migration, integrations and ongoing support across the full Zoho suite, for clients in Lebanon, the Gulf, Iraq and North Africa, in Arabic or English.</p>
         <!-- Step one of a two-step enquiry. These inputs deliberately carry no
              name attribute, so submitting navigates to /contact-us with a
              clean URL and no personal data in the query string. main.js hands

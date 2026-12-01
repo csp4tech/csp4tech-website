@@ -258,6 +258,10 @@ function footer(products) {
             <span class="fc-text"><strong>Head office</strong>${config.address.lebanon}</span>
           </div>
           <div class="fc-item">
+            <span class="fc-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <span class="fc-text"><strong>Riyadh office</strong>${config.riyadh.line}</span>
+          </div>
+          <div class="fc-item">
             <span class="fc-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
             <span class="fc-text"><strong>Hours</strong>${config.hours}</span>
           </div>
@@ -282,7 +286,7 @@ function footer(products) {
       )}
       ${footerChipRow(
         "Zoho partner across Lebanon",
-        "Our home market. One office, in Beirut Digital District — the other cities are served from it, which each page states plainly.",
+        "Our home market. Our Lebanon office is in Beirut Digital District — the other cities are served from it, which each page states plainly.",
         SECTIONS.find((s) => s.key === "lebanon").entries.map((e) => ({
           label: `Zoho Partner ${e.country}`,
           href: `/lebanon/${e.slug}`,
@@ -290,7 +294,7 @@ function footer(products) {
       )}
       ${footerChipRow(
         "Zoho partner by country",
-        "We have one office, in Beirut. Each market page sets out the Zoho data centre, currency and working week that apply there.",
+        "Our offices are in Beirut and Riyadh. Each market page sets out the Zoho data centre, currency and working week that apply there.",
         SECTIONS.find((s) => s.key === "markets").entries.map((e) => ({
           label: `Zoho Partner ${e.country}`,
           href: `/markets/${e.slug}`,
@@ -308,7 +312,7 @@ function footer(products) {
       <div class="footer-bottom">
         <span>&copy; ${new Date().getFullYear()} CSP4TECH. All rights reserved.</span>
         <span><a href="/privacy-policy">Privacy Policy</a> · <a href="/terms">Terms of Use</a></span>
-        <span>Headquartered in ${config.regions.hq}</span>
+        <span>Offices in Beirut and Riyadh</span>
       </div>
     </div>
   </footer>

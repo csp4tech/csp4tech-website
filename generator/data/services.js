@@ -9,7 +9,8 @@
 //   for how long.
 // - Do not describe HOW ongoing support is sold (contracts, hours, retainers).
 // - Zoho Payroll does not cover Lebanon. Never put "payroll" in zohoApps.
-// - One office, in Beirut Digital District. On site in Lebanon, remote elsewhere.
+// - Offices in Beirut Digital District (head office) and Riyadh. On site in
+//   Lebanon, Riyadh meetings by arrangement, remote elsewhere.
 //
 // Text here is injected into HTML as-is AND into JSON-LD, so: no raw "&" in
 // title / metaDescription / kicker / faqs, and no HTML inside faqs.
@@ -80,7 +81,7 @@ module.exports = [
     ],
     faqs: [
       { q: "How long does a Zoho implementation take?", a: "Most of our implementations go live in two to eight weeks. The range depends on how many apps are involved, how much data has to be migrated, how many integrations there are, and how quickly decisions are made on your side. We give a timeline after the discovery stage, when we have seen the real process." },
-      { q: "Can you implement Zoho remotely?", a: "Yes. In Lebanon we work on site as a matter of routine. For clients in the Gulf, Iraq, North Africa and elsewhere we work remotely from Beirut, by video call and screen share, during overlapping business hours." },
+      { q: "Can you implement Zoho remotely?", a: "Yes. In Lebanon we work on site as a matter of routine. In Saudi Arabia we have an office in Riyadh. For clients elsewhere in the Gulf, in Iraq, North Africa and beyond we work remotely, by video call and screen share, during overlapping business hours." },
       { q: "Is the system built in our own Zoho account?", a: "Yes. The system is built in a Zoho account registered to your company, with someone on your side as the owner. We work as users you add to that account, so the system and the data stay yours." },
       { q: "What do you need from us during the project?", a: "One person who knows how the work is really done and can answer questions quickly, a decision-maker for the two sign-offs, access to your existing data, and time from the team for testing and training. Projects slow down when decisions wait, far more often than when configuration does." },
       { q: "What happens after go-live?", a: "We stay involved. Questions and small adjustments in the first weeks are normal and expected. After that, ongoing support is available so the system keeps up as the business changes." },
@@ -152,7 +153,7 @@ module.exports = [
       { q: "Which Zoho apps does my business need?", a: "It depends on where the work gets stuck. A sales-led business usually starts with Zoho CRM. A business whose pain is invoicing and VAT starts with Zoho Books. A trading business starts with Zoho Inventory and Books together. We work that out from your process, not from a product list." },
       { q: "Should we buy Zoho One or individual apps?", a: "Zoho One makes sense when you will genuinely use several apps across most of the company. If you need two apps for a handful of people, buying those two is usually the better choice. We set out both options for your real user count before you commit." },
       { q: "Can you advise us if we are not sure Zoho is the right platform?", a: "Yes. We also have hands-on experience with Odoo, Microsoft Dynamics 365, Oracle NetSuite and Salesforce, as implementation experience rather than as a partner of those vendors, so we can say where Zoho fits and where it does not." },
-      { q: "Do you work with companies outside Lebanon?", a: "Yes. We consult for businesses across Lebanon, the Gulf, Iraq and North Africa, on site in Lebanon and remotely from Beirut elsewhere." }
+      { q: "Do you work with companies outside Lebanon?", a: "Yes. We consult for businesses across Lebanon, the Gulf, Iraq and North Africa, on site in Lebanon, from our Riyadh office in Saudi Arabia, and remotely elsewhere." }
     ]
   },
 
@@ -565,7 +566,7 @@ module.exports = [
       { q: "What are your Zoho support hours?", a: "Monday to Saturday, 9:00 AM to 6:00 PM Beirut time. You can reach us by phone, WhatsApp or email." },
       { q: "Which languages do you support in?", a: "Arabic and English. Your team can describe the problem in whichever is more comfortable." },
       { q: "Why not just use Zoho's own support?", a: "Zoho's support is good at product questions: how a feature works, whether something is a bug. It does not know your configuration, your process or why a rule was built the way it was. We do both. We answer the question in the context of your setup, and we take product issues to Zoho for you when that is where they belong." },
-      { q: "Can you support clients outside Lebanon?", a: "Yes. We support clients across Lebanon, the Gulf, Iraq and North Africa remotely from Beirut. Support work is done inside your Zoho account, so distance rarely matters." }
+      { q: "Can you support clients outside Lebanon?", a: "Yes. We support clients across Lebanon, the Gulf, Iraq and North Africa from our offices in Beirut and Riyadh. Support work is done inside your Zoho account, so distance rarely matters." }
     ]
   },
 

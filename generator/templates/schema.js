@@ -29,6 +29,30 @@ function organizationSchema() {
       addressCountry: config.address.country,
     },
     areaServed: config.regions.schema,
+    location: [
+      {
+        "@type": "Place",
+        name: `${config.siteName} Beirut (head office)`,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: config.address.street,
+          addressLocality: config.address.locality,
+          addressRegion: config.address.region,
+          addressCountry: config.address.country,
+        },
+      },
+      {
+        "@type": "Place",
+        name: `${config.siteName} Riyadh`,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: config.riyadh.street,
+          addressLocality: config.riyadh.locality,
+          postalCode: config.riyadh.postalCode,
+          addressCountry: config.riyadh.country,
+        },
+      },
+    ],
     geo: { "@type": "GeoCoordinates", latitude: config.geo.lat, longitude: config.geo.lng },
     foundingDate: String(config.stats.founded),
     knowsLanguage: ["en", "ar"],

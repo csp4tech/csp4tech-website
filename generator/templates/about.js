@@ -7,7 +7,7 @@ module.exports = function about() {
       <div class="hero-text">
         <span class="eyebrow">About CSP4TECH</span>
         <h1>Empowering businesses through Zoho — from Lebanon to the world</h1>
-        <p class="lead">We're a Zoho Authorized Partner headquartered in Beirut, helping SMEs and enterprises across Lebanon, the Gulf, Iraq and North Africa run their operations on one connected platform: implementation, migration, training and support, delivered by a team that actually picks up the phone.</p>
+        <p class="lead">We're a Zoho Authorized Partner headquartered in Beirut, with a second office in Riyadh, helping SMEs and enterprises across Lebanon, the Gulf, Iraq and North Africa run their operations on one connected platform: implementation, migration, training and support, delivered by a team that actually picks up the phone.</p>
       </div>
       <div class="hero-media">
         <img src="/images/illustrations/about.svg" alt="Illustration of a team working together" width="889" height="880" loading="eager">

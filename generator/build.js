@@ -507,7 +507,8 @@ ${allUrls
 
 - Legal/brand name: ${config.siteName}
 - Status: Zoho Authorized Partner
-- Location: ${config.address.lebanon}
+- Head office: ${config.address.lebanon}
+- Riyadh office: ${config.riyadh.line}
 - Area served: ${config.regions.line} (headquartered in ${config.regions.hq}; on-site in Lebanon, remote delivery across the region and beyond)
 - Serving clients since: ${config.stats.founded}
 - Languages: ${config.languages} (Arabic/English RTL support in Zoho apps)
@@ -524,7 +525,7 @@ ${allUrls
 - [Zoho Suites](${config.domain}/zoho-suites): Comparison of Zoho One, CRM Plus, Finance Plus, People Plus, and Service Plus.
 - [Zoho Products](${config.domain}/zoho-products/): Index of all 39 Zoho apps ${config.siteName} implements.
 - [Solutions](${config.domain}/solutions/): ERP and business solutions by industry (manufacturing, retail, distribution, real estate, contracting, healthcare, education, agriculture, NGOs) and by function (accounting, inventory, HR, attendance, visitor management, ZATCA e-invoicing, AI productivity, Dynamics 365).
-- [Where We Work](${config.domain}/markets/): One page per market CSP4TECH serves, covering the Zoho data centre available, currency, working week and language for each. CSP4TECH has ONE office, in Beirut Digital District, Lebanon; all other markets are served remotely from there.
+- [Where We Work](${config.domain}/markets/): One page per market CSP4TECH serves, covering the Zoho data centre available, currency, working week and language for each. CSP4TECH has TWO offices: Beirut Digital District, Lebanon (head office) and Riyadh, Saudi Arabia (${config.riyadh.line}); all other markets are served remotely.
 - [AI & Apps](${config.domain}/ai-apps/): AI agents, chatbots, document processing, voice agents, knowledge bases and AI in CRM/sales/support, plus custom software, web, mobile and e-commerce development.
 - [Other Platforms](${config.domain}/platforms/): Odoo, Microsoft, Oracle, and Salesforce implementation experience beyond the Zoho specialty.
 - [Blog](${config.domain}/blog/): Practical, Lebanon-specific guides on using Zoho apps.
