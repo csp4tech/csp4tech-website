@@ -130,6 +130,13 @@ module.exports = {
     { name: "Mina Excellence", file: "mina-excellence.png" },
     { name: "iQ Group", file: "iq-group.svg" },
   ],
+  // The handful of client logos shown in the contact pop-up (file names from
+  // trustedByClients above). Keep it to about nine so the panel stays short.
+  contactModalClients: [
+    "pif.png", "bupa-careconnect.png", "alinma.png",
+    "areeba.png", "tawrid.png", "chi.png",
+    "ubl.png", "wood-and-gas.png", "kapitano.png",
+  ],
   // Geographic pin for the LocalBusiness schema. These are district-level
   // coordinates for Beirut Digital District, not a surveyed building pin.
   // Replace them with the exact latitude/longitude from the Google Business

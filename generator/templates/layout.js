@@ -2,6 +2,7 @@ const config = require("../data/config");
 const { organizationSchema } = require("./schema");
 const SECTIONS = require("../data/sections");
 const { cleanPath, cleanHtml } = require("../lib/urls");
+const { sizeAttrs } = require("../lib/imageSize");
 
 // Everything that lands inside an HTML attribute (title, description, og/
 // twitter tags) goes through this. A single unescaped double quote closes the
@@ -365,15 +366,40 @@ function analyticsTags() {
 // stays hidden and the triggers remain ordinary links to /contact-us.
 function contactModal(path) {
   if (path === "/contact-us" || path === "/thank-you") return "";
+  // Left-hand "why us" panel: real numbers and real client logos only - no
+  // testimonial until a client has given us one in their own words.
+  const pickFiles = config.contactModalClients || [];
+  const picks = pickFiles
+    .map((f) => config.trustedByClients.find((c) => c.file === f))
+    .filter(Boolean);
+  const markets = ["Lebanon", "Saudi Arabia", "UAE", "Iraq", "Qatar", "Kuwait"];
   return `
   <div class="cm-overlay" data-contact-modal hidden>
-    <div class="cm-panel" role="dialog" aria-modal="true" aria-labelledby="cmTitle" aria-describedby="cmLead">
+    <div class="cm-panel cm-split" role="dialog" aria-modal="true" aria-labelledby="cmTitle" aria-describedby="cmLead">
       <button type="button" class="cm-close" data-close-contact aria-label="Close">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
-      <span class="kicker">Free consultation</span>
-      <h2 id="cmTitle">Tell us what you are trying to solve</h2>
-      <p id="cmLead" class="cm-lead">A real person reads every message, and you will hear back within one business day. No obligation, and we will say so if Zoho is not the right answer for you.</p>
+      <aside class="cm-why">
+        <span class="cm-pill">Why businesses choose ${config.siteName}</span>
+        <p class="cm-why-title">Zoho built around how your business really works, by a team that picks up the phone.</p>
+        <ul class="cm-markets" aria-label="Where we work">
+          ${markets.map((m) => `<li>${m}</li>`).join("")}
+        </ul>
+        <div class="cm-stats">
+          <div><strong>${config.stats.founded}</strong><span>Implementing Zoho since</span></div>
+          <div><strong>${config.stats.projectsDelivered}</strong><span>Projects delivered</span></div>
+          <div><strong>${config.stats.zohoAppsImplemented}</strong><span>Zoho apps we implement</span></div>
+        </div>
+        <p class="cm-why-kicker">Selected clients we work with</p>
+        <ul class="cm-clients">
+          ${picks.map((c) => `<li><img src="/images/clients/${c.file}" alt=""${sizeAttrs(`clients/${c.file}`)} loading="lazy"><span>${c.name}</span></li>`).join("")}
+        </ul>
+        <p class="cm-offices">Offices in Beirut and Riyadh &middot; Arabic and English</p>
+      </aside>
+      <div class="cm-form">
+      <img src="/images/zoho-partner-badge.png" alt="Zoho Authorized Partner" class="cm-badge" width="150" height="42">
+      <h2 id="cmTitle">Let's talk about your project</h2>
+      <p id="cmLead" class="cm-lead">Tell us what you are trying to solve. A real person reads every message and replies within one business day, with no obligation.</p>
       <form data-contact-form novalidate action="/api/lead" method="POST" accept-charset="UTF-8">
         <input type="text" name="aG9uZXlwb3Q" value="" style="display:none;" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="visually-hidden" aria-hidden="true">
@@ -402,6 +428,7 @@ function contactModal(path) {
         <p data-form-status class="cm-status"></p>
         <p class="cm-alt">Prefer to talk? <a href="https://wa.me/${config.whatsapp}" target="_blank" rel="noopener">WhatsApp ${config.phone.display}</a></p>
       </form>
+      </div>
     </div>
   </div>`;
 }
