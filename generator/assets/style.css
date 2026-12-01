@@ -363,7 +363,7 @@ section { padding: 78px 0; }
   align-items: center;
   gap: 14px;
   width: max-content;
-  animation: trusted-scroll 26s linear infinite;
+  animation: trusted-scroll 240s linear infinite; /* ~4s per logo; raise it if more logos are added */
   /* Hints the browser to promote this to its own compositor layer, so the
      translateX animation stays smooth (a per-frame CSS `filter` on the
      logos previously defeated this — removed in favor of baking any
