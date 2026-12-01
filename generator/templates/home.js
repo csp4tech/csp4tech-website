@@ -249,16 +249,19 @@ module.exports = function home(products, blogPosts) {
   <section class="section-after-hero">
     <div class="container">
       <p class="text-center" style="font-weight:700;color:var(--color-ink-soft);margin-bottom:20px;">Trusted by businesses across Lebanon and the wider region</p>
-      <div class="trusted-marquee">
+      ${(() => {
+        // Two rows scrolling in opposite directions: with this many logos a
+        // single row would take minutes to show each one.
+        const all = config.trustedByClients;
+        const half = Math.ceil(all.length / 2);
+        const row = (list, reverse) => `<div class="trusted-marquee${reverse ? " trusted-marquee-2" : ""}">
         <div class="trusted-track">
-          ${config.trustedByClients
-            .map((c) => `<div class="trusted-logo"><img src="/images/clients/${c.file}" alt="${c.name}"${sizeAttrs(`clients/${c.file}`)} loading="lazy"></div>`)
-            .join("")}
-          ${config.trustedByClients
-            .map((c) => `<div class="trusted-logo trusted-dup" aria-hidden="true"><img src="/images/clients/${c.file}" alt=""${sizeAttrs(`clients/${c.file}`)} loading="lazy"></div>`)
-            .join("")}
+          ${list.map((c) => `<div class="trusted-logo"><img src="/images/clients/${c.file}" alt="${c.name}"${sizeAttrs(`clients/${c.file}`)} loading="lazy"></div>`).join("")}
+          ${list.map((c) => `<div class="trusted-logo trusted-dup" aria-hidden="true"><img src="/images/clients/${c.file}" alt=""${sizeAttrs(`clients/${c.file}`)} loading="lazy"></div>`).join("")}
         </div>
-      </div>
+      </div>`;
+        return row(all.slice(0, half), false) + row(all.slice(half), true);
+      })()}
     </div>
   </section>
 
