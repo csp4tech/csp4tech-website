@@ -81,7 +81,6 @@ module.exports = {
     { name: "VIP Car Rental", file: "vip-car-rental.png" },
     { name: "Bupa CareConnect", file: "bupa-careconnect.png" },
     { name: "MSN Laboratories", file: "msn-labs.png" },
-    { name: "Tawrid", file: "tawrid.png" },
     { name: "Council of Health Insurance", file: "chi.png" },
     { name: "Mazaya Smart Systems", file: "mazaya-smart-systems.png" },
     { name: "Nebras Alkhaleej", file: "nebras-alkhaleej.png" },
@@ -130,7 +129,7 @@ module.exports = {
   // The handful of client logos shown in the contact pop-up (file names from
   // trustedByClients above). Keep it to about nine so the panel stays short.
   contactModalClients: [
-    "bupa-careconnect.png", "areeba.png", "tawrid.png",
+    "bupa-careconnect.png", "areeba.png", "allo-taxi.png",
     "chi.png", "msn-labs.png", "mazaya-smart-systems.png",
     "rapidrun-courier.png", "wood-and-gas.png", "kapitano.png",
   ],
