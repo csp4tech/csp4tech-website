@@ -77,17 +77,14 @@ module.exports = {
     { name: "Ajialouna", file: "ajialouna.png" },
     { name: "Kapitano", file: "kapitano.png" },
     // Projects delivered together with a delivery partner.
-    { name: "PIF", file: "pif.png" },
     { name: "Prestige Regency Car Wash", file: "prestige-regency.png" },
     { name: "VIP Car Rental", file: "vip-car-rental.png" },
     { name: "Bupa CareConnect", file: "bupa-careconnect.png" },
-    { name: "Alinma Bank", file: "alinma.png" },
     { name: "MSN Laboratories", file: "msn-labs.png" },
     { name: "Tawrid", file: "tawrid.png" },
     { name: "Council of Health Insurance", file: "chi.png" },
     { name: "Mazaya Smart Systems", file: "mazaya-smart-systems.png" },
     { name: "Nebras Alkhaleej", file: "nebras-alkhaleej.png" },
-    { name: "UBL", file: "ubl.png" },
     { name: "Laban Key", file: "laban-key.png" },
     { name: "House Technologies", file: "house.png" },
     { name: "Al Khozama Investment", file: "alkhozama.png" },
@@ -133,9 +130,9 @@ module.exports = {
   // The handful of client logos shown in the contact pop-up (file names from
   // trustedByClients above). Keep it to about nine so the panel stays short.
   contactModalClients: [
-    "pif.png", "bupa-careconnect.png", "alinma.png",
-    "areeba.png", "tawrid.png", "chi.png",
-    "ubl.png", "wood-and-gas.png", "kapitano.png",
+    "bupa-careconnect.png", "areeba.png", "tawrid.png",
+    "chi.png", "msn-labs.png", "mazaya-smart-systems.png",
+    "rapidrun-courier.png", "wood-and-gas.png", "kapitano.png",
   ],
   // Geographic pin for the LocalBusiness schema. These are district-level
   // coordinates for Beirut Digital District, not a surveyed building pin.
