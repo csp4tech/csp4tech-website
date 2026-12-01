@@ -176,6 +176,8 @@ document.addEventListener("DOMContentLoaded", function () {
         return r.json().catch(function () { return { ok: r.ok }; });
       }).then(function (out) {
         if (out && out.ok) {
+          // Enquiry sent: the pop-up never opens by itself again this visit.
+          try { window.sessionStorage.setItem("csp4tech:contactAutoCount", "99"); } catch (err) {}
           window.location.assign("/thank-you");
         } else {
           fail((out && out.error) || "We could not send that just now. Please email info@csp4tech.com.");
@@ -318,8 +320,9 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // ---------- Contact dialog ----------
-  // Opens on click anywhere, and ON DESKTOP ONLY after 60 seconds or on exit
-  // intent. Never opens by itself on a phone: Google's guidance is about
+  // Opens on click anywhere, and ON DESKTOP ONLY by itself: first after 60
+  // seconds or on exit intent, then again at most every 2 minutes after it
+  // was closed, up to 3 times a visit. Never opens by itself on a phone: Google's guidance is about
   // dialogs that obscure the content someone came to read, and on a small
   // screen any dialog does. A click is the visitor asking for it, which that
   // guidance explicitly allows.
@@ -327,7 +330,12 @@ document.addEventListener("DOMContentLoaded", function () {
     var overlay = document.querySelector("[data-contact-modal]");
     if (!overlay) return;                       // contact and thank-you pages
     var panel = overlay.querySelector(".cm-panel");
-    var AUTO_KEY = "csp4tech:contactAutoShown";
+    var AUTO_KEY = "csp4tech:contactAutoCount";
+    var CLOSED_KEY = "csp4tech:contactClosedAt";
+    var MAX_AUTO = 3;               // automatic openings per visit
+    var COOLDOWN = 2 * 60 * 1000;   // quiet time after a close
+    var FIRST_DELAY = 60 * 1000;
+    var autoTimer = null;
     var lastFocus = null;
 
     // "Desktop" = wide enough that the dialog does not swallow the page, and
@@ -359,6 +367,8 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!isOpen()) return;
       overlay.setAttribute("hidden", "");
       document.body.style.overflow = "";
+      try { window.sessionStorage.setItem(CLOSED_KEY, String(Date.now())); } catch (err) {}
+      scheduleAuto(COOLDOWN);
       // Put the keyboard back where it was, or the visitor is dropped at the
       // top of the document with no idea where they are.
       if (lastFocus && typeof lastFocus.focus === "function") {
@@ -370,12 +380,23 @@ document.addEventListener("DOMContentLoaded", function () {
     function autoOpen() {
       if (isOpen() || !isDesktop()) return;
       try {
-        if (window.sessionStorage.getItem(AUTO_KEY)) return;   // once a visit
-        window.sessionStorage.setItem(AUTO_KEY, "1");
+        var count = parseInt(window.sessionStorage.getItem(AUTO_KEY) || "0", 10);
+        if (count >= MAX_AUTO) return;
+        var closedAt = parseInt(window.sessionStorage.getItem(CLOSED_KEY) || "0", 10);
+        if (closedAt && Date.now() - closedAt < COOLDOWN) return;
+        window.sessionStorage.setItem(AUTO_KEY, String(count + 1));
       } catch (err) {
         return;   // storage blocked: do not risk showing it on every page
       }
       open();
+    }
+
+    // (Re)arm the timer. Survives page changes: a visitor who closed it on one
+    // page waits out the rest of the cooldown on the next, not a fresh one.
+    function scheduleAuto(delay) {
+      if (!isDesktop()) return;
+      if (autoTimer) window.clearTimeout(autoTimer);
+      autoTimer = window.setTimeout(autoOpen, delay);
     }
 
     // Any element marked up as a trigger. These stay real links to
@@ -411,7 +432,10 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     if (isDesktop()) {
-      window.setTimeout(autoOpen, 60000);
+      var lastClosed = 0;
+      try { lastClosed = parseInt(window.sessionStorage.getItem(CLOSED_KEY) || "0", 10); } catch (err) {}
+      var wait = lastClosed ? Math.max(COOLDOWN - (Date.now() - lastClosed), 1000) : FIRST_DELAY;
+      scheduleAuto(wait);
       // Exit intent: pointer leaves through the top of the window.
       document.addEventListener("mouseout", function (e) {
         if (e.relatedTarget === null && e.clientY <= 0) autoOpen();
