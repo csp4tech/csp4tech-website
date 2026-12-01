@@ -101,7 +101,7 @@ module.exports = function comparePage(entry, allCompares, products) {
       </details>`
         )
         .join("")}
-      <p style="font-size:0.8rem;color:var(--color-ink-soft);margin-top:20px;">Pricing and feature availability change often — this comparison reflects publicly published vendor information as of ${entry.lastVerified}. Always confirm current pricing directly with each vendor before making a purchasing decision. CSP4TECH is a Zoho Authorized Partner and is not affiliated with, or sponsored by, any other company named above.</p>
+      <p style="font-size:0.8rem;color:var(--color-ink-soft);margin-top:20px;">Pricing and feature availability change often — this comparison reflects publicly published vendor information as of ${entry.lastVerified}. Always confirm current pricing directly with each vendor before making a purchasing decision. CSP4TECH is a Zoho Premium Partner and is not affiliated with, or sponsored by, any other company named above.</p>
     </div>
   </section>
 

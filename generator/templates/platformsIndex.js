@@ -5,7 +5,7 @@ module.exports = function platformsIndex(platforms) {
     <div class="container hero-inner">
       <span class="eyebrow">Other Platforms</span>
       <h1>Beyond Zoho: other platforms we implement</h1>
-      <p class="lead">Zoho is where CSP4TECH is an official Authorized Partner — most of our work happens there. For clients already on, or evaluating, one of these platforms, our team also has hands-on implementation experience with them.</p>
+      <p class="lead">Zoho is where CSP4TECH is an official Premium Partner — most of our work happens there. For clients already on, or evaluating, one of these platforms, our team also has hands-on implementation experience with them.</p>
     </div>
   </section>
 
@@ -26,7 +26,7 @@ module.exports = function platformsIndex(platforms) {
           )
           .join("")}
       </div>
-      <p class="text-center" style="font-size:.85rem;margin-top:24px;color:#9C9AC4;">Not an official partner/certification for these platforms — this reflects hands-on implementation experience. See our <a href="/zoho-suites" style="color:var(--color-primary);">Zoho Authorized Partner</a> work for our certified specialty.</p>
+      <p class="text-center" style="font-size:.85rem;margin-top:24px;color:#9C9AC4;">Not an official partner/certification for these platforms — this reflects hands-on implementation experience. See our <a href="/zoho-suites" style="color:var(--color-primary);">Zoho Premium Partner</a> work for our certified specialty.</p>
     </div>
   </section>
 

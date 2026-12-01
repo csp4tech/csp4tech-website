@@ -43,7 +43,7 @@ function megaMenu(products) {
         )
         .join("")}
       <div class="mega-cta">
-        <span style="font-size:.85rem;color:var(--color-ink-soft)">39 Zoho apps, one local implementation partner.</span>
+        <span style="font-size:.85rem;color:var(--color-ink-soft)">55+ Zoho apps, one local implementation partner.</span>
         <a href="/zoho-products/" class="btn btn-ghost btn-sm">Browse all products</a>
       </div>
     </div>
@@ -198,7 +198,7 @@ function footer(products) {
               <svg width="16" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
             </a>
           </div>
-          <img src="/images/zoho-partner-badge.png" alt="Zoho Authorized Partner badge" class="footer-badge" style="margin-top:18px;" width="220" height="61">
+          <img src="/images/zoho-partner-badge.png" alt="Zoho Premium Partner badge" class="footer-badge" style="margin-top:18px;" width="220" height="61">
         </div>
         ${groups
           .map(
@@ -263,6 +263,10 @@ function footer(products) {
             <span class="fc-text"><strong>Riyadh office</strong>${config.riyadh.line}</span>
           </div>
           <div class="fc-item">
+            <span class="fc-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <span class="fc-text"><strong>Noida office</strong>${config.noida.line}</span>
+          </div>
+          <div class="fc-item">
             <span class="fc-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
             <span class="fc-text"><strong>Hours</strong>${config.hours}</span>
           </div>
@@ -295,7 +299,7 @@ function footer(products) {
       )}
       ${footerChipRow(
         "Zoho partner by country",
-        "Our offices are in Beirut and Riyadh. Each market page sets out the Zoho data centre, currency and working week that apply there.",
+        "Our offices are in Beirut, Riyadh and Noida. Each market page sets out the Zoho data centre, currency and working week that apply there.",
         SECTIONS.find((s) => s.key === "markets").entries.map((e) => ({
           label: `Zoho Partner ${e.country}`,
           href: `/markets/${e.slug}`,
@@ -313,7 +317,7 @@ function footer(products) {
       <div class="footer-bottom">
         <span>&copy; ${new Date().getFullYear()} CSP4TECH. All rights reserved.</span>
         <span><a href="/privacy-policy">Privacy Policy</a> · <a href="/terms">Terms of Use</a></span>
-        <span>Offices in Beirut and Riyadh</span>
+        <span>Offices in Beirut, Riyadh and Noida</span>
       </div>
     </div>
   </footer>
@@ -394,10 +398,10 @@ function contactModal(path) {
         <ul class="cm-clients">
           ${picks.map((c) => `<li><img src="/images/clients/${c.file}" alt=""${sizeAttrs(`clients/${c.file}`)} loading="lazy"><span>${c.name}</span></li>`).join("")}
         </ul>
-        <p class="cm-offices">Offices in Beirut and Riyadh &middot; Arabic and English</p>
+        <p class="cm-offices">Offices in Beirut, Riyadh and Noida &middot; Arabic and English</p>
       </aside>
       <div class="cm-form">
-      <img src="/images/zoho-partner-badge.png" alt="Zoho Authorized Partner" class="cm-badge" width="150" height="42">
+      <img src="/images/zoho-partner-badge.png" alt="Zoho Premium Partner" class="cm-badge" width="150" height="42">
       <h2 id="cmTitle">Let's talk about your project</h2>
       <p id="cmLead" class="cm-lead">Tell us what you are trying to solve. A real person reads every message and replies within one business day, with no obligation.</p>
       <form data-contact-form novalidate action="/api/lead" method="POST" accept-charset="UTF-8">

@@ -6,7 +6,7 @@
 module.exports = {
   siteName: "CSP4TECH",
   domain: "https://www.csp4tech.com",
-  tagline: "Zoho Authorized Partner — headquartered in Beirut, working across the region and beyond",
+  tagline: "Zoho Premium Partner — headquartered in Beirut, working across the region and beyond",
 
   // Where CSP4TECH actually works. Named regions beat a vague "worldwide":
   // they are specific, credible, and people search for them. Only add a
@@ -50,8 +50,17 @@ module.exports = {
     country: "SA",
     line: "7235, Asma Bint Malik, 2492, Al Olaya, 12244, Riyadh, KSA",
   },
-  // How the two offices are named in running text.
-  officesLine: "Beirut (head office) and Riyadh",
+  // Third office, in Noida (India). One-line form is the owner's wording.
+  noida: {
+    street: "2nd Floor, A-139, Sector 63",
+    locality: "Noida",
+    region: "Uttar Pradesh",
+    postalCode: "201309",
+    country: "IN",
+    line: "2nd Floor, A-139, Sector 63, Noida 201309, Uttar Pradesh, India",
+  },
+  // How the three offices are named in running text.
+  officesLine: "Beirut (head office), Riyadh and Noida",
   social: {
     linkedin: "https://www.linkedin.com/in/mohamad-zeib-23052621a",
     facebook: "https://www.facebook.com/share/19cuA5S8ZB/",
@@ -63,7 +72,7 @@ module.exports = {
     projectsDelivered: "150+",
     businessesServed: "150+",
     industriesServed: "12+",
-    zohoAppsImplemented: "39",
+    zohoAppsImplemented: "55+",
     certifiedExperts: "100%",
   },
   // Real client logos for the "trusted by" strip. Add more objects here as

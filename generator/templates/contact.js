@@ -84,6 +84,11 @@ module.exports = function contact() {
             <p style="font-size:.9rem;">${config.riyadh.line}</p>
             <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${config.siteName}, ${config.riyadh.line}`)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="margin-top:12px;">Get Directions</a>
           </div>
+          <div class="office-card" style="margin-top:16px;">
+            <h3>Noida, India</h3>
+            <p style="font-size:.9rem;">${config.noida.line}</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${config.siteName}, ${config.noida.line}`)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="margin-top:12px;">Get Directions</a>
+          </div>
         </div>
       </div>
     </div>

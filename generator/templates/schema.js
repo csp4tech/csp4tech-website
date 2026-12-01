@@ -18,7 +18,7 @@ function organizationSchema() {
     logo: `${config.domain}/images/logo-mark.png`,
     image: `${config.domain}/images/og-banner.jpg`,
     description:
-      "CSP4TECH is a Zoho Authorized Partner based in Beirut, Lebanon, providing Zoho CRM, Books, People, and full-suite implementation, migration, and support for SMEs and enterprises in Lebanon and around the world. Our team also has hands-on implementation experience with Odoo, Microsoft (Dynamics 365, Power Platform, Microsoft 365), Oracle (NetSuite, Fusion/EBS), Salesforce, and Shopify.",
+      "CSP4TECH is a Zoho Premium Partner based in Beirut, Lebanon, providing Zoho CRM, Books, People, and full-suite implementation, migration, and support for SMEs and enterprises in Lebanon and around the world. Our team also has hands-on implementation experience with Odoo, Microsoft (Dynamics 365, Power Platform, Microsoft 365), Oracle (NetSuite, Fusion/EBS), Salesforce, and Shopify.",
     telephone: `+${config.phone.href}`,
     email: config.email,
     address: {
@@ -50,6 +50,18 @@ function organizationSchema() {
           addressLocality: config.riyadh.locality,
           postalCode: config.riyadh.postalCode,
           addressCountry: config.riyadh.country,
+        },
+      },
+      {
+        "@type": "Place",
+        name: `${config.siteName} Noida`,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: config.noida.street,
+          addressLocality: config.noida.locality,
+          addressRegion: config.noida.region,
+          postalCode: config.noida.postalCode,
+          addressCountry: config.noida.country,
         },
       },
     ],

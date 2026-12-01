@@ -16,7 +16,7 @@ const SECTIONS = [
     navCta: "What we are actually hired to do, stage by stage.",
     indexTitle: "Zoho Services | Implementation to Support | CSP4TECH",
     indexDescription:
-      "Zoho implementation, consulting, migration, customization, integration, automation, training, support and licenses from a Zoho Authorized Partner in Beirut.",
+      "Zoho implementation, consulting, migration, customization, integration, automation, training, support and licenses from a Zoho Premium Partner in Beirut.",
     indexH1: "Zoho services, from the first conversation to long after go-live",
     indexLead:
       "We do not just switch software on. Each service below has its own page with the plan we follow, stage by stage, what you have at the end, and the places where we will tell you not to bother.",
@@ -176,13 +176,13 @@ const SECTIONS = [
     base: "/markets/",
     label: "Where We Work",
     navLabel: "Where We Work",
-    navCta: "Offices in Beirut and Riyadh. Clients across the region and beyond.",
+    navCta: "Offices in Beirut, Riyadh and Noida. Clients across the region and beyond.",
     indexTitle: "Where We Work | Zoho Partner Across 18 Markets",
     indexDescription:
-      "CSP4TECH works from offices in Beirut Digital District and Riyadh with businesses across the Gulf, the Levant, Europe, Asia-Pacific and the Americas.",
-    indexH1: "Offices in Beirut and Riyadh, Clients Across Eighteen Markets",
+      "CSP4TECH works from offices in Beirut Digital District, Riyadh and Noida with businesses across the Gulf, the Levant, Europe, Asia-Pacific and the Americas.",
+    indexH1: "Offices in Beirut, Riyadh and Noida, Clients Across Eighteen Markets",
     indexLead:
-      "Every market below has its own page, because every market genuinely differs: which Zoho data centre is available, which currency and which working week the system has to be built around. Our offices are in Beirut and Riyadh, and every page says plainly where its market is served from.",
+      "Every market below has its own page, because every market genuinely differs: which Zoho data centre is available, which currency and which working week the system has to be built around. Our offices are in Beirut, Riyadh and Noida, and every page says plainly where its market is served from.",
     problemsHeading: "The things that usually bring people to us",
     relatedKicker: "Other markets",
     relatedHeading: "Everywhere else we work",

@@ -20,7 +20,7 @@ module.exports = function terms() {
         <p>Content on this site, including blog posts, is provided for general information about Zoho products and implementation practices. It is not a substitute for advice tailored to your specific business, and you should not rely on it as such without speaking with us directly.</p>
 
         <h2>Zoho trademarks</h2>
-        <p>Zoho and related product names are trademarks of Zoho Corporation. ${config.siteName} is an authorized Zoho partner; this site is not operated by Zoho Corporation itself.</p>
+        <p>Zoho and related product names are trademarks of Zoho Corporation. ${config.siteName} is a Zoho Premium Partner; this site is not operated by Zoho Corporation itself.</p>
 
         <h2>Intellectual property</h2>
         <p>The content, design, and branding of this site belong to ${config.siteName} unless otherwise credited. You may not reproduce or redistribute it without our permission.</p>

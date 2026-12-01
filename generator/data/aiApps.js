@@ -1,7 +1,7 @@
 // AI and application-development service pages.
 //
 // ACCURACY RULES for anything added here:
-// - The only partner/certification claim CSP4TECH may make is "Zoho Authorized
+// - The only partner/certification claim CSP4TECH may make is "Zoho Premium
 //   Partner".
 // - No invented statistics, accuracy percentages, client names, testimonials,
 //   case studies, awards or pricing.
@@ -20,7 +20,7 @@ module.exports = [
     kicker: "AI Consulting",
     title: "AI Consulting: Where AI Helps, and Where It Does Not",
     metaTitle: "AI Consulting in Lebanon | CSP4TECH",
-    metaDescription: "Honest AI advice for businesses in Lebanon and beyond. We work out which AI ideas are worth building, which are not, and why. Zoho Authorized Partner.",
+    metaDescription: "Honest AI advice for businesses in Lebanon and beyond. We work out which AI ideas are worth building, which are not, and why. Zoho Premium Partner.",
     intro: [
       "Most AI ideas that land on a whiteboard do not survive contact with real data. We start by asking what you want to improve, then look at whether the data and the process behind it can support it. Often the answer is no, and we say so.",
       "When AI does fit, the work is usually narrow and unglamorous. Sorting incoming requests, drafting replies a human checks, pulling fields out of documents. We scope those properly and tell you what running them will cost you month to month before anything gets built."
@@ -41,7 +41,7 @@ module.exports = [
     zohoApps: ["crm", "analytics", "creator", "catalyst"],
     faqs: [
       { q: "What if you decide AI is not the answer?", a: "Then that is the deliverable. You get a written explanation of what we looked at and what we would do instead, which is usually fixing the process or the data first." },
-      { q: "Do we need to be on Zoho to work with you?", a: "No. We are a Zoho Authorized Partner and know that stack well, but advisory work is about your process. If your systems are elsewhere we will still look at them." },
+      { q: "Do we need to be on Zoho to work with you?", a: "No. We are a Zoho Premium Partner and know that stack well, but advisory work is about your process. If your systems are elsewhere we will still look at them." },
       { q: "Will our data be sent to an outside AI provider?", a: "That depends on the design, and it is your decision rather than ours. We set out which parts would leave your systems, which would not, and what the alternatives are." },
       { q: "How long does an advisory engagement take?", a: "It depends on how many processes are in scope and how available your team is. We agree the scope and the number of sessions up front so discovery does not run open-ended." }
     ]

@@ -1,7 +1,7 @@
 // Industry and capability solution pages.
 //
 // ACCURACY RULES for anything added here:
-// - The only partner/certification claim CSP4TECH may make is "Zoho Authorized
+// - The only partner/certification claim CSP4TECH may make is "Zoho Premium
 //   Partner". No Microsoft, Salesforce, Oracle or other partner status.
 // - No invented statistics, percentages, client names, testimonials, case
 //   studies, awards or pricing.
@@ -392,7 +392,7 @@ module.exports = [
     kicker: "HR & ERP",
     title: "HR and ERP That Share the Same Data",
     metaTitle: "HR & ERP Integration in Lebanon | CSP4TECH",
-    metaDescription: "CSP4TECH connects Zoho People with Books, projects and approvals so HR, finance and operations share one record. Zoho Authorized Partner in Beirut.",
+    metaDescription: "CSP4TECH connects Zoho People with Books, projects and approvals so HR, finance and operations share one record. Zoho Premium Partner in Beirut.",
     intro: [
       "In most companies HR sits in one place and everything else sits somewhere else. Leave gets approved over WhatsApp, headcount lives in a spreadsheet, and finance hears about a new hire when the first salary run comes round.",
       "We set up Zoho People so it talks to the parts of the business that depend on it. Employee details are entered once, approvals follow the same chain everywhere, and the figures in your reports come from the same records HR works in every day."
@@ -485,7 +485,7 @@ module.exports = [
     kicker: "Visitor Management",
     title: "Visitor Management Built on Zoho Creator",
     metaTitle: "Visitor Management System in Lebanon | CSP4TECH",
-    metaDescription: "Visitor sign-in, pre-registration, host alerts and a searchable visitor log, built on Zoho Creator by CSP4TECH, a Zoho Authorized Partner in Beirut.",
+    metaDescription: "Visitor sign-in, pre-registration, host alerts and a searchable visitor log, built on Zoho Creator by CSP4TECH, a Zoho Premium Partner in Beirut.",
     intro: [
       "Reception keeps a paper book. A visitor writes a name, maybe a company, and a signature nobody can read, then waits while the receptionist calls three extensions trying to find the host. If anyone later asks who was in the building on a given morning, the answer means flipping through pages.",
       "We build the software side of visitor management on Zoho Creator, shaped around how your reception actually works. Expected guests are registered in advance, arrivals are recorded with a photo and a purpose, the host is notified straight away, and the log is searchable by name, date, company or host."
@@ -598,7 +598,7 @@ module.exports = [
     ],
     zohoApps: [],
     faqs: [
-      { q: "Are you a Microsoft partner?", a: "No. CSP4TECH is a Zoho Authorized Partner, and we hold no Microsoft partnership or certification. Our Dynamics 365 and Power Platform work rests on hands-on implementation experience, and we would rather you know that before engaging us than find out later." },
+      { q: "Are you a Microsoft partner?", a: "No. CSP4TECH is a Zoho Premium Partner, and we hold no Microsoft partnership or certification. Our Dynamics 365 and Power Platform work rests on hands-on implementation experience, and we would rather you know that before engaging us than find out later." },
       { q: "Should we go with Dynamics or Zoho?", a: "It depends on how deep you already are in Microsoft, what your budget per user looks like, and how much custom work you need. We give you an honest comparison for your case, and when Zoho is clearly the better fit we say so even though it means a different project." },
       { q: "Can you take over a Dynamics setup another vendor built?", a: "Often yes. We review the existing configuration, flows and integrations first and report what is sound, what is undocumented and what should be rebuilt, so you can decide where to spend. If something genuinely needs a certified Microsoft partner, we tell you that instead of attempting it." },
       { q: "Do you resell Microsoft licences?", a: "No. You buy licences directly from Microsoft or through your own Microsoft reseller, and we work inside the tenant you already have. We will advise on which user types your scope needs so you are not paying for more than you use." }

@@ -38,9 +38,9 @@ module.exports = function home(products, blogPosts) {
     </div>
     <div class="container hero-inner has-media">
       <div class="hero-text">
-        <img src="/images/zoho-partner-badge.png" alt="Zoho Authorized Partner badge" class="partner-badge" width="220" height="61">
+        <img src="/images/zoho-partner-badge.png" alt="Zoho Premium Partner badge" class="partner-badge" width="220" height="61">
         <h1>Zoho Consulting &amp; Implementation <em>Your Team Will Actually Use</em></h1>
-        <p class="lead">A Zoho Authorized Partner headquartered in Beirut, with an office in Riyadh — implementation, migration, integrations and ongoing support across the full Zoho suite, for clients in Lebanon, the Gulf, Iraq and North Africa, in Arabic or English.</p>
+        <p class="lead">A Zoho Premium Partner headquartered in Beirut, with offices in Riyadh and Noida — implementation, migration, integrations and ongoing support across the full Zoho suite, for clients in Lebanon, the Gulf, Iraq and North Africa, in Arabic or English.</p>
         <!-- Step one of a two-step enquiry. These inputs deliberately carry no
              name attribute, so submitting navigates to /contact-us with a
              clean URL and no personal data in the query string. main.js hands
@@ -85,7 +85,7 @@ module.exports = function home(products, blogPosts) {
           )
           .join("")}
       </div>
-      <p class="text-center" style="margin-top:28px;"><a href="/zoho-products/" class="btn btn-primary">Browse all 39 Zoho apps</a></p>
+      <p class="text-center" style="margin-top:28px;"><a href="/zoho-products/" class="btn btn-primary">Browse the Zoho apps we implement</a></p>
     </div>
   </section>
 

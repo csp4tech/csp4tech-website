@@ -13,7 +13,7 @@
 //
 // Two rules that apply to every page in this file, without exception:
 //   1. CSP4TECH's Lebanon office is in Beirut Digital District (its other
-//      office is in Riyadh). No page may imply a branch, local staff or a
+//      offices are in Riyadh and Noida). No page may imply a branch, local staff or a
 //      local entity anywhere else in Lebanon. Every city page states this in
 //      plain words rather than burying it.
 //   2. No invented client counts, named clients or testimonials. The "sectors"
@@ -100,7 +100,7 @@ const LEBANON = [
     faqs: [
       {
         q: "Do you actually have an office in Beirut?",
-        a: "Yes — our head office is in Beirut Digital District, and everything we deliver in Lebanon is delivered from there. Our other office is in Riyadh, Saudi Arabia.",
+        a: "Yes — our head office is in Beirut Digital District, and everything we deliver in Lebanon is delivered from there. Our other offices are in Riyadh, Saudi Arabia, and Noida, India.",
       },
       {
         q: "Can you come to our office in Beirut?",

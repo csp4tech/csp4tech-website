@@ -304,7 +304,7 @@ module.exports = [
         "Live chat and visitor tracking: built into HubSpot Sales Hub, an add-on for Zoho and Dynamics, unavailable at Salesforce's entry tier",
       ] },
       { p: "The pattern that shows up across almost every comparison: Zoho CRM's entry tier includes automation and forecasting that competitors gate behind an upgrade or a paid add-on. That doesn't make it the right fit for every team — a large enterprise already standardized on Salesforce's AppExchange ecosystem has good reasons to stay there. For the full price-by-price, feature-by-feature breakdown across all four platforms, see our <a href=\"/compare/zoho-crm-vs-salesforce.html\">Zoho CRM vs Salesforce vs HubSpot vs Microsoft Dynamics 365 comparison</a>." },
-      { p: "We implement Zoho CRM as a Zoho Authorized Partner and also handle migrations from Salesforce and HubSpot — contacts, deal pipelines, and activity history included — if you're evaluating a switch." },
+      { p: "We implement Zoho CRM as a Zoho Premium Partner and also handle migrations from Salesforce and HubSpot — contacts, deal pipelines, and activity history included — if you're evaluating a switch." },
     ],
   },
   {

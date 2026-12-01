@@ -2,15 +2,15 @@
 //
 // ACCURACY RULES for anything added here (same as solutions.js, plus three
 // the owner set for these pages specifically):
-// - The only partner claim is "Zoho Authorized Partner".
+// - The only partner claim is "Zoho Premium Partner".
 // - No invented statistics, client names, testimonials, awards or case studies.
 // - NO PRICING of any kind: no fees, no rates, no "from", no license prices.
 // - NO fixed post-go-live support period. Say support continues; never say
 //   for how long.
 // - Do not describe HOW ongoing support is sold (contracts, hours, retainers).
 // - Zoho Payroll does not cover Lebanon. Never put "payroll" in zohoApps.
-// - Offices in Beirut Digital District (head office) and Riyadh. On site in
-//   Lebanon, Riyadh meetings by arrangement, remote elsewhere.
+// - Offices in Beirut Digital District (head office), Riyadh and Noida. On
+//   site in Lebanon, Riyadh and Noida meetings by arrangement, remote elsewhere.
 //
 // Text here is injected into HTML as-is AND into JSON-LD, so: no raw "&" in
 // title / metaDescription / kicker / faqs, and no HTML inside faqs.
@@ -21,9 +21,9 @@ module.exports = [
   {
     slug: "zoho-implementation",
     kicker: "Implementation",
-    title: "Zoho Implementation Services from a Zoho Authorized Partner",
+    title: "Zoho Implementation Services from a Zoho Premium Partner",
     metaTitle: "Zoho Implementation Services | Lebanon & Gulf | CSP4TECH",
-    metaDescription: "Zoho implementation by a Zoho Authorized Partner in Beirut: requirements signed off first, then configuration, data migration, testing, training and go-live.",
+    metaDescription: "Zoho implementation by a Zoho Premium Partner in Beirut: requirements signed off first, then configuration, data migration, testing, training and go-live.",
     cardText: "Zoho set up around how your business really runs: requirements agreed in writing, then configuration, data, testing, training and go-live.",
     intro: [
       "Most Zoho projects that fail were switched on, not implemented. The licenses were bought, the defaults were left alone, and three months later the team is back in spreadsheets. We do it the slower, safer way: your process is written down and agreed before anything is configured, and nothing goes live until your own people have run their own work through it.",
@@ -33,7 +33,7 @@ module.exports = [
       ["What does a Zoho implementation include?", "A written requirements document, configuration of modules, fields, pipelines, automation and permissions, data migration, testing with your own scenarios, training for users and admins, go-live, and support afterwards."],
       ["How long does it take?", "Most of our implementations go live in two to eight weeks. One app for a small team sits at the short end. Several apps with data migration and integrations sit at the long end."],
       ["Who does the work?", "Our own team in Beirut, in Arabic or English. We work on site in Lebanon and remotely everywhere else."],
-      ["Do we need to buy Zoho before we start?", "No. It is better to choose the edition after the requirements are clear than before. We can supply the licenses as a Zoho Authorized Partner when you are ready."]
+      ["Do we need to buy Zoho before we start?", "No. It is better to choose the edition after the requirements are clear than before. We can supply the licenses as a Zoho Premium Partner when you are ready."]
     ],
     signsHeading: "Signs you need an implementation, not just a login",
     signs: [
@@ -81,11 +81,11 @@ module.exports = [
     ],
     faqs: [
       { q: "How long does a Zoho implementation take?", a: "Most of our implementations go live in two to eight weeks. The range depends on how many apps are involved, how much data has to be migrated, how many integrations there are, and how quickly decisions are made on your side. We give a timeline after the discovery stage, when we have seen the real process." },
-      { q: "Can you implement Zoho remotely?", a: "Yes. In Lebanon we work on site as a matter of routine. In Saudi Arabia we have an office in Riyadh. For clients elsewhere in the Gulf, in Iraq, North Africa and beyond we work remotely, by video call and screen share, during overlapping business hours." },
+      { q: "Can you implement Zoho remotely?", a: "Yes. In Lebanon we work on site as a matter of routine. In Saudi Arabia we have an office in Riyadh, and in India one in Noida. For clients elsewhere in the Gulf, in Iraq, North Africa and beyond we work remotely, by video call and screen share, during overlapping business hours." },
       { q: "Is the system built in our own Zoho account?", a: "Yes. The system is built in a Zoho account registered to your company, with someone on your side as the owner. We work as users you add to that account, so the system and the data stay yours." },
       { q: "What do you need from us during the project?", a: "One person who knows how the work is really done and can answer questions quickly, a decision-maker for the two sign-offs, access to your existing data, and time from the team for testing and training. Projects slow down when decisions wait, far more often than when configuration does." },
       { q: "What happens after go-live?", a: "We stay involved. Questions and small adjustments in the first weeks are normal and expected. After that, ongoing support is available so the system keeps up as the business changes." },
-      { q: "Which Zoho apps do you implement?", a: "All 39 Zoho apps listed on this site. The ones we set up most often are Zoho CRM, Zoho Books, Zoho Inventory, Zoho People, Zoho Desk and Zoho Creator, alone or together under Zoho One." }
+      { q: "Which Zoho apps do you implement?", a: "The full Zoho suite of 55+ apps; the 39 we are asked for most each have their own page on this site. The ones we set up most often are Zoho CRM, Zoho Books, Zoho Inventory, Zoho People, Zoho Desk and Zoho Creator, alone or together under Zoho One." }
     ]
   },
 
@@ -94,7 +94,7 @@ module.exports = [
     kicker: "Consulting",
     title: "Zoho Consulting Services: the Right Apps, in the Right Order",
     metaTitle: "Zoho Consulting Services | Lebanon & Gulf | CSP4TECH",
-    metaDescription: "Zoho consulting from a Zoho Authorized Partner in Beirut: which apps you need, which edition, what to build first and what not to buy. First consultation free.",
+    metaDescription: "Zoho consulting from a Zoho Premium Partner in Beirut: which apps you need, which edition, what to build first and what not to buy. First consultation free.",
     cardText: "Advice before you buy or build: which Zoho apps you need, which edition, what to do first, and what to leave out.",
     intro: [
       "Zoho sells dozens of apps and several bundles that overlap. Most businesses need between two and five of them. Consulting is the work of deciding which ones, in what order, on which edition, and what you should not buy at all.",
@@ -135,7 +135,7 @@ module.exports = [
     ],
     limitsHeading: "What you should know about our advice",
     limits: [
-      "We are a Zoho Authorized Partner and we earn our living implementing Zoho. That is exactly why we say so plainly when Zoho is the wrong fit: a client pushed into the wrong system does not stay a client.",
+      "We are a Zoho Premium Partner and we earn our living implementing Zoho. That is exactly why we say so plainly when Zoho is the wrong fit: a client pushed into the wrong system does not stay a client.",
       "For a very small team, the honest advice is sometimes a simpler tool such as Bigin, or no new software yet.",
       "Zoho Payroll does not cover Lebanon. Any plan we write for a Lebanese company treats payroll separately."
     ],
@@ -153,7 +153,7 @@ module.exports = [
       { q: "Which Zoho apps does my business need?", a: "It depends on where the work gets stuck. A sales-led business usually starts with Zoho CRM. A business whose pain is invoicing and VAT starts with Zoho Books. A trading business starts with Zoho Inventory and Books together. We work that out from your process, not from a product list." },
       { q: "Should we buy Zoho One or individual apps?", a: "Zoho One makes sense when you will genuinely use several apps across most of the company. If you need two apps for a handful of people, buying those two is usually the better choice. We set out both options for your real user count before you commit." },
       { q: "Can you advise us if we are not sure Zoho is the right platform?", a: "Yes. We also have hands-on experience with Odoo, Microsoft Dynamics 365, Oracle NetSuite and Salesforce, as implementation experience rather than as a partner of those vendors, so we can say where Zoho fits and where it does not." },
-      { q: "Do you work with companies outside Lebanon?", a: "Yes. We consult for businesses across Lebanon, the Gulf, Iraq and North Africa, on site in Lebanon, from our Riyadh office in Saudi Arabia, and remotely elsewhere." }
+      { q: "Do you work with companies outside Lebanon?", a: "Yes. We consult for businesses across Lebanon, the Gulf, Iraq and North Africa, on site in Lebanon, from our offices in Riyadh and Noida, and remotely elsewhere." }
     ]
   },
 
@@ -232,7 +232,7 @@ module.exports = [
     kicker: "Customization",
     title: "Zoho Customization and Development Services",
     metaTitle: "Zoho Customization & Development Services | CSP4TECH",
-    metaDescription: "Zoho customization from a Zoho Authorized Partner: custom modules, Deluge functions, Zoho Creator apps, portals and Canvas layouts, built only where needed.",
+    metaDescription: "Zoho customization from a Zoho Premium Partner: custom modules, Deluge functions, Zoho Creator apps, portals and Canvas layouts, built only where needed.",
     cardText: "Custom modules, Deluge functions, Zoho Creator apps and portals, for the parts of your process that standard Zoho does not cover.",
     intro: [
       "Standard Zoho covers most of what most businesses do. The rest is where a business is actually different: the way a quote is costed, the approval that depends on three conditions, the form a field team fills in on a phone with no signal.",
@@ -301,7 +301,7 @@ module.exports = [
     kicker: "Integration",
     title: "Zoho Integration Services: Connect Zoho to the Tools You Already Use",
     metaTitle: "Zoho Integration Services | WhatsApp, Shopify & API",
-    metaDescription: "Zoho integration by a Zoho Authorized Partner in Beirut: WhatsApp, Shopify, websites, payment gateways and in-house systems connected by API, with monitoring.",
+    metaDescription: "Zoho integration by a Zoho Premium Partner in Beirut: WhatsApp, Shopify, websites, payment gateways and in-house systems connected by API, with monitoring.",
     cardText: "Zoho connected to WhatsApp, your website, your online store, payment gateways and in-house systems, with error handling and monitoring.",
     intro: [
       "No business runs on one system. There is a website, an online store, a WhatsApp number, a payment gateway, a point of sale, and perhaps an older system that nobody dares to switch off. When these do not talk to Zoho, people become the integration: they copy, paste and retype, and the errors arrive with them.",
@@ -370,7 +370,7 @@ module.exports = [
     kicker: "Automation",
     title: "Zoho Automation Services: Workflows, Approvals and Blueprints",
     metaTitle: "Zoho Automation Services | Workflows & Blueprints",
-    metaDescription: "Zoho workflow automation from a Zoho Authorized Partner in Beirut: lead assignment, follow-ups, approvals, blueprints and cross-app flows that your team trusts.",
+    metaDescription: "Zoho workflow automation from a Zoho Premium Partner in Beirut: lead assignment, follow-ups, approvals, blueprints and cross-app flows that your team trusts.",
     cardText: "Lead assignment, follow-ups, approvals and blueprints, so the routine steps happen on their own and the process stops depending on memory.",
     intro: [
       "In most companies the process works because a few careful people remember things. They remember to chase the quote, to tell accounts the deal has closed, to ask for approval before the discount goes out. When one of them is on leave, the process goes with them.",
@@ -439,7 +439,7 @@ module.exports = [
     kicker: "Training",
     title: "Zoho Training for Teams and Admins, in Arabic or English",
     metaTitle: "Zoho Training in Lebanon | Arabic & English | CSP4TECH",
-    metaDescription: "Zoho training by a Zoho Authorized Partner in Beirut: role-based sessions on your own system and data, in Arabic or English, on site in Lebanon or online.",
+    metaDescription: "Zoho training by a Zoho Premium Partner in Beirut: role-based sessions on your own system and data, in Arabic or English, on site in Lebanon or online.",
     cardText: "Role-based sessions on your own system, with your own data, in Arabic or English. On site in Lebanon, online everywhere else.",
     intro: [
       "A system nobody uses was not implemented, whatever the invoice says. Adoption is decided in the first two weeks, by whether each person can do their own job in the new system faster than they could in the old spreadsheet.",
@@ -507,7 +507,7 @@ module.exports = [
     kicker: "Support",
     title: "Zoho Support and Maintenance from a Team in Beirut",
     metaTitle: "Zoho Support & Maintenance | Beirut Team | CSP4TECH",
-    metaDescription: "Ongoing Zoho support from a Zoho Authorized Partner in Beirut: questions answered, faults fixed and changes made by people who know your setup.",
+    metaDescription: "Ongoing Zoho support from a Zoho Premium Partner in Beirut: questions answered, faults fixed and changes made by people who know your setup.",
     cardText: "Questions answered, problems fixed and changes made by a team that knows your setup. A phone call, not a ticket queue in another time zone.",
     intro: [
       "A Zoho system is never finished. A new product line needs a new pipeline. An employee leaves and their records need a new owner. A rule that made sense last year now emails the wrong manager. None of it is dramatic, and all of it piles up if nobody is looking after it.",
@@ -566,23 +566,23 @@ module.exports = [
       { q: "What are your Zoho support hours?", a: "Monday to Saturday, 9:00 AM to 6:00 PM Beirut time. You can reach us by phone, WhatsApp or email." },
       { q: "Which languages do you support in?", a: "Arabic and English. Your team can describe the problem in whichever is more comfortable." },
       { q: "Why not just use Zoho's own support?", a: "Zoho's support is good at product questions: how a feature works, whether something is a bug. It does not know your configuration, your process or why a rule was built the way it was. We do both. We answer the question in the context of your setup, and we take product issues to Zoho for you when that is where they belong." },
-      { q: "Can you support clients outside Lebanon?", a: "Yes. We support clients across Lebanon, the Gulf, Iraq and North Africa from our offices in Beirut and Riyadh. Support work is done inside your Zoho account, so distance rarely matters." }
+      { q: "Can you support clients outside Lebanon?", a: "Yes. We support clients across Lebanon, the Gulf, Iraq and North Africa from our offices in Beirut, Riyadh and Noida. Support work is done inside your Zoho account, so distance rarely matters." }
     ]
   },
 
   {
     slug: "zoho-licenses",
     kicker: "Licenses",
-    title: "Zoho Licenses in Lebanon: Buy Through a Zoho Authorized Partner",
-    metaTitle: "Zoho Licenses in Lebanon | Authorized Partner | CSP4TECH",
-    metaDescription: "Buy Zoho licenses in Lebanon through a Zoho Authorized Partner: help choosing the app, edition, user count and data center, with the account in your own name.",
-    cardText: "Zoho licenses supplied by a Zoho Authorized Partner, with help choosing the right app, edition and user count before you commit.",
+    title: "Zoho Licenses in Lebanon: Buy Through a Zoho Premium Partner",
+    metaTitle: "Zoho Licenses in Lebanon | Premium Partner | CSP4TECH",
+    metaDescription: "Buy Zoho licenses in Lebanon through a Zoho Premium Partner: help choosing the app, edition, user count and data center, with the account in your own name.",
+    cardText: "Zoho licenses supplied by a Zoho Premium Partner, with help choosing the right app, edition and user count before you commit.",
     intro: [
       "Choosing a Zoho license is harder than it should be. There are dozens of apps, several editions of each, and bundles that overlap. Buy too little and you hit a limit a few months in. Buy too much and you pay every month for seats and features nobody opens.",
-      "As a Zoho Authorized Partner we supply Zoho licenses directly. More usefully, we help you decide which ones: we count the real users, match the edition to what you actually need, and set up the account in your company's name, so that what you buy fits and belongs to you."
+      "As a Zoho Premium Partner we supply Zoho licenses directly. More usefully, we help you decide which ones: we count the real users, match the edition to what you actually need, and set up the account in your company's name, so that what you buy fits and belongs to you."
     ],
     glance: [
-      ["Can we buy Zoho licenses through CSP4TECH?", "Yes. CSP4TECH is a Zoho Authorized Partner and supplies licenses for the full Zoho range."],
+      ["Can we buy Zoho licenses through CSP4TECH?", "Yes. CSP4TECH is a Zoho Premium Partner and supplies licenses for the full Zoho range."],
       ["Whose name is the Zoho account in?", "Yours. The account is registered to your company, with a person on your side as its owner."],
       ["Is the software different when bought through a partner?", "No. It is exactly the same Zoho. The difference is having a local team that helps you choose, sets it up and is there when something needs changing."],
       ["Can we try before we buy?", "Yes. Zoho offers free trials of its paid apps, and a trial is the right first step. We can help you set one up so that it tests the things that matter to you."]
@@ -645,7 +645,7 @@ module.exports = [
     kicker: "Audit and Repair",
     title: "Zoho Audit and Repair: Fix a Zoho Setup That Is Not Working",
     metaTitle: "Zoho Audit & Repair | Fix Your Zoho CRM | CSP4TECH",
-    metaDescription: "Zoho audit and repair by a Zoho Authorized Partner in Beirut: a written review of your setup, data, automation and permissions, then fixes in priority order.",
+    metaDescription: "Zoho audit and repair by a Zoho Premium Partner in Beirut: a written review of your setup, data, automation and permissions, then fixes in priority order.",
     cardText: "A written review of a Zoho setup that is not working, covering configuration, data, automation and permissions, then the repairs in order.",
     intro: [
       "The system was set up by a freelancer who has since moved on, or by a partner who left it on defaults, or by whoever in the office was least busy that month. It works, in the sense that people can log in. But the reports are not trusted, half the fields are empty, and the team has quietly gone back to Excel.",

@@ -7,7 +7,7 @@ module.exports = function about() {
       <div class="hero-text">
         <span class="eyebrow">About CSP4TECH</span>
         <h1>Empowering businesses through Zoho — from Lebanon to the world</h1>
-        <p class="lead">We're a Zoho Authorized Partner headquartered in Beirut, with a second office in Riyadh, helping SMEs and enterprises across Lebanon, the Gulf, Iraq and North Africa run their operations on one connected platform: implementation, migration, training and support, delivered by a team that actually picks up the phone.</p>
+        <p class="lead">We're a Zoho Premium Partner headquartered in Beirut, with offices in Riyadh and Noida, helping SMEs and enterprises across Lebanon, the Gulf, Iraq and North Africa run their operations on one connected platform: implementation, migration, training and support, delivered by a team that actually picks up the phone.</p>
       </div>
       <div class="hero-media">
         <img src="/images/illustrations/about.svg" alt="Illustration of a team working together" width="889" height="880" loading="eager">
@@ -48,7 +48,7 @@ module.exports = function about() {
         <h2>Certified, and held to a real quality standard</h2>
       </div>
       <div class="grid grid-3">
-        <div class="card"><img src="/images/zoho-partner-badge.png" alt="Zoho Authorized Partner badge" class="badge-img" width="600" height="167"><h3>Zoho Authorized Partner</h3><p>Officially certified to implement, customize, and support the Zoho product suite.</p></div>
+        <div class="card"><img src="/images/zoho-partner-badge.png" alt="Zoho Premium Partner badge" class="badge-img" width="600" height="167"><h3>Zoho Premium Partner</h3><p>Officially certified to implement, customize, and support the Zoho product suite.</p></div>
         <div class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div><h3>Certified Consultants</h3><p>Certified across Zoho CRM, Books, People, and Creator — not generalists learning on your project.</p></div>
         <div class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><h3>${config.languages}</h3><p>We work with your team in the language they're most comfortable in, including full Arabic/RTL support.</p></div>
       </div>

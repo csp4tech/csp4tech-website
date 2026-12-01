@@ -19,7 +19,7 @@ module.exports = [
   },
   {
     q: "Which Zoho apps do you implement?",
-    a: "We implement and support the full Zoho suite — 39 apps across Sales & CRM, Finance & Operations, HR & Payroll, Service & Support, Analytics & Data, and Workplace tools. Zoho CRM, Books, People, and Desk are the ones we set up most often.",
+    a: "We implement and support the full Zoho suite — 55+ apps across Sales & CRM, Finance & Operations, HR & Payroll, Service & Support, Analytics & Data, and Workplace tools. Zoho CRM, Books, People, and Desk are the ones we set up most often.",
   },
   {
     q: "How much does a Zoho implementation cost?",

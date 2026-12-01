@@ -101,7 +101,7 @@ module.exports = function services(entries, section) {
         <span class="kicker">Other platforms</span>
         <h2>Also implemented beyond our Zoho specialty</h2>
       </div>
-      <p style="max-width:640px;margin-bottom:24px;">Zoho is where we are an official Authorized Partner and where most of our work happens. Our team also has hands-on implementation experience, not a formal certification, with a few other platforms, for clients already using or evaluating them.</p>
+      <p style="max-width:640px;margin-bottom:24px;">Zoho is where we are an official Premium Partner and where most of our work happens. Our team also has hands-on implementation experience, not a formal certification, with a few other platforms, for clients already using or evaluating them.</p>
       <div class="grid grid-4">
         ${platforms
           .map(

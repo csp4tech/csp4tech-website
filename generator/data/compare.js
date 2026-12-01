@@ -35,7 +35,7 @@ module.exports = [
     shortTitle: "Zoho CRM vs Salesforce, HubSpot & Dynamics 365",
     intro: [
       "Choosing a CRM usually comes down to four names: Zoho CRM, Salesforce, HubSpot, and Microsoft Dynamics 365. All four can manage leads and deals — the real differences show up in what's actually included at the entry paid tier versus what gets pushed behind an add-on or a pricier plan.",
-      "We implement Zoho CRM every week as a Zoho Authorized Partner, so we're not a neutral third party — but we've tried to keep this comparison factual and sourced rather than one-sided. Where a competitor genuinely wins on a feature, we've said so.",
+      "We implement Zoho CRM every week as a Zoho Premium Partner, so we're not a neutral third party — but we've tried to keep this comparison factual and sourced rather than one-sided. Where a competitor genuinely wins on a feature, we've said so.",
     ],
     columns: [
       "Zoho CRM Standard",
@@ -110,7 +110,7 @@ module.exports = [
     shortTitle: "Zoho Books vs QuickBooks & Xero",
     intro: [
       "Zoho Books, QuickBooks Online, and Xero all cover the accounting basics — invoicing, expenses, bank reconciliation. Where they diverge is pricing structure, how many users you get before paying more, and which extras (multi-currency, inventory, a client portal) are bundled in versus locked behind a higher plan.",
-      "As a Zoho Authorized Partner we implement Zoho Books most often, but the comparison below reflects each vendor's own published pricing and feature pages, not just our preference.",
+      "As a Zoho Premium Partner we implement Zoho Books most often, but the comparison below reflects each vendor's own published pricing and feature pages, not just our preference.",
     ],
     columns: ["Zoho Books Standard", "QuickBooks Online Essentials", "Xero Growing"],
     pricing: ["$12 /mo", "$85 /mo list*", "$55 /mo list*"],
@@ -176,7 +176,7 @@ module.exports = [
     shortTitle: "Zoho People vs BambooHR & Gusto",
     intro: [
       "Zoho People, BambooHR, and Gusto all cover the HR basics — an employee database, time-off tracking, onboarding — but they're built around different priorities. Gusto is payroll-first and US-only. BambooHR is a polished, general-purpose HRIS. Zoho People is the most affordable and the most automation-heavy of the three, with the trade-off that native payroll is limited to a handful of countries.",
-      "We implement Zoho People as a Zoho Authorized Partner, but the numbers below are pulled from each vendor's own pricing pages.",
+      "We implement Zoho People as a Zoho Premium Partner, but the numbers below are pulled from each vendor's own pricing pages.",
     ],
     columns: ["Zoho People Essential HR", "BambooHR Core", "Gusto Simple"],
     pricing: ["~$1.25–1.50 /employee/mo*", "$10 /employee/mo**", "$49/mo + $6 /employee/mo"],
@@ -242,7 +242,7 @@ module.exports = [
     shortTitle: "Zoho Desk vs Zendesk & Freshdesk",
     intro: [
       "Zoho Desk, Zendesk, and Freshdesk all handle the core of customer support — multi-channel ticketing, a knowledge base, SLAs. The gap shows up in price: Zendesk's fully-featured tier costs roughly four times what Zoho Desk charges for a similar feature set.",
-      "We implement Zoho Desk as a Zoho Authorized Partner, and the table below compares each vendor's fair, feature-equivalent tier rather than their cheapest headline number.",
+      "We implement Zoho Desk as a Zoho Premium Partner, and the table below compares each vendor's fair, feature-equivalent tier rather than their cheapest headline number.",
     ],
     columns: ["Zoho Desk Standard", "Zendesk Suite Team", "Freshdesk Growth"],
     pricing: ["$14 /agent/mo", "$55 /agent/mo", "$19 /agent/mo"],
