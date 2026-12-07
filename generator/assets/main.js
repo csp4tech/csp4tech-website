@@ -507,3 +507,24 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }, true);
 })();
+
+// Footer open/closed pill, worked out on the Beirut clock so it is right for
+// visitors in any time zone. Hours: Mon–Sat 9:00–18:00 (config.hours). The
+// pill already shows the plain hours line, so if this fails nothing breaks.
+(function () {
+  var el = document.querySelector("[data-open-status]");
+  if (!el || !window.Intl) return;
+  try {
+    var parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Beirut", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+    var get = function (t) { var p = parts.find(function (x) { return x.type === t; }); return p ? p.value : ""; };
+    var day = get("weekday"), mins = parseInt(get("hour"), 10) * 60 + parseInt(get("minute"), 10);
+    var workday = day !== "Sun";
+    if (workday && mins >= 540 && mins < 1080) {
+      el.textContent = "Open now in Beirut · we reply today";
+      el.classList.add("is-open");
+    } else {
+      var next = (!workday || (day === "Sat" && mins >= 1080)) ? "Monday" : (mins < 540 ? "today" : "tomorrow");
+      el.textContent = "Closed now · opens " + next + " at 9:00 AM (Beirut) · WhatsApp anytime";
+    }
+  } catch (e) {}
+})();

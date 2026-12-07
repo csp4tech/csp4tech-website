@@ -162,6 +162,15 @@ function header(products, activePath) {
   </div>`;
 }
 
+// Small inline flags for the office cards. Simplified on purpose: they are
+// 28x20 icons, so national emblems are reduced to shapes that still read
+// correctly at that size, and no external image or emoji font is needed.
+const FLAGS = {
+  lb: '<svg class="fo-flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="30" height="5" fill="#ED1C24"/><rect y="15" width="30" height="5" fill="#ED1C24"/><path d="M15 6.2l-3.6 6h2.1l-1.6 2.3h6.2l-1.6-2.3h2.1z" fill="#00A651"/><rect x="14.5" y="14.3" width="1" height="1.4" fill="#00A651"/></svg>',
+  sa: '<svg class="fo-flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#006C35"/><path d="M8 7.2h14M9.5 9.2h11" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/><path d="M8 13.4h12.5l1.5-.8" stroke="#fff" stroke-width="1" fill="none" stroke-linecap="round"/></svg>',
+  in: '<svg class="fo-flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.4" fill="none" stroke="#000080" stroke-width=".8"/><circle cx="15" cy="10" r=".5" fill="#000080"/></svg>',
+};
+
 // A labelled row of footer links. Used for the services and per-market rows.
 // Every entry must resolve to a real page — a chip pointing nowhere is a
 // broken link, and a row of chips pointing at interchangeable pages is the
@@ -235,46 +244,56 @@ function footer(products) {
         </div>
       </div>
 
-      <!-- Contact details in the footer, not only on the contact page: most
-           visitors who want to talk are at the bottom of some other page when
-           they decide. WhatsApp leads because that is how business is
-           actually done here and across the region. -->
-      <div class="footer-contact">
-        <h2 class="footer-col-title">Talk to us</h2>
-        <div class="footer-contact-grid">
-          <a class="fc-item" href="https://wa.me/${config.whatsapp}" target="_blank" rel="noopener">
-            <span class="fc-ic fc-wa"><svg width="17" height="17" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.5.7 4.8 1.9 6.8L3 29l6.7-2.1c1.9 1 4.1 1.6 6.3 1.6 7 0 12.7-5.7 12.7-12.7C28.7 8.7 23 3 16 3zm0 23c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.2 1.2-3.9-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.5C5.4 9.9 10.2 5.1 16 5.1s10.6 4.8 10.6 10.6S21.8 26 16 26zm5.6-7.5c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.6l.5-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6 0-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4z"/></svg></span>
-            <span class="fc-text"><strong>WhatsApp</strong>${config.phone.display}</span>
-          </a>
-          <a class="fc-item" href="tel:+${config.phone.href}">
-            <span class="fc-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-            <span class="fc-text"><strong>Call us</strong>${config.phone.display}</span>
-          </a>
-          <a class="fc-item" href="mailto:${config.email}">
-            <span class="fc-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span>
-            <span class="fc-text"><strong>Email</strong>${config.email}</span>
-          </a>
-          <div class="fc-item">
-            <span class="fc-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
-            <span class="fc-text"><strong>Head office</strong>${config.address.lebanon}</span>
-          </div>
-          <div class="fc-item">
-            <span class="fc-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
-            <span class="fc-text"><strong>Riyadh office</strong>${config.riyadh.line}</span>
-          </div>
-          <div class="fc-item">
-            <span class="fc-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
-            <span class="fc-text"><strong>Noida office</strong>${config.noida.line}</span>
-          </div>
-          <div class="fc-item">
-            <span class="fc-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
-            <span class="fc-text"><strong>Hours</strong>${config.hours}</span>
-          </div>
-          <div class="fc-item">
-            <span class="fc-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
-            <span class="fc-text"><strong>Where we work</strong>${config.regions.line}</span>
-          </div>
+      <!-- "Talk to the office nearest you": one card per office, each with its
+           own flag, address, contact links, a WhatsApp shortcut and a
+           directions link. All three offices use the Lebanon number on
+           purpose (owner's instruction) - it is the one that is answered.
+           The open/closed pill is filled in by main.js from the Beirut clock;
+           without JS it shows the plain hours line instead. -->
+      <div class="footer-offices">
+        <div class="fo-head">
+          <h2 class="footer-col-title">Talk to the office nearest you</h2>
+          <span class="fo-status" data-open-status data-hours="${config.hours}">${config.hours}</span>
         </div>
+        <div class="fo-grid">
+          ${[
+            { flag: "lb", country: "Lebanon", city: "Beirut", tag: "Head office", line: config.address.lebanon },
+            { flag: "sa", country: "Saudi Arabia", city: "Riyadh", tag: "Gulf office", line: config.riyadh.line },
+            { flag: "in", country: "India", city: "Noida", tag: "India office", line: config.noida.line },
+          ]
+            .map(
+              (o) => `
+          <div class="fo-card">
+            <div class="fo-top">
+              ${FLAGS[o.flag]}
+              <div class="fo-title"><strong>${o.city}, ${o.country}</strong><span class="fo-tag">${o.tag}</span></div>
+            </div>
+            <p class="fo-addr">${o.line}</p>
+            <a class="fo-link" href="tel:+${config.phone.href}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>${config.phone.display}</a>
+            <a class="fo-link" href="mailto:${config.email}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>${config.email}</a>
+            <div class="fo-actions">
+              <a class="fo-btn fo-btn-wa" href="https://wa.me/${config.whatsapp}?text=${encodeURIComponent(`Hello CSP4TECH, I'd like to talk to your ${o.city} team about Zoho.`)}" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="fo-btn" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(o.line)}" target="_blank" rel="noopener">Directions</a>
+            </div>
+          </div>`
+            )
+            .join("")}
+        </div>
+        <div class="fo-meta">
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${config.hours}</span>
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Serving ${config.regions.line}</span>
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Support in ${config.languages}</span>
+        </div>
+      </div>
+
+      <!-- Trust strip: only credentials CSP4TECH holds in its own name. -->
+      <div class="footer-trust">
+        <span class="ft-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7L12 17.8 5.8 21.2l1.3-7L2 9.4l7-.9z"/></svg>Zoho Premium Partner</span>
+        <span class="ft-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>ISO 9001:2015 certified</span>
+        <span class="ft-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ISO 27001:2022 certified</span>
+        <span class="ft-pill">${config.stats.zohoAppsImplemented} Zoho apps implemented</span>
+        <span class="ft-pill">${config.stats.projectsDelivered} projects delivered</span>
+        <span class="ft-pill">Since ${config.stats.founded}</span>
       </div>
 
       <!-- Services and per-market link rows. Every chip points at a page that

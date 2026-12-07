@@ -1304,3 +1304,62 @@ a.fc-item:hover .fc-ic { background: rgba(255, 255, 255, .16); }
   .zia-pulse, .zia-link span { animation: none; }
   .zia-link span { display: none; }
 }
+
+/* ---- Footer: "Talk to the office nearest you" ------------------------------
+   One card per office (flag, address, phone, email, WhatsApp, directions),
+   a live open/closed pill on the Beirut clock, and a credentials strip.
+   Replaces the old flat "Talk to us" icon list. */
+.footer-offices { border-top: 1px solid rgba(255, 255, 255, .09); margin-top: 32px; padding-top: 26px; }
+.fo-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 16px; }
+.fo-head .footer-col-title { margin: 0; }
+.fo-status {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: .78rem; font-weight: 600; color: #C7C6F5;
+  padding: 5px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .10);
+}
+.fo-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #8A88B5; }
+.fo-status.is-open { color: #CFF7DD; border-color: rgba(79, 224, 138, .35); background: rgba(79, 224, 138, .10); }
+.fo-status.is-open::before { background: #4FE08A; box-shadow: 0 0 0 3px rgba(79, 224, 138, .22); }
+.fo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.fo-card {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 18px; border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, .045); border: 1px solid rgba(255, 255, 255, .10);
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.fo-card:hover { border-color: rgba(143, 227, 218, .35); background: rgba(255, 255, 255, .065); transform: translateY(-2px); }
+.fo-top { display: flex; align-items: center; gap: 12px; margin-bottom: 2px; }
+.fo-flag { flex: none; width: 30px; height: 20px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .18); }
+.fo-title { display: flex; flex-direction: column; line-height: 1.25; }
+.fo-title strong { color: #fff; font-size: .95rem; }
+.fo-tag { color: #8FE3DA; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; margin-top: 2px; }
+.fo-addr { color: #A9A7D4; font-size: .82rem; line-height: 1.5; margin: 0 0 2px; min-height: 2.9em; }
+.site-footer .fo-link { display: flex; align-items: center; gap: 8px; color: #C7C6F5; font-size: .86rem; padding: 1px 0; }
+.site-footer .fo-link svg { color: #8FE3DA; flex: none; }
+.site-footer .fo-link:hover { color: #fff; }
+.fo-actions { display: flex; gap: 8px; margin-top: 8px; }
+.site-footer .fo-btn {
+  flex: 1; text-align: center; font-size: .8rem; font-weight: 600;
+  padding: 7px 10px; border-radius: 8px;
+  color: #fff; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14);
+  transition: background .18s ease;
+}
+.site-footer .fo-btn:hover { background: rgba(255, 255, 255, .16); color: #fff; }
+.site-footer .fo-btn-wa { background: #1DA851; border-color: #1DA851; }
+.site-footer .fo-btn-wa:hover { background: #18914a; }
+.fo-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; color: #A9A7D4; font-size: .82rem; }
+.fo-meta span { display: inline-flex; align-items: center; gap: 7px; }
+.fo-meta svg { color: #8FE3DA; }
+.footer-trust { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .09); }
+.ft-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: .78rem; font-weight: 600; color: #E7E6FF;
+  padding: 6px 12px; border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+  border: 1px solid rgba(255, 255, 255, .14);
+}
+.ft-pill svg { color: #F5B544; }
+@media (max-width: 900px) { .fo-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .fo-grid { grid-template-columns: 1fr; } .fo-addr { min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { .fo-card { transition: none; } .fo-card:hover { transform: none; } }
