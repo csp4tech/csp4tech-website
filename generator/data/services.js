@@ -22,8 +22,8 @@ module.exports = [
     slug: "zoho-implementation",
     kicker: "Implementation",
     title: "Zoho Implementation Services from a Zoho Premium Partner",
-    metaTitle: "Zoho Implementation Services | Lebanon & Gulf | CSP4TECH",
-    metaDescription: "Zoho implementation by a Zoho Premium Partner in Beirut: requirements signed off first, then configuration, data migration, testing, training and go-live.",
+    metaTitle: "Zoho Implementation in Lebanon | Premium Partner | CSP4TECH",
+    metaDescription: "Zoho implementation by a Zoho Premium Partner in Beirut with 150+ projects: requirements signed off first, then setup, data migration, training and go-live.",
     cardText: "Zoho set up around how your business really runs: requirements agreed in writing, then configuration, data, testing, training and go-live.",
     intro: [
       "Most Zoho projects that fail were switched on, not implemented. The licenses were bought, the defaults were left alone, and three months later the team is back in spreadsheets. We do it the slower, safer way: your process is written down and agreed before anything is configured, and nothing goes live until your own people have run their own work through it.",
@@ -93,7 +93,7 @@ module.exports = [
     slug: "zoho-consulting",
     kicker: "Consulting",
     title: "Zoho Consulting Services: the Right Apps, in the Right Order",
-    metaTitle: "Zoho Consulting Services | Lebanon & Gulf | CSP4TECH",
+    metaTitle: "Zoho Consultants in Lebanon | Free Consultation | CSP4TECH",
     metaDescription: "Zoho consulting from a Zoho Premium Partner in Beirut: which apps you need, which edition, what to build first and what not to buy. First consultation free.",
     cardText: "Advice before you buy or build: which Zoho apps you need, which edition, what to do first, and what to leave out.",
     intro: [
@@ -231,7 +231,7 @@ module.exports = [
     slug: "zoho-customization",
     kicker: "Customization",
     title: "Zoho Customization and Development Services",
-    metaTitle: "Zoho Customization & Development Services | CSP4TECH",
+    metaTitle: "Zoho Customization & Development in Lebanon | CSP4TECH",
     metaDescription: "Zoho customization from a Zoho Premium Partner: custom modules, Deluge functions, Zoho Creator apps, portals and Canvas layouts, built only where needed.",
     cardText: "Custom modules, Deluge functions, Zoho Creator apps and portals, for the parts of your process that standard Zoho does not cover.",
     intro: [
@@ -506,7 +506,7 @@ module.exports = [
     slug: "zoho-support",
     kicker: "Support",
     title: "Zoho Support and Maintenance from a Team in Beirut",
-    metaTitle: "Zoho Support & Maintenance | Beirut Team | CSP4TECH",
+    metaTitle: "Zoho Support & Maintenance in Lebanon | Beirut Team",
     metaDescription: "Ongoing Zoho support from a Zoho Premium Partner in Beirut: questions answered, faults fixed and changes made by people who know your setup.",
     cardText: "Questions answered, problems fixed and changes made by a team that knows your setup. A phone call, not a ticket queue in another time zone.",
     intro: [

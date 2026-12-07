@@ -37,6 +37,27 @@ const servicePageTpl = require("./templates/servicePage");
 const { breadcrumbSchema, articleSchema, serviceSchema, offeredServiceSchema, faqSchema, websiteSchema, itemListSchema } = require("./templates/schema");
 const faq = require("./data/faq");
 
+// Product page titles and descriptions. "in Lebanon" because that is how
+// people search ("zoho books lebanon"); the longer form only when it still
+// fits in ~60 characters, so Google shows the whole title. Descriptions lead
+// with the product's own tagline, then the proof points CSP4TECH can back up.
+function productTitle(name) {
+  const full = `${name} in Lebanon | Setup, Training & Support | CSP4TECH`;
+  if (full.length <= 60) return full;
+  const mid = `${name} in Lebanon | Setup & Support | CSP4TECH`;
+  return mid.length <= 60 ? mid : `${name} in Lebanon | CSP4TECH`;
+}
+function productDescription(p) {
+  const tail = ` Set up and supported by CSP4TECH, a Zoho Premium Partner in Beirut with 150+ projects since 2018.`;
+  const base = p.tagline.replace(/\s*$/, "");
+  const sentence = /[.!?]$/.test(base) ? base : base + ".";
+  const long = sentence + tail;
+  if (long.length <= 160) return long;
+  const short = sentence + " Set up and supported by a Zoho Premium Partner in Beirut.";
+  return short.length <= 165 ? short : sentence;
+}
+
+
 const ROOT = path.join(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
 
@@ -163,8 +184,8 @@ function build() {
 
   // Home
   emit("index.html", {
-    title: "Zoho Implementation Partner | Lebanon & Gulf | CSP4TECH",
-    description: "Zoho Premium Partner headquartered in Beirut. CRM, accounting, HR and inventory implementation, migration and support across Lebanon, the Gulf and North Africa.",
+    title: "Zoho Premium Partner in Lebanon | 150+ Projects | CSP4TECH",
+    description: "Zoho Premium Partner in Beirut, ISO 27001 certified. 150+ projects since 2018: CRM, Books, HR and ERP setup and training in Arabic or English. Free consultation.",
     path: "/",
     bodyHtml: homeTpl(products, blogPosts),
     extraHead: websiteSchema() + faqSchema(faq),
@@ -219,8 +240,8 @@ function build() {
       { name: p.name, url: `/zoho-products/${p.slug}` },
     ]);
     emit(`zoho-products/${p.slug}.html`, {
-      title: `${p.name} Implementation & Support | CSP4TECH`,
-      description: `${p.tagline} CSP4TECH implements and supports ${p.name} across Lebanon, the Gulf and North Africa.`,
+      title: productTitle(p.name),
+      description: productDescription(p),
       path: `/zoho-products/${p.slug}`,
       bodyHtml: productPageTpl(p, products),
       extraHead: crumbs + serviceSchema(p),

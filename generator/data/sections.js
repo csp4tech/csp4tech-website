@@ -48,7 +48,7 @@ const SECTIONS = [
     label: "Solutions",
     navLabel: "Solutions",
     navCta: "Industry setups and the capabilities most businesses need.",
-    indexTitle: "ERP & Business Solutions by Industry | Lebanon | CSP4TECH",
+    indexTitle: "ERP Systems for Lebanese Companies | Zoho Premium Partner",
     indexDescription:
       "Zoho ERP and business solutions by industry and by function: manufacturing, retail, distribution, real estate, contracting, healthcare, education, NGOs and more.",
     indexH1: "Solutions Built Around How Your Industry Actually Works",
