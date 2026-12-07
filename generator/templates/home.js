@@ -89,6 +89,25 @@ module.exports = function home(products, blogPosts) {
     </div>
   </section>
 
+  <section class="section-after-hero">
+    <div class="container">
+      <p class="text-center" style="font-weight:700;color:var(--color-ink-soft);margin-bottom:20px;">Trusted by businesses across Lebanon and the wider region</p>
+      ${(() => {
+        // Two rows scrolling in opposite directions: with this many logos a
+        // single row would take minutes to show each one.
+        const all = config.trustedByClients;
+        const half = Math.ceil(all.length / 2);
+        const row = (list, reverse) => `<div class="trusted-marquee${reverse ? " trusted-marquee-2" : ""}">
+        <div class="trusted-track">
+          ${list.map((c) => `<div class="trusted-logo"><img src="/images/clients/${c.file}" alt="${c.name}"${sizeAttrs(`clients/${c.file}`)} loading="lazy"></div>`).join("")}
+          ${list.map((c) => `<div class="trusted-logo trusted-dup" aria-hidden="true"><img src="/images/clients/${c.file}" alt=""${sizeAttrs(`clients/${c.file}`)} loading="lazy"></div>`).join("")}
+        </div>
+      </div>`;
+        return row(all.slice(0, half), false) + row(all.slice(half), true);
+      })()}
+    </div>
+  </section>
+
   <!-- The CRM demo used to sit beside the headline at 520px, where it was
        decorative and too small to read. Here it is the point of the section,
        so: full width at its native 1040px, no longer aria-hidden, the float
@@ -243,25 +262,6 @@ module.exports = function home(products, blogPosts) {
         <a href="/ai-apps/ai-agent-development" class="btn zia-btn-main">Build an AI agent for your Zoho</a>
         <a href="/ai-apps/ai-crm-integration" class="btn zia-btn-ghost">How AI fits into your CRM</a>
       </div>
-    </div>
-  </section>
-
-  <section class="section-after-hero">
-    <div class="container">
-      <p class="text-center" style="font-weight:700;color:var(--color-ink-soft);margin-bottom:20px;">Trusted by businesses across Lebanon and the wider region</p>
-      ${(() => {
-        // Two rows scrolling in opposite directions: with this many logos a
-        // single row would take minutes to show each one.
-        const all = config.trustedByClients;
-        const half = Math.ceil(all.length / 2);
-        const row = (list, reverse) => `<div class="trusted-marquee${reverse ? " trusted-marquee-2" : ""}">
-        <div class="trusted-track">
-          ${list.map((c) => `<div class="trusted-logo"><img src="/images/clients/${c.file}" alt="${c.name}"${sizeAttrs(`clients/${c.file}`)} loading="lazy"></div>`).join("")}
-          ${list.map((c) => `<div class="trusted-logo trusted-dup" aria-hidden="true"><img src="/images/clients/${c.file}" alt=""${sizeAttrs(`clients/${c.file}`)} loading="lazy"></div>`).join("")}
-        </div>
-      </div>`;
-        return row(all.slice(0, half), false) + row(all.slice(half), true);
-      })()}
     </div>
   </section>
 

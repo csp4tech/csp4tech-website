@@ -82,6 +82,7 @@ module.exports = {
     { name: "Allo Taxi", file: "allo-taxi.png" },
     { name: "Wood & Gas", file: "wood-and-gas.png" },
     { name: "Atelier Trente Trois", file: "atelier-trente-trois.png" },
+    { name: "Ohana Development", file: "ohana-development.png" },
     { name: "Morocco Welcome", file: "morocco-welcome.png" },
     { name: "Ajialouna", file: "ajialouna.png" },
     { name: "Kapitano", file: "kapitano.png" },
