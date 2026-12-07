@@ -482,3 +482,28 @@ document.addEventListener("DOMContentLoaded", function () {
     else window.addEventListener("load", start, { once: true });
   })();
 });
+
+// Contact-click tracking for Google Analytics / Google Ads.
+// Most enquiries in Lebanon arrive by WhatsApp or a phone call, not the
+// form, so a tap on any WhatsApp or phone link is sent to GA4 as its own
+// event ("whatsapp_click" / "phone_click"). Those events are marked as key
+// events in GA4 and imported into Google Ads as leads. Uses one listener on
+// the document, so links added later (pop-ups, footer) are covered too.
+// Lives here, not inline, because the site's security policy only allows the
+// inline Google tag by its exact hash.
+(function () {
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a || typeof window.gtag !== "function") return;
+    var href = a.getAttribute("href") || "";
+    var name = null;
+    if (/^https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//i.test(href)) name = "whatsapp_click";
+    else if (/^tel:/i.test(href)) name = "phone_click";
+    if (!name) return;
+    window.gtag("event", name, {
+      link_url: href,
+      page_path: location.pathname,
+      transport_type: "beacon"
+    });
+  }, true);
+})();
