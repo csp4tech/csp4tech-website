@@ -11,6 +11,7 @@ const aiApps = require("./data/aiApps");
 const markets = require("./data/markets");
 const SECTIONS = require("./data/sections");
 const services = require("./data/services");
+const industryHub = require("./data/industryHub");
 const { cleanHtml } = require("./lib/urls");
 
 const { page } = require("./templates/layout");
@@ -34,7 +35,8 @@ const solutionsIndexTpl = require("./templates/solutionsIndex");
 const solutionPageTpl = require("./templates/solutionPage");
 const marketPageTpl = require("./templates/marketPage");
 const servicePageTpl = require("./templates/servicePage");
-const { breadcrumbSchema, articleSchema, serviceSchema, offeredServiceSchema, faqSchema, websiteSchema, itemListSchema } = require("./templates/schema");
+const industryTpl = require("./templates/industryPages");
+const { breadcrumbSchema, articleSchema, serviceSchema, offeredServiceSchema, industryServiceSchema, faqSchema, websiteSchema, itemListSchema } = require("./templates/schema");
 const faq = require("./data/faq");
 
 // Product page titles and descriptions. "in Lebanon" because that is how
@@ -363,6 +365,63 @@ function build() {
     });
   });
 
+  // Industries: hub, one page per industry, one page per business type. The
+  // dashboards come from the design canvas (see generator/data/industryHub.js).
+  const solutionsList = SECTIONS.find((s) => s.key === "solutions").entries;
+  emit("industries/index.html", {
+    title: industryHub.hub.metaTitle,
+    description: industryHub.hub.metaDescription,
+    path: "/industries/",
+    bodyHtml: industryTpl.hubPage(industryHub, industryHub.hub, products),
+    extraHead:
+      breadcrumbSchema([
+        { name: "Home", url: "/" },
+        { name: "Industries", url: "/industries/" },
+      ]) +
+      itemListSchema(
+        industryHub.map((i) => ({ name: i.name, url: `/industries/${i.slug}` })),
+        { name: "Zoho CRM dashboards by industry" }
+      ) +
+      faqSchema(industryHub.hub.faqs),
+  });
+  industryHub.forEach((ind) => {
+    emit(`industries/${ind.slug}.html`, {
+      title: ind.metaTitle,
+      description: ind.metaDescription,
+      path: `/industries/${ind.slug}`,
+      bodyHtml: industryTpl.industryPage(ind, industryHub, products, solutionsList),
+      extraHead:
+        breadcrumbSchema([
+          { name: "Home", url: "/" },
+          { name: "Industries", url: "/industries/" },
+          { name: ind.name, url: `/industries/${ind.slug}` },
+        ]) +
+        itemListSchema(
+          ind.businesses.map((b) => ({ name: b.name, url: `/industries/${ind.slug}/${b.slug}` })),
+          { name: `${ind.name} dashboards in Zoho CRM` }
+        ) +
+        industryServiceSchema({ name: ind.h1, description: ind.metaDescription, path: `/industries/${ind.slug}`, audience: ind.name }) +
+        faqSchema(ind.faqs),
+    });
+    ind.businesses.forEach((b) => {
+      emit(`industries/${ind.slug}/${b.slug}.html`, {
+        title: b.metaTitle,
+        description: b.metaDescription,
+        path: `/industries/${ind.slug}/${b.slug}`,
+        bodyHtml: industryTpl.businessPage(b, ind, products, solutionsList),
+        extraHead:
+          breadcrumbSchema([
+            { name: "Home", url: "/" },
+            { name: "Industries", url: "/industries/" },
+            { name: ind.name, url: `/industries/${ind.slug}` },
+            { name: b.name, url: `/industries/${ind.slug}/${b.slug}` },
+          ]) +
+          industryServiceSchema({ name: b.h1, description: b.metaDescription, path: `/industries/${ind.slug}/${b.slug}`, audience: b.name }) +
+          faqSchema(b.faqs),
+      });
+    });
+  });
+
   // Blog index
   emit("blog/index.html", {
     title: "Blog | Practical Zoho Guides | CSP4TECH",
@@ -497,7 +556,14 @@ function build() {
       priority: "0.8",
     })),
   ]);
-  const allUrls = [...staticUrls, ...productUrls, ...platformUrls, ...sectionUrls, ...compareUrls, ...blogUrls];
+  const industryUrls = [
+    { loc: "/industries/", lastmod: buildDate, changefreq: "weekly", priority: "0.9" },
+    ...industryHub.flatMap((ind) => [
+      { loc: `/industries/${ind.slug}`, lastmod: buildDate, changefreq: "monthly", priority: "0.8" },
+      ...ind.businesses.map((b) => ({ loc: `/industries/${ind.slug}/${b.slug}`, lastmod: buildDate, changefreq: "monthly", priority: "0.7" })),
+    ]),
+  ];
+  const allUrls = [...staticUrls, ...productUrls, ...platformUrls, ...sectionUrls, ...industryUrls, ...compareUrls, ...blogUrls];
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${allUrls
@@ -546,6 +612,7 @@ ${allUrls
 - [Services](${config.domain}/services): One page per service, each with the stage-by-stage plan: implementation, consulting, migration, customization, integration, automation, training, support, licenses, and audit and repair of existing Zoho setups.
 - [Zoho Suites](${config.domain}/zoho-suites): Comparison of Zoho One, CRM Plus, Finance Plus, People Plus, and Service Plus.
 - [Zoho Products](${config.domain}/zoho-products/): Index of the Zoho apps ${config.siteName} implements.
+- [Industries](${config.domain}/industries/): Zoho CRM dashboards for ${industryHub.reduce((n, i) => n + i.businesses.length, 0)} business types across ${industryHub.length} industries, each with a sample screen, the modules we set up and what gets automated.
 - [Solutions](${config.domain}/solutions/): ERP and business solutions by industry (manufacturing, retail, distribution, real estate, contracting, healthcare, education, agriculture, NGOs) and by function (accounting, inventory, HR, attendance, visitor management, ZATCA e-invoicing, AI productivity, Dynamics 365).
 - [Where We Work](${config.domain}/markets/): One page per market CSP4TECH serves, covering the Zoho data centre available, currency, working week and language for each. CSP4TECH has THREE offices: Beirut Digital District, Lebanon (head office), Riyadh, Saudi Arabia (${config.riyadh.line}) and Noida, India (${config.noida.line}); all other markets are served remotely.
 - [AI & Apps](${config.domain}/ai-apps/): AI agents, chatbots, document processing, voice agents, knowledge bases and AI in CRM/sales/support, plus custom software, web, mobile and e-commerce development.
@@ -569,6 +636,18 @@ ${g.items.map((p) => `- [${p.name}](${config.domain}/zoho-products/${p.slug}): $
 ## Other platforms (implementation experience, not a formal certification/partnership)
 
 ${platforms.map((p) => `- [${p.name}](${config.domain}/platforms/${p.slug}): ${p.tagline}`).join("\n")}
+
+## Industry dashboards (Zoho CRM)
+
+Each page shows a sample dashboard built inside Zoho CRM for that type of business. Company names and figures on the dashboards are invented for illustration.
+
+- [All industries](${config.domain}/industries/): ${industryHub.hub.metaDescription}
+${industryHub
+  .map(
+    (ind) => `- [${ind.name}](${config.domain}/industries/${ind.slug}): ${ind.metaDescription}
+${ind.businesses.map((b) => `  - [${b.name}](${config.domain}/industries/${ind.slug}/${b.slug}): ${b.tagline}`).join("\n")}`
+  )
+  .join("\n")}
 
 ## Solutions by industry and function
 

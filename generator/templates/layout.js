@@ -1,6 +1,7 @@
 const config = require("../data/config");
 const { organizationSchema } = require("./schema");
 const SECTIONS = require("../data/sections");
+const INDUSTRIES = require("../data/industryHub");
 const { cleanPath, cleanHtml } = require("../lib/urls");
 const { sizeAttrs } = require("../lib/imageSize");
 
@@ -80,6 +81,43 @@ function sectionMegaMenu(section) {
   </div>`;
 }
 
+// Industries mega menu: the 19 industries in three columns. Business types
+// are one click further, on each industry page.
+function industriesMegaMenu() {
+  const per = Math.ceil(INDUSTRIES.length / 3);
+  const cols = [0, 1, 2].map((c) => INDUSTRIES.slice(c * per, (c + 1) * per));
+  const total = INDUSTRIES.reduce((n, i) => n + i.businesses.length, 0);
+  return `
+  <div class="nav-item has-mega">
+    <a href="/industries/" class="nav-link" aria-haspopup="true">Industries <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
+    <div class="mega-menu" style="width:min(640px,92vw);grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 24px;">
+      ${cols
+        .map(
+          (col) => `
+      <div class="mega-col">
+        ${col.map((i) => `<a href="/industries/${i.slug}">${i.name}</a>`).join("")}
+      </div>`
+        )
+        .join("")}
+      <div class="mega-cta">
+        <span style="font-size:.85rem;color:var(--color-ink-soft)">Zoho CRM dashboards for ${total} types of business.</span>
+        <a href="/industries/" class="btn btn-ghost btn-sm">See all industries</a>
+      </div>
+    </div>
+  </div>`;
+}
+
+function mobileIndustries() {
+  return `
+    <details>
+      <summary>Industries</summary>
+      <div>
+        ${INDUSTRIES.map((i) => `<a href="/industries/${i.slug}">${i.name}</a>`).join("")}
+        <a href="/industries/"><strong>All industries</strong></a>
+      </div>
+    </details>`;
+}
+
 function mobileSectionGroups(section) {
   return section.groups
     .map(
@@ -124,7 +162,9 @@ function header(products, activePath) {
         <ul>
           <li>${sectionMegaMenu(SECTIONS.find((s) => s.key === "services"))}</li>
           <li>${megaMenu(products)}</li>
-          ${SECTIONS.filter((s) => s.key !== "services").map((section) => `<li>${sectionMegaMenu(section)}</li>`).join("")}
+          ${SECTIONS.filter((s) => s.key !== "services")
+            .map((section) => `<li>${sectionMegaMenu(section)}</li>${section.key === "solutions" ? `<li>${industriesMegaMenu()}</li>` : ""}`)
+            .join("")}
           <li class="nav-item has-mega">
             <a href="#" class="nav-link" aria-haspopup="true">More <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
             <div class="mega-menu" style="grid-template-columns:1fr;width:230px;padding:12px;">
@@ -151,7 +191,9 @@ function header(products, activePath) {
   <div class="mobile-nav">
     ${mobileSectionGroups(SECTIONS.find((s) => s.key === "services"))}
     ${mobileProductGroups(products)}
-    ${SECTIONS.filter((s) => s.key !== "services").map((section) => mobileSectionGroups(section)).join("")}
+    ${SECTIONS.filter((s) => s.key !== "services")
+      .map((section) => mobileSectionGroups(section) + (section.key === "solutions" ? mobileIndustries() : ""))
+      .join("")}
     <a href="/zoho-suites">Zoho Suites</a>
     <a href="/compare/">Compare</a>
     <a href="/platforms/">Other Platforms</a>

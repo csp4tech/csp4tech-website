@@ -101,6 +101,7 @@ module.exports = function industriesSection() {
             .join("")}
         </div>
       </div>
+      <p style="text-align:center;margin:28px 0 0;"><a href="/industries/" class="btn btn-ghost">See Zoho CRM dashboards for 165 types of business</a></p>
     </div>
   </section>`;
 };

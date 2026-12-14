@@ -158,6 +158,24 @@ function offeredServiceSchema(entry) {
   });
 }
 
+// For /industries/<industry> and /industries/<industry>/<business>: a Zoho CRM
+// setup service aimed at one audience. Named after what the page offers,
+// not after a Zoho product, so it does not read as "X Implementation".
+function industryServiceSchema({ name, description, path, audience }) {
+  return ld({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    serviceType: "Zoho CRM dashboard and implementation",
+    description,
+    url: `${config.domain}${path}`,
+    audience: audience ? { "@type": "BusinessAudience", name: audience } : undefined,
+    provider: { "@type": "Organization", name: config.siteName, url: config.domain },
+    areaServed: config.regions.schema,
+    availableLanguage: ["en", "ar"],
+  });
+}
+
 function faqSchema(qaPairs) {
   return ld({
     "@context": "https://schema.org",
@@ -210,6 +228,7 @@ module.exports = {
   articleSchema,
   serviceSchema,
   offeredServiceSchema,
+  industryServiceSchema,
   faqSchema,
   websiteSchema,
   itemListSchema,
