@@ -1,4 +1,6 @@
 const industries = require("../data/industries");
+// Homepage tab slug -> /industries page with the matching dashboards.
+const DASHBOARDS = { "real-estate": "real-estate", logistics: "logistics", "travel-agencies": "travel", finance: "finance", healthcare: "healthcare", manufacturing: "manufacturing" };
 
 // Minimal 24x24 stroke icons (Feather-style), matching the look of the
 // reference recording. White strokes — always rendered on a colored tile.
@@ -69,6 +71,7 @@ module.exports = function industriesSection() {
                   ${ind.benefits.map((b) => `<li>${b}</li>`).join("")}
                 </ul>
                 ${ind.solutionSlug ? `<a href="/solutions/${ind.solutionSlug}" class="btn btn-ghost btn-sm" style="margin-top:16px;">Read the full ${ind.name} write-up</a>` : ""}
+                ${DASHBOARDS[ind.slug] ? `<a href="/industries/${DASHBOARDS[ind.slug]}" class="btn btn-ghost btn-sm" style="margin-top:16px;">See the ${ind.name} dashboards</a>` : ""}
               </div>
               <div class="industry-panel-visual">
                 <span class="industry-visual-label">Modules we'd set up in Zoho CRM</span>

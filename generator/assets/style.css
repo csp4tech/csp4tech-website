@@ -1529,3 +1529,4 @@ a.fc-item:hover .fc-ic { background: rgba(255, 255, 255, .16); }
   .nav-link { padding: 10px 9px; font-size: 0.9rem; }
 }
 .ind-glance > div:first-child { grid-column: 1 / -1; }
+.ind-card-head + ul { margin-top: 14px; }
