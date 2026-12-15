@@ -16,6 +16,7 @@ const dir = path.join(__dirname, "industryContent");
 const industryCopy = {};
 const businessCopy = {};
 let hubCopy = null;
+const industryExtra = {};
 fs.readdirSync(dir)
   .filter((f) => f.endsWith(".js"))
   .sort()
@@ -24,6 +25,7 @@ fs.readdirSync(dir)
     Object.assign(industryCopy, c.industries || {});
     Object.assign(businessCopy, c.businesses || {});
     if (c.hub) hubCopy = c.hub;
+    if (c.extra) Object.assign(industryExtra, c.extra);
   });
 
 const IND_FIELDS = ["name", "short", "cardText", "h1", "lead", "answerHeading", "answer", "needsHeading", "needs", "local", "faqs", "ctaNoun", "apps", "solutions", "metaTitle", "metaDescription"];
@@ -65,6 +67,8 @@ const industries = ORDER.map((slug) => {
     throw new Error(`industries: no copy for industry "${slug}"`);
   }
   need(copy, IND_FIELDS, slug);
+  const extra = industryExtra[slug] || {};
+  const merged = { ...copy, ...extra, faqs: [...copy.faqs, ...(extra.faqs || [])] };
   const businesses = dashboards
     .filter((d) => d.industry === slug)
     .map((d) => {
@@ -93,7 +97,7 @@ const industries = ORDER.map((slug) => {
       };
     });
   if (!businesses.length) throw new Error(`industries: no dashboards for "${slug}"`);
-  return { slug, ...copy, accent: copy.accent || businesses[0].accent, businesses };
+  return { slug, ...merged, accent: copy.accent || businesses[0].accent, businesses };
 }).filter(Boolean);
 
 // Copy written for a business code that no dashboard uses is a typo somewhere.

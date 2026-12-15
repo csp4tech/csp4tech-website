@@ -2,6 +2,7 @@ const config = require("../data/config");
 const { organizationSchema } = require("./schema");
 const SECTIONS = require("../data/sections");
 const INDUSTRIES = require("../data/industryHub");
+const INTEGRATIONS = require("../data/integrationPages");
 const { cleanPath, cleanHtml } = require("../lib/urls");
 const { sizeAttrs } = require("../lib/imageSize");
 
@@ -170,6 +171,7 @@ function header(products, activePath) {
             <div class="mega-menu" style="grid-template-columns:1fr;width:230px;padding:12px;">
               <div class="mega-col" style="grid-column:1/-1;">
                 <a href="/zoho-suites">Zoho Suites</a>
+                <a href="/integrations/">Integrations</a>
                 <a href="/compare/">Compare Zoho</a>
                 <a href="/platforms/">Other Platforms</a>
                 <a href="/about">About Us</a>
@@ -195,6 +197,7 @@ function header(products, activePath) {
       .map((section) => mobileSectionGroups(section) + (section.key === "solutions" ? mobileIndustries() : ""))
       .join("")}
     <a href="/zoho-suites">Zoho Suites</a>
+    <a href="/integrations/">Integrations</a>
     <a href="/compare/">Compare</a>
     <a href="/platforms/">Other Platforms</a>
     <a href="/about">About Us</a>
@@ -270,6 +273,8 @@ function footer(products) {
           <a href="/blog/">Blog</a>
           <a href="/contact-us">Contact Us</a>
           <a href="/solutions/">Solutions</a>
+          <a href="/industries/">Industries</a>
+          <a href="/integrations/">Integrations</a>
           <a href="/ai-apps/">AI &amp; Apps</a>
           <a href="/zoho-suites">Zoho Suites</a>
           <a href="/compare/">Compare</a>
@@ -349,6 +354,16 @@ function footer(products) {
           ...SECTIONS.find((s) => s.key === "aiApps").entries.map((e) => ({ label: e.kicker, href: `/ai-apps/${e.slug}` })),
           ...SECTIONS.find((s) => s.key === "solutions").entries.map((e) => ({ label: e.kicker, href: `/solutions/${e.slug}` })),
         ]
+      )}
+      ${footerChipRow(
+        "Zoho CRM dashboards by industry",
+        "A sample dashboard for each type of business, built inside Zoho CRM on your live data.",
+        INDUSTRIES.map((i) => ({ label: i.name, href: `/industries/${i.slug}` }))
+      )}
+      ${footerChipRow(
+        "Integrations",
+        "How Zoho connects to the tools you already use.",
+        INTEGRATIONS.map((i) => ({ label: i.name, href: `/integrations/${i.slug}` }))
       )}
       ${footerChipRow(
         "Zoho partner across Lebanon",
@@ -498,7 +513,7 @@ function contactModal(path) {
   </div>`;
 }
 
-function page({ title, description, path, bodyHtml, products, extraHead = "", robots = "index, follow" }) {
+function page({ title, description, path, bodyHtml, products, extraHead = "", robots = "index, follow", ogImage = "/images/og-banner.jpg", ogAlt = "" }) {
   path = cleanPath(path);
   return cleanHtml(`<!doctype html>
 <html lang="en">
@@ -522,12 +537,13 @@ function page({ title, description, path, bodyHtml, products, extraHead = "", ro
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${config.domain}${path}">
-<meta property="og:image" content="${config.domain}/images/og-banner.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="${config.domain}${ogImage}">
+<meta name="twitter:card" content="summary_large_image">${ogAlt ? `
+<meta property="og:image:alt" content="${esc(ogAlt)}">` : ""}
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:site" content="@csp4tech">
-<meta name="twitter:image" content="${config.domain}/images/og-banner.jpg">
+<meta name="twitter:image" content="${config.domain}${ogImage}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">

@@ -16,6 +16,7 @@ function esc(s) {
 }
 
 const BASE = "/industries/";
+const INTEGRATIONS = require("../data/integrationPages");
 
 // The same five steps on every page. They come from the canvas's closing
 // artboard, so the site and the Instagram carousel promise the same thing.
@@ -430,11 +431,78 @@ function industryPage(ind, industries, products, solutions) {
     </div>
   </section>
 
-  ${stepsBlock(false)}
-  ${appsBlock(ind.apps, products, true)}
-  ${faqBlock(ind.faqs, false)}
+  ${
+    ind.beforeAfter
+      ? `
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Before and after</span>
+        <h2>What changes on day one</h2>
+      </div>
+      <div class="ba-table" role="table" aria-label="Before and after Zoho">
+        <div class="ba-row ba-head" role="row"><span role="columnheader">Today</span><span role="columnheader">With the Zoho dashboard</span></div>
+        ${ind.beforeAfter.map(([b, a]) => `<div class="ba-row" role="row"><span role="cell">${b}</span><span role="cell">${a}</span></div>`).join("")}
+      </div>
+    </div>
+  </section>`
+      : ""
+  }
 
+  ${stepsBlock(true)}
+
+  ${
+    ind.ai
+      ? `
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Zia AI</span>
+        <h2>Where AI helps ${ind.name.toLowerCase()} teams</h2>
+        <p>Zia is the AI built into Zoho. What it can do depends on your Zoho edition and on how clean your data is, so we check both first.</p>
+      </div>
+      <div class="grid grid-3 grid-3-fixed">
+        ${ind.ai.map((x) => `<div class="card"><h3>${x.t}</h3><p>${x.d}</p></div>`).join("")}
+      </div>
+      <p style="text-align:center;margin:24px 0 0;"><a href="/solutions/ai-productivity-software">How we set up Zoho's AI features</a> &middot; <a href="/ai-apps/">Custom AI agents and apps</a></p>
+    </div>
+  </section>`
+      : ""
+  }
+
+  ${
+    ind.integrations
+      ? `
   <section class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Integrations</span>
+        <h2>Connected to the tools ${ind.name.toLowerCase()} businesses use</h2>
+      </div>
+      <div class="int-grid">
+        ${ind.integrations
+          .map((sl) => INTEGRATIONS.find((i) => i.slug === sl))
+          .filter(Boolean)
+          .map(
+            (i) => `
+        <a class="int-card" href="/integrations/${i.slug}">
+          ${i.logo ? `<span class="int-mark"><img src="${i.logo}" alt="" width="28" height="28" loading="lazy" decoding="async"></span>` : `<span class="int-mark int-mark-text">${esc(i.mark || i.name.charAt(0))}</span>`}
+          <h3 style="font-size:1.05rem;margin:14px 0 6px;">${i.title}</h3>
+          <p>${i.metaDescription}</p>
+          <span class="ind-biz-go">How it works ${ARROW}</span>
+        </a>`
+          )
+          .join("")}
+      </div>
+    </div>
+  </section>`
+      : ""
+  }
+
+  ${appsBlock(ind.apps, products, false)}
+  ${faqBlock(ind.faqs, true)}
+
+  <section>
     <div class="container">
       <div class="section-head">
         <span class="kicker">Keep reading</span>
@@ -541,6 +609,15 @@ function businessPage(b, ind, products, solutions) {
       <div class="grid grid-3 grid-3-fixed">
         ${b.auto.map((a) => `<div class="card"><h3>${a.t}</h3><p>${a.d}</p></div>`).join("")}
       </div>
+      ${
+        ind.integrations
+          ? `<p class="ind-minis-line" style="text-align:center;margin-left:auto;margin-right:auto;"><b>Connects with:</b> ${ind.integrations
+              .map((sl) => INTEGRATIONS.find((i) => i.slug === sl))
+              .filter(Boolean)
+              .map((i) => `<a href="/integrations/${i.slug}">${i.name}</a>`)
+              .join(" &middot; ")}</p>`
+          : ""
+      }
     </div>
   </section>
 
@@ -567,4 +644,4 @@ function businessPage(b, ind, products, solutions) {
   ${ctaBlock(`Want this screen for your ${b.single}?`, "Free discovery call: tell us what you track today. We build it inside your Zoho CRM, on your live data, and train your team in Arabic or English.")}`;
 }
 
-module.exports = { dashboard, hubPage, industryPage, businessPage, esc, BASE };
+module.exports = { dashboard, hubPage, industryPage, businessPage, esc, BASE, faqBlock, ctaBlock, appsBlock, stepsBlock };

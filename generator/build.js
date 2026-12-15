@@ -36,6 +36,8 @@ const solutionPageTpl = require("./templates/solutionPage");
 const marketPageTpl = require("./templates/marketPage");
 const servicePageTpl = require("./templates/servicePage");
 const industryTpl = require("./templates/industryPages");
+const integrationTpl = require("./templates/integrationPages");
+const integrationPages = require("./data/integrationPages");
 const { breadcrumbSchema, articleSchema, serviceSchema, offeredServiceSchema, industryServiceSchema, faqSchema, websiteSchema, itemListSchema } = require("./templates/schema");
 const faq = require("./data/faq");
 
@@ -104,6 +106,10 @@ function copyAssets() {
     }
   }
   fs.copyFileSync(path.join(assetsDir, "og-banner.jpg"), path.join(DIST, "images", "og-banner.jpg"));
+  // Per-page share images for /industries (made by generator/tools/og-images.js).
+  if (fs.existsSync(path.join(assetsDir, "og"))) {
+    fs.cpSync(path.join(assetsDir, "og"), path.join(DIST, "images", "og"), { recursive: true });
+  }
   fs.copyFileSync(path.join(assetsDir, "zoho-partner-badge.png"), path.join(DIST, "images", "zoho-partner-badge.png"));
   // Real client logos for the "trusted by" marquee.
   for (const client of config.trustedByClients) {
@@ -372,6 +378,8 @@ function build() {
     title: industryHub.hub.metaTitle,
     description: industryHub.hub.metaDescription,
     path: "/industries/",
+    ogImage: "/images/og/index.jpg",
+    ogAlt: "Sample Zoho CRM dashboard by CSP4TECH",
     bodyHtml: industryTpl.hubPage(industryHub, industryHub.hub, products),
     extraHead:
       breadcrumbSchema([
@@ -389,6 +397,8 @@ function build() {
       title: ind.metaTitle,
       description: ind.metaDescription,
       path: `/industries/${ind.slug}`,
+      ogImage: `/images/og/${ind.slug}.jpg`,
+      ogAlt: `Sample ${ind.name} dashboard in Zoho CRM`,
       bodyHtml: industryTpl.industryPage(ind, industryHub, products, solutionsList),
       extraHead:
         breadcrumbSchema([
@@ -408,6 +418,8 @@ function build() {
         title: b.metaTitle,
         description: b.metaDescription,
         path: `/industries/${ind.slug}/${b.slug}`,
+        ogImage: `/images/og/${ind.slug}/${b.slug}.jpg`,
+        ogAlt: `Sample ${b.name.toLowerCase()} dashboard in Zoho CRM`,
         bodyHtml: industryTpl.businessPage(b, ind, products, solutionsList),
         extraHead:
           breadcrumbSchema([
@@ -419,6 +431,39 @@ function build() {
           industryServiceSchema({ name: b.h1, description: b.metaDescription, path: `/industries/${ind.slug}/${b.slug}`, audience: b.name }) +
           faqSchema(b.faqs),
       });
+    });
+  });
+
+  // Integrations: hub + one page per connection.
+  emit("integrations/index.html", {
+    title: "Zoho Integrations: WhatsApp, POS, Shopify & More | CSP4TECH",
+    description: "Connect Zoho to WhatsApp, your POS, Shopify, payment gateways, Gmail and Outlook, your phone system and custom systems: what moves and how we set it up.",
+    path: "/integrations/",
+    bodyHtml: integrationTpl.hubPage(integrationPages),
+    extraHead:
+      breadcrumbSchema([
+        { name: "Home", url: "/" },
+        { name: "Integrations", url: "/integrations/" },
+      ]) +
+      itemListSchema(
+        integrationPages.map((i) => ({ name: i.title, url: `/integrations/${i.slug}` })),
+        { name: "Zoho integrations" }
+      ),
+  });
+  integrationPages.forEach((i) => {
+    emit(`integrations/${i.slug}.html`, {
+      title: i.metaTitle,
+      description: i.metaDescription,
+      path: `/integrations/${i.slug}`,
+      bodyHtml: integrationTpl.integrationPage(i, integrationPages, products),
+      extraHead:
+        breadcrumbSchema([
+          { name: "Home", url: "/" },
+          { name: "Integrations", url: "/integrations/" },
+          { name: i.kicker, url: `/integrations/${i.slug}` },
+        ]) +
+        industryServiceSchema({ name: i.title, description: i.metaDescription, path: `/integrations/${i.slug}` }) +
+        faqSchema([{ q: i.answerQ, a: i.answer }, ...i.faqs]),
     });
   });
 
@@ -563,7 +608,11 @@ function build() {
       ...ind.businesses.map((b) => ({ loc: `/industries/${ind.slug}/${b.slug}`, lastmod: buildDate, changefreq: "monthly", priority: "0.7" })),
     ]),
   ];
-  const allUrls = [...staticUrls, ...productUrls, ...platformUrls, ...sectionUrls, ...industryUrls, ...compareUrls, ...blogUrls];
+  const integrationUrls = [
+    { loc: "/integrations/", lastmod: buildDate, changefreq: "monthly", priority: "0.8" },
+    ...integrationPages.map((i) => ({ loc: `/integrations/${i.slug}`, lastmod: buildDate, changefreq: "monthly", priority: "0.75" })),
+  ];
+  const allUrls = [...staticUrls, ...productUrls, ...platformUrls, ...sectionUrls, ...industryUrls, ...integrationUrls, ...compareUrls, ...blogUrls];
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${allUrls
@@ -636,6 +685,11 @@ ${g.items.map((p) => `- [${p.name}](${config.domain}/zoho-products/${p.slug}): $
 ## Other platforms (implementation experience, not a formal certification/partnership)
 
 ${platforms.map((p) => `- [${p.name}](${config.domain}/platforms/${p.slug}): ${p.tagline}`).join("\n")}
+
+## Integrations
+
+- [All integrations](${config.domain}/integrations/): How Zoho connects to the tools businesses in the region already use.
+${integrationPages.map((i) => `- [${i.title}](${config.domain}/integrations/${i.slug}): ${i.metaDescription}`).join("\n")}
 
 ## Industry dashboards (Zoho CRM)
 

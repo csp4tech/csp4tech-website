@@ -3,6 +3,10 @@
 // shape, so one template renders both; `section` supplies the base path,
 // breadcrumb label and the wording around the related-pages strip.
 const INDUSTRIES = require("../data/industryHub");
+const INTEGRATIONS = require("../data/integrationPages");
+
+const WARN = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="17" x2="12" y2="17"/></svg>`;
+const CHECK = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
 
 // Links from a solution page to the matching /industries pages, so each
 // solution and its industry dashboards point at each other. Industry pages
@@ -14,7 +18,6 @@ function industryLinks(entry, section) {
   const matches = INDUSTRIES.filter((i) => i.solutions.includes(entry.slug));
   if (!matches.length) {
     return `
-  <section class="section-alt">
     <div class="container">
       <div class="ind-notlisted">
         <div>
@@ -24,12 +27,10 @@ function industryLinks(entry, section) {
         </div>
         <a href="/industries/" class="btn btn-primary">Find your industry</a>
       </div>
-    </div>
-  </section>`;
+    </div>`;
   }
   const single = matches.length === 1;
   return `
-  <section class="section-alt">
     <div class="container">
       <div class="section-head">
         <span class="kicker">Industry dashboards</span>
@@ -60,8 +61,7 @@ function industryLinks(entry, section) {
           .join("")}
       </div>
       <p style="text-align:center;margin:28px 0 0;"><a href="/industries/" class="btn btn-ghost">All ${total} business types in ${INDUSTRIES.length} industries</a></p>
-    </div>
-  </section>`;
+    </div>`;
 }
 
 module.exports = function solutionPage(entry, siblings, products, section) {
@@ -69,24 +69,33 @@ module.exports = function solutionPage(entry, siblings, products, section) {
   const apps = entry.zohoApps
     .map((slug) => products.find((p) => p.slug === slug))
     .filter(Boolean);
+  const ints = (entry.integrations || []).map((s) => INTEGRATIONS.find((i) => i.slug === s)).filter(Boolean);
 
-  return `
-  <section class="product-hero">
-    <div class="container">
-      <p class="breadcrumb"><a href="/">Home</a><span>/</span><a href="${section.base}">${section.label}</a><span>/</span>${entry.kicker}</p>
-      <div class="product-hero-icon-row">
-        <span class="category-tag" style="margin-bottom:0;">${entry.kicker}</span>
+  // Each block is plain inner HTML; backgrounds alternate automatically so
+  // adding or removing a block never leaves two grey sections touching.
+  const blocks = [];
+
+  if (entry.answer) {
+    blocks.push(`
+    <div class="container split-head">
+      <div>
+        <span class="kicker">Short answer</span>
+        <h2>${entry.answerQ}</h2>
       </div>
-      <h1>${entry.title}</h1>
-      <p class="tagline lead" style="margin-bottom:24px;max-width:720px;">${entry.intro[0]}</p>
-      <div class="hero-actions" style="justify-content:flex-start;margin-bottom:0;">
-        <a href="/contact-us" class="btn btn-primary">Get a Free Consultation</a>
-        <a href="${section.base}" class="btn btn-ghost">See all ${section.label.toLowerCase()}</a>
-      </div>
+      <p class="split-head-aside">${entry.answer}</p>
     </div>
-  </section>
+    <div class="container">
+      <dl class="ind-glance">
+        ${entry.bestFor ? `<div><dt>Best for</dt><dd>${entry.bestFor}</dd></div>` : ""}
+        ${apps.length ? `<div><dt>Zoho apps</dt><dd>${apps.map((p) => p.name).join(", ")}</dd></div>` : ""}
+        ${ints.length ? `<div><dt>Connects with</dt><dd>${ints.map((i) => i.name).join(", ")}</dd></div>` : ""}
+        <div><dt>Where we work</dt><dd>Beirut (head office), Riyadh and Noida. On site in Lebanon, remote across the region.</dd></div>
+        <div><dt>Languages</dt><dd>Arabic and English, for the system and the training</dd></div>
+      </dl>
+    </div>`);
+  }
 
-  <section class="section-alt">
+  blocks.push(`
     <div class="container split-head">
       <div>
         <span class="kicker">Where it usually hurts</span>
@@ -96,17 +105,11 @@ module.exports = function solutionPage(entry, siblings, products, section) {
     </div>
     <div class="container">
       <ul class="feature-list feature-list-2">
-        ${entry.problems
-          .map(
-            (p) =>
-              `<li><span class="check check-warn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="17" x2="12" y2="17"/></svg></span>${p}</li>`
-          )
-          .join("")}
+        ${entry.problems.map((p) => `<li><span class="check check-warn">${WARN}</span>${p}</li>`).join("")}
       </ul>
-    </div>
-  </section>
+    </div>`);
 
-  <section>
+  blocks.push(`
     <div class="container">
       <div class="section-head">
         <span class="kicker">What we set up</span>
@@ -123,13 +126,24 @@ module.exports = function solutionPage(entry, siblings, products, section) {
           )
           .join("")}
       </div>
-    </div>
-  </section>
+    </div>`);
 
-  ${
-    apps.length
-      ? `
-  <section class="section-alt">
+  if (entry.measures) {
+    blocks.push(`
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">What you can measure</span>
+        <h2>The numbers you get once it runs</h2>
+        <p>Each one comes straight from the records your team keeps, so it is right without anyone building a report.</p>
+      </div>
+      <div class="sol-measures">
+        ${entry.measures.map((m) => `<div class="card"><h3>${m.t}</h3><p>${m.d}</p></div>`).join("")}
+      </div>
+    </div>`);
+  }
+
+  if (apps.length) {
+    blocks.push(`
     <div class="container">
       <div class="section-head">
         <span class="kicker">Built on</span>
@@ -144,14 +158,77 @@ module.exports = function solutionPage(entry, siblings, products, section) {
           .join("")}
       </div>
       <p style="font-size:0.84rem;color:var(--color-ink-soft);margin-top:16px;max-width:680px;">The exact app list depends on what you already run and what you need. We agree it with you before anything is licensed.</p>
-    </div>
-  </section>`
-      : ""
+    </div>`);
   }
 
-  ${industryLinks(entry, section)}
+  if (entry.steps) {
+    blocks.push(`
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">How we set it up</span>
+        <h2>The steps, in the order we take them</h2>
+      </div>
+      <ol class="ind-steps">
+        ${entry.steps.map((st, n) => `<li><span>${n + 1}</span><h3>${st.t}</h3><p>${st.d}</p></li>`).join("")}
+      </ol>
+    </div>`);
+  }
 
-  <section>
+  if (ints.length) {
+    blocks.push(`
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Integrations</span>
+        <h2>Connected to the tools you already use</h2>
+      </div>
+      <div class="int-grid">
+        ${ints
+          .map(
+            (i) => `
+        <a class="int-card" href="/integrations/${i.slug}">
+          ${i.logo ? `<span class="int-mark"><img src="${i.logo}" alt="" width="28" height="28" loading="lazy" decoding="async"></span>` : `<span class="int-mark int-mark-text">${i.mark || i.name.charAt(0)}</span>`}
+          <h3 style="font-size:1.05rem;margin:14px 0 6px;">${i.title}</h3>
+          <p>${i.metaDescription}</p>
+          <span class="ind-biz-go">How it works &rarr;</span>
+        </a>`
+          )
+          .join("")}
+      </div>
+    </div>`);
+  }
+
+  if (entry.markets) {
+    blocks.push(`
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">By market</span>
+        <h2>Lebanon, Saudi Arabia and the region</h2>
+        <p>The same setup is adjusted for currency, tax and language in each market we work in.</p>
+      </div>
+      <div class="grid grid-3 grid-3-fixed">
+        ${entry.markets.map((m) => `<div class="card"><h3>${m.t}</h3><p>${m.d}</p></div>`).join("")}
+      </div>
+    </div>`);
+  }
+
+  if (entry.notFit) {
+    blocks.push(`
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Straight talk</span>
+        <h2>When this is not the right fit</h2>
+        <p>We would rather say it now than halfway through a project.</p>
+      </div>
+      <ul class="feature-list" style="max-width:820px;margin:0 auto;">
+        ${entry.notFit.map((n) => `<li><span class="check check-warn">${WARN}</span>${n}</li>`).join("")}
+      </ul>
+    </div>`);
+  }
+
+  const ind = industryLinks(entry, section);
+  if (ind) blocks.push(ind);
+
+  blocks.push(`
     <div class="container faq" style="max-width:760px;">
       <div class="section-head" style="text-align:left;margin:0 0 24px;max-width:none;">
         <span class="kicker">FAQ</span>
@@ -166,13 +243,10 @@ module.exports = function solutionPage(entry, siblings, products, section) {
       </details>`
         )
         .join("")}
-    </div>
-  </section>
+    </div>`);
 
-  ${
-    others.length
-      ? `
-  <section class="section-alt">
+  if (others.length) {
+    blocks.push(`
     <div class="container">
       <div class="section-head">
         <span class="kicker">${section.relatedKicker}</span>
@@ -181,17 +255,34 @@ module.exports = function solutionPage(entry, siblings, products, section) {
       <div class="related-products">
         ${others.map((e) => `<a href="${section.base}${e.slug}">${e.kicker}</a>`).join("")}
       </div>
-    </div>
-  </section>`
-      : ""
+    </div>`);
   }
+
+  return `
+  <section class="product-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="/">Home</a><span>/</span><a href="${section.base}">${section.label}</a><span>/</span>${entry.kicker}</p>
+      <div class="product-hero-icon-row">
+        <span class="category-tag" style="margin-bottom:0;">${entry.kicker}</span>
+      </div>
+      <h1>${entry.title}</h1>
+      <p class="tagline lead" style="margin-bottom:24px;max-width:720px;">${entry.intro[0]}</p>
+      <div class="hero-actions" style="justify-content:flex-start;margin-bottom:0;">
+        <a href="/contact-us" class="btn btn-primary" data-open-contact>Get a Free Consultation</a>
+        <a href="${section.base}" class="btn btn-ghost">See all ${section.label.toLowerCase()}</a>
+      </div>
+    </div>
+  </section>
+${blocks.map((b, i) => `
+  <section${i % 2 === 0 ? ' class="section-alt"' : ""}>${b}
+  </section>`).join("\n")}
 
   <section>
     <div class="container">
       <div class="cta-band">
         <h2>Want a straight answer on whether this fits?</h2>
         <p>Tell us how the work runs today. We'll tell you what we would change, what we would leave alone, and what it would take.</p>
-        <a href="/contact-us" class="btn btn-accent">Book a Free Consultation</a>
+        <a href="/contact-us" class="btn btn-accent" data-open-contact>Book a Free Consultation</a>
       </div>
     </div>
   </section>`;

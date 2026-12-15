@@ -723,3 +723,18 @@ module.exports = [
     ],
   },
 ];
+
+// Extra depth for each solution page (short answer, measures, steps, markets,
+// limits, integrations and more FAQs) lives in two companion files and is
+// merged here by slug, so every consumer of this list sees the full entry.
+const EXTRA = { ...require("./solutionsExtra1"), ...require("./solutionsExtra2") };
+module.exports.forEach((e) => {
+  const x = EXTRA[e.slug];
+  if (!x) return;
+  const { faqs, ...rest } = x;
+  Object.assign(e, rest);
+  e.faqs = [...e.faqs, ...(faqs || [])];
+});
+Object.keys(EXTRA).forEach((slug) => {
+  if (!module.exports.some((e) => e.slug === slug)) throw new Error(`solutionsExtra: unknown slug ${slug}`);
+});
