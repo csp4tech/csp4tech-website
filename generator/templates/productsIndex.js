@@ -32,6 +32,28 @@ module.exports = function productsIndex(products) {
   </section>`
     )
     .join("")}
+  ${(() => {
+    const more = products.filter((p) => p.nav === false);
+    if (!more.length) return "";
+    return `
+  <section${groups.length % 2 === 0 ? "" : ' class="section-alt"'}>
+    <div class="container">
+      <h2 style="margin-bottom:8px;">More Zoho apps we set up</h2>
+      <p style="margin-bottom:24px;max-width:720px;">Project management, email marketing, e-signatures, team chat, field service, POS and more, usually added alongside the core apps above.</p>
+      <div class="grid grid-3">
+        ${more
+          .map(
+            (p) => `
+        <a href="/zoho-products/${p.slug}" class="card">
+          <h3>${p.name}</h3>
+          <p>${p.tagline}</p>
+        </a>`
+          )
+          .join("")}
+      </div>
+    </div>
+  </section>`;
+  })()}
   <section>
     <div class="container">
       <div class="cta-band">

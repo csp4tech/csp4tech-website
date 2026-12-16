@@ -20,7 +20,7 @@ function esc(str) {
 
 function groupByCategory(products) {
   const map = {};
-  products.forEach((p) => {
+  products.filter((p) => p.nav !== false).forEach((p) => {
     if (!map[p.category]) map[p.category] = [];
     map[p.category].push(p);
   });
@@ -176,6 +176,7 @@ function header(products, activePath) {
                 <a href="/platforms/">Other Platforms</a>
                 <a href="/about">About Us</a>
                 <a href="/blog/">Blog</a>
+                <a href="/glossary">Glossary</a>
                 <a href="/contact-us">Contact Us</a>
               </div>
             </div>
@@ -275,6 +276,7 @@ function footer(products) {
           <a href="/solutions/">Solutions</a>
           <a href="/industries/">Industries</a>
           <a href="/integrations/">Integrations</a>
+          <a href="/glossary">Glossary</a>
           <a href="/ai-apps/">AI &amp; Apps</a>
           <a href="/zoho-suites">Zoho Suites</a>
           <a href="/compare/">Compare</a>

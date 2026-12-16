@@ -287,3 +287,29 @@ module.exports = [
     useCase: "Best for businesses ready to standardize every department on one platform."
   },
 ];
+
+// More Zoho apps (product pages only; kept out of the menus).
+module.exports.push(...require("./productsMore"));
+
+// Title and feature tuning from the December 2026 keyword study.
+const books = module.exports.find((p) => p.slug === "books");
+if (books) books.metaTitle = "Zoho Books Partner in Lebanon | Implementation & Support";
+const zone = module.exports.find((p) => p.slug === "one");
+if (zone && !zone.features.some((f) => /All Employee/.test(f))) zone.features.push("All Employee or Flexible User pricing");
+
+// Plain wording people search for, added to a few product descriptions.
+const DESC_ADD = {
+  analytics: " It is our tool for custom dashboards and reporting, business intelligence services and AI-driven BI and analytics.",
+  forms: " Use it for web forms on your website that create leads straight in Zoho CRM.",
+  salesiq: " It adds live chat and visitor tracking to your website.",
+  creator: " As a low-code platform it is how we build low-code apps and the custom parts of a Zoho ERP.",
+  qntrl: " It is Zoho's business process management software for approvals and workflows.",
+  expense: " It works as time and expense tracking software, with expense reporting and approvals.",
+  desk: " It is help desk software for customer service teams of any size.",
+  marketingplus: " It covers marketing automation, email and social media management in one bundle.",
+  crm: " It suits sales and marketing teams that need lead tracking, pipelines and automation.",
+  one: " As a Zoho One partner we implement it app by app, starting with the teams that need it most.",
+};
+module.exports.forEach((p) => {
+  if (DESC_ADD[p.slug] && !p.description.includes(DESC_ADD[p.slug].trim())) p.description += DESC_ADD[p.slug];
+});

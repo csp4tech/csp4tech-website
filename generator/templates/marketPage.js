@@ -105,6 +105,7 @@ module.exports = function marketPage(entry, siblings, products, section) {
       </div>
       <h1>${entry.title}</h1>
       <p class="tagline lead" style="margin-bottom:24px;max-width:760px;">${entry.intro[0]}</p>
+      <p style="margin:-8px 0 22px;font-weight:600;color:var(--color-primary-dark);">Your Zoho partner in ${entry.country}: CSP4TECH is a Zoho Premium Partner.</p>
       <div class="hero-actions" style="justify-content:flex-start;margin-bottom:0;">
         <a href="/contact-us" class="btn btn-primary">Get a Free Consultation</a>
         <a href="https://wa.me/${config.whatsapp}" class="btn btn-ghost" target="_blank" rel="noopener">Message us on WhatsApp</a>
@@ -174,9 +175,9 @@ module.exports = function marketPage(entry, siblings, products, section) {
     <div class="container split-head">
       <div>
         <span class="kicker">Software &amp; AI</span>
-        <h2>Custom software and AI for ${entry.country}</h2>
+        <h2>Custom software development and AI in ${entry.country}</h2>
       </div>
-      <p style="margin-bottom:0;">${entry.software}</p>
+      <p style="margin-bottom:0;">${entry.software} CSP4TECH works as a custom software development and AI development company for businesses in ${entry.country}, alongside our Zoho work.</p>
     </div>
     <div class="container">
       <div class="related-products">

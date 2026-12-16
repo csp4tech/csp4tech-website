@@ -543,3 +543,32 @@ module.exports = [
     ]
   },
 ];
+
+// Extra FAQs from the December 2026 keyword study.
+const MORE_FAQS = {
+  "ai-agent-development": [
+    { q: "Can you build AI agents on WhatsApp?", a: "Yes. WhatsApp AI agents answer questions, take orders, book appointments and hand over to a person when needed, connected to Zoho CRM. We build them for businesses in Lebanon and the Gulf, including Arabic AI agents that understand Lebanese and Gulf dialects reasonably well, tested on your real messages first." },
+    { q: "Can an AI agent take WhatsApp orders?", a: "Yes. The agent collects the items, address and payment choice, creates the order in Zoho and sends a confirmation, with staff stepping in for anything unusual." },
+  ],
+  "ai-business-automation": [
+    { q: "What about robotic process automation (RPA)?", a: "Where a system has no API, RPA robots can repeat the clicks and typing a person does. Zoho offers Zoho RPA, and other tools exist. We use RPA only when a proper integration is not possible, because robots break when screens change." },
+  ],
+  "ai-chatbot-development": [
+    { q: "Do you provide bot and messaging services?", a: "Yes. We build chatbots for websites, WhatsApp and Zoho SalesIQ, connected to your CRM and knowledge base." },
+  ],
+  "ai-app-development": [
+    { q: "Do you build agentic AI solutions?", a: "Yes. AI agentic solution development covers agents that plan and carry out multi-step tasks in your systems, with limits and human approval where it matters." },
+  ],
+  "it-staff-augmentation": [
+    { q: "Can you provide a dedicated development team?", a: "Yes. Dedicated development teams or individual developers join your process, a form of outstaffing. If you want to hire developers without recruiting, or prefer software development outsourcing with your own lead in control, this is the model." },
+  ],
+  "mobile-app-development": [
+    { q: "Do you build mobile applications for iOS and Android?", a: "Yes. We build mobile applications for iOS and Android, often connected to Zoho so field teams and customers work from the same data." },
+  ],
+  "web-app-development": [
+    { q: "Do you also do website development?", a: "Yes. Website development and web application development, from company websites to custom portals connected to Zoho." },
+  ],
+};
+module.exports.forEach((e) => {
+  if (MORE_FAQS[e.slug]) e.faqs = [...e.faqs, ...MORE_FAQS[e.slug]];
+});

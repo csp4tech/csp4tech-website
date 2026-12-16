@@ -38,6 +38,7 @@ const servicePageTpl = require("./templates/servicePage");
 const industryTpl = require("./templates/industryPages");
 const integrationTpl = require("./templates/integrationPages");
 const integrationPages = require("./data/integrationPages");
+const glossaryTpl = require("./templates/glossary");
 const { breadcrumbSchema, articleSchema, serviceSchema, offeredServiceSchema, industryServiceSchema, faqSchema, websiteSchema, itemListSchema } = require("./templates/schema");
 const faq = require("./data/faq");
 
@@ -248,7 +249,7 @@ function build() {
       { name: p.name, url: `/zoho-products/${p.slug}` },
     ]);
     emit(`zoho-products/${p.slug}.html`, {
-      title: productTitle(p.name),
+      title: p.metaTitle || productTitle(p.name),
       description: productDescription(p),
       path: `/zoho-products/${p.slug}`,
       bodyHtml: productPageTpl(p, products),
@@ -467,6 +468,19 @@ function build() {
     });
   });
 
+  // Glossary
+  emit("glossary.html", {
+    title: "CRM, ERP & Zoho Glossary | Plain Definitions | CSP4TECH",
+    description: "Plain-language definitions of CRM, ERP, Zoho and software terms: lead scoring, sales pipeline, low-code, webhooks, RPA, SaaS and the Zoho apps, with links.",
+    path: "/glossary",
+    bodyHtml: glossaryTpl.glossaryPage(),
+    extraHead:
+      breadcrumbSchema([
+        { name: "Home", url: "/" },
+        { name: "Glossary", url: "/glossary" },
+      ]) + `<script type="application/ld+json">${JSON.stringify(glossaryTpl.glossarySchema(config.domain))}</script>`,
+  });
+
   // Blog index
   emit("blog/index.html", {
     title: "Blog | Practical Zoho Guides | CSP4TECH",
@@ -562,6 +576,7 @@ function build() {
     { loc: "/zoho-products/", changefreq: "weekly", priority: "0.9" },
     { loc: "/platforms/", changefreq: "monthly", priority: "0.6" },
     { loc: "/blog/", changefreq: "weekly", priority: "0.8" },
+    { loc: "/glossary", changefreq: "monthly", priority: "0.5" },
     { loc: "/privacy-policy", changefreq: "yearly", priority: "0.3" },
     { loc: "/terms", changefreq: "yearly", priority: "0.3" },
   ].map((u) => ({ ...u, lastmod: buildDate }));
@@ -667,6 +682,7 @@ ${allUrls
 - [AI & Apps](${config.domain}/ai-apps/): AI agents, chatbots, document processing, voice agents, knowledge bases and AI in CRM/sales/support, plus custom software, web, mobile and e-commerce development.
 - [Other Platforms](${config.domain}/platforms/): Odoo, Microsoft, Oracle, and Salesforce implementation experience beyond the Zoho specialty.
 - [Blog](${config.domain}/blog/): Practical, Lebanon-specific guides on using Zoho apps.
+- [Glossary](${config.domain}/glossary): Plain-language definitions of CRM, ERP, Zoho and software terms.
 - [Contact](${config.domain}/contact-us): Free consultation request and contact details.
 
 ## Services

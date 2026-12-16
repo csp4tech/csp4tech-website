@@ -581,3 +581,46 @@ module.exports = [
     ]
   },
 ];
+
+// Search-phrase tuning from the December 2026 keyword study: the city names
+// people search (Dubai, Riyadh, Doha...) in titles and H1s, and the local
+// questions they ask. Statements stay honest: no UAE or Qatar office is
+// claimed, and Saudi payroll topics are hedged on Zoho Payroll availability.
+const KW = {
+  uae: {
+    metaTitle: "Zoho Partner in Dubai, Abu Dhabi & UAE",
+    title: "Zoho Partner for Dubai, Abu Dhabi and the UAE, Remote From Beirut",
+    faqs: [
+      { q: "Do you work with businesses in Dubai, Abu Dhabi and Sharjah?", a: "Yes. We deliver Zoho implementation, consulting and support for companies in Dubai, Abu Dhabi, Sharjah and the rest of the UAE, remotely from Beirut and Riyadh. Zoho services in Abu Dhabi and Dubai are handled by the same certified Zoho consultant team that works in Lebanon." },
+      { q: "Do you set up Zoho Books in the UAE?", a: "Yes. Zoho Books for UAE companies with 5% VAT, multi-currency and separate organisations per entity. Corporate tax figures are prepared with your accountant from the same books. For Zoho Books pricing in the UAE, see Zoho's UAE pricing page or our pricing guide." },
+      { q: "Which Zoho solutions do UAE companies ask for most?", a: "Zoho CRM for real estate in the UAE, ERP solutions on Zoho One for trading companies, warehouse software on Zoho Inventory, and WhatsApp connected to the CRM." },
+    ],
+  },
+  "saudi-arabia": {
+    metaTitle: "Zoho Partner in Riyadh & Saudi Arabia",
+    title: "Zoho Partner in Saudi Arabia, From Our Riyadh Office",
+    faqs: [
+      { q: "Do you serve Jeddah, Dammam, Al Khobar, Makkah and Madinah?", a: "Yes. Our Riyadh office covers the whole Kingdom: Riyadh, Jeddah, Dammam, Al Khobar, the Eastern Province, Makkah and Madinah, with remote delivery and visits when needed. Zoho implementation, consultation and support in Riyadh are handled by the same team, so you work with a Zoho consultant in Riyadh and a Zoho service provider for all of Saudi Arabia." },
+      { q: "Can Zoho track iqama expiry, GOSI and Saudization?", a: "Zoho People can hold iqama numbers and expiry dates with reminders, and report staff by nationality for Saudization tracking. GOSI integration belongs to payroll; we check whether Zoho Payroll supports your setup or connect the payroll you use." },
+      { q: "Is Zoho a good cloud ERP for Saudi Arabia?", a: "For many small and mid-sized Saudi companies, yes: Zoho One or Finance Plus with ZATCA e-invoicing, Arabic screens and 15% VAT. As one of the ERP companies in Saudi Arabia working on Zoho, we support Vision 2030 digital transformation with practical, step-by-step projects, including sales playbooks for KSA teams built as CRM blueprints." },
+      { q: "Can customers pay with mada?", a: "Card payments, including mada where the gateway supports it, can be connected to Zoho invoices through a Saudi payment gateway. We check which gateways fit your setup." },
+      { q: "Do you sell Zoho licences in Saudi Arabia?", a: "Yes. As a Zoho reseller and Zoho Premium Partner in Saudi Arabia we handle licences and renewals for Saudi companies alongside implementation. For pricing, see our Zoho pricing guide." },
+    ],
+  },
+  qatar: {
+    metaTitle: "Zoho Partner in Qatar & Doha",
+    title: "Zoho Partner for Qatar and Doha, Delivered Remotely",
+    faqs: [
+      { q: "Do you work with companies in Doha?", a: "Yes. We provide Zoho implementation, consulting, integrations and Zoho Books support to companies in Doha and across Qatar, delivered remotely." },
+      { q: "Does Qatar have VAT?", a: "Qatar had not introduced VAT at the time of writing. Zoho Books can be set up so tax codes are ready to switch on if that changes. Check current rules with your accountant." },
+      { q: "How much does a Zoho implementation cost in Qatar?", a: "It depends on the apps, users, data and integrations. We do not publish fees; see our Zoho pricing guide, then ask for a written scope after a free consultation." },
+    ],
+  },
+};
+module.exports.forEach((m) => {
+  const k = KW[m.slug];
+  if (!k) return;
+  if (k.metaTitle) m.metaTitle = k.metaTitle;
+  if (k.title) m.title = k.title;
+  if (k.faqs) m.faqs = [...m.faqs, ...k.faqs];
+});

@@ -91,6 +91,20 @@ const SECTIONS = [
           "microsoft-dynamics-365-services",
         ],
       },
+      {
+        heading: "Popular in Lebanon and the Gulf",
+        blurb: "The questions we are asked most: Zoho Books in Lebanon, POS, pricing, small business CRM, ERP, portals and Arabic.",
+        slugs: [
+          "zoho-crm-implementation",
+          "zoho-books-lebanon",
+          "pos-system-lebanon",
+          "zoho-pricing-lebanon",
+          "crm-for-small-business",
+          "zoho-erp",
+          "client-portals",
+          "zoho-in-arabic",
+        ],
+      },
     ],
   },
   {
@@ -179,10 +193,10 @@ const SECTIONS = [
     navCta: "Offices in Beirut, Riyadh and Noida. Clients across the region and beyond.",
     indexTitle: "Where We Work | Zoho Partner Across 18 Markets",
     indexDescription:
-      "CSP4TECH works from offices in Beirut Digital District, Riyadh and Noida with businesses across the Gulf, the Levant, Europe, Asia-Pacific and the Americas.",
+      "Zoho partner for the Middle East, the GCC and worldwide: offices in Beirut, Riyadh and Noida, serving businesses across the Gulf, the Levant, Europe and beyond.",
     indexH1: "Offices in Beirut, Riyadh and Noida, Clients Across Eighteen Markets",
     indexLead:
-      "Every market below has its own page, because every market genuinely differs: which Zoho data centre is available, which currency and which working week the system has to be built around. Our offices are in Beirut, Riyadh and Noida, and every page says plainly where its market is served from.",
+      "Every market below has its own page, because every market genuinely differs: which Zoho data centre is available, which currency and which working week the system has to be built around. Our offices are in Beirut, Riyadh and Noida, and every page says plainly where its market is served from. Together they make CSP4TECH a Zoho partner for the GCC, the wider Middle East and worldwide.",
     problemsHeading: "The things that usually bring people to us",
     relatedKicker: "Other markets",
     relatedHeading: "Everywhere else we work",

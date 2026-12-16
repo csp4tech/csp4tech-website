@@ -297,3 +297,7 @@ module.exports = [
     lastVerified: "September 2026",
   },
 ];
+
+// Saudi angle from the December 2026 keyword study.
+const zs = module.exports.find((c) => c.slug === "zoho-crm-vs-salesforce");
+if (zs) zs.faqs = [...zs.faqs, { q: "Zoho vs Salesforce in Saudi Arabia: what changes?", a: "Both offer Arabic and serve Saudi companies. In Saudi Arabia the deciding points are usually ZATCA e-invoicing (built into Zoho Books, which connects to Zoho CRM), the cost per user and the availability of local implementation support. CSP4TECH works from Riyadh." }];

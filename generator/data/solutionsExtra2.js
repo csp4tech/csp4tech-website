@@ -100,8 +100,8 @@ module.exports = {
     ],
   },
   "human-resource-software": {
-    answerQ: "What does Zoho People cover?",
-    answer: "Employee records and documents, leave, attendance and shifts, onboarding and exit, performance reviews and self-service, in Arabic and English. It becomes the one place for HR information, with rules that match your handbook.",
+    answerQ: "Is Zoho People good human resource software?",
+    answer: "Yes. Zoho People is human resource software covering employee records and documents, leave, attendance and shifts, onboarding and exit, performance reviews and self-service, in Arabic and English. It becomes the one place for HR information, with rules that match your handbook.",
     bestFor: "Companies with 10 to a few thousand employees, whose HR lives in folders, spreadsheets and messages.",
     measures: [
       { t: "Leave balances", d: "Accurate balances for every employee, always up to date." },
@@ -212,7 +212,7 @@ module.exports = {
       { t: "Confirm your obligations", d: "Your Saudi tax advisor confirms your wave and requirements in writing." },
       { t: "Saudi organisation", d: "Zoho Books set up for your Saudi entity, with VAT details." },
       { t: "Templates", d: "Compliant invoice and credit note templates in Arabic and English." },
-      { t: "Connect to ZATCA", d: "The device onboarding and connection to ZATCA's platform." },
+      { t: "Connect to ZATCA", d: "CSID onboarding for each invoicing device and the connection to ZATCA's platform." },
       { t: "Test and train", d: "Test invoices, checks and training before going live." },
     ],
     markets: [

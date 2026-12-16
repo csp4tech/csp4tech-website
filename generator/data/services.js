@@ -711,3 +711,46 @@ module.exports = [
     ]
   },
 ];
+
+// Extra FAQs from the December 2026 keyword study, answering the questions
+// people search about each service. No prices, no fixed support period and
+// no detail on how support is sold (site rules).
+const MORE_FAQS = {
+  "zoho-implementation": [
+    { q: "What are the Zoho implementation steps?", a: "Discovery and analysis, design, customization and configuration, data migration, integrations, testing and quality assurance, training, then go-live and deployment. It is a proven framework for Zoho implementation that works for one app or a full Zoho One deployment." },
+    { q: "How does a Zoho implementation help a business?", a: "It replaces scattered spreadsheets and chats with one system your team actually uses: fewer lost leads, faster invoicing, accurate stock and reports without manual work." },
+    { q: "Why hire a Zoho implementation partner instead of setting it up ourselves?", a: "You can sign up alone, but account setup and configuration, VAT, data migration and integrations are where most self-built systems go wrong. A partner has done it before and knows where Zoho's limits are. See <a href=\"/blog/how-to-choose-a-zoho-partner\">how to choose a Zoho partner</a>." },
+    { q: "Do you implement Zoho Books, Zoho One and Zoho ERP setups too?", a: "Yes. Besides <a href=\"/solutions/zoho-crm-implementation\">Zoho CRM implementation</a>, we implement Zoho Books and Zoho Invoice, full Zoho One deployments and <a href=\"/solutions/zoho-erp\">Zoho ERP</a> setups across sales, stock, accounts and HR." },
+  ],
+  "zoho-support": [
+    { q: "Do you offer Zoho managed services?", a: "Yes, much like a Zoho MSP. We can look after your Zoho system after go-live: user changes, new fields and automations, fixes, post-implementation support and process optimization as your business changes. The arrangement is agreed with each client." },
+    { q: "Do you support systems another partner built?", a: "Yes. Partner support for an existing Zoho setup usually starts with a short review so we know what is there." },
+  ],
+  "zoho-migration": [
+    { q: "Can you migrate from Google Workspace to Zoho Mail?", a: "Yes. Zoho Mail migration from Google Workspace or Microsoft 365 covers mailboxes, folders and domain settings, planned so email keeps working during the switch." },
+    { q: "Can you move us from another CRM or ERP to Zoho?", a: "Yes. CRM migration from spreadsheets, Salesforce, HubSpot or others, and ERP migration to Zoho, follow the same steps: map, clean, move, check, switch." },
+  ],
+  "zoho-integration": [
+    { q: "Which integrations do you build?", a: "Zoho API integration with ERP, e-commerce, HR, banking and in-house systems; Zoho Books and Zoho Inventory integrations; Zoho Flow integrations for simpler cases; AI integration; and data synchronization between systems. See all <a href=\"/integrations/\">integrations</a>." },
+    { q: "Can Zoho CRM integrate with SAP?", a: "Yes, where SAP exposes an API, such as the Service Layer in SAP Business One. Customers, orders and invoices can then sync between the two. We scope the data flow before building." },
+  ],
+  "zoho-automation": [
+    { q: "What can CRM automation do?", a: "Workflow automation assigns leads, sends follow-ups and updates stages; data entry automation fills records from forms, emails and documents; AI and intelligent automation add predictions, summaries and document reading." },
+  ],
+  "zoho-licenses": [
+    { q: "Are you a Zoho reseller?", a: "Yes. As part of the Zoho partner program (Premium Partner) we handle customer signup, licensing, renewals and user changes, together with implementation or on their own." },
+  ],
+  "zoho-audit": [
+    { q: "What does a CRM technical audit check?", a: "Data quality, duplicates, unused fields and modules, broken automations, permissions, integrations and adoption. The result is a Zoho system audit report with what to keep, fix or remove." },
+  ],
+  "zoho-customization": [
+    { q: "Do you do Zoho CRM setup and customization?", a: "Yes. Zoho CRM setup and customization covers modules, fields, layouts, blueprints, buttons and custom functions, done so the CRM matches how your team works." },
+    { q: "Do you write Deluge code and build Zoho extensions?", a: "Yes. Custom functions in Deluge, widgets, Zoho Creator apps and private extensions for logic standard settings cannot handle." },
+  ],
+  "zoho-consulting": [
+    { q: "Do you offer Zoho CRM and ERP consulting?", a: "Yes. Zoho CRM consulting and ERP consulting start with how your business works today, then recommend the apps, editions and order of work. The first consultation is free." },
+  ],
+};
+module.exports.forEach((e) => {
+  if (MORE_FAQS[e.slug]) e.faqs = [...e.faqs, ...MORE_FAQS[e.slug]];
+});

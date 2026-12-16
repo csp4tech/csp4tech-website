@@ -95,6 +95,16 @@ module.exports = function solutionPage(entry, siblings, products, section) {
     </div>`);
   }
 
+  if (entry.arabic) {
+    blocks.push(`
+    <div class="container">
+      <div class="ar-block" lang="ar" dir="rtl">
+        <h2>${entry.arabic.heading}</h2>
+        <p>${entry.arabic.text}</p>
+      </div>
+    </div>`);
+  }
+
   blocks.push(`
     <div class="container split-head">
       <div>

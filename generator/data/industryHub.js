@@ -17,6 +17,8 @@ const industryCopy = {};
 const businessCopy = {};
 let hubCopy = null;
 const industryExtra = {};
+const industryKw = {};
+const businessKw = {};
 fs.readdirSync(dir)
   .filter((f) => f.endsWith(".js"))
   .sort()
@@ -26,6 +28,8 @@ fs.readdirSync(dir)
     Object.assign(businessCopy, c.businesses || {});
     if (c.hub) hubCopy = c.hub;
     if (c.extra) Object.assign(industryExtra, c.extra);
+    if (c.kwIndustries) Object.assign(industryKw, c.kwIndustries);
+    if (c.kwBusinesses) Object.assign(businessKw, c.kwBusinesses);
   });
 
 const IND_FIELDS = ["name", "short", "cardText", "h1", "lead", "answerHeading", "answer", "needsHeading", "needs", "local", "faqs", "ctaNoun", "apps", "solutions", "metaTitle", "metaDescription"];
@@ -68,11 +72,18 @@ const industries = ORDER.map((slug) => {
   }
   need(copy, IND_FIELDS, slug);
   const extra = industryExtra[slug] || {};
-  const merged = { ...copy, ...extra, faqs: [...copy.faqs, ...(extra.faqs || [])] };
+  const kw = industryKw[slug] || {};
+  const merged = {
+    ...copy,
+    ...extra,
+    ...(kw.metaTitle ? { metaTitle: kw.metaTitle } : {}),
+    ...(kw.h1 ? { h1: kw.h1 } : {}),
+    faqs: [...copy.faqs, ...(extra.faqs || []), ...(kw.faqs || [])],
+  };
   const businesses = dashboards
     .filter((d) => d.industry === slug)
     .map((d) => {
-      const c = businessCopy[d.code];
+      const c = businessCopy[d.code] && { ...businessCopy[d.code], ...(businessKw[d.code] || {}) };
       if (!c) throw new Error(`industries: no copy for ${d.code} ${d.name}`);
       need(c, BIZ_FIELDS, `${d.code} ${d.name}`);
       const kpiNames = d.kpis.map((k) => k.label.toLowerCase());
@@ -102,7 +113,7 @@ const industries = ORDER.map((slug) => {
 
 // Copy written for a business code that no dashboard uses is a typo somewhere.
 const known = new Set(dashboards.map((d) => d.code));
-Object.keys(businessCopy).forEach((k) => {
+[...Object.keys(businessCopy), ...Object.keys(businessKw)].forEach((k) => {
   if (!known.has(k)) throw new Error(`industries: copy for unknown business code ${k}`);
 });
 if (!hubCopy) throw new Error("industries: no hub copy (export `hub` from an industryContent file)");

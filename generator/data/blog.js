@@ -365,3 +365,25 @@ module.exports = [
     ],
   },
 ];
+
+// Posts from the December 2026 keyword study.
+module.exports.push(...require("./blogMore"));
+
+// Extra section on the existing "best CRM" post: lead management, automation
+// and the other CRM brands people compare. No prices, which change often.
+const bestCrm = module.exports.find((b) => b.slug === "best-crm-software-2026-zoho-vs-salesforce");
+if (bestCrm) {
+  bestCrm.body.push(
+    { h2: "Best CRM for lead management, lead tracking and automation" },
+    { p: "If your main problem is leads going cold, look for automatic lead capture from every channel, assignment rules, lead scoring, follow-up reminders and workflow automation. Zoho CRM includes these from its entry editions; most CRM systems reserve some of them for higher tiers. The best CRM automation software and tools are the ones that remove your team's repeated steps, so test with your own process." },
+    { h2: "Other CRMs people compare" },
+    { ul: [
+      "HubSpot CRM: a free CRM to start, strong for inbound marketing, with costs that rise as paid hubs are added.",
+      "Salesforce Starter: the entry edition of Salesforce, aimed at small teams that may grow into the wider platform.",
+      "Pipedrive CRM: a pipeline-first CRM that small sales teams find quick to learn.",
+      "Freshsales CRM: Freshworks' sales CRM, often chosen by teams already using Freshdesk.",
+      "monday CRM: built on monday.com's work management platform, for teams already using monday.",
+    ] },
+    { p: "For small teams, see our <a href=\"/solutions/crm-for-small-business\">CRM for small business</a> page; for larger teams, <a href=\"/solutions/zoho-crm-implementation\">Zoho CRM implementation</a>." }
+  );
+}

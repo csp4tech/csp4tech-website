@@ -206,7 +206,7 @@ module.exports = [
       { q: "Can other staff read my emails?", a: "Only the emails you choose to share. Email sharing can be set per user, so private emails stay private." },
       { q: "Do calendars sync both ways?", a: "Yes. Meetings created in Zoho CRM appear in your Google or Outlook calendar, and the other way round." },
       { q: "Can we attach Google Drive files to deals?", a: "Yes. Files can be linked from Google Drive or OneDrive to records in Zoho CRM." },
-      { q: "Does it work with Microsoft Teams?", a: "Yes. Zoho CRM can send notifications to Teams channels, and Zoho apps can be opened from inside Teams." },
+      { q: "Does it work with Microsoft Teams?", a: "Yes. Zoho CRM can send notifications to Teams channels, and Zoho apps can be opened from inside Teams. The Microsoft 365 integration and Outlook integration cover email, calendar, OneDrive and Teams." },
     ],
   },
   {
@@ -292,3 +292,27 @@ module.exports = [
     ],
   },
 ];
+
+// Extra questions from the December 2026 keyword study.
+const extra = {
+  "shopify-zoho-integration": [
+    { q: "Does Zoho integrate with Amazon too?", a: "Zoho Inventory offers an Amazon integration in supported marketplaces, so orders and stock sync like Shopify. We check your marketplace region first." },
+  ],
+  "google-workspace-microsoft-365-zoho": [
+    { q: "Can Zoho CRM connect to Google Ads?", a: "Yes. Zoho CRM's Google Ads integration shows which campaigns and keywords bring leads and deals, not just clicks." },
+    { q: "Can we migrate email from Google Workspace to Zoho Mail?", a: "Yes, if you want everything in Zoho. Mailboxes and folders can be migrated to Zoho Mail. Many companies keep Gmail or Outlook and connect them instead." },
+  ],
+  "telephony-zoho-integration": [
+    { q: "Can Zoho CRM use Twilio for calls and SMS?", a: "Yes. Twilio connects to Zoho CRM for calls and SMS, through Zoho's telephony and SMS integrations." },
+  ],
+  "zoho-api-integration": [
+    { q: "Can Zoho connect to Slack, Zapier or Make?", a: "Yes. Zoho CRM has a Slack integration, and Zoho apps are available on Zapier and Make for quick connections. For anything business-critical we prefer Zoho Flow or a direct API integration we can monitor." },
+    { q: "Can Zoho CRM integrate with SAP?", a: "Yes, where SAP exposes an API, such as the Service Layer in SAP Business One. We scope which records sync in each direction first." },
+  ],
+  "payment-gateway-zoho-integration": [
+    { q: "Do you handle Zoho payment gateway integration in Saudi Arabia?", a: "Yes. We connect Saudi payment gateways, including ones that accept mada cards, to Zoho invoices where the gateway supports it." },
+  ],
+};
+module.exports.forEach((i) => {
+  if (extra[i.slug]) i.faqs = [...i.faqs, ...extra[i.slug]];
+});

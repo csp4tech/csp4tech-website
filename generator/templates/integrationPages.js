@@ -54,6 +54,7 @@ const HUB_FAQS = [
   { q: "Which systems can Zoho connect to?", a: "Zoho has ready connectors for many common tools, such as WhatsApp, Shopify, Gmail, Outlook and many phone and payment providers. For others, we connect through their API, webhooks or scheduled files." },
   { q: "Do integrations cost extra in Zoho?", a: "Many are included in Zoho plans. Some depend on the other provider, such as WhatsApp conversation fees or gateway fees, which we explain before you start." },
   { q: "What if our system has no API?", a: "If it can export files, we can import them on a schedule. If it cannot share data at all, we tell you it cannot be connected reliably." },
+  { q: "Which other tools connect to Zoho CRM?", a: "Besides the pages above: Google Ads, Outlook, Slack, Twilio, Zapier and Make, Amazon through Zoho Inventory, SAP Business One through its API, and property portals such as Property Finder and Bayut through their lead feeds. Ask us about the one you use." },
 ];
 
 function integrationPage(i, list, products) {

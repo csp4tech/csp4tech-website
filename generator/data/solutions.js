@@ -724,6 +724,13 @@ module.exports = [
   },
 ];
 
+// New pages from the December 2026 keyword study. Their FAQs are split into
+// `faqs` and `extraFaqs` only to keep the files readable; joined here.
+[...require("./solutionsNew1"), ...require("./solutionsNew2")].forEach((e) => {
+  const { extraFaqs, ...rest } = e;
+  module.exports.push({ ...rest, faqs: [...rest.faqs, ...(extraFaqs || [])] });
+});
+
 // Extra depth for each solution page (short answer, measures, steps, markets,
 // limits, integrations and more FAQs) lives in two companion files and is
 // merged here by slug, so every consumer of this list sees the full entry.
@@ -737,4 +744,26 @@ module.exports.forEach((e) => {
 });
 Object.keys(EXTRA).forEach((slug) => {
   if (!module.exports.some((e) => e.slug === slug)) throw new Error(`solutionsExtra: unknown slug ${slug}`);
+});
+
+// Extra FAQs from the December 2026 keyword study, on existing pages.
+const KW_FAQS = {
+  "crm-software-lebanon": [
+    { q: "What is a CRM system?", a: "A customer relationship management system keeps every lead, customer, deal and conversation in one place, with reminders and reports. For a company it means follow-ups no longer depend on memory. See also our <a href=\"/glossary\">glossary</a>." },
+    { q: "Can a CRM work with AI?", a: "Yes. Zoho CRM includes Zia for predictions, summaries and suggestions, and can be connected to custom AI agents for automation. See <a href=\"/ai-apps/ai-crm-integration\">AI CRM integration</a>." },
+    { q: "Is Zoho CRM cloud-based, mobile and scalable?", a: "Yes. It is a cloud-based CRM with a mobile CRM app, easy to use for small teams and scalable to large ones, with integrations for email, WhatsApp, phone and accounting." },
+  ],
+  "healthcare-erp-solution": [
+    { q: "Can Zoho be a digital hospital platform?", a: "For the administrative side, yes: patients, doctors and admin share bookings, billing, claims and feedback, with AI from Zia where your edition includes it. Clinical records remain in a certified medical system connected to it." },
+  ],
+  "inventory-management-software": [
+    { q: "Can Zoho Inventory work as a warehouse management system?", a: "For most small and mid-sized warehouses, yes: stock across warehouses and bins, multi-branch inventory, purchasing, barcodes and cycle counts. Inventory forecasting is based on your sales history. Fully automated warehouses need a specialised WMS." },
+    { q: "Do you set up Zoho Inventory in Lebanon?", a: "Yes. Zoho Inventory in Lebanon with landed cost for imports, costs in dollars and links to Zoho Books for VAT. Inventory management services cover setup, migration and training." },
+  ],
+  "zatca-e-invoicing": [
+    { q: "Is Zoho Books an electronic invoicing software for Saudi Arabia?", a: "Yes. Zoho Books includes ZATCA e-invoicing as its e-invoicing solution for businesses subject to Saudi VAT." },
+  ],
+};
+module.exports.forEach((e) => {
+  if (KW_FAQS[e.slug]) e.faqs = [...e.faqs, ...KW_FAQS[e.slug]];
 });

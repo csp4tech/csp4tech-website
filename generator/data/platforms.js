@@ -98,3 +98,18 @@ module.exports = [
     useCase: "Best for businesses launching or replatforming an online store who also want it properly connected to their CRM, accounting, or inventory system.",
   },
 ];
+
+// Odoo and Oracle service wording from the December 2026 keyword study.
+// Experience only: no partnership is claimed for either platform.
+const odoo = module.exports.find((p) => p.slug === "odoo");
+if (odoo) {
+  odoo.capabilities = [
+    "Odoo implementation, configuration and consultancy",
+    "Odoo apps: CRM, Sales, Purchase, Inventory, Accounting, Manufacturing, Point of Sale, Project, Helpdesk, Website, Employees, Expenses and Payroll where localised",
+    "Odoo integration with other systems",
+    "Odoo upgrades and data migration",
+    "Odoo training and support",
+  ];
+}
+const oracle = module.exports.find((p) => p.slug === "oracle");
+if (oracle && !oracle.capabilities.some((c) => /NetSuite/.test(c))) oracle.capabilities.unshift("Oracle NetSuite implementation");
