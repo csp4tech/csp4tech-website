@@ -66,15 +66,37 @@ module.exports = function home(products, blogPosts) {
     </div>
   </section>
 
-  <section class="section-alt section-modules">
+  <section class="section-alt">
     <div class="container">
       <div class="section-head">
         <span class="kicker">Popular apps</span>
         <h2>Zoho products we implement most</h2>
       </div>
+      <div class="grid grid-3">
+        ${featured
+          .map(
+            (p) => `
+        <div class="card">
+          ${p.logo ? `<img src="/images/logos/${p.logo}" alt="" class="product-logo" width="40" height="40">` : ""}
+          <h3>${p.name}</h3>
+          <p>${cardText(p)}</p>
+          <a href="/zoho-products/${p.slug}" class="btn btn-ghost btn-sm">Learn more</a>
+        </div>`
+          )
+          .join("")}
+      </div>
+      <p class="text-center" style="margin-top:28px;"><a href="/zoho-products/" class="btn btn-primary">Browse the Zoho apps we implement</a></p>
+    </div>
+  </section>
+
+  <section class="section-modules">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Modules &amp; integrations</span>
+        <h2>Modules and integrations we implement</h2>
+      </div>
       <!-- Modules and integrations: two rows of pills scrolling in opposite
            directions (same marquee mechanics as the client logos). -->
-      <p class="module-strip-label">Modules and integrations we implement</p>
       ${(() => {
         const ICON = {
   crm: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>',
@@ -124,22 +146,8 @@ module.exports = function home(products, blogPosts) {
           ${list.map((x, n) => pill(x, true, n + (reverse ? 3 : 0))).join("")}
         </div>
       </div>`;
-        return row([["erp", "ERP", "/solutions/zoho-erp"], ["crm", "Sales &amp; CRM", "/solutions/crm-software-lebanon"], ["acc", "Accounting", "/solutions/accounting-erp-software"], ["hr", "HR &amp; Payroll", "/solutions/payroll-software-lebanon"], ["inv", "Inventory", "/solutions/inventory-management-software"], ["pur", "Purchase", ""], ["pos", "Point of Sale", "/solutions/pos-system-lebanon"], ["mfg", "Manufacturing", "/solutions/manufacturing-erp-software"], ["ticket", "Ticketing System", "/zoho-products/desk"], ["fsm", "Field Service Management", "/zoho-products/fsm"], ["proj", "Project Management", "/zoho-products/projects"], ["rec", "Recruitment", "/zoho-products/recruit"], ["exp", "Expense Management", "/zoho-products/expense"], ["mkt", "Marketing Automation", "/zoho-products/campaigns"], ["rep", "Reporting &amp; Dashboards", "/zoho-products/analytics"], ["zia", "Zia AI", "/ai-apps/ai-crm-integration"]], false) + row([["wa", "WhatsApp Integration", "/integrations/whatsapp-zoho-integration"], ["bio", "Biometric Attendance", "/solutions/biometric-attendance-software"], ["einv", "ZATCA E-invoicing", "/solutions/zatca-e-invoicing"], ["pay", "Payment Gateways", "/integrations/payment-gateway-zoho-integration"], ["shop", "Shopify &amp; E-commerce", "/integrations/shopify-zoho-integration"], ["tel", "Telephony &amp; Call Center", "/integrations/telephony-zoho-integration"], ["chat", "Live Chat", "/zoho-products/salesiq"], ["sign", "E-signature", "/zoho-products/sign"], ["web", "Client Portals", "/solutions/client-portals"], ["vis", "Visitor Management", "/solutions/visitor-management-system"], ["mob", "Mobile Apps", "/ai-apps/mobile-app-development"], ["ai", "AI Agents", "/ai-apps/ai-agent-development"], ["mig", "Data Migration", "/services/zoho-migration"], ["fleet", "Fleet", ""], ["gps", "GPS &amp; Telematics", ""]], true);
+        return row([["erp", "ERP", "/solutions/zoho-erp"], ["crm", "Sales &amp; CRM", "/solutions/crm-software-lebanon"], ["acc", "Accounting", "/solutions/accounting-erp-software"], ["hr", "HR &amp; Payroll", "/solutions/payroll-software-lebanon"], ["inv", "Inventory", "/solutions/inventory-management-software"], ["pur", "Purchase", ""], ["pos", "Point of Sale", "/solutions/pos-system-lebanon"], ["mfg", "Manufacturing", "/solutions/manufacturing-erp-software"], ["ticket", "Ticketing System", "/zoho-products/desk"], ["fsm", "Field Service Management", "/zoho-products/fsm"], ["proj", "Project Management", "/zoho-products/projects"], ["rec", "Recruitment", "/zoho-products/recruit"], ["exp", "Expense Management", "/zoho-products/expense"], ["mkt", "Marketing Automation", "/zoho-products/campaigns"], ["rep", "Reporting &amp; Dashboards", "/zoho-products/analytics"], ["zia", "Zia AI", "/ai-apps/ai-crm-integration"]], false) + row([["wa", "WhatsApp Integration", "/integrations/whatsapp-zoho-integration"], ["bio", "Biometric Attendance", "/solutions/biometric-attendance-software"], ["einv", "ZATCA E-invoicing", "/solutions/zatca-e-invoicing"], ["erp", "SAP Integration", "/integrations/zoho-api-integration"], ["pay", "Payment Gateways", "/integrations/payment-gateway-zoho-integration"], ["shop", "Shopify &amp; E-commerce", "/integrations/shopify-zoho-integration"], ["tel", "Telephony &amp; Call Center", "/integrations/telephony-zoho-integration"], ["chat", "Live Chat", "/zoho-products/salesiq"], ["sign", "E-signature", "/zoho-products/sign"], ["web", "Client Portals", "/solutions/client-portals"], ["vis", "Visitor Management", "/solutions/visitor-management-system"], ["mob", "Mobile Apps", "/ai-apps/mobile-app-development"], ["ai", "AI Agents", "/ai-apps/ai-agent-development"], ["mig", "Data Migration", "/services/zoho-migration"], ["fleet", "Fleet", ""], ["gps", "GPS &amp; Telematics", ""]], true);
       })()}
-      <div class="grid grid-3" style="margin-top:36px;">
-        ${featured
-          .map(
-            (p) => `
-        <div class="card">
-          ${p.logo ? `<img src="/images/logos/${p.logo}" alt="" class="product-logo" width="40" height="40">` : ""}
-          <h3>${p.name}</h3>
-          <p>${cardText(p)}</p>
-          <a href="/zoho-products/${p.slug}" class="btn btn-ghost btn-sm">Learn more</a>
-        </div>`
-          )
-          .join("")}
-      </div>
-      <p class="text-center" style="margin-top:28px;"><a href="/zoho-products/" class="btn btn-primary">Browse the Zoho apps we implement</a></p>
     </div>
   </section>
 
