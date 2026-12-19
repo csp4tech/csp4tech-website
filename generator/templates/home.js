@@ -109,13 +109,19 @@ module.exports = function home(products, blogPosts) {
   fleet: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>',
   gps: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>'
 };
-        const pill = ([i, t, href], dup) => href
-          ? `<a class="module-pill${dup ? " trusted-dup" : ""}" href="${href}"${dup ? ' aria-hidden="true" tabindex="-1"' : ""}>${ICON[i]}${t}</a>`
-          : `<span class="module-pill${dup ? " trusted-dup" : ""}"${dup ? ' aria-hidden="true"' : ""}>${ICON[i]}${t}</span>`;
+        // Colour is set per position, so the duplicate copy matches the
+        // original exactly and the loop never shows a colour jump.
+        const pill = ([i, t, href], dup, n) => {
+          const cls = `module-pill mp-c${n % 6}${dup ? " trusted-dup" : ""}`;
+          const inner = `<span class="mp-ic">${ICON[i]}</span>${t}`;
+          return href
+            ? `<a class="${cls}" href="${href}"${dup ? ' aria-hidden="true" tabindex="-1"' : ""}>${inner}</a>`
+            : `<span class="${cls}"${dup ? ' aria-hidden="true"' : ""}>${inner}</span>`;
+        };
         const row = (list, reverse) => `<div class="trusted-marquee module-marquee${reverse ? " trusted-marquee-2" : ""}">
         <div class="trusted-track module-track">
-          ${list.map((x) => pill(x, false)).join("")}
-          ${list.map((x) => pill(x, true)).join("")}
+          ${list.map((x, n) => pill(x, false, n + (reverse ? 3 : 0))).join("")}
+          ${list.map((x, n) => pill(x, true, n + (reverse ? 3 : 0))).join("")}
         </div>
       </div>`;
         return row([["erp", "ERP", "/solutions/zoho-erp"], ["crm", "Sales &amp; CRM", "/solutions/crm-software-lebanon"], ["acc", "Accounting", "/solutions/accounting-erp-software"], ["hr", "HR &amp; Payroll", "/solutions/payroll-software-lebanon"], ["inv", "Inventory", "/solutions/inventory-management-software"], ["pur", "Purchase", ""], ["pos", "Point of Sale", "/solutions/pos-system-lebanon"], ["mfg", "Manufacturing", "/solutions/manufacturing-erp-software"], ["ticket", "Ticketing System", "/zoho-products/desk"], ["fsm", "Field Service Management", "/zoho-products/fsm"], ["proj", "Project Management", "/zoho-products/projects"], ["rec", "Recruitment", "/zoho-products/recruit"], ["exp", "Expense Management", "/zoho-products/expense"], ["mkt", "Marketing Automation", "/zoho-products/campaigns"], ["rep", "Reporting &amp; Dashboards", "/zoho-products/analytics"], ["zia", "Zia AI", "/ai-apps/ai-crm-integration"]], false) + row([["wa", "WhatsApp Integration", "/integrations/whatsapp-zoho-integration"], ["bio", "Biometric Attendance", "/solutions/biometric-attendance-software"], ["einv", "ZATCA E-invoicing", "/solutions/zatca-e-invoicing"], ["pay", "Payment Gateways", "/integrations/payment-gateway-zoho-integration"], ["shop", "Shopify &amp; E-commerce", "/integrations/shopify-zoho-integration"], ["tel", "Telephony &amp; Call Center", "/integrations/telephony-zoho-integration"], ["chat", "Live Chat", "/zoho-products/salesiq"], ["sign", "E-signature", "/zoho-products/sign"], ["web", "Client Portals", "/solutions/client-portals"], ["vis", "Visitor Management", "/solutions/visitor-management-system"], ["mob", "Mobile Apps", "/ai-apps/mobile-app-development"], ["ai", "AI Agents", "/ai-apps/ai-agent-development"], ["mig", "Data Migration", "/services/zoho-migration"], ["fleet", "Fleet", ""], ["gps", "GPS &amp; Telematics", ""]], true);

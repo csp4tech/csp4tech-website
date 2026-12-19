@@ -1578,19 +1578,34 @@ a.fc-item:hover .fc-ic { background: rgba(255, 255, 255, .16); }
 /* Homepage "Modules and integrations we implement" pill strip. Reuses the
    .trusted-marquee mechanics; padding-right equals the gap so the -50% loop
    lands exactly on the duplicate and never jumps. */
-.module-strip-label { text-align: center; font-weight: 600; color: var(--color-ink-soft); margin: -8px 0 18px; }
+.module-strip-label { text-align: center; font-weight: 700; color: var(--color-primary); margin: -8px 0 18px; letter-spacing: .01em; }
 .module-track { gap: 14px; padding-right: 14px; animation-duration: 90s; }
 .module-marquee { width: 100vw; margin-left: calc(50% - 50vw); }
 .module-marquee.trusted-marquee-2 { margin-top: 14px; }
 .section-modules { overflow-x: clip; }
 .module-pill {
+  --mp: #008077; --mp-bg: #E3F5F3;
   flex: none; display: inline-flex; align-items: center; gap: 10px;
-  padding: 12px 22px; border-radius: 999px;
-  background: #fff; border: 1px solid #DCE6F5;
-  color: var(--color-ink); font-weight: 600; font-size: .98rem; white-space: nowrap;
-  box-shadow: 0 1px 2px rgba(20, 30, 60, .04);
+  padding: 7px 20px 7px 7px; border-radius: 999px;
+  background: #fff; border: 1px solid var(--color-border);
+  color: var(--color-ink); font-weight: 600; font-size: .96rem; white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(30, 27, 46, .06);
+  transition: border-color .15s ease, box-shadow .15s ease, color .15s ease;
 }
-.module-pill svg { color: #2F6FDE; flex: none; }
-a.module-pill { transition: border-color .15s ease, color .15s ease; }
-a.module-pill:hover { border-color: #2F6FDE; color: #2F6FDE; }
-@media (max-width: 600px) { .module-pill { padding: 10px 16px; font-size: .9rem; } }
+.mp-ic {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--mp-bg); color: var(--mp);
+}
+.mp-ic svg { width: 17px; height: 17px; }
+/* Palette taken from the CSP4TECH logo mark: teal, orange, blue, purple,
+   green, rose. */
+.mp-c0 { --mp: #008077; --mp-bg: #E3F5F3; }
+.mp-c1 { --mp: #E0570F; --mp-bg: #FDEDE3; }
+.mp-c2 { --mp: #2563EB; --mp-bg: #E6EEFE; }
+.mp-c3 { --mp: #7C3AED; --mp-bg: #F0E9FE; }
+.mp-c4 { --mp: #059669; --mp-bg: #E2F6EE; }
+.mp-c5 { --mp: #D6336C; --mp-bg: #FCE8EF; }
+a.module-pill:hover { border-color: var(--mp); color: var(--mp); box-shadow: 0 4px 14px rgba(30, 27, 46, .10); }
+a.module-pill:hover .mp-ic { background: var(--mp); color: #fff; }
+@media (max-width: 600px) { .module-pill { padding: 6px 16px 6px 6px; font-size: .9rem; } .mp-ic { width: 30px; height: 30px; } }
