@@ -194,8 +194,8 @@ module.exports = function home(products, blogPosts) {
     <div class="container">
       <div class="section-head">
         <span class="kicker">Zoho CRM</span>
-        <h2>The CRM every department can actually work from</h2>
-        <p>Not just a tool for the sales team. Sales, support, finance and HR working from one customer record instead of four, with the routine steps automated and Zoho&rsquo;s own AI handling the parts nobody enjoys.</p>
+        <h2>The best CRM for customization and automation</h2>
+        <p>Zoho CRM shaped around how your business really works: custom modules, fields and layouts, approval steps and workflows that run on their own, and Zoho&rsquo;s own AI handling the routine work. Sales, support, finance and HR all working from one customer record instead of four.</p>
       </div>
 
       <figure class="crm-demo app-demo">
