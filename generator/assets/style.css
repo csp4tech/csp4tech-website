@@ -1361,14 +1361,15 @@ a.fc-item:hover .fc-ic { background: rgba(255, 255, 255, .16); }
   border: 1px solid rgba(255, 255, 255, .14);
 }
 .ft-pill svg { color: #F5B544; }
+.fo-grid-4 { grid-template-columns: repeat(4, 1fr); margin-top: 14px; }
 .fo-countries { margin-top: 16px; }
 .fo-countries-title { color: #8FE3DA; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; margin: 0 0 10px; }
 .fo-country-grid { display: flex; flex-wrap: wrap; gap: 8px; }
 .site-footer .fo-country { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .04); color: #C7C6F5; font-size: .84rem; line-height: 1; }
 .site-footer a.fo-country:hover { border-color: rgba(143, 227, 218, .35); color: #fff; }
 .fo-country .fo-flag { width: 24px; height: 16px; }
-@media (max-width: 900px) { .fo-grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 600px) { .fo-grid { grid-template-columns: 1fr; } .fo-addr { min-height: 0; } }
+@media (max-width: 900px) { .fo-grid, .fo-grid-4 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .fo-grid, .fo-grid-4 { grid-template-columns: 1fr; } .fo-addr { min-height: 0; } }
 @media (prefers-reduced-motion: reduce) { .fo-card { transition: none; } .fo-card:hover { transform: none; } }
 
 /* ==========================================================================

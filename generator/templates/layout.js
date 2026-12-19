@@ -339,6 +339,33 @@ function footer(products) {
             )
             .join("")}
         </div>
+        <!-- Key markets without an office: same card style as the offices,
+             but no address or phone (owner's instruction: phone on Beirut
+             only). "Country page" replaces Directions. -->
+        <div class="fo-grid fo-grid-4">
+          ${[
+            { flag: "ae", country: "UAE", inText: "the UAE", href: "/markets/uae" },
+            { flag: "qa", country: "Qatar", href: "/markets/qatar" },
+            { flag: "kw", country: "Kuwait", href: "/markets/kuwait" },
+            { flag: "iq", country: "Iraq", href: "/markets/iraq" },
+          ]
+            .map(
+              (o) => `
+          <div class="fo-card">
+            <div class="fo-top">
+              ${FLAGS[o.flag]}
+              <div class="fo-title"><strong>${o.country}</strong><span class="fo-tag">Regional market</span></div>
+            </div>
+            <p class="fo-addr">Zoho setup, training and support for companies in ${o.inText || o.country}, from our Beirut and Riyadh teams.</p>
+            <a class="fo-link" href="mailto:${config.email}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>${config.email}</a>
+            <div class="fo-actions">
+              <a class="fo-btn fo-btn-wa" href="https://wa.me/${config.whatsapp}?text=${encodeURIComponent(`Hello CSP4TECH, I'm in ${o.country} and I'd like to talk about Zoho.`)}" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="fo-btn" href="${o.href}">Country page</a>
+            </div>
+          </div>`
+            )
+            .join("")}
+        </div>
         <!-- Countries served without an office there. No phone or address on
              purpose: only Lebanon's number is shown (owner's instruction).
              A chip links to the country page where one exists. -->
@@ -346,16 +373,12 @@ function footer(products) {
           <h3 class="fo-countries-title">Also serving</h3>
           <div class="fo-country-grid">
             ${[
-              { flag: "kw", name: "Kuwait", href: "/markets/kuwait" },
               { flag: "bh", name: "Bahrain", href: "/markets/bahrain" },
-              { flag: "iq", name: "Iraq", href: "/markets/iraq" },
-              { flag: "qa", name: "Qatar", href: "/markets/qatar" },
               { flag: "ma", name: "Morocco" },
               { flag: "om", name: "Oman", href: "/markets/oman" },
               { flag: "ng", name: "Nigeria" },
               { flag: "ly", name: "Libya" },
               { flag: "jo", name: "Jordan", href: "/markets/jordan" },
-              { flag: "ae", name: "UAE", href: "/markets/uae" },
               { flag: "sy", name: "Syria" },
             ]
               .map((c) => c.href
