@@ -21,7 +21,7 @@ module.exports = {
       { q: "Are the dashboards on this site real client systems?", a: "No. They are samples designed to show what we build. The company names and figures are invented. Your dashboard is built on your own data, after a discovery call." },
       { q: "Which Zoho edition do we need?", a: "It depends on how many custom modules, automations and users you need. We check this on the discovery call and recommend the smallest edition that does the job, or a bundle like Zoho One if you need several apps." },
       { q: "We already use Zoho CRM. Can you add this to our account?", a: "Yes. We review what you have first, keep what works, and build the dashboard and modules on top of your existing records so nothing is lost." },
-      { q: "Do you work outside Lebanon?", a: "Yes. Our head office is in Beirut, with offices in Riyadh and Noida. We work on site in Lebanon and remotely across the Gulf, Iraq, North Africa and beyond." },
+      { q: "Do you work outside Lebanon?", a: "Yes. Our head office is in Beirut, with offices in Riyadh, the UAE and Noida. We work on site in Lebanon and remotely across the Gulf, Iraq, North Africa and beyond." },
     ],
   },
 };
