@@ -215,6 +215,17 @@ const FLAGS = {
   lb: '<svg class="fo-flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="30" height="5" fill="#ED1C24"/><rect y="15" width="30" height="5" fill="#ED1C24"/><path d="M15 6.2l-3.6 6h2.1l-1.6 2.3h6.2l-1.6-2.3h2.1z" fill="#00A651"/><rect x="14.5" y="14.3" width="1" height="1.4" fill="#00A651"/></svg>',
   sa: '<svg class="fo-flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#006C35"/><path d="M8 7.2h14M9.5 9.2h11" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/><path d="M8 13.4h12.5l1.5-.8" stroke="#fff" stroke-width="1" fill="none" stroke-linecap="round"/></svg>',
   in: '<svg class="fo-flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.4" fill="none" stroke="#000080" stroke-width=".8"/><circle cx="15" cy="10" r=".5" fill="#000080"/></svg>',
+  kw: '<svg class="fo-flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#007A3D"/><rect y="13.33" width="30" height="6.67" fill="#CE1126"/><path d="M0 0l7.5 6.67v6.66L0 20z" fill="#000"/></svg>',
+  bh: '<svg class="fo-flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#CE1126"/><path d="M0 0h7.5l3 2-3 2 3 2-3 2 3 2-3 2 3 2-3 2 3 2-3 2H0z" fill="#fff"/></svg>',
+  iq: '<svg class="fo-flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#CE1126"/><rect y="13.33" width="30" height="6.67" fill="#000"/><path d="M10 11.6h10" stroke="#007A3D" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  qa: '<svg class="fo-flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#8A1538"/><path d="M0 0h8l3 1.1-3 1.1 3 1.1-3 1.1 3 1.1-3 1.1 3 1.1-3 1.1 3 1.1-3 1.1 3 1.1-3 1.1 3 1.1-3 1.1 3 1.1-3 1.1 3 1.1-3 1.1H0z" fill="#fff"/></svg>',
+  ma: '<svg class="fo-flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#C1272D"/><polygon points="15.00,5.80 16.14,8.84 19.37,8.98 16.84,11.00 17.70,14.12 15.00,12.33 12.30,14.12 13.16,11.00 10.63,8.98 13.86,8.84" fill="none" stroke="#006233" stroke-width=".9"/></svg>',
+  om: '<svg class="fo-flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#DB161B"/><rect x="9" width="21" height="6.67" fill="#fff"/><rect x="9" y="13.33" width="21" height="6.67" fill="#008000"/></svg>',
+  ng: '<svg class="fo-flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="10" height="20" fill="#008751"/><rect x="20" width="10" height="20" fill="#008751"/></svg>',
+  ly: '<svg class="fo-flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#000"/><rect width="30" height="5" fill="#E70013"/><rect y="15" width="30" height="5" fill="#239E46"/><circle cx="14.2" cy="10" r="2.6" fill="#fff"/><circle cx="15" cy="10" r="2.1" fill="#000"/><polygon points="17.40,8.70 17.72,9.56 18.64,9.60 17.92,10.17 18.16,11.05 17.40,10.55 16.64,11.05 16.88,10.17 16.16,9.60 17.08,9.56" fill="#fff"/></svg>',
+  jo: '<svg class="fo-flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#000"/><rect y="13.33" width="30" height="6.67" fill="#007A3D"/><path d="M0 0l13 10L0 20z" fill="#CE1126"/><polygon points="4.60,8.40 4.99,9.46 6.12,9.51 5.24,10.21 5.54,11.29 4.60,10.67 3.66,11.29 3.96,10.21 3.08,9.51 4.21,9.46" fill="#fff"/></svg>',
+  ae: '<svg class="fo-flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#00732F"/><rect y="13.33" width="30" height="6.67" fill="#000"/><rect width="8" height="20" fill="#FF0000"/></svg>',
+  sy: '<svg class="fo-flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#007A3D"/><rect y="13.33" width="30" height="6.67" fill="#000"/><polygon points="9.00,8.10 9.47,9.35 10.81,9.41 9.76,10.25 10.12,11.54 9.00,10.80 7.88,11.54 8.24,10.25 7.19,9.41 8.53,9.35" fill="#CE1126"/><polygon points="15.00,8.10 15.47,9.35 16.81,9.41 15.76,10.25 16.12,11.54 15.00,10.80 13.88,11.54 14.24,10.25 13.19,9.41 14.53,9.35" fill="#CE1126"/><polygon points="21.00,8.10 21.47,9.35 22.81,9.41 21.76,10.25 22.12,11.54 21.00,10.80 19.88,11.54 20.24,10.25 19.19,9.41 20.53,9.35" fill="#CE1126"/></svg>',
 };
 
 // A labelled row of footer links. Used for the services and per-market rows.
@@ -295,8 +306,8 @@ function footer(products) {
 
       <!-- "Talk to the office nearest you": one card per office, each with its
            own flag, address, contact links, a WhatsApp shortcut and a
-           directions link. All three offices use the Lebanon number on
-           purpose (owner's instruction) - it is the one that is answered.
+           directions link. Only the Beirut card shows a phone number (owner's
+           instruction, Dec 2026); the others keep email and WhatsApp.
            The open/closed pill is filled in by main.js from the Beirut clock;
            without JS it shows the plain hours line instead. -->
       <div class="footer-offices">
@@ -306,7 +317,7 @@ function footer(products) {
         </div>
         <div class="fo-grid">
           ${[
-            { flag: "lb", country: "Lebanon", city: "Beirut", tag: "Head office", line: config.address.lebanon },
+            { flag: "lb", country: "Lebanon", city: "Beirut", tag: "Head office", line: config.address.lebanon, phone: true },
             { flag: "sa", country: "Saudi Arabia", city: "Riyadh", tag: "Gulf office", line: config.riyadh.line },
             { flag: "in", country: "India", city: "Noida", tag: "India office", line: config.noida.line },
           ]
@@ -318,7 +329,7 @@ function footer(products) {
               <div class="fo-title"><strong>${o.city}, ${o.country}</strong><span class="fo-tag">${o.tag}</span></div>
             </div>
             <p class="fo-addr">${o.line}</p>
-            <a class="fo-link" href="tel:+${config.phone.href}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>${config.phone.display}</a>
+            ${o.phone ? `<a class="fo-link" href="tel:+${config.phone.href}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>${config.phone.display}</a>` : ""}
             <a class="fo-link" href="mailto:${config.email}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>${config.email}</a>
             <div class="fo-actions">
               <a class="fo-btn fo-btn-wa" href="https://wa.me/${config.whatsapp}?text=${encodeURIComponent(`Hello CSP4TECH, I'd like to talk to your ${o.city} team about Zoho.`)}" target="_blank" rel="noopener">WhatsApp</a>
@@ -327,6 +338,31 @@ function footer(products) {
           </div>`
             )
             .join("")}
+        </div>
+        <!-- Countries served without an office there. No phone or address on
+             purpose: only Lebanon's number is shown (owner's instruction).
+             A chip links to the country page where one exists. -->
+        <div class="fo-countries">
+          <h3 class="fo-countries-title">Also serving</h3>
+          <div class="fo-country-grid">
+            ${[
+              { flag: "kw", name: "Kuwait", href: "/markets/kuwait" },
+              { flag: "bh", name: "Bahrain", href: "/markets/bahrain" },
+              { flag: "iq", name: "Iraq", href: "/markets/iraq" },
+              { flag: "qa", name: "Qatar", href: "/markets/qatar" },
+              { flag: "ma", name: "Morocco" },
+              { flag: "om", name: "Oman", href: "/markets/oman" },
+              { flag: "ng", name: "Nigeria" },
+              { flag: "ly", name: "Libya" },
+              { flag: "jo", name: "Jordan", href: "/markets/jordan" },
+              { flag: "ae", name: "UAE", href: "/markets/uae" },
+              { flag: "sy", name: "Syria" },
+            ]
+              .map((c) => c.href
+                ? `<a class="fo-country" href="${c.href}">${FLAGS[c.flag]}<span>${c.name}</span></a>`
+                : `<span class="fo-country">${FLAGS[c.flag]}<span>${c.name}</span></span>`)
+              .join("")}
+          </div>
         </div>
         <div class="fo-meta">
           <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${config.hours}</span>
