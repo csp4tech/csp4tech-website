@@ -6,9 +6,10 @@
 // - Training in Arabic or English only.
 // - Own wording: nothing copied from other partners' sites.
 // - Logos: Odoo's original app icons, taken unmodified from the open-source
-//   Odoo repository (github.com/odoo/odoo, LGPL-3). Payroll, Studio and
-//   Services are Enterprise apps/services with no public icon file, so they
-//   use the official Odoo mark; Enterprise uses the Odoo wordmark.
+//   Odoo repository (github.com/odoo/odoo, LGPL-3). Payroll and Studio
+//   (Enterprise apps, no public file) are Odoo's icons cropped from a
+//   screenshot the owner supplied. Services uses the official Odoo mark;
+//   Enterprise uses the Odoo wordmark.
 module.exports = [
   {
     slug: "crm",
@@ -96,7 +97,7 @@ module.exports = [
   },
   {
     slug: "payroll",
-    logo: "odoo-mark.svg",
+    logo: "odoo-app-payroll.png",
     name: "Odoo Payroll",
     icon: "pay",
     tone: 3,
@@ -208,7 +209,7 @@ module.exports = [
   },
   {
     slug: "studio",
-    logo: "odoo-mark.svg",
+    logo: "odoo-app-studio.png",
     name: "Odoo Studio",
     icon: "studio",
     tone: 7,
