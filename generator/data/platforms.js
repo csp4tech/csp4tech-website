@@ -35,6 +35,7 @@ module.exports = [
     description:
       "We implement and support Microsoft's business tools for teams already on — or moving to — the Microsoft ecosystem: Dynamics 365 for CRM and ERP, the Power Platform for custom apps and automation, and Microsoft 365 for day-to-day collaboration.",
     capabilities: [
+      "Dynamics 365 Business Central ERP implementation",
       "Dynamics 365 Sales, Customer Service & Finance setup",
       "Power Apps custom application development",
       "Power Automate workflow automation",
