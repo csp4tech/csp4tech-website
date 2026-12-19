@@ -36,6 +36,35 @@ module.exports = function productPage(product, allProducts) {
     </div>
   </section>
 
+  ${product.deep ? `
+  <section class="section-alt">
+    <div class="container two-col">
+      <div>
+        <h2 style="font-size:1.4rem;">${product.deep.heading}</h2>
+        ${product.deep.paragraphs.map((t) => `<p>${t}</p>`).join("")}
+      </div>
+      <div class="card">
+        <h3>What we set up</h3>
+        <ul class="feature-list">
+          ${product.deep.points.map((f) => `<li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>${f}</li>`).join("")}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Go deeper</span>
+        <h2>More on ${product.name}</h2>
+      </div>
+      <div class="related-products">
+        ${product.deep.links.map((l) => `<a href="${l.href}">${l.label}</a>`).join("")}
+      </div>
+    </div>
+  </section>
+  ` : ""}
+
   <section class="section-alt">
     <div class="container">
       <div class="section-head">
@@ -68,6 +97,21 @@ module.exports = function productPage(product, allProducts) {
   </section>`
       : ""
   }
+
+  ${product.deep && product.deep.faqs ? `
+  <section>
+    <div class="container faq" style="max-width:760px;">
+      <div class="section-head" style="text-align:left;margin:0 0 24px;max-width:none;">
+        <span class="kicker">FAQ</span>
+        <h2>${product.name}: common questions</h2>
+      </div>
+      ${product.deep.faqs.map((f) => `
+      <details>
+        <summary>${f.q}</summary>
+        <p>${f.a}</p>
+      </details>`).join("")}
+    </div>
+  </section>` : ""}
 
   <section>
     <div class="container">

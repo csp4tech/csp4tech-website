@@ -29,8 +29,8 @@ module.exports = [
     country: "Lebanon",
     kicker: "Lebanon",
     home: true,
-    title: "Zoho Implementation in Lebanon, From Beirut Digital District",
-    metaTitle: "Zoho Implementation in Lebanon",
+    title: "Zoho in Lebanon: Set Up for 11% VAT, NSSF and LBP/USD",
+    metaTitle: "Zoho in Lebanon: VAT, NSSF & LBP/USD Setup",
     metaDescription:
       "CSP4TECH is a Zoho Premium Partner based in Beirut Digital District, implementing Zoho across Lebanon with on-site work, in Arabic and English.",
     facts: { dataCentre: "No in-country region — chosen at sign-up", currency: "LBP and USD side by side", week: "Saturday–Sunday weekend, Saturday often worked", languages: "Arabic, English, French" },

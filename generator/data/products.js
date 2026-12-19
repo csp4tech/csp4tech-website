@@ -288,12 +288,18 @@ module.exports = [
   },
 ];
 
+// Extra depth for the main product pages (see productsDeep.js).
+{
+  const deep = require("./productsDeep");
+  module.exports.forEach((p) => { if (deep[p.slug]) p.deep = deep[p.slug]; });
+}
+
 // More Zoho apps (product pages only; kept out of the menus).
 module.exports.push(...require("./productsMore"));
 
 // Title and feature tuning from the December 2026 keyword study.
 const books = module.exports.find((p) => p.slug === "books");
-if (books) books.metaTitle = "Zoho Books Partner in Lebanon | Implementation & Support";
+if (books) books.metaTitle = "Zoho Books Partner | Setup, Migration & Training | CSP4TECH";
 const zone = module.exports.find((p) => p.slug === "one");
 if (zone && !zone.features.some((f) => /All Employee/.test(f))) zone.features.push("All Employee or Flexible User pricing");
 

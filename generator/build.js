@@ -182,6 +182,19 @@ function copyAssets() {
 
 let pageCount = 0;
 
+// Words in a blog post's article body (header, related posts and CTA excluded).
+const THIN_WORDS = 250;
+const _wordCache = new Map();
+function articleWords(b) {
+  if (_wordCache.has(b.slug)) return _wordCache.get(b.slug);
+  const parts = [b.excerpt || ""];
+  (b.body || []).forEach((blk) => parts.push(blk.h2 || "", blk.p || "", ...(blk.ul || [])));
+  const text = parts.join(" ").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ");
+  const n = text.split(/\s+/).filter(Boolean).length;
+  _wordCache.set(b.slug, n);
+  return n;
+}
+
 function emit(relPath, opts) {
   write(relPath, page({ ...opts, products }));
   pageCount++;
@@ -253,7 +266,7 @@ function build() {
       description: productDescription(p),
       path: `/zoho-products/${p.slug}`,
       bodyHtml: productPageTpl(p, products),
-      extraHead: crumbs + serviceSchema(p),
+      extraHead: crumbs + serviceSchema(p) + (p.deep && p.deep.faqs ? faqSchema(p.deep.faqs) : ""),
     });
   });
 
@@ -501,6 +514,14 @@ function build() {
   });
 
   // Blog posts
+  // Reading time is worked out from the real article length (several posts
+  // said "5 min read" for ~150 words), and posts under THIN_WORDS are kept out
+  // of Google's index (noindex, follow) and out of the sitemap until they are
+  // expanded: thin pages pull down how Google rates the whole site.
+  blogPosts.forEach((b) => {
+    b.readTime = `${Math.max(1, Math.round(articleWords(b) / 200))} min read`;
+    b.thin = articleWords(b) < THIN_WORDS;
+  });
   blogPosts.forEach((b) => {
     const crumbs = breadcrumbSchema([
       { name: "Home", url: "/" },
@@ -512,6 +533,7 @@ function build() {
       description: b.metaDescription || b.excerpt,
       path: `/blog/${b.slug}`,
       bodyHtml: blogPostTpl(b, blogPosts),
+      robots: b.thin ? "noindex, follow" : undefined,
       extraHead: crumbs + articleSchema({ title: b.title, excerpt: b.excerpt, date: b.date, path: `/blog/${b.slug}` }),
     });
   });
@@ -592,7 +614,7 @@ function build() {
     changefreq: "monthly",
     priority: "0.5",
   }));
-  const blogUrls = blogPosts.map((b) => ({
+  const blogUrls = blogPosts.filter((b) => !b.thin).map((b) => ({
     loc: `/blog/${b.slug}`,
     lastmod: new Date(b.date).toISOString().slice(0, 10),
     changefreq: "yearly",
