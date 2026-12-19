@@ -29,6 +29,8 @@ const termsTpl = require("./templates/terms");
 const thankYouTpl = require("./templates/thankYou");
 const platformsIndexTpl = require("./templates/platformsIndex");
 const platformPageTpl = require("./templates/platformPage");
+const odooTpl = require("./templates/odoo");
+const odooApps = require("./data/odooApps");
 const compareIndexTpl = require("./templates/compareIndex");
 const comparePageTpl = require("./templates/comparePage");
 const solutionsIndexTpl = require("./templates/solutionsIndex");
@@ -267,6 +269,37 @@ function build() {
       path: `/zoho-products/${p.slug}`,
       bodyHtml: productPageTpl(p, products),
       extraHead: crumbs + serviceSchema(p) + (p.deep && p.deep.faqs ? faqSchema(p.deep.faqs) : ""),
+    });
+  });
+
+  // Odoo hub and app pages (implementation work, not partner status).
+  emit("odoo/index.html", {
+    title: "Odoo Implementation | CRM, Accounting, HR & ERP | CSP4TECH",
+    description: "Odoo CRM, Accounting, Employees, Payroll, Inventory, Sales, Manufacturing and Studio, set up end to end for companies in Lebanon and the Gulf.",
+    path: "/odoo/",
+    bodyHtml: odooTpl.indexPage(odooApps),
+    extraHead:
+      breadcrumbSchema([
+        { name: "Home", url: "/" },
+        { name: "Odoo", url: "/odoo/" },
+      ]) +
+      itemListSchema(
+        odooApps.map((a) => ({ name: a.name, url: `/odoo/${a.slug}` })),
+        { name: "Odoo apps CSP4TECH implements" }
+      ),
+  });
+  odooApps.forEach((a) => {
+    emit(`odoo/${a.slug}.html`, {
+      title: a.metaTitle,
+      description: a.metaDescription,
+      path: `/odoo/${a.slug}`,
+      bodyHtml: odooTpl.appPage(a, odooApps),
+      extraHead:
+        breadcrumbSchema([
+          { name: "Home", url: "/" },
+          { name: "Odoo", url: "/odoo/" },
+          { name: a.name, url: `/odoo/${a.slug}` },
+        ]) + faqSchema(a.faqs),
     });
   });
 
@@ -649,7 +682,11 @@ function build() {
     { loc: "/integrations/", lastmod: buildDate, changefreq: "monthly", priority: "0.8" },
     ...integrationPages.map((i) => ({ loc: `/integrations/${i.slug}`, lastmod: buildDate, changefreq: "monthly", priority: "0.75" })),
   ];
-  const allUrls = [...staticUrls, ...productUrls, ...platformUrls, ...sectionUrls, ...industryUrls, ...integrationUrls, ...compareUrls, ...blogUrls];
+  const odooUrls = [
+    { loc: "/odoo/", lastmod: buildDate, changefreq: "monthly", priority: "0.8" },
+    ...odooApps.map((a) => ({ loc: `/odoo/${a.slug}`, lastmod: buildDate, changefreq: "monthly", priority: "0.7" })),
+  ];
+  const allUrls = [...staticUrls, ...productUrls, ...odooUrls, ...platformUrls, ...sectionUrls, ...industryUrls, ...integrationUrls, ...compareUrls, ...blogUrls];
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${allUrls

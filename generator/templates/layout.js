@@ -173,7 +173,8 @@ function header(products, activePath) {
                 <a href="/zoho-suites">Zoho Suites</a>
                 <a href="/integrations/">Integrations</a>
                 <a href="/compare/">Compare Zoho</a>
-                <a href="/platforms/">Other Platforms</a>
+                <a href="/odoo/">Odoo</a>
+          <a href="/platforms/">Other Platforms</a>
                 <a href="/about">About Us</a>
                 <a href="/blog/">Blog</a>
                 <a href="/glossary">Glossary</a>

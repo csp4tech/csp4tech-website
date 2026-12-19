@@ -16,7 +16,7 @@ module.exports = function platformPage(platform, allPlatforms) {
       <p class="tagline lead" style="margin-bottom:24px;">${platform.tagline}</p>
       <div class="hero-actions" style="justify-content:flex-start;">
         <a href="/contact-us" class="btn btn-primary">Get a Free Consultation</a>
-        <a href="/platforms/" class="btn btn-ghost">See other platforms</a>
+        ${platform.slug === "odoo" ? `<a href="/odoo/" class="btn btn-ghost">See the Odoo apps we implement</a>` : `<a href="/platforms/" class="btn btn-ghost">See other platforms</a>`}
       </div>
     </div>
   </section>

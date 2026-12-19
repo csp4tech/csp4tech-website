@@ -5,6 +5,8 @@ const platforms = require("../data/platforms");
 const integrations = require("../data/integrations");
 const presence = require("../data/presence");
 const industriesSection = require("./industries");
+const odooApps = require("../data/odooApps");
+const odooTpl = require("./odoo");
 
 module.exports = function home(products, blogPosts) {
   // Shown in this order. Payroll gets its own card text below: Zoho Payroll
@@ -150,6 +152,8 @@ module.exports = function home(products, blogPosts) {
       <p class="text-center" style="margin-top:28px;"><a href="/zoho-products/" class="btn btn-primary">Browse the Zoho apps we implement</a></p>
     </div>
   </section>
+
+  ${odooTpl.homeSection(odooApps)}
 
   <section class="section-after-hero">
     <div class="container">
