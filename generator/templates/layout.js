@@ -164,9 +164,10 @@ function header(products, activePath) {
         <ul>
           <li>${sectionMegaMenu(SECTIONS.find((s) => s.key === "services"))}</li>
           <li>${megaMenu(products)}</li>
-          ${SECTIONS.filter((s) => s.key !== "services")
+          ${SECTIONS.filter((s) => s.key !== "services" && s.key !== "lebanon")
             .map((section) => `<li>${sectionMegaMenu(section)}</li>${section.key === "solutions" ? `<li>${industriesMegaMenu()}</li>` : ""}`)
             .join("")}
+          <li class="nav-item"><a href="/about" class="nav-link${activePath === "/about" ? " is-active" : ""}">About Us</a></li>
           <li class="nav-item has-mega">
             <a href="#" class="nav-link" aria-haspopup="true">More <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
             <div class="mega-menu" style="grid-template-columns:1fr;width:230px;padding:12px;">
@@ -176,7 +177,6 @@ function header(products, activePath) {
                 <a href="/compare/">Compare Zoho</a>
                 <a href="/odoo/">Odoo</a>
                 <a href="/platforms/">Other Platforms</a>
-                <a href="/about">About Us</a>
                 <a href="/blog/">Blog</a>
                 <a href="/glossary">Glossary</a>
                 <a href="/contact-us">Contact Us</a>
@@ -196,14 +196,14 @@ function header(products, activePath) {
   <div class="mobile-nav">
     ${mobileSectionGroups(SECTIONS.find((s) => s.key === "services"))}
     ${mobileProductGroups(products)}
-    ${SECTIONS.filter((s) => s.key !== "services")
+    <a href="/about">About Us</a>
+    ${SECTIONS.filter((s) => s.key !== "services" && s.key !== "lebanon")
       .map((section) => mobileSectionGroups(section) + (section.key === "solutions" ? mobileIndustries() : ""))
       .join("")}
     <a href="/zoho-suites">Zoho Suites</a>
     <a href="/integrations/">Integrations</a>
     <a href="/compare/">Compare</a>
     <a href="/platforms/">Other Platforms</a>
-    <a href="/about">About Us</a>
     <a href="/blog/">Blog</a>
     <a href="/contact-us">Contact Us</a>
     <a href="/contact-us" class="btn btn-primary btn-block" style="margin-top:16px;" data-open-contact>Get Started</a>

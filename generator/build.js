@@ -154,6 +154,9 @@ function copyAssets() {
   }
 
   // Hero backdrop images (WebP + JPEG, two widths each).
+  // Team photos (About page).
+  const teamDir = path.join(assetsDir, "team");
+  if (fs.existsSync(teamDir)) fs.cpSync(teamDir, path.join(DIST, "images", "team"), { recursive: true });
   const heroDir = path.join(assetsDir, "hero");
   if (fs.existsSync(heroDir)) {
     fs.mkdirSync(path.join(DIST, "images", "hero"), { recursive: true });
@@ -221,6 +224,7 @@ function build() {
     description: "CSP4TECH is a Zoho Premium Partner headquartered in Beirut, serving Lebanon, the Gulf, Iraq and North Africa since 2018, in Arabic and English.",
     path: "/about",
     bodyHtml: aboutTpl(),
+    extraHead: faqSchema(aboutTpl.faqs),
   });
 
   // Contact
