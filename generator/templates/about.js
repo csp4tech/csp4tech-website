@@ -7,23 +7,23 @@ const config = require("../data/config");
 const FAQS = [
   {
     q: "Which platforms does CSP4TECH implement?",
-    a: "Zoho is our core: we are a Zoho Premium Partner and implement more than 55 Zoho apps, from CRM and Books to People, Creator and Zoho One. We also implement Odoo and Microsoft Dynamics 365 Business Central when they fit a client better.",
+    a: "Zoho is our core expertise. As a Zoho Premium Partner, we implement more than 55 Zoho applications, including CRM, Books, People, Creator and Zoho One. Where a business is better served by another platform, we also implement Odoo and Microsoft Dynamics 365 Business Central.",
   },
   {
-    q: "Where are your offices?",
-    a: "Our head office is in Beirut, Lebanon. We also have offices in Riyadh, the UAE and Noida, and we work with clients across the Gulf, Iraq and North Africa.",
+    q: "Where is CSP4TECH based?",
+    a: "Our head office is in Beirut, Lebanon, with offices in Riyadh, the UAE and Noida. From these locations we serve clients across the Middle East and North Africa.",
   },
   {
-    q: "Which languages do you work in?",
-    a: "Our team works with clients and trains their staff in Arabic or English, and we set up Zoho with full Arabic and right-to-left support where it is needed.",
+    q: "Can you deliver projects and training in Arabic?",
+    a: "Yes. Every engagement, including user training, is delivered in Arabic or English, and we configure full Arabic and right-to-left support wherever your team needs it.",
   },
   {
-    q: "Do you handle local tax and accounting rules?",
-    a: "Yes. We set up Lebanese VAT, NSSF, Ministry of Finance reporting and USD/LBP accounts, and Saudi ZATCA e-invoicing, so the system matches how your accountant actually works.",
+    q: "Does your setup cover local tax and compliance rules?",
+    a: "Absolutely. We configure Lebanese VAT, NSSF, Ministry of Finance reporting and USD/LBP accounting, as well as Saudi ZATCA e-invoicing, so your system is compliant from day one.",
   },
   {
-    q: "What happens after go-live?",
-    a: "We train your team, support the launch, and stay available for changes, new automations and new apps as your business grows.",
+    q: "What support do you provide after go-live?",
+    a: "We train your team, support the launch closely, and remain your partner for enhancements, new automations and additional applications as your business grows.",
   },
 ];
 
@@ -44,33 +44,28 @@ const ICONS = {
 };
 
 const JOURNEY = [
-  { when: String(config.stats.founded), icon: "flag", title: "Founded in Beirut", text: "CSP4TECH starts with one goal: give Lebanese businesses Zoho implementation and support from people who understand how they work." },
-  { when: "Partnership", icon: "badge", title: "Zoho Premium Partner", text: "Certified consultants across CRM, Books, People and Creator, recognised by Zoho as a Premium Partner." },
-  { when: "Growth", icon: "globe", title: "Expanding across the MENA region", text: "Offices in Riyadh and the UAE, plus a delivery team in Noida, let us serve clients across the Middle East and North Africa, from the Gulf and Iraq to Morocco." },
-  { when: "More platforms", icon: "code", title: "Odoo and Business Central", text: "Alongside Zoho, we now implement Odoo and Microsoft Dynamics 365 Business Central for companies that need them." },
-  { when: "Today", icon: "spark", title: "AI and automation", text: "Zia agents, AI assistants and custom apps that take repetitive work off our clients' teams." },
+  { when: String(config.stats.founded), icon: "flag", title: "Founded in Lebanon", text: "CSP4TECH is established in Beirut with a clear purpose: to deliver Zoho implementation and support grounded in a real understanding of how local businesses operate." },
+  { when: "Partnership", icon: "badge", title: "Zoho Premium Partner", text: "Our certified consultants across CRM, Books, People and Creator earn CSP4TECH recognition as a Zoho Premium Partner." },
+  { when: "Growth", icon: "globe", title: "Expanding across the MENA region", text: "New offices in Riyadh and the UAE, supported by a delivery centre in Noida, extend our reach across the Middle East and North Africa, from the Gulf and Iraq to Morocco." },
+  { when: "More platforms", icon: "code", title: "Odoo and Business Central", text: "We broaden our offering beyond Zoho to include Odoo and Microsoft Dynamics 365 Business Central, giving every client the platform that best fits their operations." },
+  { when: "Today", icon: "spark", title: "AI and automation", text: "Zia agents, AI assistants and custom applications now automate routine work, so our clients' teams can focus on growth." },
 ];
 
 function about() {
   return `
   <section class="about-hero">
-    <div class="hero-bg" aria-hidden="true">
-      <picture>
-        <source type="image/webp" sizes="100vw" srcset="/images/hero/hero-bg-1000.webp 1000w, /images/hero/hero-bg-1600.webp 1600w">
-        <img src="/images/hero/hero-bg-1600.jpg" alt="" width="1600" height="900" sizes="100vw" srcset="/images/hero/hero-bg-1000.jpg 1000w, /images/hero/hero-bg-1600.jpg 1600w" fetchpriority="high" decoding="async">
-      </picture>
-    </div>
+    <div class="hero-bg about-hero-bg" aria-hidden="true"><img src="/images/hero/about-network.svg" alt="" width="1600" height="820" fetchpriority="high" decoding="async"></div>
     <div class="container">
       <span class="about-eyebrow">About us</span>
       <h1>Making business software simple for every team we work with</h1>
-      <p>A Zoho Premium Partner headquartered in Beirut, with offices in Riyadh, the UAE and Noida, helping companies across the MENA region run on one connected system.</p>
+      <p>CSP4TECH is a Zoho Premium Partner headquartered in Beirut, with offices in Riyadh, the UAE and Noida. We help organisations across the MENA region unify their operations on one connected platform.</p>
     </div>
   </section>
 
   <section>
     <div class="container about-intro">
       <span class="kicker">Who we are</span>
-      <p class="about-statement">We're the partner that makes your business <strong>simpler, faster and better connected</strong>. Since ${config.stats.founded}, CSP4TECH has helped companies replace spreadsheets and disconnected tools with <strong>Zoho, Odoo and Business Central systems their teams actually use</strong>, set up around real workflows, local rules and the way people already work.</p>
+      <p class="about-statement">We partner with growing businesses to make their operations <strong>simpler, faster and better connected</strong>. Since ${config.stats.founded}, CSP4TECH has helped organisations move from spreadsheets and disconnected tools to <strong>Zoho, Odoo and Business Central systems their teams genuinely adopt</strong>, each one designed around real workflows, local regulations and long-term growth.</p>
     </div>
   </section>
 
@@ -80,17 +75,22 @@ function about() {
         <div class="about-pillar">
           <div class="icon">${ICONS.star}</div>
           <h2>How we stand out</h2>
-          <p>We start with how your business runs, then build the system around it. Every pipeline, automation and report is configured for your team, not copied from a template, and our consultants are certified on the apps they set up.</p>
+          <p>Every engagement begins with understanding how your business truly operates. Pipelines, automations and reports are then tailored to your team rather than taken from a template, and delivered by consultants certified on the very applications they implement.</p>
         </div>
         <div class="about-pillar">
           <div class="icon">${ICONS.shake}</div>
           <h2>What we promise you</h2>
-          <p>Clear plans, honest advice and a team that picks up the phone. If a Zoho app is not the right fit, we will say so, and when something needs fixing you talk to the people who built it.</p>
+          <p>Expect clear plans, transparent advice and a team that is always within reach. We recommend only what serves your business, and when you need support, you speak directly with the specialists who built your system.</p>
         </div>
         <div class="about-pillar">
           <div class="icon">${ICONS.heart}</div>
-          <h2>The values we work by</h2>
-          <p>Ownership of every project we take on, simplicity over complexity, respect for our clients' time and budget, and steady learning so we stay ahead of the platforms we implement.</p>
+          <h2>We live by our values</h2>
+          <ul class="about-values">
+            <li><strong>Ownership.</strong> We take full responsibility for every outcome.</li>
+            <li><strong>Simplicity.</strong> We turn complex processes into clear systems.</li>
+            <li><strong>Integrity.</strong> Honest advice guides every recommendation.</li>
+            <li><strong>Growth.</strong> We keep learning so our clients stay ahead.</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -99,10 +99,10 @@ function about() {
   <section class="about-stats-wrap">
     <div class="container">
       <div class="about-stats">
-        <div><div class="about-stat-num">${config.stats.founded}</div><div class="about-stat-label">Founded in Beirut</div></div>
-        <div><div class="about-stat-num">${config.stats.businessesServed}</div><div class="about-stat-label">Businesses onboarded</div></div>
-        <div><div class="about-stat-num">${config.stats.zohoAppsImplemented}</div><div class="about-stat-label">Zoho apps we implement</div></div>
-        <div><div class="about-stat-num">4</div><div class="about-stat-label">Offices across the region</div></div>
+        <div><div class="about-stat-num">${config.stats.founded}</div><div class="about-stat-label">Year founded</div></div>
+        <div><div class="about-stat-num">${config.stats.businessesServed}</div><div class="about-stat-label">Businesses served</div></div>
+        <div><div class="about-stat-num">${config.stats.zohoAppsImplemented}</div><div class="about-stat-label">Zoho applications</div></div>
+        <div><div class="about-stat-num">4</div><div class="about-stat-label">Regional offices</div></div>
       </div>
     </div>
   </section>
@@ -111,9 +111,9 @@ function about() {
     <div class="container">
       <div class="section-head">
         <span class="kicker">Our journey</span>
-        <h2>From a Beirut team to a regional partner</h2>
+        <h2>From Lebanon to the whole region</h2>
       </div>
-      <ol class="about-timeline">
+      <ol class="about-timeline"><span class="about-tl-progress" aria-hidden="true"></span>
         ${JOURNEY.map(
           (j) => `
         <li>
@@ -133,14 +133,14 @@ function about() {
     <div class="container two-col about-vm">
       <div>
         <span class="kicker">Vision and mission</span>
-        <h2>Your business is our priority</h2>
+        <h2>Your business is our priority. Technology is how we get you there.</h2>
         <div class="about-vm-card">
           <div class="icon">${ICONS.eye}</div>
-          <div><h3>Our vision</h3><p>To be the most trusted business-software partner in the region, known for systems that work and support that answers.</p></div>
+          <div><h3>Our vision</h3><p>To be the most trusted digital transformation partner in the MENA region, recognised for systems that deliver measurable results and support that is always within reach.</p></div>
         </div>
         <div class="about-vm-card">
           <div class="icon">${ICONS.target}</div>
-          <div><h3>Our mission</h3><p>To give growing companies enterprise-grade tools without an enterprise-size budget, delivered in Arabic or English by a team that understands their market.</p></div>
+          <div><h3>Our mission</h3><p>To equip growing organisations with enterprise-grade business software, implemented with care, delivered in Arabic or English, and supported by a team that understands their market.</p></div>
         </div>
       </div>
       <div class="about-vm-media">
@@ -160,9 +160,10 @@ function about() {
         </div>
         <div class="about-founder-msg">
           <span class="kicker">A message from our founder</span>
-          <h2>Technology should make work easier, not harder</h2>
-          <p>I started CSP4TECH because I kept meeting businesses that had bought good software and still ran on spreadsheets and WhatsApp threads. The tools were never the problem. What was missing was a partner who would take the time to understand the business and set the system up properly.</p>
-          <p>That is still how we work. We listen first, we build around your team, and we stay with you after go-live. Whether you are a clinic in Beirut, a distributor in Riyadh or a retailer in Dubai, you get the same care and the same direct line to the people doing the work.</p>
+          <h2>Technology should simplify business, never complicate it</h2>
+          <p>I founded CSP4TECH after meeting business after business that had invested in capable software, yet still relied on spreadsheets and scattered conversations to run their day. The technology was never the issue. What they lacked was a partner willing to understand their business first and implement the system properly.</p>
+          <p>That conviction still guides everything we do. We listen before we build, we design around your people, and we remain by your side long after go-live. Whether you run a clinic in Beirut, a distribution company in Riyadh or a retail brand in Dubai, you receive the same commitment and a direct line to the team behind your system.</p>
+          <p>Thank you for considering CSP4TECH. We look forward to growing together.</p>
           <p class="about-sign">Mohamad Zeib<br><span>Founder &amp; Managing Director, CSP4TECH</span></p>
         </div>
       </div>
@@ -176,9 +177,9 @@ function about() {
         <h2>Certified, and held to a real quality standard</h2>
       </div>
       <div class="grid grid-3">
-        <div class="card"><img src="/images/zoho-partner-badge.png" alt="Zoho Premium Partner badge" class="badge-img" width="600" height="167" loading="lazy"><h3>Zoho Premium Partner</h3><p>Officially certified to implement, customize and support the Zoho product suite.</p></div>
-        <div class="card"><div class="icon">${ICONS.badge}</div><h3>Certified consultants</h3><p>Certified across Zoho CRM, Books, People and Creator, not generalists learning on your project.</p></div>
-        <div class="card"><div class="icon">${ICONS.globe}</div><h3>${config.languages}</h3><p>We work and train in Arabic or English, with full Arabic and right-to-left support in the system.</p></div>
+        <div class="card"><img src="/images/zoho-partner-badge.png" alt="Zoho Premium Partner badge" class="badge-img" width="600" height="167" loading="lazy"><h3>Zoho Premium Partner</h3><p>Officially authorised by Zoho to implement, customise and support its full suite of business applications.</p></div>
+        <div class="card"><div class="icon">${ICONS.badge}</div><h3>Certified consultants</h3><p>Specialists certified in Zoho CRM, Books, People and Creator, bringing proven expertise to every project.</p></div>
+        <div class="card"><div class="icon">${ICONS.globe}</div><h3>${config.languages}</h3><p>Projects and training delivered in Arabic or English, with full Arabic and right-to-left support across your system.</p></div>
       </div>
     </div>
   </section>
@@ -187,7 +188,7 @@ function about() {
     <div class="container about-faq-wrap">
       <div class="section-head">
         <span class="kicker">FAQ</span>
-        <h2>Got questions? We have answers</h2>
+        <h2>Got questions? We have the answers</h2>
       </div>
       <div class="faq">
         ${FAQS.map((f, i) => `<details${i === 0 ? " open" : ""}><summary><span><span class="about-faq-n">${String(i + 1).padStart(2, "0")}</span>${f.q}</span></summary><p>${f.a}</p></details>`).join("")}
@@ -198,8 +199,8 @@ function about() {
   <section>
     <div class="container">
       <div class="cta-band">
-        <h2>Grow with a partner that picks up the phone</h2>
-        <p>Tell us about your business and we will put together a clear implementation plan.</p>
+        <h2>Grow across the region with us</h2>
+        <p>Share your goals with our team and receive a clear, tailored implementation plan for your business.</p>
         <a href="/contact-us" class="btn btn-accent" data-open-contact>Get started</a>
       </div>
     </div>

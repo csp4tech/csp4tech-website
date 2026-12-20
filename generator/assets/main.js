@@ -614,3 +614,36 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   } catch (e) {}
 })();
+
+// ---------- About page: animated journey timeline ----------
+// Each milestone slides in as it reaches the viewport, and the line between
+// them "draws" as the visitor scrolls. Added from JS only, so without JS (or
+// with reduced motion) the timeline is simply shown in full.
+(function () {
+  var tl = document.querySelector(".about-timeline");
+  if (!tl) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!("IntersectionObserver" in window)) return;
+  var bar = tl.querySelector(".about-tl-progress");
+  tl.classList.add("tl-anim");
+  var items = tl.querySelectorAll("li");
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.35, rootMargin: "0px 0px -60px 0px" });
+  items.forEach(function (li) { io.observe(li); });
+  var ticking = false;
+  function draw() {
+    ticking = false;
+    if (!bar) return;
+    var r = tl.getBoundingClientRect();
+    var vh = window.innerHeight || 800;
+    var p = (vh * 0.7 - r.top) / r.height;
+    p = Math.max(0, Math.min(1, p));
+    bar.style.transform = "scaleY(" + p.toFixed(3) + ")";
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }, { passive: true });
+  window.addEventListener("resize", draw);
+  draw();
+})();
