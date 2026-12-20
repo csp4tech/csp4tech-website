@@ -676,3 +676,29 @@ document.addEventListener("DOMContentLoaded", function () {
   document.addEventListener("click", function (e) { if (!nav.contains(e.target)) closeAll(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
 })();
+
+// ---------- Vibe page industry tabs ----------
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll(".vb-tab"));
+  if (!tabs.length) return;
+  var panels = [].slice.call(document.querySelectorAll(".vb-panel"));
+  function show(i, focus) {
+    tabs.forEach(function (t, j) { var on = j === i; t.classList.toggle("is-active", on); t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1; });
+    panels.forEach(function (p, j) { p.classList.toggle("is-active", j === i); });
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { show(i); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); show((i + 1) % tabs.length, true); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show((i - 1 + tabs.length) % tabs.length, true); }
+    });
+  });
+})();
+
+// Vibe demo video: respect reduced motion (keep the poster, no playback).
+(function () {
+  var v = document.querySelector(".vb-video-el");
+  if (!v) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); }
+})();

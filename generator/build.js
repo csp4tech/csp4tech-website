@@ -23,6 +23,7 @@ const suitesTpl = require("./templates/suites");
 const productsIndexTpl = require("./templates/productsIndex");
 const productPageTpl = require("./templates/productPage");
 const crmPageTpl = require("./templates/crmPage");
+const vibePageTpl = require("./templates/vibePage");
 const blogIndexTpl = require("./templates/blogIndex");
 const blogPostTpl = require("./templates/blogPost");
 const privacyTpl = require("./templates/privacy");
@@ -275,6 +276,20 @@ function build() {
       bodyHtml: p.slug === "crm" ? crmPageTpl(p, products) : productPageTpl(p, products),
       extraHead: crumbs + serviceSchema(p) + (p.deep && p.deep.faqs ? faqSchema(p.deep.faqs) : ""),
     });
+  });
+
+  // Vibe in Zoho CRM
+  emit("zoho-products/crm/vibe.html", {
+    title: "Vibe in Zoho CRM: Build CRM Apps with AI | CSP4TECH",
+    description: "Vibe turns plain-language prompts into dashboards, trackers and tools inside Zoho CRM. See examples by industry, availability and how CSP4TECH sets it up.",
+    path: "/zoho-products/crm/vibe",
+    bodyHtml: vibePageTpl(),
+    extraHead: breadcrumbSchema([
+      { name: "Home", url: "/" },
+      { name: "Zoho Products", url: "/zoho-products/" },
+      { name: "Zoho CRM", url: "/zoho-products/crm" },
+      { name: "Vibe", url: "/zoho-products/crm/vibe" },
+    ]) + faqSchema(vibePageTpl.faqs),
   });
 
   // Odoo hub and app pages (implementation work, not partner status).
@@ -634,6 +649,7 @@ function build() {
     { loc: "/contact-us", changefreq: "monthly", priority: "0.8" },
     { loc: "/zoho-suites", changefreq: "monthly", priority: "0.7" },
     { loc: "/zoho-products/", changefreq: "weekly", priority: "0.9" },
+    { loc: "/zoho-products/crm/vibe", changefreq: "monthly", priority: "0.8" },
     { loc: "/platforms/", changefreq: "monthly", priority: "0.6" },
     { loc: "/blog/", changefreq: "weekly", priority: "0.8" },
     { loc: "/glossary", changefreq: "monthly", priority: "0.5" },
