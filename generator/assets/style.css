@@ -2297,3 +2297,12 @@ i.busy { background: #E9A27A; } i.free { background: #7FC4A5; } i.clean { backgr
 .dash-y span:first-child { border-top-color: #CBD5E1; }
 .dash-svg.has-axis .dash-y span { left: 34px; }
 .dash-svg.has-axis .dash-y span em { left: -34px; }
+/* Real logos on the homepage CRM cards */
+.crm-point-ic.is-real { width: auto; height: 44px; padding: 0 10px; background: #fff; border: 1px solid #E3E9E8; border-radius: 12px; display: inline-flex; align-items: center; align-self: flex-start; }
+.cpi-logos { display: inline-flex; align-items: center; gap: 8px; }
+.cpi-logos img { width: 26px; height: 26px; object-fit: contain; display: block; }
+.cpi-logos img.cpi-wide { width: auto; height: 16px; }
+.cpi-flow, .cpi-zia { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; }
+.cpi-flow { background: linear-gradient(135deg, #2F6BE8, #1E9BD7); }
+.cpi-zia { background: linear-gradient(135deg, #7B5CF0, #E04F8E 55%, #F59E0B); }
+.crm-point:hover .crm-point-ic.is-real { background: #fff; border-color: #CFE3DF; }

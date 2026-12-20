@@ -214,37 +214,37 @@ module.exports = function home(products, blogPosts) {
 
       <div class="crm-points">
         <div class="crm-point">
-          <div class="crm-point-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M5.5 16c.6-1.6 1.9-2.5 3.5-2.5s2.9.9 3.5 2.5"/><path d="M15 9h3M15 12h3M15 15h2"/></svg></div>
+          <div class="crm-point-ic is-real"><span class="cpi-logos"><img src="/images/logos/crm.png" alt="Zoho CRM" width="26" height="26" loading="lazy" decoding="async"></span></div>
           <h3>One record for every department</h3>
           <p>Sales, support and finance work from a single customer record, with the full history in one place and no duplicate data entry between teams.</p>
           <ul class="crm-point-tags"><li>Shared timeline</li><li>Role-based access</li><li>Custom modules</li></ul>
         </div>
         <div class="crm-point">
-          <div class="crm-point-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v4a3 3 0 0 0 3 3H14"/><path d="M17.5 14v-4a3 3 0 0 0-3-3H10"/></svg></div>
+          <div class="crm-point-ic is-real"><span class="cpi-logos"><span class="cpi-flow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v4a3 3 0 0 0 3 3H14"/><path d="M17.5 14v-4a3 3 0 0 0-3-3H10"/></svg></span></span></div>
           <h3>Automation that runs your process</h3>
           <p>Workflow rules, approvals and blueprints assign leads, schedule follow-ups and enforce each stage of your process automatically.</p>
           <ul class="crm-point-tags"><li>Lead assignment</li><li>Approval flows</li><li>Blueprints</li></ul>
         </div>
         <div class="crm-point">
-          <div class="crm-point-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l1.6 4.4 4.4 1.6-4.4 1.6L12 15.5l-1.6-4.4L6 9.5l4.4-1.6z"/><path d="M18.5 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/><path d="M5.5 15.5l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5z"/></svg></div>
+          <div class="crm-point-ic is-real"><span class="cpi-logos"><span class="cpi-zia"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/><path d="M19 15.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" opacity=".85"/></svg></span></span></div>
           <h3>Zia, AI built into Zoho</h3>
           <p>Zia scores leads, detects unusual activity, predicts the best time to reach each contact and drafts replies, while your team stays in control.</p>
           <ul class="crm-point-tags"><li>Lead scoring</li><li>Anomaly alerts</li><li>Smart replies</li></ul>
         </div>
         <div class="crm-point">
-          <div class="crm-point-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/><path d="M9 14c.9.8 1.9 1.2 3 1.2s2.1-.4 3-1.2"/></svg></div>
+          <div class="crm-point-ic is-real"><span class="cpi-logos"><img src="/images/integration-logos/claude.svg" alt="Claude" width="26" height="26" loading="lazy" decoding="async"><img src="/images/integration-logos/openai.svg" alt="ChatGPT" width="26" height="26" loading="lazy" decoding="async"></span></div>
           <h3>Integrated with Claude and ChatGPT</h3>
           <p>Through Zoho MCP, AI assistants such as Claude and ChatGPT can look up records, update deals and prepare reports in your CRM, within each user's existing permissions.</p>
           <ul class="crm-point-tags"><li>Zoho MCP</li><li>Claude</li><li>ChatGPT</li></ul>
         </div>
         <div class="crm-point">
-          <div class="crm-point-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 11.5V20h14v-8.5"/><path d="M10 20v-5h4v5"/></svg></div>
+          <div class="crm-point-ic is-real"><span class="cpi-logos"><img src="/images/platform-logos/shopify.svg" alt="Shopify" width="26" height="26" loading="lazy" decoding="async"><img src="/images/integration-logos/woocommerce.svg" alt="WooCommerce" height="16" class="cpi-wide" loading="lazy" decoding="async"></span></div>
           <h3>Integrated with your website and e-commerce</h3>
           <p>Website forms, live chat and online store orders flow straight into the CRM as leads, contacts and deals, so no enquiry or sale is ever lost.</p>
           <ul class="crm-point-tags"><li>Web forms</li><li>Shopify</li><li>WooCommerce</li></ul>
         </div>
         <div class="crm-point">
-          <div class="crm-point-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.6c0 3.4 2.9 6.3 6.3 6.3l1-1.3-1.9-1-1 .8a4.3 4.3 0 0 1-2.6-2.6l.8-1-1-1.9z"/></svg></div>
+          <div class="crm-point-ic is-real"><span class="cpi-logos"><img src="/images/integration-logos/whatsapp.svg" alt="WhatsApp" width="26" height="26" loading="lazy" decoding="async"><img src="/images/integration-logos/instagram.svg" alt="Instagram" width="26" height="26" loading="lazy" decoding="async"><img src="/images/integration-logos/facebook.svg" alt="Facebook" width="26" height="26" loading="lazy" decoding="async"></span></div>
           <h3>Integrated with WhatsApp and social media</h3>
           <p>WhatsApp Business, Instagram and Facebook conversations are captured in the CRM, so your team replies from one place and every message is linked to the customer.</p>
           <ul class="crm-point-tags"><li>WhatsApp Business</li><li>Instagram</li><li>Facebook</li></ul>
