@@ -300,9 +300,21 @@ function footer(products) {
              fills them. It spans those three cells on desktop and the full
              width once the grid drops to two columns. -->
         <div class="footer-cta">
-          <h2>Not sure where to start?</h2>
-          <p>Tell us how your business runs today and we'll map out which Zoho apps actually fit — and which ones you can skip.</p>
-          <a href="/contact-us" class="btn btn-accent">Get a Free Consultation</a>
+          <div class="fcta-text">
+            <span class="fcta-eyebrow">Free consultation</span>
+            <h2>Not sure where to start?</h2>
+            <p>Share how your business operates today, and our consultants will recommend the platform and applications that fit your goals, along with a clear plan to get there.</p>
+            <ul class="fcta-points">
+              <li>Expert advice on Zoho, Odoo and Business Central</li>
+              <li>A tailored roadmap for your business</li>
+              <li>In Arabic or English, at no cost</li>
+            </ul>
+          </div>
+          <div class="fcta-actions">
+            <a href="/contact-us" class="fcta-btn fcta-btn-primary" data-open-contact>Book a free consultation</a>
+            <a href="https://wa.me/${config.whatsapp}?text=${encodeURIComponent("Hello CSP4TECH, I'd like a free consultation.")}" class="fcta-btn fcta-btn-ghost" target="_blank" rel="noopener">Chat on WhatsApp</a>
+            <span class="fcta-note">We reply within one business day.</span>
+          </div>
         </div>
       </div>
 
