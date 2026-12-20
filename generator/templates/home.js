@@ -241,7 +241,13 @@ module.exports = function home(products, blogPosts) {
           <div class="crm-point-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 11.5V20h14v-8.5"/><path d="M10 20v-5h4v5"/></svg></div>
           <h3>Integrated with your website and e-commerce</h3>
           <p>Website forms, live chat and online store orders flow straight into the CRM as leads, contacts and deals, so no enquiry or sale is ever lost.</p>
-          <ul class="crm-point-tags"><li>Web forms</li><li>Shopify & WooCommerce</li><li>Zoho Commerce</li></ul>
+          <ul class="crm-point-tags"><li>Web forms</li><li>Shopify</li><li>WooCommerce</li></ul>
+        </div>
+        <div class="crm-point">
+          <div class="crm-point-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.6c0 3.4 2.9 6.3 6.3 6.3l1-1.3-1.9-1-1 .8a4.3 4.3 0 0 1-2.6-2.6l.8-1-1-1.9z"/></svg></div>
+          <h3>Integrated with WhatsApp and social media</h3>
+          <p>WhatsApp Business, Instagram and Facebook conversations are captured in the CRM, so your team replies from one place and every message is linked to the customer.</p>
+          <ul class="crm-point-tags"><li>WhatsApp Business</li><li>Instagram</li><li>Facebook</li></ul>
         </div>
       </div>
 
