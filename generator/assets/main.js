@@ -647,3 +647,32 @@ document.addEventListener("DOMContentLoaded", function () {
   window.addEventListener("resize", draw);
   draw();
 })();
+
+// ---------- Zoho CRM page sub-menu ----------
+(function () {
+  var nav = document.querySelector(".czs");
+  if (!nav) return;
+  var items = [].slice.call(nav.querySelectorAll(".czs-item"));
+  var hoverable = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var timer;
+  function closeAll(except) {
+    items.forEach(function (it) {
+      if (it !== except) { it.classList.remove("is-open"); it.querySelector(".czs-link").setAttribute("aria-expanded", "false"); }
+    });
+  }
+  function open(it) { closeAll(it); nav.style.setProperty("--czs-bottom", Math.round(nav.getBoundingClientRect().bottom + 6) + "px"); it.classList.add("is-open"); it.querySelector(".czs-link").setAttribute("aria-expanded", "true"); }
+  items.forEach(function (it) {
+    var btn = it.querySelector(".czs-link");
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (it.classList.contains("is-open")) closeAll(); else open(it);
+    });
+    if (hoverable) {
+      it.addEventListener("mouseenter", function () { clearTimeout(timer); open(it); });
+      it.addEventListener("mouseleave", function () { timer = setTimeout(function () { closeAll(); }, 250); });
+    }
+    it.querySelectorAll(".czs-panel a").forEach(function (a) { a.addEventListener("click", function () { closeAll(); }); });
+  });
+  document.addEventListener("click", function (e) { if (!nav.contains(e.target)) closeAll(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
+})();
