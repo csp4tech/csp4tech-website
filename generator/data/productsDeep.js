@@ -28,10 +28,14 @@ module.exports = {
       { href: "/industries/", label: "Zoho CRM dashboards by industry" },
     ],
     faqs: [
-      { q: "Is Zoho CRM available in Lebanon?", a: "Yes. Zoho CRM is a cloud system, so Lebanese companies sign up and use it like anywhere else. We handle the setup, data import, training and support from our Beirut office." },
-      { q: "Can Zoho CRM work with WhatsApp?", a: "Yes. WhatsApp conversations can be logged and sent from inside Zoho CRM, so the whole history with a customer sits on one record instead of on one salesperson's phone." },
+      { q: "Is Zoho CRM available in Lebanon and the Gulf?", a: "Yes. Zoho CRM is a cloud system, so companies in Lebanon, Saudi Arabia, the UAE and across the region sign up and use it like anywhere else. We handle the setup, data import, training and support from our offices in Beirut, Riyadh and the UAE." },
+      { q: "Can Zoho CRM work with WhatsApp?", a: "Yes. WhatsApp Business conversations can be received, sent and logged inside Zoho CRM, so the whole history with a customer sits on one record instead of on one salesperson's phone." },
+      { q: "Does Zoho CRM connect to Instagram and Facebook?", a: "Yes. Instagram and Facebook conversations and leads can be brought into Zoho CRM and linked to the right contact, alongside email, calls and WhatsApp." },
+      { q: "Can Zoho CRM integrate with our website and online store?", a: "Yes. Website forms and live chat create leads automatically, and stores on Shopify, WooCommerce or Zoho Commerce can send customers and orders into the CRM." },
+      { q: "Can we use Claude or ChatGPT with Zoho CRM?", a: "Yes. Through Zoho MCP, AI assistants such as Claude and ChatGPT can look up records, update deals and prepare summaries, only within the permissions each user already has. We set this up and secure it for you." },
+      { q: "Which Zoho CRM edition do we need?", a: "It depends on your team size, processes and the features you need, such as blueprints, Zia AI or advanced customization. We recommend the right edition after a free consultation." },
       { q: "How long does a Zoho CRM setup take?", a: "It depends on the number of teams, processes and integrations. A focused sales CRM is usually much quicker than a multi-department rollout. We give you a clear plan with stages after a free consultation." },
-      { q: "Do you train our team in Arabic?", a: "Yes. Training is done in Arabic or English, with your own team and your own data." },
+      { q: "Do you train our team in Arabic?", a: "Yes. Training is delivered in Arabic or English, with your own team and your own data." },
     ],
   },
 

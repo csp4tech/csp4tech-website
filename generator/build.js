@@ -22,6 +22,7 @@ const servicesTpl = require("./templates/services");
 const suitesTpl = require("./templates/suites");
 const productsIndexTpl = require("./templates/productsIndex");
 const productPageTpl = require("./templates/productPage");
+const crmPageTpl = require("./templates/crmPage");
 const blogIndexTpl = require("./templates/blogIndex");
 const blogPostTpl = require("./templates/blogPost");
 const privacyTpl = require("./templates/privacy");
@@ -271,7 +272,7 @@ function build() {
       title: p.metaTitle || productTitle(p.name),
       description: productDescription(p),
       path: `/zoho-products/${p.slug}`,
-      bodyHtml: productPageTpl(p, products),
+      bodyHtml: p.slug === "crm" ? crmPageTpl(p, products) : productPageTpl(p, products),
       extraHead: crumbs + serviceSchema(p) + (p.deep && p.deep.faqs ? faqSchema(p.deep.faqs) : ""),
     });
   });
