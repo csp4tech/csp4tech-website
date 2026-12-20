@@ -448,6 +448,78 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   })();
 
+  // ---------- Desktop menus: click to open, forgiving hover ----------
+  // Before: menus opened only on hover and closed the instant the pointer
+  // crossed the gap; clicking the name left the page. Now:
+  //  - clicking a menu name opens (or closes) its panel instead of leaving;
+  //    every panel has its own "Browse all / See all" link for the index page
+  //  - hovering still opens it, and it stays open 350 ms after the pointer
+  //    leaves, so a slightly wobbly path to the panel doesn't close it
+  //  - a menu opened by click stays open until you click outside, press
+  //    Esc, or open another one
+  (function () {
+    var items = Array.prototype.slice.call(document.querySelectorAll(".primary-nav .nav-item.has-mega"));
+    if (!items.length) return;
+    var pinned = null;
+    function canHover() { return window.matchMedia && window.matchMedia("(hover: hover)").matches; }
+    function setOpen(item, open) {
+      item.classList.toggle("is-open", open);
+      var link = item.querySelector(".nav-link");
+      if (link) link.setAttribute("aria-expanded", open ? "true" : "false");
+      if (!open && pinned === item) pinned = null;
+    }
+    function closeAll(except) {
+      items.forEach(function (it) { if (it !== except) { clearTimeout(it._t); setOpen(it, false); } });
+    }
+    items.forEach(function (item) {
+      var link = item.querySelector(".nav-link");
+      if (link) link.setAttribute("aria-expanded", "false");
+      item.addEventListener("mouseenter", function () {
+        if (!canHover()) return;
+        clearTimeout(item._t);
+        item._t = setTimeout(function () {
+          if (pinned && pinned !== item) setOpen(pinned, false);
+          closeAll(item);
+          setOpen(item, true);
+        }, 90);
+      });
+      item.addEventListener("mouseleave", function () {
+        if (!canHover()) return;
+        clearTimeout(item._t);
+        if (pinned === item) return;            // opened by click: stay
+        item._t = setTimeout(function () { setOpen(item, false); }, 350);
+      });
+      if (link) link.addEventListener("click", function (e) {
+        e.preventDefault();
+        clearTimeout(item._t);
+        var willOpen = pinned !== item;
+        closeAll(item);
+        setOpen(item, willOpen);
+        pinned = willOpen ? item : null;
+      });
+    });
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest || !e.target.closest(".primary-nav .nav-item.has-mega")) closeAll(null);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        var open = items.filter(function (it) { return it.classList.contains("is-open"); })[0];
+        closeAll(null);
+        if (open && open.contains(document.activeElement)) {
+          var l = open.querySelector(".nav-link"); if (l) l.focus();
+        }
+      }
+    });
+    // A link inside a panel was followed: close straight away so the menu
+    // isn't left hanging during the page change.
+    items.forEach(function (item) {
+      var panel = item.querySelector(".mega-menu");
+      if (panel) panel.addEventListener("click", function (e) {
+        if (e.target.closest && e.target.closest("a")) closeAll(null);
+      });
+    });
+  })();
+
   // ---------- CRM demo video ----------
   // A looping Zoho CRM demo in its own section below the hero. Its poster is
   // painted straight away; the ~300KB video itself is only fetched AFTER the

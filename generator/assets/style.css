@@ -104,14 +104,23 @@ p { margin: 0 0 1em; color: var(--color-ink-soft); }
   transform: translateX(-50%) translateY(-8px);
   transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
 }
-.nav-item.has-mega:hover .mega-menu,
+/* Opened by main.js (click, or hover with a short grace period) via
+   .is-open; :focus-within keeps keyboard users covered. */
+.nav-item.has-mega.is-open .mega-menu,
 .nav-item.has-mega:focus-within .mega-menu {
   opacity: 1; visibility: visible; pointer-events: auto;
   transform: translateX(-50%) translateY(0);
   transition: opacity .18s ease, transform .18s ease, visibility 0s linear 0s;
 }
-.nav-item.has-mega:hover .nav-link svg,
+.nav-item.has-mega.is-open .nav-link svg,
 .nav-item.has-mega:focus-within .nav-link svg { transform: rotate(180deg); }
+.nav-item.has-mega.is-open > .nav-link { background: var(--color-primary-light); color: var(--color-primary-dark); }
+/* Invisible bridge over the 10px gap, so moving the mouse from the menu
+   name down to the panel never closes it. */
+.mega-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+/* Tall menus (Zoho Products) scroll inside the panel instead of running
+   off the bottom of the screen. */
+.mega-menu { max-height: calc(100vh - 110px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .mega-col h4, .mega-col-title { font-size: 0.72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--color-accent-dark); margin-bottom: 10px; }
 .mega-col a { display: block; padding: 6px 0; font-size: 0.9rem; color: var(--color-ink-soft); }
 .mega-col a:hover { color: var(--color-primary); }

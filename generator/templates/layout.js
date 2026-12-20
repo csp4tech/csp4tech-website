@@ -174,7 +174,7 @@ function header(products, activePath) {
                 <a href="/integrations/">Integrations</a>
                 <a href="/compare/">Compare Zoho</a>
                 <a href="/odoo/">Odoo</a>
-          <a href="/platforms/">Other Platforms</a>
+                <a href="/platforms/">Other Platforms</a>
                 <a href="/about">About Us</a>
                 <a href="/blog/">Blog</a>
                 <a href="/glossary">Glossary</a>
@@ -292,7 +292,7 @@ function footer(products) {
           <a href="/ai-apps/">AI &amp; Apps</a>
           <a href="/zoho-suites">Zoho Suites</a>
           <a href="/compare/">Compare</a>
-          <a href="/platforms/">Other Platforms</a>
+                <a href="/platforms/">Other Platforms</a>
         </div>
         <!-- The grid is four columns wide and Company is the fifth block, so it
              wraps to a second row and used to leave three cells empty. This
