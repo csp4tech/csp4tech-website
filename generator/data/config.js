@@ -139,9 +139,10 @@ module.exports = {
   // The handful of client logos shown in the contact pop-up (file names from
   // trustedByClients above). Keep it to about nine so the panel stays short.
   contactModalClients: [
-    "bupa-careconnect.png", "areeba.png", "allo-taxi.png",
-    "chi.png", "msn-labs.png", "mazaya-smart-systems.png",
-    "rapidrun-courier.png", "wood-and-gas.png", "kapitano.png",
+    // Owner's selection, Dec 2026.
+    "areeba.png", "allo-taxi.png", "ohana-development.png",
+    "atelier-trente-trois.png", "ajialouna.png", "avais-real-estate.png",
+    "kapitano.png", "morocco-welcome.png", "rand-baghdad.png",
   ],
   // Geographic pin for the LocalBusiness schema. These are district-level
   // coordinates for Beirut Digital District, not a surveyed building pin.

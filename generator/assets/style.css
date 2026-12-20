@@ -1774,3 +1774,6 @@ a.module-pill:hover .mp-ic { background: var(--mp); color: #fff; }
 .about-timeline.tl-anim li.is-in .about-tl-body { opacity: 1; transform: none; }
 .about-timeline li .about-tl-body { transition: box-shadow .25s ease, transform .25s ease; }
 .about-timeline.tl-anim li.is-in .about-tl-body:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+/* 7 client logos in the contact popup: centre the last one. */
+.cm-clients li:last-child:nth-child(3n+1) { grid-column: 2; }
