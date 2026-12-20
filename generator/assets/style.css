@@ -2262,3 +2262,38 @@ i.busy { background: #E9A27A; } i.free { background: #7FC4A5; } i.clean { backgr
 .vb-hero-grid { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
 
 .vb-video-el { aspect-ratio: 16 / 10 !important; }
+
+/* Professional report visual (CRM page) */
+.czr { display: grid; gap: 9px; }
+.czr-top { display: flex; gap: 6px; } .czr-top span { font-size: 10.5px; color: #4B5563; background: #fff; border: 1px solid #E3E7EF; border-radius: 6px; padding: 3px 8px; }
+.czr-top .czr-live { margin-left: auto; color: #16A34A; border-color: #CDEBD6; background: #F0FAF3; }
+.czr-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.czr-k { background: #fff; border: 1px solid #E3E7EF; border-radius: 10px; padding: 9px 10px; min-width: 0; }
+.czr-kh { display: flex; align-items: center; gap: 6px; font-size: 10.5px; color: #6B7280; white-space: nowrap; }
+.czr-kh span { width: 20px; height: 20px; border-radius: 6px; background: #EEF2FE; color: #2F5BD8; display: grid; place-items: center; flex: none; }
+.czr-kv { display: flex; align-items: flex-end; justify-content: space-between; margin: 4px 0 2px; } .czr-kv b { font-size: 18px; color: #111827; letter-spacing: -.3px; }
+.czr-k em { font-style: normal; font-size: 10px; color: #9CA3AF; } .czr-k em i { font-style: normal; font-weight: 700; color: #16A34A; }
+.czr-card { background: #fff; border: 1px solid #E3E7EF; border-radius: 10px; padding: 10px 12px; }
+.czr-ch { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; } .czr-ch b { font-size: 12px; color: #111827; } .czr-ch > span { font-size: 10px; color: #9CA3AF; }
+.czr-lg { display: flex; align-items: center; gap: 5px; } .czr-lg i { display: inline-block; width: 12px; height: 0; } .czr-lg .l1 { border-top: 2.4px solid #2F5BD8; } .czr-lg .l2 { border-top: 2px dashed #94A3B8; margin-left: 6px; } .czr-lg .l3 { border-top: 2.2px dotted #22A3A3; margin-left: 6px; }
+.czr-svg { width: 100%; height: auto; display: block; }
+.czr-t { width: 100%; border-collapse: collapse; font-size: 11px; } .czr-t th { text-align: left; font-size: 9.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #9CA3AF; padding: 0 6px 6px; border-bottom: 1px solid #EEF0F5; }
+.czr-t td { padding: 7px 6px; border-bottom: 1px solid #F3F4F7; color: #374151; } .czr-t tr:last-child td { border-bottom: 0; } .czr-t b { color: #111827; }
+.czr-q { display: flex; align-items: center; gap: 7px; font-weight: 700; color: #111827; } .czr-q u { flex: 1; height: 6px; background: #F1F3F8; border-radius: 99px; overflow: hidden; min-width: 50px; } .czr-q i { display: block; height: 100%; border-radius: 99px; }
+.vb-chart { background: #fff; border: 1px solid #E3E9E8; border-radius: 12px; padding: 10px 12px; }
+.vb-ch { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; } .vb-ch b { font-size: 12px; color: #0F172A; } .vb-ch span { display: flex; align-items: center; gap: 5px; font-size: 10px; color: #6B7280; }
+.vb-ch i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; } .vb-ch i.l1 { background: #9CC3BC; } .vb-ch i.l2 { width: 12px; height: 0; border-top: 2px dashed #64748B; border-radius: 0; margin-left: 6px; }
+.vb-mt { margin-top: 10px; } .vb-table td b { color: #0F172A; }
+@media (max-width: 560px) { .czr-kpis { grid-template-columns: 1fr; } }
+/* Value scale on industry dashboard charts */
+.dash-svg.has-axis { position: relative; padding-left: 34px; }
+.dash-y { position: absolute; left: 0; top: 0; bottom: 0; width: 28px; }
+.dash-y span { position: absolute; right: 0; transform: translateY(-50%); font-size: 10px; color: #94A3B8; line-height: 1; }
+.dash-svg.has-axis + .dash-x { padding-left: 34px; }
+.dash-svg.has-axis svg line { display: none; }
+.dash-y { right: 0; width: auto; pointer-events: none; }
+.dash-y span { left: 0; right: 0; transform: none; height: 0; border-top: 1px solid #E2E8F0; }
+.dash-y span em { position: absolute; left: 0; width: 28px; text-align: right; top: -6px; font-style: normal; font-size: 10px; color: #94A3B8; background: transparent; }
+.dash-y span:first-child { border-top-color: #CBD5E1; }
+.dash-svg.has-axis .dash-y span { left: 34px; }
+.dash-svg.has-axis .dash-y span em { left: -34px; }

@@ -35,7 +35,52 @@ const ARROW = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" strok
 // ---------------------------------------------------------------------------
 // The dashboard mock-up
 // ---------------------------------------------------------------------------
-function dashboard(d, { caption = true } = {}) {
+
+// Value scale for the sample charts (Dec 2026): line charts are scaled from
+// the highlighted point in chartTip ("Dec · 364" = the last point of the main
+// line); bar charts use their own bar heights. Ticks are round numbers and
+// draw their own gridlines (the SVG's fixed gridlines are hidden by CSS).
+function niceStep(raw) {
+  const p = Math.pow(10, Math.floor(Math.log10(raw)));
+  const f = raw / p;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+}
+function yAxis(d) {
+  const svgStr = d.chartSvg || "";
+  let perPx = 1;
+  const tipNum = d.chartTip && parseFloat(String(d.chartTip).replace(/[^0-9.]/g, ""));
+  const lines = [...svgStr.matchAll(/<polyline[^>]*points="([^"]+)"[^>]*>/g)];
+  if (tipNum && lines.length) {
+    const main = lines[lines.length - 1][1].trim().split(/\s+/);
+    const lastY = parseFloat(main[main.length - 1].split(",")[1]);
+    if (lastY < 200) perPx = tipNum / (200 - lastY);
+  }
+  const top = 200 * perPx;
+  const step = niceStep(top / 4);
+  const fmt = (v) => (v >= 1000 ? (v / 1000).toFixed(v % 1000 ? 1 : 0) + "K" : String(+v.toFixed(1)));
+  const ticks = [];
+  for (let v = 0; v <= top * 0.92; v += step) ticks.push(v);
+  return `<div class="dash-y" aria-hidden="true">${ticks.map((v) => `<span style="top:${(1 - v / top) * 100}%"><em>${fmt(v)}</em></span>`).join("")}</div>`;
+}
+
+// Some generated charts had a title period that did not match their axis
+// ("per month" over weekdays, "per week" over months). Align them.
+const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function alignPeriod(d) {
+  const x = d.xLabels || [];
+  const isW = x.some((v) => WEEKDAYS.includes(v));
+  const isM = x.some((v) => MONTHS.includes(v));
+  let title = d.chartTitle || "";
+  let xLabels = x;
+  if (/per month/i.test(title) && isW) xLabels = MONTHS.slice(12 - x.length);
+  if (/per (day|week)|this week|today/i.test(title) && isM) title = title.replace(/per (day|week)|this week|today/i, "per month");
+  if (/per month|this month/i.test(title) && isW && xLabels === x) title = title.replace(/per month|this month/i, "this week");
+  return { ...d, chartTitle: title, xLabels };
+}
+
+function dashboard(d0, { caption = true } = {}) {
+  const d = alignPeriod(d0);
   const side = `
       <aside class="dash-side" aria-hidden="true">
         <div class="dash-brand"><span>${esc(d.name.charAt(0))}</span><b>${esc(d.name)}</b></div>
@@ -66,7 +111,7 @@ function dashboard(d, { caption = true } = {}) {
                 ? `<div class="dash-legend">${d.legend.map((l) => `<span><i style="background:${l.color}"></i>${esc(l.name)}</span>`).join("")}</div>`
                 : ""
             }
-            <div class="dash-svg">${d.chartSvg}</div>
+            <div class="dash-svg has-axis">${yAxis(d)}${d.chartSvg}</div>
             <div class="dash-x">${d.xLabels.map((x) => `<span>${esc(x)}</span>`).join("")}</div>
           </div>`;
 
