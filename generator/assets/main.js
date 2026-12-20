@@ -332,9 +332,14 @@ document.addEventListener("DOMContentLoaded", function () {
     var panel = overlay.querySelector(".cm-panel");
     var AUTO_KEY = "csp4tech:contactAutoCount";
     var CLOSED_KEY = "csp4tech:contactClosedAt";
-    var MAX_AUTO = 3;               // automatic openings per visit
-    var COOLDOWN = 2 * 60 * 1000;   // quiet time after a close
-    var FIRST_DELAY = 60 * 1000;
+    // Owner's choice (Dec 2026): first opening 5 s after arrival, then again
+    // 30 s after each close. Stops for the visit once the form is sent
+    // (the submit handler sets the counter to 99). Desktop only: a pop-up
+    // that covers the page on phones is penalised by Google for mobile
+    // search ("intrusive interstitials").
+    var MAX_AUTO = 50;              // effectively "keep reminding"
+    var COOLDOWN = 30 * 1000;       // quiet time after a close
+    var FIRST_DELAY = 5 * 1000;
     var autoTimer = null;
     var lastFocus = null;
 

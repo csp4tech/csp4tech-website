@@ -455,7 +455,7 @@ function footer(products) {
       <div class="footer-bottom">
         <span>&copy; ${new Date().getFullYear()} CSP4TECH. All rights reserved.</span>
         <span><a href="/privacy-policy">Privacy Policy</a> · <a href="/terms">Terms of Use</a></span>
-        <span>Offices in Beirut, Riyadh and Noida</span>
+        <span>Offices in Beirut, Riyadh, the UAE and Noida</span>
       </div>
     </div>
   </footer>
@@ -536,7 +536,7 @@ function contactModal(path) {
         <ul class="cm-clients">
           ${picks.map((c) => `<li><img src="/images/clients/${c.file}" alt=""${sizeAttrs(`clients/${c.file}`)} loading="lazy"><span>${c.name}</span></li>`).join("")}
         </ul>
-        <p class="cm-offices">Offices in Beirut, Riyadh and Noida &middot; Arabic and English</p>
+        <p class="cm-offices">Offices in Beirut, Riyadh, the UAE and Noida &middot; Arabic and English</p>
       </aside>
       <div class="cm-form">
       <img src="/images/zoho-partner-badge.png" alt="Zoho Premium Partner" class="cm-badge" width="150" height="42">
