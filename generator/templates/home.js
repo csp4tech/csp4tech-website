@@ -3,7 +3,7 @@ const config = require("../data/config");
 const faq = require("../data/faq");
 const platforms = require("../data/platforms");
 const integrations = require("../data/integrations");
-const presence = require("../data/presence");
+const testimonials = require("../data/testimonials");
 const industriesSection = require("./industries");
 const odooApps = require("../data/odooApps");
 const odooTpl = require("./odoo");
@@ -401,41 +401,38 @@ module.exports = function home(products, blogPosts) {
     </div>
   </section>
 
-  ${
-    presence.length
-      ? (() => {
-          const latest = presence[0];
-          return `
-  <section>
+  <section class="section-reviews">
     <div class="container">
       <div class="section-head">
-        <span class="kicker">Our presence</span>
-        <h2>Where you'll find us</h2>
-      </div>
-      <div class="presence">
-        <div class="presence-meta">
-          <span class="presence-tag">${latest.role}</span>
-          <h3>${latest.event} — ${latest.location}</h3>
-          <p class="presence-sub">${latest.fullName} · ${latest.edition} · ${latest.period}</p>
-          <p>${latest.blurb}</p>
-        </div>
-        <div class="presence-photos">
-          ${latest.photos
-            .map(
-              (ph) => `
-          <figure class="presence-photo">
-            <img src="/images/presence/${ph.file}" alt="${ph.alt}" width="800" height="1067" loading="lazy">
-            <figcaption>${ph.caption}</figcaption>
-          </figure>`
-            )
-            .join("")}
-        </div>
+        <span class="kicker">Client feedback</span>
+        <h2>What our clients say</h2>
+        <p>Businesses across the region trust CSP4TECH to implement and support the systems they run on.</p>
       </div>
     </div>
-  </section>`;
-        })()
-      : ""
-  }
+    <div class="reviews-marquee" aria-label="Client reviews">
+      <div class="reviews-track">
+        ${[0, 1]
+          .map((copy) =>
+            testimonials
+              .map(
+                (t) => `
+        <figure class="review-card"${copy ? ' aria-hidden="true"' : ""}>
+          <div class="review-top">
+            <svg class="review-mark" width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.6 6C6.5 7.3 4.5 10 4.5 13.6V18h6v-6H7.6c.2-2 1.4-3.6 3.2-4.4zM19.1 6c-3.1 1.3-5.1 4-5.1 7.6V18h6v-6h-2.9c.2-2 1.4-3.6 3.2-4.4z"/></svg>
+          </div>
+          <blockquote>${t.quote}</blockquote>
+          <figcaption>
+            <span class="review-logo"><img src="/images/clients/${t.logo}" alt="${t.company} logo" loading="lazy" decoding="async"></span>
+            <span><strong>${t.company}</strong><small>CSP4TECH client</small></span>
+          </figcaption>
+        </figure>`
+              )
+              .join("")
+          )
+          .join("")}
+      </div>
+    </div>
+  </section>
 
   <section class="section-alt">
     <div class="container">
