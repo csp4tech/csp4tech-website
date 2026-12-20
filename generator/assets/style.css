@@ -105,15 +105,16 @@ p { margin: 0 0 1em; color: var(--color-ink-soft); }
   transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
 }
 /* Opened by main.js (click, or hover with a short grace period) via
-   .is-open; :focus-within keeps keyboard users covered. */
+   .is-open; :has(:focus-visible) keeps keyboard (Tab) users covered
+   without a mouse click leaving a menu stuck open. */
 .nav-item.has-mega.is-open .mega-menu,
-.nav-item.has-mega:focus-within .mega-menu {
+.nav-item.has-mega:has(:focus-visible) .mega-menu {
   opacity: 1; visibility: visible; pointer-events: auto;
   transform: translateX(-50%) translateY(0);
   transition: opacity .18s ease, transform .18s ease, visibility 0s linear 0s;
 }
 .nav-item.has-mega.is-open .nav-link svg,
-.nav-item.has-mega:focus-within .nav-link svg { transform: rotate(180deg); }
+.nav-item.has-mega:has(:focus-visible) .nav-link svg { transform: rotate(180deg); }
 .nav-item.has-mega.is-open > .nav-link { background: var(--color-primary-light); color: var(--color-primary-dark); }
 /* Invisible bridge over the 10px gap, so moving the mouse from the menu
    name down to the panel never closes it. */

@@ -469,7 +469,14 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!open && pinned === item) pinned = null;
     }
     function closeAll(except) {
-      items.forEach(function (it) { if (it !== except) { clearTimeout(it._t); setOpen(it, false); } });
+      items.forEach(function (it) {
+        if (it === except) return;
+        clearTimeout(it._t);
+        setOpen(it, false);
+        // A clicked menu name keeps focus; drop it so that menu can't
+        // linger open next to the new one.
+        if (it.contains(document.activeElement) && document.activeElement.blur) document.activeElement.blur();
+      });
     }
     items.forEach(function (item) {
       var link = item.querySelector(".nav-link");
@@ -477,11 +484,13 @@ document.addEventListener("DOMContentLoaded", function () {
       item.addEventListener("mouseenter", function () {
         if (!canHover()) return;
         clearTimeout(item._t);
+        // Moving onto another menu name switches menus straight away.
+        var other = items.some(function (it) { return it !== item && it.classList.contains("is-open"); });
         item._t = setTimeout(function () {
-          if (pinned && pinned !== item) setOpen(pinned, false);
           closeAll(item);
+          pinned = null;
           setOpen(item, true);
-        }, 90);
+        }, other ? 0 : 90);
       });
       item.addEventListener("mouseleave", function () {
         if (!canHover()) return;
