@@ -85,23 +85,24 @@ function sectionMegaMenu(section) {
 // Industries mega menu: the 19 industries in three columns. Business types
 // are one click further, on each industry page.
 function industriesMegaMenu() {
-  const per = Math.ceil(INDUSTRIES.length / 3);
-  const cols = [0, 1, 2].map((c) => INDUSTRIES.slice(c * per, (c + 1) * per));
+  // Every industry with its business types underneath (owner's request,
+  // Dec 2026). CSS columns keep groups together; the panel scrolls.
   const total = INDUSTRIES.reduce((n, i) => n + i.businesses.length, 0);
   return `
   <div class="nav-item has-mega">
     <a href="/industries/" class="nav-link" aria-haspopup="true">Industries <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
-    <div class="mega-menu" style="width:min(640px,92vw);grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 24px;">
-      ${cols
-        .map(
-          (col) => `
-      <div class="mega-col">
-        ${col.map((i) => `<a href="/industries/${i.slug}">${i.name}</a>`).join("")}
-      </div>`
-        )
-        .join("")}
+    <div class="mega-menu mega-industries">
+      <div class="ind-menu-cols">
+        ${INDUSTRIES.map(
+          (i) => `
+        <div class="ind-menu-group">
+          <a class="ind-menu-title" href="/industries/${i.slug}">${i.name}</a>
+          ${i.businesses.map((b) => `<a class="ind-menu-sub" href="/industries/${i.slug}/${b.slug}">${b.name}</a>`).join("")}
+        </div>`
+        ).join("")}
+      </div>
       <div class="mega-cta">
-        <span style="font-size:.85rem;color:var(--color-ink-soft)">Zoho CRM dashboards for ${total} types of business.</span>
+        <span style="font-size:.85rem;color:var(--color-ink-soft)">Zoho CRM dashboards for ${total} types of business, in ${INDUSTRIES.length} industries.</span>
         <a href="/industries/" class="btn btn-ghost btn-sm">See all industries</a>
       </div>
     </div>

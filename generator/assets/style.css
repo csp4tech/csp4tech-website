@@ -1662,3 +1662,27 @@ a.module-pill:hover .mp-ic { background: var(--mp); color: #fff; }
 @media (max-width: 760px) { .od-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px) { .od-grid { gap: 10px; } .od-card { padding: 18px 12px 16px; gap: 8px; } .od-card h3 { font-size: .95rem; } .od-card p { font-size: .8rem; } .od-more { font-size: .7rem; } }
 @media (prefers-reduced-motion: reduce) { .od-card { transition: none; } .od-card:hover { transform: none; } }
+
+/* Industries mega menu: industry titles with their business types. */
+.mega-menu.mega-industries { width: min(1180px, 96vw); grid-template-columns: 1fr; padding: 22px 26px 18px; left: 0; transform: translateX(-40%) translateY(-8px); }
+.nav-item.has-mega.is-open .mega-menu.mega-industries,
+.nav-item.has-mega:has(:focus-visible) .mega-menu.mega-industries { transform: translateX(-40%) translateY(0); }
+.ind-menu-cols { column-count: 5; column-gap: 26px; }
+.ind-menu-group { break-inside: avoid; margin: 0 0 16px; display: flex; flex-direction: column; }
+.ind-menu-title { font-weight: 700; font-size: .86rem; color: var(--color-ink); padding: 2px 0 4px; margin-bottom: 2px; border-bottom: 1px solid var(--color-border); }
+.ind-menu-title:hover { color: var(--color-primary); }
+.ind-menu-sub { font-size: .8rem; color: var(--color-ink-soft); padding: 2.5px 0; line-height: 1.3; }
+.ind-menu-sub:hover { color: var(--color-primary); }
+@media (max-width: 1200px) { .ind-menu-cols { column-count: 4; } }
+
+/* Business pages: "Zoho apps you need" cards. */
+.ind-apps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.ind-app-card { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 14px; background: #fff; border: 1px solid var(--color-border); color: var(--color-ink); text-decoration: none; transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
+.ind-app-card:hover { border-color: var(--color-primary); box-shadow: 0 8px 22px rgba(30, 27, 46, .08); transform: translateY(-2px); }
+.ind-app-top { display: flex; align-items: center; gap: 10px; }
+.ind-app-top img { width: 32px; height: 32px; object-fit: contain; flex: none; }
+.ind-app-dot { width: 32px; height: 32px; border-radius: 8px; background: var(--color-primary-light); color: var(--color-primary-dark); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; flex: none; }
+.ind-app-name { font-weight: 700; font-size: .98rem; }
+.ind-app-badge { margin-left: auto; font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--color-primary); border-radius: 999px; padding: 3px 8px; }
+.ind-app-role { font-size: .86rem; color: var(--color-ink-soft); line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) { .ind-app-card { transition: none; } .ind-app-card:hover { transform: none; } }

@@ -182,6 +182,57 @@ function appsBlock(appSlugs, products, alt, note) {
   </section>`;
 }
 
+// "Zoho apps this business needs": shown right under the dashboard on
+// every business page, one card per app with what it does for this type of
+// business. The first app is the core; the rest join where they are needed.
+const APP_ROLE = {
+  crm: (b) => `Runs the ${b.single} dashboard: customers, deals, follow-ups and reports in one place.`,
+  bookings: () => "Online booking, staff calendars and automatic reminders.",
+  books: () => "Invoices, payments, VAT and multi-currency (USD/LBP) accounts.",
+  desk: () => "Customer requests and complaints tracked until they are solved.",
+  analytics: () => "Owner reports that combine sales, finance and operations.",
+  inventory: () => "Stock, purchase orders, warehouses and reorder alerts.",
+  commerce: () => "Your online store, with orders flowing into stock and accounts.",
+  creator: (b) => `Custom screens for the parts of a ${b.single} that no standard app covers.`,
+  marketingplus: () => "WhatsApp, email and social campaigns that bring customers back.",
+  forms: () => "Online forms for enquiries, registrations and intake.",
+  expense: () => "Staff expenses, receipts and approvals.",
+  salesiq: () => "Live chat on your website, with every chat saved to the CRM.",
+  practice: () => "Client work, deadlines and billing for accounting practices.",
+  recruit: () => "Job openings, candidates and interviews in one pipeline.",
+  billing: () => "Subscriptions, contracts and recurring invoices.",
+  people: () => "Employee records, attendance and leave.",
+};
+function appsNeeded(b, products) {
+  const apps = b.apps.map((s) => products.find((p) => p.slug === s)).filter(Boolean);
+  if (!apps.length) return "";
+  return `
+  <section class="ind-apps-needed">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Zoho apps you need</span>
+        <h2>The Zoho platform for a ${esc(b.single)}</h2>
+        <p>The apps we set up for ${esc(b.name.toLowerCase())}, and what each one does. Start with the core and add the rest when you need them.</p>
+      </div>
+      <div class="ind-apps-grid">
+        ${apps
+          .map(
+            (p, i) => `
+        <a class="ind-app-card" href="/zoho-products/${p.slug}">
+          <span class="ind-app-top">
+            ${p.logo ? `<img src="/images/logos/${p.logo}" alt="" width="32" height="32" loading="lazy" decoding="async">` : `<span class="ind-app-dot" aria-hidden="true">Z</span>`}
+            <span class="ind-app-name">${p.name}</span>
+            ${i === 0 ? `<span class="ind-app-badge">Core</span>` : ""}
+          </span>
+          <span class="ind-app-role">${(APP_ROLE[p.slug] || (() => p.tagline || ""))(b)}</span>
+        </a>`
+          )
+          .join("")}
+      </div>
+    </div>
+  </section>`;
+}
+
 function faqBlock(faqs, alt) {
   return `
   <section${alt ? ' class="section-alt"' : ""}>
@@ -545,6 +596,8 @@ function businessPage(b, ind, products, solutions) {
     </div>
   </section>
 
+  ${appsNeeded(b, products)}
+
   <section class="section-alt">
     <div class="container">
       <div class="section-head">
@@ -622,7 +675,6 @@ function businessPage(b, ind, products, solutions) {
   </section>
 
   ${stepsBlock(true)}
-  ${appsBlock(b.apps, products, false, b.appsNote)}
   ${faqBlock(b.faqs, true)}
 
   <section>
