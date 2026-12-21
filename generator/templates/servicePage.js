@@ -69,7 +69,7 @@ module.exports = function servicePage(entry, siblings, products, section) {
       <p class="breadcrumb"><a href="/">Home</a><span>/</span><a href="${section.base}">${section.label}</a><span>/</span>${entry.kicker}</p>
       <div class="product-hero-icon-row">
         <span class="category-tag" style="margin-bottom:0;">${entry.kicker}</span>
-        <span class="category-tag category-tag-soft" style="margin-bottom:0;">Zoho Premium Partner</span>
+        <span class="category-tag category-tag-soft" style="margin-bottom:0;">Zoho Authorized Partner</span>
       </div>
       <h1>${entry.title}</h1>
       <p class="tagline lead" style="margin-bottom:24px;max-width:720px;">${entry.intro[0]}</p>

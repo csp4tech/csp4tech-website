@@ -602,9 +602,15 @@ document.addEventListener("DOMContentLoaded", function () {
     var name = null;
     if (/^https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//i.test(href)) name = "whatsapp_click";
     else if (/^tel:/i.test(href)) name = "phone_click";
+    // Free Zoho trials started through CSP4TECH's partner sign-up links,
+    // and opens of the "Request a Demo" form (the submit itself is the
+    // existing generate_lead event on /thank-you).
+    else if (/store\.zoho\.com\/ResellerCustomerSignUp/i.test(href)) name = "trial_signup_click";
+    else if (a.getAttribute("data-contact-mode") === "demo") name = "demo_request_open";
     if (!name) return;
     window.gtag("event", name, {
       link_url: href,
+      link_text: (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80),
       page_path: location.pathname,
       transport_type: "beacon"
     });

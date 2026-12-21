@@ -51,9 +51,9 @@ function fitDescription(tagline, single, kpis) {
   const three = list(kpis.slice(0, 3));
   const two = list(kpis.slice(0, 2));
   const options = [
-    `${tagline} ${a} ${single} dashboard inside Zoho CRM: ${three} on live data. Built by CSP4TECH, Zoho Premium Partner.`,
-    `${tagline} ${a} ${single} dashboard inside Zoho CRM: ${three}, live. By CSP4TECH, Zoho Premium Partner.`,
-    `${tagline} ${a} ${single} dashboard in Zoho CRM: ${two}, live. Set up by CSP4TECH, Zoho Premium Partner.`,
+    `${tagline} ${a} ${single} dashboard inside Zoho CRM: ${three} on live data. Built by CSP4TECH, Zoho Authorized Partner.`,
+    `${tagline} ${a} ${single} dashboard inside Zoho CRM: ${three}, live. By CSP4TECH, Zoho Authorized Partner.`,
+    `${tagline} ${a} ${single} dashboard in Zoho CRM: ${two}, live. Set up by CSP4TECH, Zoho Authorized Partner.`,
     `${tagline} ${a} ${single} dashboard in Zoho CRM, on your live data. Set up by CSP4TECH in Lebanon and KSA.`,
     `${tagline} ${a} ${single} dashboard in Zoho CRM, set up by CSP4TECH.`,
   ];

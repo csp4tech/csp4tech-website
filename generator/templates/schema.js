@@ -18,7 +18,7 @@ function organizationSchema() {
     logo: `${config.domain}/images/logo-mark.png`,
     image: `${config.domain}/images/og-banner.jpg`,
     description:
-      "CSP4TECH is a Zoho Premium Partner based in Beirut, Lebanon, providing Zoho CRM, Books, People, and full-suite implementation, migration, and support for SMEs and enterprises in Lebanon and around the world. Our team also has hands-on implementation experience with Odoo, Microsoft (Dynamics 365, Power Platform, Microsoft 365), Oracle (NetSuite, Fusion/EBS), Salesforce, and Shopify.",
+      "CSP4TECH is a Zoho Authorized Partner based in Beirut, Lebanon, providing Zoho CRM, Books, People, and full-suite implementation, migration, and support for SMEs and enterprises in Lebanon and around the world. Our team also has hands-on implementation experience with Odoo, Microsoft (Dynamics 365, Power Platform, Microsoft 365), Oracle (NetSuite, Fusion/EBS), Salesforce, and Shopify.",
     telephone: `+${config.phone.href}`,
     email: config.email,
     address: {
@@ -94,6 +94,26 @@ function breadcrumbSchema(items) {
   });
 }
 
+// The founder as a named, credentialed author (E-E-A-T): Google and AI
+// assistants weigh content by who wrote it, not only by which company.
+function founderPerson() {
+  return {
+    "@type": "Person",
+    "@id": `${config.domain}/about#mohamad-zeib`,
+    name: "Mohamad Zeib",
+    jobTitle: "Founder and Managing Director",
+    image: `${config.domain}/images/team/mohamad-zeib.jpg`,
+    url: `${config.domain}/about`,
+    sameAs: [config.social.linkedin],
+    worksFor: { "@type": "Organization", name: config.siteName, url: config.domain },
+    knowsAbout: ["Zoho CRM", "Zoho Books", "Zoho One", "Zoho Creator", "ERP implementation", "CRM implementation", "Business process automation", "Odoo", "Microsoft Dynamics 365 Business Central"],
+  };
+}
+
+function personSchema() {
+  return ld({ "@context": "https://schema.org", ...founderPerson() });
+}
+
 function articleSchema({ title, excerpt, date, path }) {
   return ld({
     "@context": "https://schema.org",
@@ -103,7 +123,7 @@ function articleSchema({ title, excerpt, date, path }) {
     datePublished: date,
     dateModified: date,
     image: `${config.domain}/images/og-banner.jpg`,
-    author: { "@type": "Organization", name: config.siteName, url: config.domain },
+    author: founderPerson(),
     publisher: {
       "@type": "Organization",
       name: config.siteName,
@@ -226,6 +246,7 @@ module.exports = {
   organizationSchema,
   breadcrumbSchema,
   articleSchema,
+  personSchema,
   serviceSchema,
   offeredServiceSchema,
   industryServiceSchema,

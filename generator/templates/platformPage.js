@@ -27,7 +27,7 @@ module.exports = function platformPage(platform, allPlatforms) {
         <h2 style="font-size:1.4rem;">What we do with ${platform.name}</h2>
         <p>${platform.description}</p>
         <p style="font-weight:600;color:var(--color-ink);">${platform.useCase}</p>
-        <p style="font-size:.85rem;color:var(--color-ink-soft);margin-top:20px;">Zoho is where CSP4TECH holds official Premium Partner status. For ${platform.name}, this reflects our team's hands-on implementation experience rather than a formal certification.</p>
+        <p style="font-size:.85rem;color:var(--color-ink-soft);margin-top:20px;">Zoho is where CSP4TECH holds official Authorized Partner status. For ${platform.name}, this reflects our team's hands-on implementation experience rather than a formal certification.</p>
       </div>
       <div class="card">
         <h3>What's included</h3>
@@ -38,13 +38,28 @@ module.exports = function platformPage(platform, allPlatforms) {
     </div>
   </section>
 
+  ${platform.deep ? `
+  <section class="section-alt">
+    <div class="container" style="max-width:860px;">
+      <h2 style="font-size:1.4rem;">${platform.deep.heading}</h2>
+      ${platform.deep.paragraphs.map((t) => `<p>${t}</p>`).join("")}
+      ${platform.deep.links ? `<div class="related-products" style="margin-top:16px;">${platform.deep.links.map((l) => `<a href="${l.href}">${l.label}</a>`).join("")}</div>` : ""}
+    </div>
+  </section>
+  <section>
+    <div class="container faq" style="max-width:760px;">
+      <div class="section-head" style="text-align:left;margin:0 0 24px;max-width:none;"><span class="kicker">FAQ</span><h2>${platform.name}: common questions</h2></div>
+      ${platform.deep.faqs.map((f) => `<details><summary>${f.q}</summary><p>${f.a}</p></details>`).join("")}
+    </div>
+  </section>` : ""}
+
   <section class="section-alt">
     <div class="container">
       <div class="section-head">
         <span class="kicker">Not sure ${platform.name} is the right fit?</span>
         <h2>Zoho is our core specialty — happy to compare</h2>
       </div>
-      <p style="max-width:620px;">Most of our client work is Zoho implementation, where we're an official Premium Partner. If you're evaluating platforms rather than set on one, we can walk you through how ${platform.name} compares to Zoho for your specific case, with no pressure either way.</p>
+      <p style="max-width:620px;">Most of our client work is Zoho implementation, where we're an official Authorized Partner. If you're evaluating platforms rather than set on one, we can walk you through how ${platform.name} compares to Zoho for your specific case, with no pressure either way.</p>
       <div class="hero-actions" style="justify-content:flex-start;margin-top:20px;margin-bottom:0;">
         <a href="/zoho-suites" class="btn btn-ghost">Compare Zoho suites</a>
         <a href="/contact-us" class="btn btn-primary">Ask us</a>

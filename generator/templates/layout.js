@@ -268,7 +268,7 @@ function footer(products) {
               <svg width="16" height="16" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
             </a>
           </div>
-          <img src="/images/zoho-partner-badge.png" alt="Zoho Premium Partner badge" class="footer-badge" style="margin-top:18px;" width="220" height="61">
+          <img src="/images/zoho-partner-badge.png" alt="Zoho Authorized Partner badge" class="footer-badge" style="margin-top:18px;" width="220" height="61">
         </div>
         ${groups
           .map(
@@ -412,7 +412,7 @@ function footer(products) {
 
       <!-- Trust strip: only credentials CSP4TECH holds in its own name. -->
       <div class="footer-trust">
-        <span class="ft-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7L12 17.8 5.8 21.2l1.3-7L2 9.4l7-.9z"/></svg>Zoho Premium Partner</span>
+        <span class="ft-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7L12 17.8 5.8 21.2l1.3-7L2 9.4l7-.9z"/></svg>Zoho Authorized Partner</span>
         <span class="ft-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>ISO 9001:2015 certified</span>
         <span class="ft-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ISO 27001:2022 certified</span>
         <span class="ft-pill">${config.stats.zohoAppsImplemented} Zoho apps implemented</span>
@@ -554,7 +554,7 @@ function contactModal(path) {
         <p class="cm-offices">Offices in Beirut, Riyadh, the UAE and Noida &middot; Arabic and English</p>
       </aside>
       <div class="cm-form">
-      <img src="/images/zoho-partner-badge.png" alt="Zoho Premium Partner" class="cm-badge" width="150" height="42">
+      <img src="/images/zoho-partner-badge.png" alt="Zoho Authorized Partner" class="cm-badge" width="150" height="42">
       <h2 id="cmTitle">Let's talk about your project</h2>
       <p id="cmLead" class="cm-lead">Tell us what you are trying to solve. A real person reads every message and replies within one business day, with no obligation.</p>
       <form data-contact-form novalidate action="/api/lead" method="POST" accept-charset="UTF-8">

@@ -13,7 +13,7 @@ module.exports = [
       { h2: "What does a Zoho partner do?" },
       { p: "A Zoho partner is a company Zoho has approved to sell, implement and support its apps. Good partners do the consulting before anything is bought, the implementation and data migration, integrations and automation, training, and the support after go-live. Zoho lists its partners in the Zoho partner directory on zoho.com, with their level and location." },
       { h2: "Partner levels: authorized, advanced and premium" },
-      { p: "Zoho groups partners by level. An authorized (or authorised) Zoho partner has been approved to work with Zoho; advanced and premium partners have met higher requirements set by Zoho. CSP4TECH is a Zoho Premium Partner. People also search for a certified Zoho partner or an official Zoho partner: what counts is that Zoho lists the company in its partner directory. The level is a useful signal, but the people who will actually do your project matter more." },
+      { p: "Zoho groups partners by level. An authorized (or authorised) Zoho partner has been approved to work with Zoho; advanced and premium partners have met higher requirements set by Zoho. CSP4TECH is a Zoho Authorized Partner. People also search for a certified Zoho partner or an official Zoho partner: what counts is that Zoho lists the company in its partner directory. The level is a useful signal, but the people who will actually do your project matter more." },
       { h2: "Zoho partner vs reseller" },
       { p: "A reseller mainly sells licences. A partner who implements also designs, configures, migrates and trains. Buying licences without implementation is fine for a single simple app; for CRM, accounting or anything with several teams, the setup decides whether the system gets used." },
       { h2: "When should you hire a Zoho partner?" },
@@ -69,7 +69,7 @@ module.exports = [
       { h2: "Cost of ownership" },
       { p: "Compare more than licences: hosting, upgrades, customisation, the partner's time and how easy the system is to change in two years. A cheap licence with expensive custom code can cost more than a higher licence that needs little code." },
       { h2: "Our position" },
-      { p: "CSP4TECH is a Zoho Premium Partner and also has hands-on Odoo implementation experience, without being an Odoo partner. We recommend the one that fits, and say so plainly. See our <a href=\"/platforms/odoo\">Odoo page</a> and <a href=\"/solutions/zoho-erp\">Zoho ERP page</a>." },
+      { p: "CSP4TECH is a Zoho Authorized Partner and also has hands-on Odoo implementation experience, without being an Odoo partner. We recommend the one that fits, and say so plainly. See our <a href=\"/platforms/odoo\">Odoo page</a> and <a href=\"/solutions/zoho-erp\">Zoho ERP page</a>." },
     ],
   },
   {

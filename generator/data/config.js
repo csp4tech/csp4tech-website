@@ -6,7 +6,7 @@
 module.exports = {
   siteName: "CSP4TECH",
   domain: "https://www.csp4tech.com",
-  tagline: "Zoho Premium Partner — headquartered in Beirut, working across the region and beyond",
+  tagline: "Zoho Authorized Partner — headquartered in Beirut, working across the region and beyond",
 
   // Where CSP4TECH actually works. Named regions beat a vague "worldwide":
   // they are specific, credible, and people search for them. Only add a

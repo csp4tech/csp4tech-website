@@ -78,8 +78,9 @@ module.exports = [
     terms: [
       { term: "Zoho partner", def: "A company approved by Zoho to sell, implement and support Zoho apps.", link: "/blog/how-to-choose-a-zoho-partner" },
       { term: "Zoho partner directory", def: "Zoho's public list of partners, searchable by country, level and product." },
+      { term: "Zoho authorized partner", def: "A company Zoho has officially approved to sell, implement and support its apps. CSP4TECH is a Zoho Authorized Partner.", link: "/about" },
       { term: "Zoho advanced partner", def: "A partner level between authorized and premium, with requirements set by Zoho." },
-      { term: "Zoho premium partner", def: "Zoho's higher partner level. CSP4TECH is a Zoho Premium Partner.", link: "/about" },
+      { term: "Zoho premium partner", def: "Zoho's highest partner level, with the strictest requirements set by Zoho." },
     ],
   },
   {

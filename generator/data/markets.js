@@ -17,7 +17,7 @@
 // - No claimed clients in these countries.
 // - No tax percentages, deadlines or e-invoicing phase dates — regimes are
 //   described qualitatively and confirmed with the client's own advisor.
-// - "Zoho Premium Partner" is the only partner claim.
+// - "Zoho Authorized Partner" is the only partner claim.
 // - Never put "payroll" in zohoApps: Zoho Payroll does not cover these
 //   markets uniformly and we do not want the implied claim anywhere.
 //
@@ -32,7 +32,7 @@ module.exports = [
     title: "Zoho in Lebanon: Set Up for 11% VAT, NSSF and LBP/USD",
     metaTitle: "Zoho in Lebanon: VAT, NSSF & LBP/USD Setup",
     metaDescription:
-      "CSP4TECH is a Zoho Premium Partner based in Beirut Digital District, implementing Zoho across Lebanon with on-site work, in Arabic and English.",
+      "CSP4TECH is a Zoho Authorized Partner based in Beirut Digital District, implementing Zoho across Lebanon with on-site work, in Arabic and English.",
     facts: { dataCentre: "No in-country region — chosen at sign-up", currency: "LBP and USD side by side", week: "Saturday–Sunday weekend, Saturday often worked", languages: "Arabic, English, French" },
 
     // ---- Lebanon-only blocks (optional; other markets simply omit them) ----
@@ -44,7 +44,7 @@ module.exports = [
       ["What this is", "Zoho implementation, migration and support for businesses operating in Lebanon — configured around 11% VAT, Ministry of Finance reporting, NSSF contributions and books that run in LBP and USD at the same time."],
       ["Who it suits", "Companies that have outgrown spreadsheets and disconnected tools but do not want an enterprise programme: typically small and mid-size businesses, and the Lebanese arm of a larger group."],
       ["How long it takes", "A single-app rollout — CRM on its own, or Books on its own — is usually a matter of weeks. A full Zoho One deployment depends on how many apps are in scope, how clean the existing data is, and how much integration work sits around it. We give you a plan with dates before you commit, not after."],
-      ["What it costs", "Quoted once the scope is agreed, after a free discovery call. Zoho licence fees are billed separately by Zoho; we are a Zoho Premium Partner, so renewals and escalations come through us rather than a portal in another time zone."],
+      ["What it costs", "Quoted once the scope is agreed, after a free discovery call. Zoho licence fees are billed separately by Zoho; we are a Zoho Authorized Partner, so renewals and escalations come through us rather than a portal in another time zone."],
       ["Where we are", "Beirut Digital District. Lebanon is the one market where discovery, training and go-live happen in your office rather than over a call."]
     ],
     compliance: {
@@ -77,7 +77,7 @@ module.exports = [
       { title: "NSSF and employee records", text: "Contracts, family details, declarations and the data NSSF contributions depend on are structured inside Zoho People, so HR stops keeping a parallel spreadsheet. Zoho Payroll does not cover Lebanon, so the calculation itself stays in your existing process or in a Zoho Creator application we build for it." },
       { title: "LBP and USD in one set of books", text: "Multi-currency is configured so transactions, rates and reporting still hold up when the same business prices in one currency, collects in another and reports in both." }
     ],
-    zoho: "We implement across the full Zoho suite, and the usual Lebanese starting point is Zoho CRM for sales, Zoho Books for VAT-compliant accounting, Zoho People for HR records and Zoho Desk for support, with Zoho Analytics once management wants one view across them. Interfaces and templates can be delivered in Arabic with full right-to-left layout, in English, or in a mix, which matters in a market where French also appears in business documents. As a Zoho Premium Partner, licensing, renewals and escalations go through us rather than a portal in another time zone.",
+    zoho: "We implement across the full Zoho suite, and the usual Lebanese starting point is Zoho CRM for sales, Zoho Books for VAT-compliant accounting, Zoho People for HR records and Zoho Desk for support, with Zoho Analytics once management wants one view across them. Interfaces and templates can be delivered in Arabic with full right-to-left layout, in English, or in a mix, which matters in a market where French also appears in business documents. As a Zoho Authorized Partner, licensing, renewals and escalations go through us rather than a portal in another time zone.",
     software: "Zoho does not cover everything, so we also build custom software, web and mobile applications, and AI features around it. In Lebanon that often means a Creator application for a payroll calculation Zoho Payroll does not handle, a customer portal that works in Arabic and English, or an integration with a local point-of-sale system or bank statement format. The AI work we are asked for is practical rather than decorative: extracting data from scanned documents, drafting Arabic and English support replies for a human to approve, and summarising long record histories.",
     zohoApps: ["crm", "books", "people", "desk", "analytics"],
     faqs: [
@@ -94,7 +94,7 @@ module.exports = [
     title: "Zoho Implementation in Saudi Arabia, From Our Riyadh Office",
     metaTitle: "Zoho Implementation in Saudi Arabia",
     metaDescription:
-      "CSP4TECH is a Zoho Premium Partner with an office in Riyadh (Al Olaya): Zoho setup in Arabic and English, ZATCA e-invoicing and in-country data.",
+      "CSP4TECH is a Zoho Authorized Partner with an office in Riyadh (Al Olaya): Zoho setup in Arabic and English, ZATCA e-invoicing and in-country data.",
     facts: { dataCentre: "Riyadh (primary), Jeddah (secondary) — in-country", currency: "SAR", week: "Friday–Saturday weekend", languages: "Arabic, English" },
     intro: [
       "Two things shape the start of a Saudi Zoho rollout: where the data sits, and how invoices are issued. Zoho operates data centres inside the Kingdom, with Riyadh as the primary site and Jeddah as secondary, so a Saudi account can be created on in-country infrastructure from day one. That region is chosen when the account is set up, and moving it afterwards is disruptive, which is why we settle it before anything is purchased.",
@@ -123,11 +123,11 @@ module.exports = [
     title: "Zoho Implementation for UAE Businesses, Remote From Beirut",
     metaTitle: "Zoho Implementation for UAE Businesses",
     metaDescription:
-      "CSP4TECH, a Zoho Premium Partner, works remotely from Beirut with United Arab Emirates businesses: multi-entity Zoho setup in Arabic and English.",
+      "CSP4TECH, a Zoho Authorized Partner, works remotely from Beirut with United Arab Emirates businesses: multi-entity Zoho setup in Arabic and English.",
     facts: { dataCentre: "Dubai (primary), Abu Dhabi (secondary) — in-country", currency: "AED", week: "Saturday–Sunday weekend", languages: "Arabic, English" },
     intro: [
       "In the UAE the practical questions are usually about entities and calendars. A group holding mainland, free zone and offshore companies needs its books and its CRM to keep them apart while still reporting as one group, and that structure has to be decided before data is loaded. Zoho also runs data centres in the UAE, Dubai primary and Abu Dhabi secondary, so an account can sit on in-country infrastructure where your board or auditors ask for it.",
-      "CSP4TECH is a Zoho Premium Partner working from our head office in Beirut Digital District, and UAE engagements are delivered remotely. The UAE is the one market in the Gulf on a Saturday to Sunday weekend, which sounds like a detail until it touches leave accrual, shift rosters and support response times. We work in Arabic and English with right-to-left layouts available throughout."
+      "CSP4TECH is a Zoho Authorized Partner working from our head office in Beirut Digital District, and UAE engagements are delivered remotely. The UAE is the one market in the Gulf on a Saturday to Sunday weekend, which sounds like a detail until it touches leave accrual, shift rosters and support response times. We work in Arabic and English with right-to-left layouts available throughout."
     ],
     local: [
       { title: "In-country Zoho data centres", text: "Zoho operates UAE data centres, with Dubai as the primary site and Abu Dhabi as secondary. Where hosting location is part of your policy or a customer requirement, that is settled at account creation." },
@@ -152,7 +152,7 @@ module.exports = [
     title: "Zoho Implementation for Qatar, Delivered Remotely",
     metaTitle: "Zoho Implementation for Qatar",
     metaDescription:
-      "Zoho implementation for Qatar businesses, delivered remotely from Beirut by CSP4TECH, a Zoho Premium Partner working in Arabic and English.",
+      "Zoho implementation for Qatar businesses, delivered remotely from Beirut by CSP4TECH, a Zoho Authorized Partner working in Arabic and English.",
     facts: { dataCentre: "No in-country region — chosen at sign-up", currency: "QAR", week: "Friday–Saturday weekend", languages: "Arabic, English" },
     intro: [
       "A Qatar rollout starts with a decision that Saudi and UAE buyers never have to make. Zoho has no data centre in Qatar, so your account is created in whichever region you choose at sign-up, from options including Europe, India, Singapore, the US, Canada, Australia and Japan. That makes data residency a deliberate design choice, and it is far easier to get right at the beginning than to unwind later.",
@@ -210,7 +210,7 @@ module.exports = [
     title: "Zoho Implementation for Bahrain, Delivered Remotely",
     metaTitle: "Zoho Implementation for Bahrain",
     metaDescription:
-      "CSP4TECH, a Zoho Premium Partner in Beirut, sets up and supports Zoho for Bahrain businesses remotely, in both Arabic and English, since 2018.",
+      "CSP4TECH, a Zoho Authorized Partner in Beirut, sets up and supports Zoho for Bahrain businesses remotely, in both Arabic and English, since 2018.",
     facts: { dataCentre: "No in-country region — chosen at sign-up", currency: "BHD (three decimal places)", week: "Friday–Saturday weekend", languages: "Arabic, English" },
     intro: [
       "Bahraini companies are frequently compact enough that one person ends up owning the sales system, the accounting system and the HR system at once. That changes how a Zoho project should be sequenced: broad rather than deep, several apps configured to work together instead of one app perfected in isolation, and documentation written so a single administrator can actually maintain it.",
@@ -239,7 +239,7 @@ module.exports = [
     title: "Zoho for Oman: Office Systems and Field Operations",
     metaTitle: "Zoho Implementation for Oman",
     metaDescription:
-      "Zoho for Oman: CRM, finance, HR and field operations, implemented remotely from Beirut by CSP4TECH, a Zoho Premium Partner working in Arabic and English.",
+      "Zoho for Oman: CRM, finance, HR and field operations, implemented remotely from Beirut by CSP4TECH, a Zoho Authorized Partner working in Arabic and English.",
     facts: { dataCentre: "No in-country region — chosen at sign-up", currency: "OMR (three decimal places)", week: "Friday–Saturday weekend", languages: "Arabic, English" },
     intro: [
       "Omani operations are often spread out, with a Muscat head office and sites, crews or branches a long way from it. The valuable part of a Zoho rollout there is usually what happens away from a desk: jobs dispatched, work recorded on a phone, parts and signatures captured where the job is, and the office seeing all of it without making a phone call. Patchy connectivity in the field is a design constraint, not an excuse.",
@@ -416,7 +416,7 @@ module.exports = [
       "CSP4TECH implements Zoho for United Kingdom businesses remotely from Beirut, covering VAT digital filing, post-Brexit data decisions and shared hours.",
     facts: { dataCentre: "European region: Amsterdam (primary), Dublin (secondary)", currency: "GBP", week: "Saturday–Sunday weekend", languages: "English" },
     intro: [
-      "The United Kingdom is one of the easier markets for us to serve from Beirut, and the reason is simple: the working day lines up. We are a Zoho Premium Partner with offices in Beirut Digital District, Riyadh and Noida, implementing Zoho since 2018, and UK projects are delivered remotely from there. There is no London team and no UK entity.",
+      "The United Kingdom is one of the easier markets for us to serve from Beirut, and the reason is simple: the working day lines up. We are a Zoho Authorized Partner with offices in Beirut Digital District, Riyadh and Noida, implementing Zoho since 2018, and UK projects are delivered remotely from there. There is no London team and no UK entity.",
       "A UK Zoho project usually involves VAT with its digital filing requirement, a decision about where data is hosted now that the UK sits outside the EU, and the ordinary work of getting a sales and finance process into one system. We work in English and Arabic, so bilingual UK businesses with operations or suppliers in the Arab world get right-to-left layouts and Arabic templates as part of the build rather than as a later project."
     ],
     local: [
@@ -445,7 +445,7 @@ module.exports = [
       "CSP4TECH implements Zoho for United States businesses remotely from Beirut, covering US data residency, state sales tax setup and agreed overlap hours.",
     facts: { dataCentre: "Quincy (primary), Dallas (secondary) — in-country", currency: "USD", week: "Saturday–Sunday weekend", languages: "English" },
     intro: [
-      "We work with United States businesses remotely from our head office in Beirut Digital District. CSP4TECH has been a Zoho Premium Partner building Zoho systems since 2018, and for US clients that means configuration, data migration, automation and training delivered online rather than in a meeting room. If you want a consultancy with an American entity and staff in your city, we are not that, and we would rather you know it before the first call.",
+      "We work with United States businesses remotely from our head office in Beirut Digital District. CSP4TECH has been a Zoho Authorized Partner building Zoho systems since 2018, and for US clients that means configuration, data migration, automation and training delivered online rather than in a meeting room. If you want a consultancy with an American entity and staff in your city, we are not that, and we would rather you know it before the first call.",
       "What we do bring is a team that knows the Zoho platform end to end and will not need to learn it on your project. US engagements tend to turn on three things: hosting the data in Zoho's US region, getting sales tax handled correctly across the states you sell into, and agreeing how we work together across a wide time gap. We set all three out in writing before anything is built."
     ],
     local: [
@@ -474,7 +474,7 @@ module.exports = [
       "CSP4TECH implements Zoho for businesses in India from its Noida office and Beirut head office: GST, e-invoicing readiness and Mumbai data residency.",
     facts: { dataCentre: "Mumbai (primary), Chennai (secondary) — in-country", currency: "INR", week: "Saturday–Sunday weekend", languages: "English" },
     intro: [
-      "India is where Zoho itself was built, and we are not going to pretend that gives us any special standing. CSP4TECH is a Zoho Premium Partner implementing Zoho since 2018, with our head office in Beirut Digital District, an office in Riyadh, and an office in Noida, so Indian clients work with a team that has an address in the country and keeps Indian working hours. You have no shortage of implementation options locally, so the honest question is what we add.",
+      "India is where Zoho itself was built, and we are not going to pretend that gives us any special standing. CSP4TECH is a Zoho Authorized Partner implementing Zoho since 2018, with our head office in Beirut Digital District, an office in Riyadh, and an office in Noida, so Indian clients work with a team that has an address in the country and keeps Indian working hours. You have no shortage of implementation options locally, so the honest question is what we add.",
       "Usually it is one of two things. Either you are an Indian business with operations, customers or group companies in the Middle East and want Arabic and right-to-left handled properly alongside English, or you want deep Zoho configuration work done by a team whose whole practice is the Zoho platform. GST, mandatory electronic invoicing and multi-entity structures shape almost every India build, and we scope all of that before writing a line of configuration."
     ],
     local: [
@@ -503,7 +503,7 @@ module.exports = [
       "CSP4TECH implements Zoho for Singapore businesses remotely from Beirut, covering GST, national e-invoicing, Singapore data residency and overlap hours.",
     facts: { dataCentre: "Tai Seng (primary), Sunview (secondary) — in-country", currency: "SGD", week: "Saturday–Sunday weekend", languages: "English" },
     intro: [
-      "Singapore businesses tend to arrive with a clear specification and a low tolerance for vagueness, which suits how we work. CSP4TECH is a Zoho Premium Partner operating from our head office in Beirut Digital District, implementing Zoho since 2018, and Singapore projects are delivered remotely from Beirut. We have no Singapore entity and no staff in the region, and that is stated up front rather than buried.",
+      "Singapore businesses tend to arrive with a clear specification and a low tolerance for vagueness, which suits how we work. CSP4TECH is a Zoho Authorized Partner operating from our head office in Beirut Digital District, implementing Zoho since 2018, and Singapore projects are delivered remotely from Beirut. We have no Singapore entity and no staff in the region, and that is stated up front rather than buried.",
       "The practical shape of a Singapore engagement is driven by three things: GST with the national e-invoicing network, Zoho's in-country data centres, and the fact that many Singapore companies run a regional operation out of a single base. We design the Zoho account for that from the start, with SGD as the base currency and other markets added as separate entities or books rather than as an afterthought."
     ],
     local: [
@@ -532,7 +532,7 @@ module.exports = [
       "CSP4TECH implements Zoho for businesses in Australia remotely from Beirut, covering GST, Sydney data residency and an honest plan for the time-zone gap.",
     facts: { dataCentre: "Sydney (primary), Melbourne (secondary) — in-country", currency: "AUD", week: "Saturday–Sunday weekend", languages: "English" },
     intro: [
-      "Australia is the hardest of our remote markets to serve, and the reason is the clock. CSP4TECH is a Zoho Premium Partner with offices in Beirut Digital District, Riyadh and Noida, implementing Zoho since 2018, and Australian work is delivered remotely from Beirut with no Australian entity, office or staff. Beirut and Australia overlap only at the edges of the day, so a project only works if both sides plan for that rather than hope around it.",
+      "Australia is the hardest of our remote markets to serve, and the reason is the clock. CSP4TECH is a Zoho Authorized Partner with offices in Beirut Digital District, Riyadh and Noida, implementing Zoho since 2018, and Australian work is delivered remotely from Beirut with no Australian entity, office or staff. Beirut and Australia overlap only at the edges of the day, so a project only works if both sides plan for that rather than hope around it.",
       "When clients do choose us anyway, it is usually because they want a team that works on Zoho full time and is willing to run the engagement in writing. GST, a real-time payroll reporting obligation and Zoho's Australian data centres shape most builds here. We set out the working arrangement, the overlap window and the documentation rhythm in the proposal, before anyone commits."
     ],
     local: [
@@ -561,7 +561,7 @@ module.exports = [
       "CSP4TECH implements Zoho for businesses in Hungary remotely from Beirut, covering real-time invoice reporting, GDPR, EU hosting and close working hours.",
     facts: { dataCentre: "European region: Amsterdam (primary), Dublin (secondary)", currency: "HUF", week: "Saturday–Sunday weekend", languages: "Hungarian (your content), English (our delivery)" },
     intro: [
-      "Hungary is, in clock terms, our closest remote market: Beirut and Budapest are almost on the same working day. CSP4TECH is a Zoho Premium Partner with offices in Beirut Digital District, Riyadh and Noida, implementing Zoho since 2018, and Hungarian projects are delivered remotely from there. We have no Hungarian entity, office or staff, which is worth saying before anything else.",
+      "Hungary is, in clock terms, our closest remote market: Beirut and Budapest are almost on the same working day. CSP4TECH is a Zoho Authorized Partner with offices in Beirut Digital District, Riyadh and Noida, implementing Zoho since 2018, and Hungarian projects are delivered remotely from there. We have no Hungarian entity, office or staff, which is worth saying before anything else.",
       "Hungarian Zoho work is dominated by one requirement: invoices have to be reported to the tax authority in real time, so the accounting setup is part of a live compliance flow rather than a quiet back office. Add GDPR applying directly as an EU member state, HUF as the base currency with EUR often alongside it, and the shape of the project becomes clear early."
     ],
     local: [
@@ -604,7 +604,7 @@ const KW = {
       { q: "Can Zoho track iqama expiry, GOSI and Saudization?", a: "Zoho People can hold iqama numbers and expiry dates with reminders, and report staff by nationality for Saudization tracking. GOSI integration belongs to payroll; we check whether Zoho Payroll supports your setup or connect the payroll you use." },
       { q: "Is Zoho a good cloud ERP for Saudi Arabia?", a: "For many small and mid-sized Saudi companies, yes: Zoho One or Finance Plus with ZATCA e-invoicing, Arabic screens and 15% VAT. As one of the ERP companies in Saudi Arabia working on Zoho, we support Vision 2030 digital transformation with practical, step-by-step projects, including sales playbooks for KSA teams built as CRM blueprints." },
       { q: "Can customers pay with mada?", a: "Card payments, including mada where the gateway supports it, can be connected to Zoho invoices through a Saudi payment gateway. We check which gateways fit your setup." },
-      { q: "Do you sell Zoho licences in Saudi Arabia?", a: "Yes. As a Zoho reseller and Zoho Premium Partner in Saudi Arabia we handle licences and renewals for Saudi companies alongside implementation. For pricing, see our Zoho pricing guide." },
+      { q: "Do you sell Zoho licences in Saudi Arabia?", a: "Yes. As a Zoho reseller and Zoho Authorized Partner in Saudi Arabia we handle licences and renewals for Saudi companies alongside implementation. For pricing, see our Zoho pricing guide." },
     ],
   },
   qatar: {

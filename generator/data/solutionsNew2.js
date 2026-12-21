@@ -182,7 +182,7 @@ module.exports = [
     integrations: ["whatsapp-zoho-integration"],
     arabic: {
       heading: "زوهو باللغة العربية",
-      text: "CSP4TECH شريك زوهو معتمد (Zoho Premium Partner) مقره بيروت، مع مكتب في الرياض. نُطبّق زوهو CRM وكذلك نظام ERP زوهو (Zoho One وZoho Books وZoho Inventory)، ونتولى ربط زوهو بالواتساب ونقاط البيع والمتاجر الإلكترونية والأنظمة الأخرى، مع التدريب والدعم باللغة العربية.",
+      text: "CSP4TECH شريك زوهو معتمد (Zoho Authorized Partner) مقره بيروت، مع مكتب في الرياض. نُطبّق زوهو CRM وكذلك نظام ERP زوهو (Zoho One وZoho Books وZoho Inventory)، ونتولى ربط زوهو بالواتساب ونقاط البيع والمتاجر الإلكترونية والأنظمة الأخرى، مع التدريب والدعم باللغة العربية.",
     },
     extraFaqs: [
       { q: "Can reports be in Arabic?", a: "Report and dashboard titles can be in Arabic, and data entered in Arabic shows as entered." },
@@ -196,7 +196,7 @@ module.exports = [
     kicker: "Zoho CRM Implementation",
     title: "Zoho CRM Implementation and Consulting",
     metaTitle: "Zoho CRM Implementation & Consulting | CSP4TECH",
-    metaDescription: "Zoho CRM implementation by a Zoho Premium Partner: CRM consulting, setup, migration, automation, AI and integrations for teams in Lebanon and the Gulf.",
+    metaDescription: "Zoho CRM implementation by a Zoho Authorized Partner: CRM consulting, setup, migration, automation, AI and integrations for teams in Lebanon and the Gulf.",
     intro: [
       "A CRM system works when it matches how your team sells and serves customers. Most failed CRMs were switched on, not implemented.",
       "We are CRM consultants who implement Zoho CRM end to end: your pipelines and stages, lead management, quotes, automation, AI, integrations and data migration, then training so the team uses it. The same approach covers Zoho CRM Plus and Zoho One implementations.",

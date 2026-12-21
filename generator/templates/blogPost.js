@@ -14,6 +14,7 @@ module.exports = function blogPost(post, allPosts) {
       <span class="meta" style="display:block;margin-bottom:10px;">${new Date(post.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} · ${post.readTime}</span>
       <h1 style="font-size:clamp(1.7rem,3.4vw,2.3rem);">${post.title}</h1>
       <p class="lead" style="margin-top:14px;">${post.excerpt}</p>
+      <a class="post-author" href="/about"><img src="/images/team/mohamad-zeib.jpg" alt="" width="44" height="44" loading="lazy"><span><strong>Mohamad Zeib</strong>Founder &amp; Managing Director, CSP4TECH · Zoho Authorized Partner</span></a>
     </div>
   </section>
   <section style="padding-top:0;">

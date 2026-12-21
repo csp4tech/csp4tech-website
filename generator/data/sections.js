@@ -16,7 +16,7 @@ const SECTIONS = [
     navCta: "What we are actually hired to do, stage by stage.",
     indexTitle: "Zoho Services | Implementation to Support | CSP4TECH",
     indexDescription:
-      "Zoho implementation, consulting, migration, customization, integration, automation, training, support and licenses from a Zoho Premium Partner in Beirut.",
+      "Zoho implementation, consulting, migration, customization, integration, automation, training, support and licenses from a Zoho Authorized Partner in Beirut.",
     indexH1: "Zoho services, from the first conversation to long after go-live",
     indexLead:
       "We do not just switch software on. Each service below has its own page with the plan we follow, stage by stage, what you have at the end, and the places where we will tell you not to bother.",
@@ -48,7 +48,7 @@ const SECTIONS = [
     label: "Solutions",
     navLabel: "Solutions",
     navCta: "Industry setups and the capabilities most businesses need.",
-    indexTitle: "ERP Systems for Lebanese Companies | Zoho Premium Partner",
+    indexTitle: "ERP Systems for Lebanese Companies | Zoho Authorized Partner",
     indexDescription:
       "Zoho ERP and business solutions by industry and by function: manufacturing, retail, distribution, real estate, contracting, healthcare, education, NGOs and more.",
     indexH1: "Solutions Built Around How Your Industry Actually Works",

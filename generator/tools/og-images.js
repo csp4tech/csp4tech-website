@@ -39,7 +39,7 @@ function frame(d, kicker, heading, sub) {
       <h1 class="og-h">${esc(heading)}</h1>
       <p class="og-sub">${esc(sub)}</p>
     </div>
-    <div class="og-foot">csp4tech.com &middot; Zoho Premium Partner</div>
+    <div class="og-foot">csp4tech.com &middot; Zoho Authorized Partner</div>
     <div class="og-dash">${dashboard(d, { caption: false })}</div>
   </div></body></html>`;
 }

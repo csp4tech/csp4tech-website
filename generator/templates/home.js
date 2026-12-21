@@ -41,7 +41,7 @@ module.exports = function home(products, blogPosts) {
     <div class="container hero-inner has-media">
       <div class="hero-text">
         <div class="hero-badges">
-          <img src="/images/zoho-partner-badge.png" alt="Zoho Premium Partner" class="partner-badge" width="220" height="61">
+          <img src="/images/zoho-partner-badge.png" alt="Zoho Authorized Partner" class="partner-badge" width="220" height="61">
           <span class="hero-plat2 hp-odoo"><span class="hp-logo"><img src="/images/platform-logos/odoo.svg" alt="Odoo" width="76" height="24"></span><span class="hp-txt"><b>Odoo</b>ERP<br>Solutions</span></span>
           <span class="hero-plat2 hp-bc"><span class="hp-logo"><img src="/images/platform-logos/microsoft.svg" alt="Microsoft" width="30" height="30"></span><span class="hp-txt"><b>Dynamics 365</b>Business<br>Central</span></span>
         </div>

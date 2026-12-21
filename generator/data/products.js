@@ -297,6 +297,12 @@ module.exports = [
 // More Zoho apps (product pages only; kept out of the menus).
 module.exports.push(...require("./productsMore"));
 
+// Extra depth for every other product page (Dec 2026 SEO audit).
+{
+  const deep2 = Object.assign({}, require("./productsDeep2"), require("./productsDeep3"), require("./productsDeep4"));
+  module.exports.forEach((p) => { if (!p.deep && deep2[p.slug]) p.deep = deep2[p.slug]; });
+}
+
 // Title and feature tuning from the December 2026 keyword study.
 const books = module.exports.find((p) => p.slug === "books");
 if (books) books.metaTitle = "Zoho Books Partner | Setup, Migration & Training | CSP4TECH";

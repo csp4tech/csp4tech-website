@@ -9,7 +9,7 @@ module.exports = {
     paragraphs: [
       "Most sales teams in Lebanon sell over WhatsApp and the phone, quote in US dollars and follow up from memory. A CRM only helps if it fits that reality, so we set up Zoho CRM around how your team already works instead of forcing a textbook sales process on it.",
       "In practice that means WhatsApp conversations logged against the right contact, a pipeline whose stages match your real sales steps, quotes in dollars with VAT applied correctly, and reminders so no lead waits days for an answer. Managers get a dashboard showing what is in the pipeline, who is following up and which deals are stuck.",
-      "We have delivered more than 150 Zoho projects since 2018, as a Zoho Premium Partner working from Beirut Digital District and Riyadh. Training is done with your own team, in Arabic or English, on your own data, so people actually use the system after go-live.",
+      "We have delivered more than 150 Zoho projects since 2018, as a Zoho Authorized Partner working from Beirut Digital District and Riyadh. Training is done with your own team, in Arabic or English, on your own data, so people actually use the system after go-live.",
     ],
     points: [
       "Pipelines and deal stages that match how you sell",

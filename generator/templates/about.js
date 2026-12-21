@@ -7,7 +7,7 @@ const config = require("../data/config");
 const FAQS = [
   {
     q: "Which platforms does CSP4TECH implement?",
-    a: "Zoho is our core expertise. As a Zoho Premium Partner, we implement more than 55 Zoho applications, including CRM, Books, People, Creator and Zoho One. Where a business is better served by another platform, we also implement Odoo and Microsoft Dynamics 365 Business Central.",
+    a: "Zoho is our core expertise. As a Zoho Authorized Partner, we implement more than 55 Zoho applications, including CRM, Books, People, Creator and Zoho One. Where a business is better served by another platform, we also implement Odoo and Microsoft Dynamics 365 Business Central.",
   },
   {
     q: "Where is CSP4TECH based?",
@@ -45,7 +45,7 @@ const ICONS = {
 
 const JOURNEY = [
   { when: String(config.stats.founded), icon: "flag", title: "Founded in Lebanon", text: "CSP4TECH is established in Beirut with a clear purpose: to deliver Zoho implementation and support grounded in a real understanding of how local businesses operate." },
-  { when: "Partnership", icon: "badge", title: "Zoho Premium Partner", text: "Our certified consultants across CRM, Books, People and Creator earn CSP4TECH recognition as a Zoho Premium Partner." },
+  { when: "Partnership", icon: "badge", title: "Zoho Authorized Partner", text: "Our certified consultants across CRM, Books, People and Creator earn CSP4TECH recognition as a Zoho Authorized Partner." },
   { when: "Growth", icon: "globe", title: "Expanding across the MENA region", text: "New offices in Riyadh and the UAE, supported by a delivery centre in Noida, extend our reach across the Middle East and North Africa, from the Gulf and Iraq to Morocco." },
   { when: "More platforms", icon: "code", title: "Odoo and Business Central", text: "We broaden our offering beyond Zoho to include Odoo and Microsoft Dynamics 365 Business Central, giving every client the platform that best fits their operations." },
   { when: "Today", icon: "spark", title: "AI and automation", text: "Zia agents, AI assistants and custom applications now automate routine work, so our clients' teams can focus on growth." },
@@ -58,7 +58,7 @@ function about() {
     <div class="container">
       <span class="about-eyebrow">About us</span>
       <h1>Making business software simple for every team we work with</h1>
-      <p>CSP4TECH is a Zoho Premium Partner headquartered in Beirut, with offices in Riyadh, the UAE and Noida. We help organisations across the MENA region unify their operations on one connected platform.</p>
+      <p>CSP4TECH is a Zoho Authorized Partner headquartered in Beirut, with offices in Riyadh, the UAE and Noida. We help organisations across the MENA region unify their operations on one connected platform.</p>
     </div>
   </section>
 
@@ -177,7 +177,7 @@ function about() {
         <h2>Certified, and held to a real quality standard</h2>
       </div>
       <div class="grid grid-3">
-        <div class="card"><img src="/images/zoho-partner-badge.png" alt="Zoho Premium Partner badge" class="badge-img" width="600" height="167" loading="lazy"><h3>Zoho Premium Partner</h3><p>Officially authorised by Zoho to implement, customise and support its full suite of business applications.</p></div>
+        <div class="card"><img src="/images/zoho-partner-badge.png" alt="Zoho Authorized Partner badge" class="badge-img" width="600" height="167" loading="lazy"><h3>Zoho Authorized Partner</h3><p>Officially authorised by Zoho to implement, customise and support its full suite of business applications.</p></div>
         <div class="card"><div class="icon">${ICONS.badge}</div><h3>Certified consultants</h3><p>Specialists certified in Zoho CRM, Books, People and Creator, bringing proven expertise to every project.</p></div>
         <div class="card"><div class="icon">${ICONS.globe}</div><h3>${config.languages}</h3><p>Projects and training delivered in Arabic or English, with full Arabic and right-to-left support across your system.</p></div>
       </div>

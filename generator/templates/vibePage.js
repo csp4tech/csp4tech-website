@@ -90,7 +90,7 @@ module.exports = function vibePage() {
           <a href="/contact-us" class="btn btn-primary" data-open-contact>Book a Vibe demo</a>
           <a href="/zoho-products/crm" class="btn btn-ghost">Explore Zoho CRM</a>
         </div>
-        <ul class="cz-hero-trust"><li>Professional edition and above</li><li>Zoho One &amp; CRM Plus</li><li>Set up by a Zoho Premium Partner</li></ul>
+        <ul class="cz-hero-trust"><li>Professional edition and above</li><li>Zoho One &amp; CRM Plus</li><li>Set up by a Zoho Authorized Partner</li></ul>
       </div>
       <figure class="vb-video">
         <video class="vb-video-el" autoplay muted loop playsinline preload="metadata" poster="/images/hero/vibe-demo-poster.webp" width="1280" height="800" aria-label="Demo: Vibe builds a sales performance dashboard inside Zoho CRM from a typed prompt, then publishes it as a tab">

@@ -288,7 +288,7 @@ module.exports = [
       { q: "Can you fix an Odoo system someone else set up?", a: "Yes. We review the existing setup, list what is wrong and fix it in priority order, without starting over unless it is truly needed." },
       { q: "Do you upgrade Odoo to newer versions?", a: "Yes. We plan and test version upgrades, including your data and any custom modules." },
       { q: "Can Odoo connect to our other systems?", a: "Usually, yes: e-commerce, payment gateways, biometric devices and other software through Odoo's API." },
-      { q: "Do you also work with Zoho?", a: "Yes. CSP4TECH is a Zoho Premium Partner, so we can advise honestly on whether Zoho or Odoo fits you better." },
+      { q: "Do you also work with Zoho?", a: "Yes. CSP4TECH is a Zoho Authorized Partner, so we can advise honestly on whether Zoho or Odoo fits you better." },
     ],
   },
 ];

@@ -196,11 +196,11 @@ module.exports = function crmPage(product, allProducts) {
         <div class="cz-hero-tagrow"><img src="/images/logos/crm.svg" alt="" width="40" height="40"><span>Sales &amp; CRM</span></div>
         <h1>Zoho CRM</h1>
         <p class="cz-hero-sub">The CRM built around how your business sells</p>
-        <p class="cz-hero-lead">One connected system for leads, deals, conversations and reports, configured, integrated and supported by a Zoho Premium Partner across the MENA region.</p>
+        <p class="cz-hero-lead">One connected system for leads, deals, conversations and reports, configured, integrated and supported by a Zoho Authorized Partner across the MENA region.</p>
         <div class="cz-hero-cta">
           ${require("./getStarted").getStartedCta(product)}
         </div>
-        <ul class="cz-hero-trust"><li>Zoho Premium Partner</li><li>${config.stats.businessesServed} businesses served</li><li>Arabic or English</li></ul>
+        <ul class="cz-hero-trust"><li>Zoho Authorized Partner</li><li>${config.stats.businessesServed} businesses served</li><li>Arabic or English</li></ul>
       </div>
       <figure class="cz-hero-media">
         <div class="hv-window cz-video">

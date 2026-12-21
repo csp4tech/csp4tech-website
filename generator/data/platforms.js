@@ -114,3 +114,9 @@ if (odoo) {
 }
 const oracle = module.exports.find((p) => p.slug === "oracle");
 if (oracle && !oracle.capabilities.some((c) => /NetSuite/.test(c))) oracle.capabilities.unshift("Oracle NetSuite implementation");
+
+// Extra depth (Dec 2026 SEO audit).
+{
+  const deep = require("./platformsDeep");
+  module.exports.forEach((p) => { if (deep[p.slug]) p.deep = deep[p.slug]; });
+}
