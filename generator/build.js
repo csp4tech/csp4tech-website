@@ -24,6 +24,7 @@ const productsIndexTpl = require("./templates/productsIndex");
 const productPageTpl = require("./templates/productPage");
 const crmPageTpl = require("./templates/crmPage");
 const vibePageTpl = require("./templates/vibePage");
+const getStartedTpl = require("./templates/getStarted");
 const blogIndexTpl = require("./templates/blogIndex");
 const blogPostTpl = require("./templates/blogPost");
 const privacyTpl = require("./templates/privacy");
@@ -227,6 +228,15 @@ function build() {
     path: "/about",
     bodyHtml: aboutTpl(),
     extraHead: faqSchema(aboutTpl.faqs),
+  });
+
+  // Get started: free Zoho trials through CSP4TECH's partner sign-up links
+  emit("get-started.html", {
+    title: "Start a Free Zoho Trial | Zoho One & All Apps | CSP4TECH",
+    description: "Start a free trial of Zoho One, Zoho CRM, Books, People, Desk and 40+ Zoho apps, linked to CSP4TECH as your Zoho Premium Partner for setup and support.",
+    path: "/get-started",
+    bodyHtml: getStartedTpl(),
+    extraHead: faqSchema(getStartedTpl.faqs),
   });
 
   // Contact
@@ -646,6 +656,7 @@ function build() {
   const staticUrls = [
     { loc: "/", changefreq: "weekly", priority: "1.0" },
     { loc: "/about", changefreq: "monthly", priority: "0.7" },
+    { loc: "/get-started", changefreq: "monthly", priority: "0.8" },
     { loc: "/contact-us", changefreq: "monthly", priority: "0.8" },
     { loc: "/zoho-suites", changefreq: "monthly", priority: "0.7" },
     { loc: "/zoho-products/", changefreq: "weekly", priority: "0.9" },

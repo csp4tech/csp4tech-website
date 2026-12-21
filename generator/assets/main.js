@@ -719,3 +719,39 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!v) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); }
 })();
+
+// Get Started page: department filter + search over the Zoho app cards.
+(function () {
+  var search = document.querySelector("[data-gs-search]");
+  var btns = document.querySelectorAll("[data-gs-filter]");
+  if (!search && !btns.length) return;
+  var apps = document.querySelectorAll(".gs-app");
+  var sections = document.querySelectorAll("[data-gs-section]");
+  var empty = document.querySelector("[data-gs-empty]");
+  var current = "all";
+  function apply() {
+    var q = (search && search.value || "").trim().toLowerCase();
+    var shown = 0;
+    apps.forEach(function (a) {
+      var ok = (current === "all" || a.getAttribute("data-gs-group") === current) &&
+        (!q || a.getAttribute("data-gs-name").indexOf(q) !== -1);
+      a.hidden = !ok;
+      if (ok) shown++;
+    });
+    sections.forEach(function (s) {
+      s.hidden = !s.querySelector(".gs-app:not([hidden])");
+    });
+    if (empty) empty.hidden = shown > 0;
+  }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      current = b.getAttribute("data-gs-filter");
+      btns.forEach(function (x) {
+        x.classList.toggle("is-active", x === b);
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      apply();
+    });
+  });
+  if (search) search.addEventListener("input", apply);
+})();

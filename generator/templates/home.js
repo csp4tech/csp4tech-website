@@ -209,7 +209,7 @@ module.exports = function home(products, blogPosts) {
 
       <div class="crm-points">
         <div class="crm-point">
-          <div class="crm-point-ic is-real"><span class="cpi-logos"><img src="/images/logos/crm.png" alt="Zoho CRM" width="26" height="26" loading="lazy" decoding="async"></span></div>
+          <div class="crm-point-ic is-real"><span class="cpi-logos"><img src="/images/logos/crm.svg" alt="Zoho CRM" width="26" height="26" loading="lazy" decoding="async"></span></div>
           <h3>One record for every department</h3>
           <p>Sales, support and finance work from a single customer record, with the full history in one place and no duplicate data entry between teams.</p>
           <ul class="crm-point-tags"><li>Shared timeline</li><li>Role-based access</li><li>Custom modules</li></ul>
@@ -221,7 +221,7 @@ module.exports = function home(products, blogPosts) {
           <ul class="crm-point-tags"><li>Lead assignment</li><li>Approval flows</li><li>Blueprints</li></ul>
         </div>
         <div class="crm-point">
-          <div class="crm-point-ic is-real"><span class="cpi-logos"><span class="cpi-zia"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/><path d="M19 15.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" opacity=".85"/></svg></span></span></div>
+          <div class="crm-point-ic is-real"><span class="cpi-logos"><img src="/images/logos/zia.svg" alt="Zoho Zia" width="26" height="26" loading="lazy" decoding="async"></span></div>
           <h3>Zia, AI built into Zoho</h3>
           <p>Zia scores leads, detects unusual activity, predicts the best time to reach each contact and drafts replies, while your team stays in control.</p>
           <ul class="crm-point-tags"><li>Lead scoring</li><li>Anomaly alerts</li><li>Smart replies</li></ul>

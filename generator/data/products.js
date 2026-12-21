@@ -2,7 +2,7 @@
 module.exports = [
   // ---------- Sales & CRM ----------
   {
-    slug: "crm", name: "Zoho CRM", category: "Sales & CRM", logo: "crm.png",
+    slug: "crm", name: "Zoho CRM", category: "Sales & CRM", logo: "crm.svg",
     tagline: "One pipeline for every lead, deal, and follow-up.",
     description: "Zoho CRM centralizes contacts, deals, and communication so your sales team stops chasing spreadsheets and starts closing. We configure pipelines, scoring, and automation around how your team actually sells — whether you're in Lebanon or anywhere else.",
     features: ["Custom pipelines & deal stages", "WhatsApp, call & email logging", "Workflow automation & approvals", "Sales forecasting & territory reports"],
@@ -30,7 +30,7 @@ module.exports = [
     useCase: "Best for consultancies, clinics, and service businesses that book appointments daily."
   },
   {
-    slug: "salesiq", name: "Zoho SalesIQ", category: "Sales & CRM", logo: "salesiq.png",
+    slug: "salesiq", name: "Zoho SalesIQ", category: "Sales & CRM", logo: "salesiq.svg",
     tagline: "Live chat and visitor tracking for your website.",
     description: "SalesIQ shows you who's on your site in real time and lets your team chat with them before they leave — with visitor history feeding straight back into CRM.",
     features: ["Live chat widget", "Visitor tracking & scoring", "Chatbot for after-hours queries", "Direct CRM integration"],
@@ -53,7 +53,7 @@ module.exports = [
 
   // ---------- Finance & Operations ----------
   {
-    slug: "books", name: "Zoho Books", category: "Finance & Operations", logo: "books.png",
+    slug: "books", name: "Zoho Books", category: "Finance & Operations", logo: "books.svg",
     tagline: "Multi-currency, VAT-ready accounting — with deep Lebanon expertise built in.",
     description: "Books handles invoicing, expense tracking, bank reconciliation, and VAT-ready reporting in any currency mix — including USD and LBP for Lebanon-based clients — so your books stay accurate without a spreadsheet on the side.",
     features: ["VAT-compliant invoicing", "Multi-currency (USD/LBP)", "Bank feed reconciliation", "Chart of accounts setup"],
@@ -88,7 +88,7 @@ module.exports = [
     useCase: "Best for retailers who want e-commerce without stitching together separate platforms."
   },
   {
-    slug: "inventory", name: "Zoho Inventory", category: "Finance & Operations", logo: "inventory.png",
+    slug: "inventory", name: "Zoho Inventory", category: "Finance & Operations", logo: "inventory.svg",
     tagline: "Stock, orders, and warehouses in one accurate view.",
     description: "Inventory tracks stock across warehouses, automates reordering, and connects sales channels to real stock counts — built for the retail and wholesale operations we work with, in Lebanon and beyond.",
     features: ["Multi-warehouse tracking", "Reorder point automation", "Sales channel integrations", "Batch & serial tracking"],
@@ -118,7 +118,7 @@ module.exports = [
     useCase: "Best for HR teams replacing paper files and WhatsApp requests with real records."
   },
   {
-    slug: "payroll", name: "Zoho Payroll", category: "HR & Payroll", logo: "payroll.png",
+    slug: "payroll", name: "Zoho Payroll", category: "HR & Payroll", logo: "payroll.svg",
     tagline: "Payroll calculated correctly, every pay cycle.",
     description: "Payroll runs salary calculations, statutory deductions, and payslips on schedule, integrated with Zoho People and Books so payroll numbers match your actual books.",
     features: ["Automated salary runs", "Statutory deduction handling", "Digital payslips", "Payroll journal sync to Books"],
@@ -155,7 +155,7 @@ module.exports = [
 
   // ---------- Service & Support ----------
   {
-    slug: "desk", name: "Zoho Desk", category: "Service & Support", logo: "desk.png",
+    slug: "desk", name: "Zoho Desk", category: "Service & Support", logo: "desk.svg",
     tagline: "Support tickets that don't fall through the cracks.",
     description: "Desk organizes support requests from email, chat, and social into one ticket queue, with SLAs and automation so nothing sits unanswered.",
     features: ["Multi-channel ticketing", "SLA & escalation rules", "Knowledge base builder", "Customer satisfaction surveys"],
@@ -229,14 +229,14 @@ module.exports = [
     useCase: "Best for businesses with a workflow specific enough that no template fits."
   },
   {
-    slug: "catalyst", name: "Zoho Catalyst", category: "Apps & Workplace", logo: "catalyst.png",
+    slug: "catalyst", name: "Zoho Catalyst", category: "Apps & Workplace", logo: "catalyst.svg",
     tagline: "A serverless backend for developers building on Zoho.",
     description: "Catalyst gives development teams a serverless platform — functions, databases, authentication — for building custom applications that plug directly into the Zoho ecosystem.",
     features: ["Serverless functions", "Built-in database & auth", "AI/ML integrations", "Direct Zoho ecosystem access"],
     useCase: "Best for in-house developer teams building custom software on top of Zoho."
   },
   {
-    slug: "mail", name: "Zoho Mail", category: "Apps & Workplace", logo: "mail.png",
+    slug: "mail", name: "Zoho Mail", category: "Apps & Workplace", logo: "mail.svg",
     tagline: "Business email on your own domain, without the ads.",
     description: "Mail gives your team professional email on your domain, with calendar, contacts, and admin controls — a privacy-focused alternative to free consumer email.",
     features: ["Custom domain email", "Shared calendars & contacts", "Admin & security controls", "Migration from existing email"],
@@ -271,7 +271,7 @@ module.exports = [
     useCase: "Best for teams replacing a patchwork of productivity tools with one suite."
   },
   {
-    slug: "marketingplus", name: "Zoho Marketing Plus", category: "Apps & Workplace", logo: "marketingplus.png",
+    slug: "marketingplus", name: "Zoho Marketing Plus", category: "Apps & Workplace", logo: "marketingplus.svg",
     tagline: "Campaigns, social, surveys, and webinars, in one plan.",
     description: "Marketing Plus unifies email campaigns, social scheduling, surveys, landing pages, and webinars, with shared analytics so marketing can see what's actually working.",
     features: ["Email campaign builder", "Social media scheduling", "Landing pages & forms", "Unified marketing analytics"],

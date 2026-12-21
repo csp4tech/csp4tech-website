@@ -38,7 +38,7 @@ module.exports = [
     description: "Zoho Invoice creates quotes and invoices, sends reminders and records payments. Businesses that need full accounting, VAT reports and banking usually move to Zoho Books.",
     features: ["Quotes and invoices", "Payment reminders", "Time and expense billing", "Customer portal"],
     useCase: "Best for freelancers and very small businesses that only need invoicing." },
-  { slug: "pos", name: "Zoho POS", category: "Finance & Operations", nav: false,
+  { slug: "pos", name: "Zoho POS", category: "Finance & Operations", nav: false, logo: "pos.svg",
     tagline: "Point of sale for shops, linked to Zoho Inventory and Books.",
     description: "Zoho POS is Zoho's point of sale app for retail counters, connected to Zoho Inventory and Zoho Books. Zoho has been launching it country by country; we check availability for your country and connect another POS where it is not available.",
     features: ["Billing at the counter", "Stock synced with Zoho Inventory", "Sales posted to Zoho Books", "Customer and loyalty records"],
