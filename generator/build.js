@@ -225,7 +225,7 @@ function build() {
 
   // Home
   emit("index.html", {
-    title: "Zoho Authorized Partner in Lebanon | 150+ Projects | CSP4TECH",
+    title: "Zoho Partner in Lebanon | CRM, ERP & Books | CSP4TECH",
     description: "Zoho Authorized Partner in Beirut, ISO 27001 certified. 150+ projects since 2018: CRM, Books, HR and ERP setup and training in Arabic or English. Free consultation.",
     path: "/",
     bodyHtml: homeTpl(products, blogPosts),

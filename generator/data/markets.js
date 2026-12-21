@@ -179,7 +179,7 @@ module.exports = [
     country: "Kuwait",
     kicker: "Kuwait",
     title: "Zoho for Kuwait Trading, Retail and Distribution Teams",
-    metaTitle: "Zoho Setup and Support for Kuwait",
+    metaTitle: "Zoho Partner in Kuwait | CRM & ERP Setup",
     metaDescription:
       "CSP4TECH implements Zoho for Kuwait trading, retail and service businesses, working remotely from Beirut in both Arabic and English since 2018.",
     facts: { dataCentre: "No in-country region — chosen at sign-up", currency: "KWD (three decimal places)", week: "Friday–Saturday weekend", languages: "Arabic, English" },
@@ -208,7 +208,7 @@ module.exports = [
     country: "Bahrain",
     kicker: "Bahrain",
     title: "Zoho Implementation for Bahrain, Delivered Remotely",
-    metaTitle: "Zoho Implementation for Bahrain",
+    metaTitle: "Zoho Partner in Bahrain | CRM & ERP Setup",
     metaDescription:
       "CSP4TECH, a Zoho Authorized Partner in Beirut, sets up and supports Zoho for Bahrain businesses remotely, in both Arabic and English, since 2018.",
     facts: { dataCentre: "No in-country region — chosen at sign-up", currency: "BHD (three decimal places)", week: "Friday–Saturday weekend", languages: "Arabic, English" },
@@ -237,7 +237,7 @@ module.exports = [
     country: "Oman",
     kicker: "Oman",
     title: "Zoho for Oman: Office Systems and Field Operations",
-    metaTitle: "Zoho Implementation for Oman",
+    metaTitle: "Zoho Partner in Oman | CRM & ERP Setup",
     metaDescription:
       "Zoho for Oman: CRM, finance, HR and field operations, implemented remotely from Beirut by CSP4TECH, a Zoho Authorized Partner working in Arabic and English.",
     facts: { dataCentre: "No in-country region — chosen at sign-up", currency: "OMR (three decimal places)", week: "Friday–Saturday weekend", languages: "Arabic, English" },
@@ -266,7 +266,7 @@ module.exports = [
     country: "Iraq",
     kicker: "Iraq",
     title: "Zoho Implementation for Iraq, Delivered Remotely From Beirut",
-    metaTitle: "Zoho for Iraq, Delivered From Beirut",
+    metaTitle: "Zoho Partner in Iraq | CRM & ERP Setup",
     metaDescription:
       "Zoho CRM, Books and Desk set up for companies in Iraq, delivered remotely from our Beirut office in Arabic, Kurdish-aware and English workflows.",
     facts: { dataCentre: "No in-country region — chosen at sign-up", currency: "IQD, often alongside hard currency", week: "Friday–Saturday weekend", languages: "Arabic, Kurdish, English" },
@@ -295,7 +295,7 @@ module.exports = [
     country: "Jordan",
     kicker: "Jordan",
     title: "Zoho Implementation for Businesses in Jordan",
-    metaTitle: "Zoho Implementation for Jordan",
+    metaTitle: "Zoho Partner in Jordan | CRM & ERP Setup",
     metaDescription:
       "Zoho implementation for businesses in Jordan, delivered remotely from Beirut in Arabic and English, with right-to-left layouts and JOD accounting.",
     facts: { dataCentre: "No in-country region — chosen at sign-up", currency: "JOD", week: "Friday–Saturday weekend", languages: "Arabic, English" },
@@ -588,7 +588,7 @@ module.exports = [
 // claimed, and Saudi payroll topics are hedged on Zoho Payroll availability.
 const KW = {
   uae: {
-    metaTitle: "Zoho Partner in Dubai, Abu Dhabi & UAE",
+    metaTitle: "Zoho Partner in UAE, Dubai & Abu Dhabi | CRM & ERP",
     title: "Zoho Partner for Dubai, Abu Dhabi and the UAE, Remote From Beirut",
     faqs: [
       { q: "Do you work with businesses in Dubai, Abu Dhabi and Sharjah?", a: "Yes. We deliver Zoho implementation, consulting and support for companies in Dubai, Abu Dhabi, Sharjah and the rest of the UAE, remotely from Beirut and Riyadh. Zoho services in Abu Dhabi and Dubai are handled by the same certified Zoho consultant team that works in Lebanon." },
@@ -597,7 +597,7 @@ const KW = {
     ],
   },
   "saudi-arabia": {
-    metaTitle: "Zoho Partner in Riyadh & Saudi Arabia",
+    metaTitle: "Zoho Partner in Saudi Arabia & Riyadh | CRM & ERP",
     title: "Zoho Partner in Saudi Arabia, From Our Riyadh Office",
     faqs: [
       { q: "Do you serve Jeddah, Dammam, Al Khobar, Makkah and Madinah?", a: "Yes. Our Riyadh office covers the whole Kingdom: Riyadh, Jeddah, Dammam, Al Khobar, the Eastern Province, Makkah and Madinah, with remote delivery and visits when needed. Zoho implementation, consultation and support in Riyadh are handled by the same team, so you work with a Zoho consultant in Riyadh and a Zoho service provider for all of Saudi Arabia." },
@@ -608,7 +608,7 @@ const KW = {
     ],
   },
   qatar: {
-    metaTitle: "Zoho Partner in Qatar & Doha",
+    metaTitle: "Zoho Partner in Qatar & Doha | CRM & ERP Setup",
     title: "Zoho Partner for Qatar and Doha, Delivered Remotely",
     faqs: [
       { q: "Do you work with companies in Doha?", a: "Yes. We provide Zoho implementation, consulting, integrations and Zoho Books support to companies in Doha and across Qatar, delivered remotely." },

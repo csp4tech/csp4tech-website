@@ -48,10 +48,10 @@ const SECTIONS = [
     label: "Solutions",
     navLabel: "Solutions",
     navCta: "Industry setups and the capabilities most businesses need.",
-    indexTitle: "ERP Systems for Lebanese Companies | Zoho Authorized Partner",
+    indexTitle: "ERP in Lebanon | ERP Systems by Industry | CSP4TECH",
     indexDescription:
-      "Zoho ERP and business solutions by industry and by function: manufacturing, retail, distribution, real estate, contracting, healthcare, education, NGOs and more.",
-    indexH1: "Solutions Built Around How Your Industry Actually Works",
+      "ERP in Lebanon for manufacturing, retail, distribution, real estate, contracting, healthcare, education and NGOs: Zoho set up for VAT, LBP/USD and Arabic or English.",
+    indexH1: "ERP in Lebanon, Built Around How Your Industry Works",
     indexLead:
       "Every industry has its own paperwork, its own exceptions and its own way of pricing work. These pages describe what we configure for each one, what it costs you in effort, and where we would tell you not to bother.",
     problemsHeading: "The things that usually bring people to us",
@@ -162,7 +162,7 @@ const SECTIONS = [
     label: "Lebanon",
     navLabel: "Lebanon",
     navCta: "Our home market. Our Lebanon office is in Beirut — and real on-site work across the country.",
-    indexTitle: "Zoho Partner in Lebanon, City by City | CSP4TECH",
+    indexTitle: "Zoho Across Lebanon: Beirut, Tripoli, Sidon & More",
     indexDescription:
       "Zoho implementation across Lebanon: Beirut, Tripoli, Sidon, Tyre, Zahle, Jounieh, Byblos and Baabda. Our Lebanon office is in Beirut Digital District.",
     indexH1: "Zoho in Lebanon, City by City",

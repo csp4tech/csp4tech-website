@@ -289,6 +289,8 @@ function footer(products) {
           <a href="/blog/">Blog</a>
           <a href="/contact-us">Contact Us</a>
           <a href="/solutions/">Solutions</a>
+          <a href="/solutions/">ERP in Lebanon</a>
+          <a href="/solutions/crm-software-lebanon">CRM in Lebanon</a>
           <a href="/industries/">Industries</a>
           <a href="/integrations/">Integrations</a>
           <a href="/glossary">Glossary</a>
@@ -598,6 +600,9 @@ function contactModal(path) {
 
 function page({ title, description, path, bodyHtml, products, extraHead = "", robots = "index, follow", ogImage = "/images/og-banner.jpg", ogAlt = "" }) {
   path = cleanPath(path);
+  // Google shows the site name above every result, so a long title drops the
+  // trailing brand rather than getting cut off mid-keyword.
+  if (title.length > 54 && / \| CSP4TECH$/.test(title)) title = title.replace(/ \| CSP4TECH$/, "");
   return cleanHtml(`<!doctype html>
 <html lang="en">
 <head>

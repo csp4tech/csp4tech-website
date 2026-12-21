@@ -607,10 +607,10 @@ module.exports = [
   {
     slug: "crm-software-lebanon",
     kicker: "CRM",
-    title: "CRM Software for Lebanese Businesses",
-    metaTitle: "CRM Software in Lebanon | Zoho CRM Setup | CSP4TECH",
+    title: "CRM in Lebanon: Software Built for How You Sell",
+    metaTitle: "CRM in Lebanon | CRM Software & Zoho CRM Setup | CSP4TECH",
     metaDescription:
-      "Zoho CRM configured for Lebanon: WhatsApp as a real sales channel, quoting in USD and collecting in LBP, Arabic and English, and when you do not need a CRM.",
+      "CRM in Lebanon: Zoho CRM with WhatsApp as a real sales channel, quoting in USD and collecting in LBP, Arabic and English, and when you do not need a CRM.",
     intro: [
       "Most Lebanese companies do not lose deals because nobody is selling. They lose them because the pipeline lives in three places at once: a WhatsApp thread on one person's phone, a spreadsheet somebody updates on Fridays, and the memory of whoever took the call. Nothing is written down in a way that survives that person being on leave, and quotes get re-typed from scratch every time.",
       "A CRM fixes that only if it matches how selling here actually happens. The single biggest reason CRM projects fail in Lebanon is that the system ignores WhatsApp, so the real conversation stays on the phone and the CRM slowly fills with stale records nobody trusts. We configure around that rather than against it.",
