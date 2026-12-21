@@ -60,7 +60,7 @@ module.exports = [
     useCase: "Best for SMEs that need proper books without hiring a full finance team."
   },
   {
-    slug: "billing", logo: "billing.png", name: "Zoho Billing", category: "Finance & Operations",
+    slug: "billing", logo: "billing.svg", name: "Zoho Billing", category: "Finance & Operations",
     tagline: "Subscriptions and recurring invoices, handled automatically.",
     description: "Billing manages recurring plans, metered usage, and dunning for subscription businesses, syncing revenue straight into Zoho Books so finance never reconciles by hand.",
     features: ["Recurring & usage-based billing", "Automated dunning & retries", "Customer self-service portal", "Revenue recognition reports"],
@@ -95,7 +95,7 @@ module.exports = [
     useCase: "Best for retail and wholesale businesses managing stock across multiple locations."
   },
   {
-    slug: "practice", name: "Zoho Practice", category: "Finance & Operations",
+    slug: "practice", logo: "practice.svg", name: "Zoho Practice", category: "Finance & Operations",
     tagline: "Practice management built for accounting firms.",
     description: "Practice gives accounting and audit firms a single place to manage client work, deadlines, documents, and staff capacity across every engagement.",
     features: ["Client & engagement tracking", "Deadline & task management", "Document exchange portal", "Team capacity planning"],
@@ -111,7 +111,7 @@ module.exports = [
 
   // ---------- HR & Payroll ----------
   {
-    slug: "people", name: "Zoho People", category: "HR & Payroll", logo: "people.png",
+    slug: "people", name: "Zoho People", category: "HR & Payroll", logo: "people.svg",
     tagline: "HR records, leave, and onboarding without the paper trail.",
     description: "People centralizes employee records, leave requests, attendance, and onboarding checklists, with self-service so HR isn't the bottleneck for every small request.",
     features: ["Employee self-service portal", "Leave & attendance tracking", "Onboarding checklists", "Custom HR workflows"],
@@ -162,7 +162,7 @@ module.exports = [
     useCase: "Best for support teams that need structure once email alone stops scaling."
   },
   {
-    slug: "assist", name: "Zoho Assist", category: "Service & Support", logo: "assist.png",
+    slug: "assist", name: "Zoho Assist", category: "Service & Support", logo: "assist.svg",
     tagline: "Remote support and access, without the awkward setup.",
     description: "Assist lets your support team remotely view and control a customer's or employee's device to fix issues directly, with session recording for accountability.",
     features: ["Remote screen control", "Unattended access", "File transfer during sessions", "Session recording"],
@@ -192,14 +192,14 @@ module.exports = [
 
   // ---------- Analytics & Data ----------
   {
-    slug: "analytics", name: "Zoho Analytics", category: "Analytics & Data", logo: "analytics.png",
+    slug: "analytics", name: "Zoho Analytics", category: "Analytics & Data", logo: "analytics.svg",
     tagline: "Dashboards that pull straight from your Zoho apps.",
     description: "Analytics turns CRM, Books, and other Zoho data into live dashboards and reports, so leadership sees real numbers instead of waiting on a monthly export.",
     features: ["Drag-and-drop dashboards", "Native Zoho app connectors", "Scheduled report emails", "Cross-app data blending"],
     useCase: "Best for leadership teams that want real-time visibility instead of manual reports."
   },
   {
-    slug: "analyticsplus", name: "Zoho Analytics Plus", category: "Analytics & Data",
+    slug: "analyticsplus", logo: "analytics.svg", name: "Zoho Analytics Plus", category: "Analytics & Data",
     tagline: "Analytics with AI-assisted insight discovery.",
     description: "Analytics Plus adds AI-driven anomaly detection and natural-language querying on top of standard reporting, surfacing trends someone might otherwise miss.",
     features: ["AI anomaly detection", "Natural-language queries", "Predictive trend forecasts", "Advanced data modeling"],
@@ -222,7 +222,7 @@ module.exports = [
 
   // ---------- Apps & Workplace ----------
   {
-    slug: "creator", name: "Zoho Creator", category: "Apps & Workplace", logo: "creator.png",
+    slug: "creator", name: "Zoho Creator", category: "Apps & Workplace", logo: "creator.svg",
     tagline: "Build the custom app your business actually needs.",
     description: "Creator is a low-code platform for building internal apps — approvals, tracking tools, custom portals — tailored to a workflow no off-the-shelf app quite fits.",
     features: ["Low-code app builder", "Custom workflow automation", "Mobile-ready apps", "Integrates with other Zoho apps"],

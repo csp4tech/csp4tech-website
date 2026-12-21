@@ -5,11 +5,11 @@ const signup = require("../data/zohoSignup");
 
 const EXTRA = {
   marketingautomation: { logo: "marketingautomation.svg", name: "Zoho Marketing Automation", tagline: "Journeys, lead scoring and campaigns across email, SMS and social." },
-  survey: { name: "Zoho Survey", tagline: "Customer and staff surveys with live results and reports." },
-  pagesense: { name: "Zoho PageSense", tagline: "Heatmaps, A/B tests and funnels to improve your website." },
-  sites: { name: "Zoho Sites", tagline: "Build a business website without writing code." },
-  sprints: { name: "Zoho Sprints", tagline: "Agile boards, sprints and backlogs for product teams." },
-  vault: { name: "Zoho Vault", tagline: "Shared password manager for teams, with access control." },
+  survey: { logo: "survey.svg", name: "Zoho Survey", tagline: "Customer and staff surveys with live results and reports." },
+  pagesense: { logo: "pagesense.svg", name: "Zoho PageSense", tagline: "Heatmaps, A/B tests and funnels to improve your website." },
+  sites: { logo: "sites.svg", name: "Zoho Sites", tagline: "Build a business website without writing code." },
+  sprints: { logo: "sprints.svg", name: "Zoho Sprints", tagline: "Agile boards, sprints and backlogs for product teams." },
+  vault: { logo: "vault.svg", name: "Zoho Vault", tagline: "Shared password manager for teams, with access control." },
 };
 
 const GROUPS = [
