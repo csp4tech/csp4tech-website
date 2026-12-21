@@ -358,8 +358,25 @@ document.addEventListener("DOMContentLoaded", function () {
       );
     }
 
-    function open() {
+    // The header "Request a Demo" button opens the same CRM-connected form
+    // with "Book a demo" preselected and demo/quote wording.
+    var cmTitle = panel.querySelector("#cmTitle");
+    var cmLead = panel.querySelector("#cmLead");
+    var DEFAULT_TITLE = cmTitle ? cmTitle.textContent : "";
+    var DEFAULT_LEAD = cmLead ? cmLead.textContent : "";
+    function setMode(mode) {
+      var demo = mode === "demo";
+      if (cmTitle) cmTitle.textContent = demo ? "Request a demo or quote" : DEFAULT_TITLE;
+      if (cmLead) cmLead.textContent = demo
+        ? "Fill in your details and we will arrange a live demo on your use case, or send you a tailored quote, within one business day."
+        : DEFAULT_LEAD;
+      var pick = panel.querySelector('input[name="Request Type"][value="' + (demo ? "Demo" : "Consultation") + '"]');
+      if (pick) pick.checked = true;
+    }
+
+    function open(mode) {
       if (isOpen()) return;
+      setMode(mode);
       lastFocus = document.activeElement;
       overlay.removeAttribute("hidden");
       // Stop the page behind from scrolling under the dialog.
@@ -410,7 +427,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var trigger = e.target.closest ? e.target.closest("[data-open-contact]") : null;
       if (trigger) {
         e.preventDefault();
-        open();
+        open(trigger.getAttribute("data-contact-mode") || "");
         return;
       }
       if (e.target.closest && e.target.closest("[data-close-contact]")) {

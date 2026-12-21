@@ -40,30 +40,25 @@ module.exports = function home(products, blogPosts) {
     </div>
     <div class="container hero-inner has-media">
       <div class="hero-text">
-        <img src="/images/zoho-partner-badge.png" alt="Zoho Premium Partner badge" class="partner-badge" width="220" height="61">
+        <div class="hero-badges">
+          <img src="/images/zoho-partner-badge.png" alt="Zoho Premium Partner" class="partner-badge" width="220" height="61">
+          <span class="hero-plat2 hp-odoo"><span class="hp-logo"><img src="/images/platform-logos/odoo.svg" alt="Odoo" width="76" height="24"></span><span class="hp-txt"><b>Odoo</b>ERP<br>Solutions</span></span>
+          <span class="hero-plat2 hp-bc"><span class="hp-logo"><img src="/images/platform-logos/microsoft.svg" alt="Microsoft" width="30" height="30"></span><span class="hp-txt"><b>Dynamics 365</b>Business<br>Central</span></span>
+        </div>
         <h1>Zoho, Odoo &amp; Business Central <em>ERP Your Team Will Actually Use</em></h1>
-        <p class="lead">ERP implementation, digital transformation and IT services for growing companies across the region, on Zoho, <a href="/platforms/odoo" style="color:inherit;text-decoration:underline;">Odoo</a> and <a href="/platforms/microsoft" style="color:inherit;text-decoration:underline;">Microsoft Dynamics 365 Business Central</a>. A Zoho Premium Partner headquartered in Beirut, with offices in Riyadh, the UAE and Noida, working in Arabic or English.</p>
-        <!-- Step one of a two-step enquiry. These inputs deliberately carry no
-             name attribute, so submitting navigates to /contact-us with a
-             clean URL and no personal data in the query string. main.js hands
-             the two values over in sessionStorage instead and the contact page
-             prefills itself from that. With JavaScript off the form still
-             works - it just lands on the contact page empty. -->
-        <form class="hero-lead" action="/contact-us" method="get" data-hero-lead novalidate>
-          <div class="hero-lead-grid">
-            <div class="hero-lead-row">
-              <label for="heroFirstName">First name</label>
-              <input id="heroFirstName" type="text" autocomplete="given-name" placeholder="Rami" aria-describedby="heroLeadNote">
-            </div>
-            <div class="hero-lead-row">
-              <label for="heroEmail">Work email</label>
-              <input id="heroEmail" type="email" autocomplete="email" placeholder="rami@company.com" aria-describedby="heroLeadNote">
-            </div>
-          </div>
-          <button type="submit" class="btn btn-primary hero-lead-submit">Book a Free Consultation</button>
-          <p class="hero-lead-note" id="heroLeadNote">Step 1 of 2. Next, you&rsquo;ll finish a short consultation form.</p>
-          <p class="hero-lead-status" data-hero-lead-status role="status" aria-live="polite"></p>
-        </form>
+        <p class="lead">Your partner for ERP and business system solutions. We design, implement and support connected business ecosystems on Zoho, <a href="/platforms/odoo" style="color:inherit;text-decoration:underline;">Odoo</a> and <a href="/platforms/microsoft" style="color:inherit;text-decoration:underline;">Microsoft Dynamics 365 Business Central</a>, so sales, finance, operations and HR run on one platform. Headquartered in Beirut, with offices in Riyadh, the UAE and Noida, we deliver every project in Arabic or English.</p>
+        <div class="hero-eco">
+          <span class="hero-eco-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="6" r="2"/><circle cx="19.5" cy="6" r="2"/><circle cx="4.5" cy="18" r="2"/><circle cx="19.5" cy="18" r="2"/><path d="M6.2 7.1l3.4 3M17.8 7.1l-3.4 3M6.2 16.9l3.4-3M17.8 16.9l-3.4-3"/></svg>One connected business ecosystem</span>
+          <ul>
+            <li><a href="/zoho-products/crm">CRM &amp; Sales</a></li>
+            <li><a href="/zoho-products/books">Finance &amp; Accounting</a></li>
+            <li><a href="/zoho-products/inventory">Inventory &amp; Operations</a></li>
+            <li><a href="/zoho-products/people">HR &amp; Payroll</a></li>
+            <li><a href="/zoho-products/commerce">E-commerce</a></li>
+            <li><a href="/ai-apps/">AI &amp; Automation</a></li>
+          </ul>
+        </div>
+
       </div>
     </div>
   </section>

@@ -186,6 +186,7 @@ function header(products, activePath) {
         </ul>
       </nav>
       <div class="header-actions">
+        <a href="/contact-us" class="btn btn-outline-brand btn-sm" data-open-contact data-contact-mode="demo">Request a Demo</a>
         <a href="/contact-us" class="btn btn-primary btn-sm" data-open-contact>Get Started</a>
         <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -206,7 +207,8 @@ function header(products, activePath) {
     <a href="/platforms/">Other Platforms</a>
     <a href="/blog/">Blog</a>
     <a href="/contact-us">Contact Us</a>
-    <a href="/contact-us" class="btn btn-primary btn-block" style="margin-top:16px;" data-open-contact>Get Started</a>
+    <a href="/contact-us" class="btn btn-outline-brand btn-block" style="margin-top:16px;" data-open-contact data-contact-mode="demo">Request a Demo or Quote</a>
+    <a href="/contact-us" class="btn btn-primary btn-block" style="margin-top:10px;" data-open-contact>Get Started</a>
   </div>`;
 }
 
@@ -562,6 +564,12 @@ function contactModal(path) {
           <input type="text" id="cmWebsite" name="website" tabindex="-1" autocomplete="off">
         </div>
         <input type="hidden" name="t" data-form-loaded-at value="">
+        <fieldset class="cm-type">
+          <legend>I would like to</legend>
+          <label><input type="radio" name="Request Type" value="Consultation" checked><span>Get a free consultation</span></label>
+          <label><input type="radio" name="Request Type" value="Demo"><span>Book a demo</span></label>
+          <label><input type="radio" name="Request Type" value="Quote"><span>Request a quote</span></label>
+        </fieldset>
         <div class="form-grid-2">
           <div class="form-row"><label for="cmFirstName">First name *</label><input id="cmFirstName" name="First Name" type="text" autocomplete="given-name" required></div>
           <div class="form-row"><label for="cmLastName">Last name *</label><input id="cmLastName" name="Last Name" type="text" autocomplete="family-name" required></div>

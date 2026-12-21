@@ -2306,3 +2306,59 @@ i.busy { background: #E9A27A; } i.free { background: #7FC4A5; } i.clean { backgr
 .cpi-flow { background: linear-gradient(135deg, #2F6BE8, #1E9BD7); }
 .cpi-zia { background: linear-gradient(135deg, #7B5CF0, #E04F8E 55%, #F59E0B); }
 .crm-point:hover .crm-point-ic.is-real { background: #fff; border-color: #CFE3DF; }
+/* Homepage hero: platform badges row */
+.hero-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 18px; }
+.hero-badges .partner-badge { margin: 0 !important; height: 52px; width: auto; }
+.hero-plat { height: 52px; display: inline-flex; align-items: center; gap: 9px; padding: 0 16px; background: #fff; border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+.hero-plat-odoo img { height: 24px; width: auto; display: block; }
+.hero-plat-bc img { width: 24px; height: 24px; }
+.hero-plat-bc span { display: flex; flex-direction: column; line-height: 1.1; color: #111827; font-weight: 700; font-size: .92rem; }
+.hero-plat-bc small { font-size: .66rem; font-weight: 600; color: #4B5563; letter-spacing: .01em; }
+@media (max-width: 560px) { .hero-badges .partner-badge, .hero-plat { height: 42px; } .hero-plat { padding: 0 11px; } .hero-plat-odoo img { height: 19px; } .hero-plat-bc span { font-size: .8rem; } }
+@media (max-width: 900px) { .hero-badges { justify-content: center; } }
+/* Homepage hero: ecosystem strip */
+.hero-eco { margin-top: 22px; max-width: 620px; }
+.hero-eco-title { display: inline-flex; align-items: center; gap: 8px; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #93EADD; margin-bottom: 10px; }
+.hero-eco ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-eco a { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 99px; background: rgba(255,255,255,.08); border: 1px solid rgba(147,234,221,.35); color: #fff; font-size: .86rem; font-weight: 600; text-decoration: none; backdrop-filter: blur(4px); transition: background .2s, border-color .2s; }
+.hero-eco a::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #93EADD; }
+.hero-eco a:hover { background: rgba(255,255,255,.16); border-color: rgba(147,234,221,.7); }
+@media (max-width: 900px) { .hero-eco { margin-left: auto; margin-right: auto; text-align: center; } .hero-eco ul { justify-content: center; } }
+/* Odoo / Business Central badges styled like the Zoho Premium Partner badge */
+.hero-plat2 { height: 52px; display: inline-flex; align-items: stretch; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,.12); background: #fff; }
+.hp-logo { display: flex; align-items: center; justify-content: center; padding: 0 14px; background: #fff; }
+.hp-odoo .hp-logo img { height: 22px; width: auto; display: block; }
+.hp-bc .hp-logo img { width: 28px; height: 28px; display: block; }
+.hp-txt { display: flex; flex-direction: column; justify-content: center; padding: 0 12px 0 10px; color: #fff; font-size: .7rem; line-height: 1.12; font-weight: 500; }
+.hp-txt b { font-size: .86rem; font-weight: 700; line-height: 1.1; }
+.hp-odoo .hp-txt { background: #714B67; }
+.hp-bc .hp-txt { background: #0F6CBD; }
+.hero-badges .partner-badge { border-radius: 8px; }
+@media (max-width: 560px) { .hero-plat2 { height: 42px; } .hp-logo { padding: 0 10px; } .hp-odoo .hp-logo img { height: 17px; } .hp-bc .hp-logo img { width: 22px; height: 22px; } .hp-txt { font-size: .6rem; } .hp-txt b { font-size: .72rem; } }
+/* Header "Request a Demo" button */
+.btn-outline-brand { background: #fff; color: var(--color-primary); border: 1.5px solid var(--color-primary); }
+.btn-outline-brand:hover { background: var(--color-primary-light); color: var(--color-primary-dark); }
+.nav-cta, .header-cta { display: flex; gap: 10px; align-items: center; }
+/* Contact dialog: request type */
+.cm-type { border: 0; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.cm-type legend { width: 100%; font-size: .85rem; font-weight: 600; color: var(--color-ink); margin-bottom: 8px; padding: 0; }
+.cm-type label { position: relative; cursor: pointer; }
+.cm-type input { position: absolute; opacity: 0; pointer-events: none; }
+.cm-type span { display: inline-block; padding: 8px 14px; border: 1.5px solid var(--color-border); border-radius: 99px; font-size: .86rem; font-weight: 600; color: var(--color-ink-soft); background: #fff; transition: all .15s; }
+.cm-type label:hover span { border-color: #B9D8D2; }
+.cm-type input:checked + span { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+.cm-type input:focus-visible + span { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+/* Header with two buttons (Dec 2026): wider header, tighter menu, and the
+   burger menu takes over earlier so nothing overlaps. */
+.site-header .container { max-width: 1400px; }
+.header-actions .btn { white-space: nowrap; }
+.header-actions .btn-sm { padding: 9px 14px; }
+@media (min-width: 960px) and (max-width: 1339px) {
+  .primary-nav { display: none; }
+  .menu-toggle { display: inline-flex; }
+  .mobile-nav { display: block !important; }
+}
+@media (min-width: 1340px) and (max-width: 1499px) {
+  .nav-link { padding: 10px 7px; font-size: 0.86rem; }
+}
+@media (max-width: 1339px) { .header-actions [data-contact-mode="demo"] { display: none; } }

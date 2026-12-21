@@ -165,6 +165,11 @@ module.exports = async function handler(req, res) {
   body.set("zc_gad", "");
   body.set("aG9uZXlwb3Q", "");
   FIELDS.forEach((f) => body.set(f, String(data[f] || "").trim()));
+  // "Request a demo / quote / consultation" choice from the form. There is no
+  // matching CRM field, so it leads the Lead's Description. Whitelisted.
+  const REQUEST_TYPES = { Demo: "Demo request", Quote: "Quote request", Consultation: "Consultation request" };
+  const reqType = REQUEST_TYPES[String(data["Request Type"] || "").trim()];
+  if (reqType) body.set("Description", reqType + "\n\n" + String(data.Description || "").trim());
 
   try {
     const zoho = await fetch(ZOHO_ENDPOINT, {
