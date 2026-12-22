@@ -1,3 +1,4 @@
+const homeHero = require("./homeHero");
 const { sizeAttrs } = require("../lib/imageSize");
 const config = require("../data/config");
 const faq = require("../data/faq");
@@ -21,48 +22,7 @@ module.exports = function home(products, blogPosts) {
   const latestPosts = blogPosts.slice(-3).reverse();
 
   return `
-  <section class="hero hero-photo">
-    <!-- Full-bleed hero backdrop. Decorative, so alt="" and aria-hidden: the
-         headline carries the meaning. Served as <picture> rather than a CSS
-         background so it can carry width/height (no layout shift),
-         fetchpriority (it is the largest contentful paint element) and a WebP
-         source with a JPEG fallback. The artwork is used exactly as the
-         client supplied it, unedited. -->
-    <div class="hero-bg" aria-hidden="true">
-      <picture>
-        <source type="image/webp" sizes="100vw"
-                srcset="/images/hero/hero-bg-1000.webp 1000w, /images/hero/hero-bg-1600.webp 1600w">
-        <img src="/images/hero/hero-bg-1600.jpg" alt="" width="1600" height="900"
-             sizes="100vw"
-             srcset="/images/hero/hero-bg-1000.jpg 1000w, /images/hero/hero-bg-1600.jpg 1600w"
-             fetchpriority="high" decoding="async">
-      </picture>
-    </div>
-    <div class="container hero-inner has-media">
-      <div class="hero-text">
-        <div class="hero-badges">
-          <img src="/images/zoho-partner-badge.png" alt="Zoho Authorized Partner" class="partner-badge" width="220" height="61">
-          <span class="hero-plat2 hp-odoo"><span class="hp-logo"><img src="/images/platform-logos/odoo.svg" alt="Odoo" width="76" height="24"></span><span class="hp-txt"><b>Odoo</b>ERP<br>Solutions</span></span>
-          <span class="hero-plat2 hp-bc"><span class="hp-logo"><img src="/images/platform-logos/microsoft.svg" alt="Microsoft" width="30" height="30"></span><span class="hp-txt"><b>Dynamics 365</b>Business<br>Central</span></span>
-        </div>
-        <p class="hero-top"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>Top Zoho Partner in Lebanon · 2026</p>
-        <h1>Zoho Partner in Lebanon <em>CRM &amp; ERP Your Team Will Actually Use</em></h1>
-        <p class="lead">Your partner for <a href="/solutions/" style="color:inherit;text-decoration:underline;">ERP in Lebanon</a>, <a href="/solutions/crm-software-lebanon" style="color:inherit;text-decoration:underline;">CRM</a> and business system solutions. We design, implement and support connected business ecosystems on Zoho, <a href="/platforms/odoo" style="color:inherit;text-decoration:underline;">Odoo</a> and <a href="/platforms/microsoft" style="color:inherit;text-decoration:underline;">Microsoft Dynamics 365 Business Central</a>, so sales, finance, operations and HR run on one platform. Headquartered in Beirut, with offices in Riyadh, the UAE and Noida, we deliver every project in Arabic or English.</p>
-        <div class="hero-eco">
-          <span class="hero-eco-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="6" r="2"/><circle cx="19.5" cy="6" r="2"/><circle cx="4.5" cy="18" r="2"/><circle cx="19.5" cy="18" r="2"/><path d="M6.2 7.1l3.4 3M17.8 7.1l-3.4 3M6.2 16.9l3.4-3M17.8 16.9l-3.4-3"/></svg>One connected business ecosystem</span>
-          <ul>
-            <li><a href="/zoho-products/crm">CRM &amp; Sales</a></li>
-            <li><a href="/zoho-products/books">Finance &amp; Accounting</a></li>
-            <li><a href="/zoho-products/inventory">Inventory &amp; Operations</a></li>
-            <li><a href="/zoho-products/people">HR &amp; Payroll</a></li>
-            <li><a href="/zoho-products/commerce">E-commerce</a></li>
-            <li><a href="/ai-apps/">AI &amp; Automation</a></li>
-          </ul>
-        </div>
-
-      </div>
-    </div>
-  </section>
+  ${homeHero(config)}
 
   <section class="section-modules">
     <div class="container">
