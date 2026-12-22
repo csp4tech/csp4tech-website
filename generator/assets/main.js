@@ -913,7 +913,7 @@ document.addEventListener("DOMContentLoaded", function () {
   })();
 
   // ---------- Light / dark mode switch ----------
-  // theme.js (in the page head) has already applied dark, or light if the
+  // theme.js (in the page head) has already applied light, or dark if the
   // visitor chose it; this wires up the sun/moon button.
   (function () {
     var root = document.documentElement;
@@ -935,7 +935,7 @@ document.addEventListener("DOMContentLoaded", function () {
         set(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
       });
     });
-    // Dark is the default; the device setting is not followed (owner's choice).
+    // Light is the default; the device setting is not followed (owner's choice).
     label();
   })();
 })();

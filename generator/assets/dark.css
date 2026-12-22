@@ -98,3 +98,8 @@ html[data-theme="dark"] .mn-theme .tt-sun, html[data-theme="dark"] .mn-theme .tt
 html[data-theme="dark"] .mn-theme .tt-moon, html[data-theme="dark"] .mn-theme .tt-moon-label { display: none; }
 @media (max-width: 1100px) { .site-header .theme-toggle { display: none; } }
 html[data-theme="dark"] .brand { color: #E7EDF3; }
+
+/* Sun icon in yellow (owner's choice, Dec 2026) */
+html[data-theme="dark"] .theme-toggle { color: #FACC15; border-color: rgba(250, 204, 21, .35); }
+html[data-theme="dark"] .theme-toggle:hover { background: rgba(250, 204, 21, .1); border-color: rgba(250, 204, 21, .6); }
+html[data-theme="dark"] .mn-theme .tt-sun { color: #FACC15; }
