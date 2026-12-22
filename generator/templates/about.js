@@ -156,7 +156,7 @@ function about() {
           <picture class="about-founder-photo"><source type="image/webp" srcset="/images/team/mohamad-zeib.webp"><img src="/images/team/mohamad-zeib.jpg" alt="Mohamad Zeib, Founder and Managing Director of CSP4TECH" width="560" height="700" loading="lazy" decoding="async"></picture>
           <strong>Mohamad Zeib</strong>
           <span>Founder &amp; Managing Director</span>
-          <a href="${config.social.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="${config.founderLinkedin}" target="_blank" rel="noopener">LinkedIn</a>
         </div>
         <div class="about-founder-msg">
           <span class="kicker">A message from our founder</span>

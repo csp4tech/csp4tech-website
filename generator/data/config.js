@@ -61,8 +61,11 @@ module.exports = {
   },
   // How the three offices are named in running text.
   officesLine: "Beirut (head office), Riyadh and Noida",
+  // The founder's personal profile (used on the About page and in his Person
+  // schema); the company page is social.linkedin below.
+  founderLinkedin: "https://www.linkedin.com/in/mohamad-zeib-23052621a",
   social: {
-    linkedin: "https://www.linkedin.com/in/mohamad-zeib-23052621a",
+    linkedin: "https://www.linkedin.com/company/csp4tech/",
     facebook: "https://www.facebook.com/share/19cuA5S8ZB/",
     instagram: "https://www.instagram.com/csp4tech",
   },

@@ -104,7 +104,7 @@ function founderPerson() {
     jobTitle: "Founder and Managing Director",
     image: `${config.domain}/images/team/mohamad-zeib.jpg`,
     url: `${config.domain}/about`,
-    sameAs: [config.social.linkedin],
+    sameAs: [config.founderLinkedin],
     worksFor: { "@type": "Organization", name: config.siteName, url: config.domain },
     knowsAbout: ["Zoho CRM", "Zoho Books", "Zoho One", "Zoho Creator", "ERP implementation", "CRM implementation", "Business process automation", "Odoo", "Microsoft Dynamics 365 Business Central"],
   };
