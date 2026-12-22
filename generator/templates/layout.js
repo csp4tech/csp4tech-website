@@ -177,7 +177,9 @@ function header(products, activePath) {
                 <a href="/compare/">Compare Zoho</a>
                 <a href="/odoo/">Odoo</a>
                 <a href="/platforms/">Other Platforms</a>
+                <a href="/case-studies/">Case Studies</a>
                 <a href="/blog/">Blog</a>
+                <a href="/faq">FAQ</a>
                 <a href="/glossary">Glossary</a>
                 <a href="/contact-us">Contact Us</a>
               </div>
@@ -205,6 +207,7 @@ function header(products, activePath) {
     <a href="/integrations/">Integrations</a>
     <a href="/compare/">Compare</a>
     <a href="/platforms/">Other Platforms</a>
+    <a href="/case-studies/">Case Studies</a>
     <a href="/blog/">Blog</a>
     <a href="/contact-us">Contact Us</a>
     <a href="/contact-us" class="btn btn-outline-brand btn-block" style="margin-top:16px;" data-open-contact data-contact-mode="demo">Request a Demo or Quote</a>
@@ -294,6 +297,7 @@ function footer(products) {
           <a href="/solutions/">Solutions</a>
           <a href="/solutions/">ERP in Lebanon</a>
           <a href="/solutions/crm-software-lebanon">CRM in Lebanon</a>
+          <a href="/case-studies/">Case studies</a>
           <a href="/faq">FAQ</a>
           <a href="/industries/">Industries</a>
           <a href="/integrations/">Integrations</a>

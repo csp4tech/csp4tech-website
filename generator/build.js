@@ -26,6 +26,7 @@ const crmPageTpl = require("./templates/crmPage");
 const vibePageTpl = require("./templates/vibePage");
 const getStartedTpl = require("./templates/getStarted");
 const faqTpl = require("./templates/faq");
+const caseTpl = require("./templates/caseStudy");
 const blogIndexTpl = require("./templates/blogIndex");
 const blogPostTpl = require("./templates/blogPost");
 const privacyTpl = require("./templates/privacy");
@@ -135,6 +136,10 @@ function copyAssets() {
       path.join(assetsDir, "clients", client.file),
       path.join(DIST, "images", "clients", client.file)
     );
+  }
+  // Logos used on the case studies pages.
+  for (const cs of require("./data/caseStudies")) {
+    if (cs.logo) fs.copyFileSync(path.join(assetsDir, "clients", cs.logo), path.join(DIST, "images", "clients", cs.logo));
   }
   // Hero illustrations (unDraw, recolored to brand teal) for the main pages.
   const illustrationsDir = path.join(assetsDir, "illustrations");
@@ -249,6 +254,24 @@ function build() {
     path: "/get-started",
     bodyHtml: getStartedTpl(),
     extraHead: faqSchema(getStartedTpl.faqs),
+  });
+
+  // Case studies
+  emit("case-studies/index.html", {
+    title: "Case Studies | Zoho, CRM & ERP Projects | CSP4TECH",
+    description: "How areeba, Atelier33, Avais Real Estate, Morocco Welcome, Class A Properties and Allo Taxi run their business on systems CSP4TECH built on Zoho.",
+    path: "/case-studies/",
+    bodyHtml: caseTpl.index(),
+    extraHead: breadcrumbSchema([{ name: "Home", url: "/" }, { name: "Case studies", url: "/case-studies/" }]),
+  });
+  caseTpl.studies.forEach((s) => {
+    emit(`case-studies/${s.slug}.html`, {
+      title: s.metaTitle,
+      description: s.summary.length > 158 ? s.summary.slice(0, 155).replace(/\s+\S*$/, "") + "…" : s.summary,
+      path: `/case-studies/${s.slug}`,
+      bodyHtml: caseTpl.page(s),
+      extraHead: breadcrumbSchema([{ name: "Home", url: "/" }, { name: "Case studies", url: "/case-studies/" }, { name: s.client, url: `/case-studies/${s.slug}` }]),
+    });
   });
 
   // FAQ: the questions buyers ask before choosing a Zoho partner
@@ -692,6 +715,8 @@ function build() {
     { loc: "/about", changefreq: "monthly", priority: "0.7" },
     { loc: "/get-started", changefreq: "monthly", priority: "0.8" },
     { loc: "/faq", changefreq: "monthly", priority: "0.7" },
+    { loc: "/case-studies/", changefreq: "monthly", priority: "0.8" },
+    ...require("./data/caseStudies").map((s) => ({ loc: `/case-studies/${s.slug}`, changefreq: "monthly", priority: "0.7" })),
     { loc: "/contact-us", changefreq: "monthly", priority: "0.8" },
     { loc: "/zoho-suites", changefreq: "monthly", priority: "0.7" },
     { loc: "/zoho-products/", changefreq: "weekly", priority: "0.9" },

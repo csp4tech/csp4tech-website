@@ -383,7 +383,7 @@ module.exports = function home(products, blogPosts) {
       <div class="section-head">
         <span class="kicker">Client feedback</span>
         <h2>What our clients say</h2>
-        <p>Businesses across the region trust CSP4TECH to implement and support the systems they run on.</p>
+        <p>Businesses across the region trust CSP4TECH to implement and support the systems they run on. <a href="/case-studies/">Read our case studies →</a></p>
       </div>
     </div>
     <div class="reviews-marquee" aria-label="Client reviews">
