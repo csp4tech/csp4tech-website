@@ -177,12 +177,14 @@ function dashboard() {
   </div>`;
 }
 
-// The connected-systems diagram on the right: the hub (one system) with the
-// apps arranged around it and joined by thin lines. Static on purpose.
+// The connected-systems diagram on the right: the CSP4TECH mark at the
+// centre (one system), the apps around it, and coloured "data" dots flowing
+// along each line into the centre. Colours come from the CSP4TECH logo rays.
+// All motion is CSS and stops for visitors who ask for reduced motion.
 const NODES = [
-  ["crm.svg", "CRM", 50, 8], ["books.svg", "Accounting", 86, 26], ["inventory.svg", "Inventory", 92, 64],
-  ["desk.svg", "Support", 64, 92], ["people.svg", "HR", 30, 92], ["projects.svg", "Projects", 8, 64],
-  ["analytics.svg", "Analytics", 14, 26],
+  ["crm.svg", "CRM", 50, 8, "#2F6390"], ["books.svg", "Accounting", 86, 26, "#00A896"], ["inventory.svg", "Inventory", 92, 64, "#F26522"],
+  ["desk.svg", "Support", 64, 92, "#00A896"], ["people.svg", "HR", 30, 92, "#6A3580"], ["projects.svg", "Projects", 8, 64, "#C8203A"],
+  ["analytics.svg", "Analytics", 14, 26, "#F26522"],
 ];
 
 module.exports = function homeHero(config) {
@@ -212,11 +214,19 @@ module.exports = function homeHero(config) {
         </div>
       </div>
       <div class="hx-art" aria-hidden="true">
+        <span class="hx-orbit hx-orbit-1"></span>
+        <span class="hx-orbit hx-orbit-2"></span>
         <svg class="hx-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
-          ${NODES.map(([, , x, y]) => `<line x1="50" y1="50" x2="${x}" y2="${y}"/>`).join("")}
+          ${NODES.map(([, , x, y]) => `<line class="hx-l" x1="${x}" y1="${y}" x2="50" y2="50"/>`).join("")}
+          ${NODES.map(([, , x, y, c], i) => `<line class="hx-flow" x1="${x}" y1="${y}" x2="50" y2="50" style="stroke:${c};animation-delay:-${(i * 0.45).toFixed(2)}s"/>`).join("")}
         </svg>
-        <div class="hx-hub"><img src="/images/logo-mark.png" alt="" width="44" height="44"><b>Your business<br>operating system</b></div>
-        ${NODES.map(([f, n, x, y]) => `<span class="hx-node" style="left:${x}%;top:${y}%"><img src="${L(f)}" alt="" width="30" height="30"><small>${n}</small></span>`).join("")}
+        <div class="hx-hub">
+          <span class="hx-pulse"></span><span class="hx-pulse hx-pulse-2"></span>
+          <span class="hx-ring"></span>
+          <img src="/images/logo-mark.png" alt="" width="56" height="62">
+          <b>Your business<br>operating system</b>
+        </div>
+        ${NODES.map(([f, n, x, y, c], i) => `<span class="hx-node" style="left:${x}%;top:${y}%;--c:${c};--d:-${(i * 0.8).toFixed(1)}s"><img src="${L(f)}" alt="" width="30" height="30"><small>${n}</small></span>`).join("")}
       </div>
     </div>
     <div class="hx-band">

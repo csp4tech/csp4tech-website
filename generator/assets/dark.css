@@ -103,3 +103,8 @@ html[data-theme="dark"] .brand { color: #E7EDF3; }
 html[data-theme="dark"] .theme-toggle { color: #FACC15; border-color: rgba(250, 204, 21, .35); }
 html[data-theme="dark"] .theme-toggle:hover { background: rgba(250, 204, 21, .1); border-color: rgba(250, 204, 21, .6); }
 html[data-theme="dark"] .mn-theme .tt-sun { color: #FACC15; }
+
+/* Hero diagram in dark */
+html[data-theme="dark"] .hx-l { stroke: #2A3945; }
+html[data-theme="dark"] .hx-hub { box-shadow: 0 24px 50px rgba(0, 0, 0, .45), inset 0 0 0 1px #26323E; }
+html[data-theme="dark"] .hx-hub img { background: #fff; border-radius: 14px; padding: 7px; width: 60px; }
