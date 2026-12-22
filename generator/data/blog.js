@@ -368,6 +368,8 @@ module.exports = [
 
 // Posts from the December 2026 keyword study.
 module.exports.push(...require("./blogMore"));
+module.exports.push(...require("./blogZoho"));
+module.exports.push(...require("./blogZoho2"));
 module.exports.push(...require("./blogGuides"));
 
 // Extra section on the existing "best CRM" post: lead management, automation

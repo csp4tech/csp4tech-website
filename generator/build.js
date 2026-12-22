@@ -581,10 +581,11 @@ function build() {
       ]) + `<script type="application/ld+json">${JSON.stringify(glossaryTpl.glossarySchema(config.domain))}</script>`,
   });
 
-  // Blog index
+  // Blog index (thin flags first, so the index can list full articles ahead of short ones)
+  blogPosts.forEach((b) => { b.thin = articleWords(b) < THIN_WORDS; });
   emit("blog/index.html", {
     title: "Blog | Practical Zoho Guides | CSP4TECH",
-    description: "Practical, Lebanon-specific guides on Zoho CRM, Books, People, and more — written by the team that implements them.",
+    description: "Zoho guides for Lebanon, the Gulf and North Africa: CRM, Zoho One, Books, ZATCA and UAE e-invoicing, VAT and two-currency accounting, from a Zoho Authorized Partner.",
     path: "/blog/",
     bodyHtml: blogIndexTpl(blogPosts),
     extraHead:
