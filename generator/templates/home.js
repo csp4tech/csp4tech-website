@@ -90,8 +90,8 @@ module.exports = function home(products, blogPosts) {
     <div class="container">
       <div class="section-head">
         <span class="kicker">Our clients</span>
-        <h2>Our trusted clients</h2>
-        <p>Companies across Lebanon, Saudi Arabia, the UAE, Qatar, Kuwait, Bahrain and Morocco run their operations on systems we delivered: Zoho, custom-built applications and AI automation.</p>
+        <h2>Trusted by leading companies across the region</h2>
+        <p>Organisations in Lebanon, Saudi Arabia, the UAE, Qatar, Kuwait, Bahrain and Morocco run their operations on systems we delivered, from Zoho and custom applications to AI automation.</p>
       </div>
       ${(() => {
         // Two rows scrolling in opposite directions: with this many logos a
@@ -113,7 +113,7 @@ module.exports = function home(products, blogPosts) {
     <div class="container">
       <div class="section-head">
         <span class="kicker">Popular apps</span>
-        <h2>Zoho products we implement most</h2>
+        <h2>The Zoho apps we implement most</h2>
       </div>
       <div class="grid grid-3">
         ${featured
@@ -150,8 +150,8 @@ module.exports = function home(products, blogPosts) {
     <div class="container">
       <div class="section-head">
         <span class="kicker">Zoho CRM</span>
-        <h2>The best CRM for customization and automation</h2>
-        <p>Zoho CRM shaped around how your business really works: custom modules, fields and layouts, approval steps and workflows that run on their own, and Zoho&rsquo;s own AI handling the routine work. Sales, support, finance and HR all working from one customer record instead of four.</p>
+        <h2>A CRM built around the way you work</h2>
+        <p>Zoho CRM configured to match how you sell and serve: custom modules and layouts, automated approvals and workflows, and built-in AI for routine tasks. Sales, support, finance and HR work from one customer record instead of four.</p>
       </div>
 
       <figure class="crm-demo app-demo">
@@ -223,7 +223,7 @@ module.exports = function home(products, blogPosts) {
       <div class="section-head zia-head">
         <span class="zia-kicker"><span class="zia-spark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.1L20 10l-5.8 1.9L12 18l-2.2-6.1L4 10l5.8-1.9L12 2z"/></svg></span>Zia AI &amp; Zoho MCP</span>
         <h2>AI that works <span class="zia-grad">inside</span> your Zoho, not beside it</h2>
-        <p>Zia is the AI built into Zoho. It reads the same records your team does, answers in plain words, and can act: through agents that run the routine work, and through Zoho MCP, which lets assistants like Claude and ChatGPT work with your Zoho data safely.</p>
+        <p>Zia is Zoho&rsquo;s built-in AI. It reads the same records as your team, answers in plain language and takes action: through agents that handle routine work, and through Zoho MCP, which connects assistants such as Claude and ChatGPT to your Zoho data securely.</p>
       </div>
 
       <div class="zia-grid">
@@ -318,7 +318,7 @@ module.exports = function home(products, blogPosts) {
       <div class="section-head" style="margin-bottom:0;">
         <span class="kicker">Why CSP4TECH</span>
         <h2>Your Zoho partner in Lebanon</h2>
-        <p style="font-size:1.12rem;line-height:1.7;">CSP4TECH is a Lebanon Zoho Partner offering CRM, ERP, HRMS, and Payroll automation tailored to local business needs. We help Lebanon-based organizations achieve digital transformation with VAT compliance and localized Zoho solutions.</p>
+        <p style="font-size:1.12rem;line-height:1.7;">CSP4TECH is a Zoho Authorized Partner headquartered in Beirut. We implement CRM, ERP, HR and payroll systems for Lebanese organisations, configured for VAT, NSSF and dual LBP and USD accounting.</p>
       </div>
     </div>
   </section>
@@ -329,13 +329,13 @@ module.exports = function home(products, blogPosts) {
     <div class="container">
       <div class="section-head">
         <span class="kicker">What we do</span>
-        <h2>Zoho services that cover the full lifecycle</h2>
+        <h2>Services across the full Zoho lifecycle</h2>
         <p>Each one has its own page with the plan we follow, stage by stage.</p>
       </div>
       <div class="grid grid-3">
         <a href="/services/zoho-implementation" class="card card-link-block"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg></div><h3>Implementation &amp; Migration</h3><p>From a signed requirements document to go-live, including moving your data off Salesforce, HubSpot, QuickBooks or spreadsheets.</p><span class="card-more">How an implementation runs <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
-        <a href="/services/zoho-customization" class="card card-link-block"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></div><h3>Customization &amp; Integrations</h3><p>Custom Zoho Creator apps, API integrations and automation built around how your team actually works, and only where a setting cannot do the job.</p><span class="card-more">Customization and integration <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
-        <a href="/services/zoho-support" class="card card-link-block"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Training &amp; Support</h3><p>Hands-on training for your team on your own system, plus ongoing support from people who know your setup: a phone call away, not a ticket in a queue.</p><span class="card-more">Training and support <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+        <a href="/services/zoho-customization" class="card card-link-block"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></div><h3>Customization &amp; Integrations</h3><p>Custom Zoho Creator apps, API integrations and automation, built only where standard configuration cannot do the job.</p><span class="card-more">Customization and integration <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+        <a href="/services/zoho-support" class="card card-link-block"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Training &amp; Support</h3><p>Hands-on training on your own system, followed by ongoing support from a team that knows your setup and answers the phone.</p><span class="card-more">Training and support <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
       </div>
       <p class="text-center" style="margin-top:28px;"><a href="/services" class="btn btn-ghost">All ten services, with the plan for each</a></p>
     </div>
@@ -357,7 +357,7 @@ module.exports = function home(products, blogPosts) {
             .join("")}
         </div>
       </div>
-      <p class="text-center" style="margin-top:18px;font-size:.85rem;color:var(--color-ink-soft);">Zoho and Odoo connect natively (or via Zoho Flow / Deluge / API) to the messaging, payments, and productivity tools shown above — this isn't an exhaustive list, just the ones we're asked about most.</p>
+      <p class="text-center" style="margin-top:18px;font-size:.85rem;color:var(--color-ink-soft);">Zoho and Odoo connect to the messaging, payment and productivity tools above, natively or through Zoho Flow, Deluge and APIs. These are the integrations clients request most.</p>
     </div>
   </section>
 
@@ -415,7 +415,7 @@ module.exports = function home(products, blogPosts) {
     <div class="container">
       <div class="section-head">
         <span class="kicker">From the blog</span>
-        <h2>Practical Zoho guides, written by the team that implements them</h2>
+        <h2>Practical guides from our implementation team</h2>
       </div>
       <div class="grid grid-3">
         ${latestPosts
@@ -439,8 +439,8 @@ module.exports = function home(products, blogPosts) {
     <div class="container">
       <div class="section-head">
         <span class="kicker">Go deeper</span>
-        <h2>Pages written for your situation</h2>
-        <p>Rather than one generic overview, we write up each industry and each service separately — including the cases where we would tell you not to do it.</p>
+        <h2>Guidance for your industry and service</h2>
+        <p>Each industry and service has its own detailed page, written by our consultants, including the cases where we would advise against it.</p>
       </div>
       <div class="grid grid-2">
         <div class="card">
@@ -452,7 +452,7 @@ module.exports = function home(products, blogPosts) {
         <div class="card">
           <span class="kicker">AI &amp; Apps</span>
           <h3>AI and software development</h3>
-          <p>AI agents, chatbots, document processing and automation built inside Zoho, plus custom software, web, mobile and e-commerce — with an honest read on where AI does not help.</p>
+          <p>AI agents, chatbots, document processing and automation built inside Zoho, plus custom software, web, mobile and e-commerce — with clear advice on where AI adds value and where it does not.</p>
           <a href="/ai-apps/" class="btn btn-ghost btn-sm">Browse AI &amp; apps</a>
         </div>
       </div>
@@ -461,7 +461,7 @@ module.exports = function home(products, blogPosts) {
 
   <section>
     <div class="container" style="max-width:780px;text-align:center;">
-      <p style="font-size:.85rem;color:var(--color-ink-soft);">Beyond our Zoho specialty, our team also has hands-on implementation experience with ${platforms.map((p) => p.name).join(", ")}.
+      <p style="font-size:.85rem;color:var(--color-ink-soft);">Beyond Zoho, our team has hands-on implementation experience with ${platforms.map((p) => p.name).join(", ")}.
       <a href="/platforms/" style="color:var(--color-primary);font-weight:600;">See other platforms →</a></p>
     </div>
   </section>
@@ -490,7 +490,7 @@ module.exports = function home(products, blogPosts) {
     <div class="container">
       <div class="cta-band">
         <h2>Get Started with Zoho</h2>
-        <p>Tell us where your team is stuck today — we'll reply within one business day with a straightforward plan.</p>
+        <p>Tell us what you need to solve. We reply within one business day with a clear, practical plan.</p>
         <a href="/contact-us" class="btn btn-accent">Book a Free Consultation</a>
       </div>
     </div>

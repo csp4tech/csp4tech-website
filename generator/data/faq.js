@@ -3,19 +3,19 @@
 module.exports = [
   {
     q: "How long does a typical Zoho implementation take?",
-    a: "Most implementations go live in 2–8 weeks, depending on how many apps are involved and how much data needs migrating. A single-app setup like Zoho CRM or Zoho Books is usually on the faster end; a multi-app rollout like Zoho One takes longer.",
+    a: "Most implementations go live in 2–8 weeks, depending on the number of apps and the volume of data to migrate. A single app such as Zoho CRM or Zoho Books sits at the shorter end; a multi-app Zoho One rollout takes longer.",
   },
   {
     q: "Do you support Arabic and RTL layouts?",
-    a: "Yes. We configure Zoho CRM, Books, People, and other apps with Arabic/English (RTL) support so your team can work in whichever language they're most comfortable in.",
+    a: "Yes. We configure Zoho CRM, Books, People and other apps in Arabic and English, with right-to-left layouts, so each user works in the language they prefer.",
   },
   {
     q: "Can you migrate us from Salesforce, HubSpot, QuickBooks, or spreadsheets?",
-    a: "Yes — migration is one of our core services. We map your existing data and workflows first, then migrate cleanly into the right Zoho app rather than a straight lift-and-shift.",
+    a: "Yes. Migration is one of our core services. We map your existing data and workflows first, then move them into the right Zoho apps, rather than copying the old setup as it is.",
   },
   {
     q: "Do you offer support after go-live, or just the initial setup?",
-    a: "Ongoing support is included in how we work — a local Beirut-based team you can call, not a ticket queue in another timezone. Support scope is agreed as part of your implementation plan.",
+    a: "Yes. After go-live, you work with our Beirut-based team directly, not a ticket queue in another time zone. The support scope is agreed as part of your implementation plan.",
   },
   {
     q: "Which Zoho apps do you implement?",

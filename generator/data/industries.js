@@ -16,7 +16,7 @@ module.exports = [
     color: "#6738EA",
     description: "Property listings, leads, and tenant management in one CRM.",
     detail:
-      "Agents and brokers spend more time chasing paperwork than closing deals. We set up Zoho CRM to track every listing, buyer, and viewing in one place, so nothing falls through the cracks between the first call and the signed contract.",
+      "Every listing, buyer and viewing tracked in one place, from the first call to the signed contract. Zoho CRM keeps your agents focused on closing deals, not chasing paperwork.",
     // Modules shown in the panel's CRM diagram. These are the modules we'd
     // actually configure for this sector - a sketch of the setup, not a
     // screenshot of a live system, and no record data is ever shown.
@@ -40,7 +40,7 @@ module.exports = [
     color: "#22B04C",
     description: "Fleet & order tracking, delivery status, and route optimization.",
     detail:
-      "When shipments, drivers, and warehouse stock live in separate spreadsheets, delays are inevitable. We connect Zoho CRM, Inventory, and Creator so dispatch, tracking, and billing update automatically as a shipment moves.",
+      "Dispatch, tracking and billing update automatically as each shipment moves. We connect Zoho CRM, Inventory and Creator to replace disconnected spreadsheets and the delays they cause.",
     // Modules shown in the panel's CRM diagram. These are the modules we'd
     // actually configure for this sector - a sketch of the setup, not a
     // screenshot of a live system, and no record data is ever shown.
@@ -61,7 +61,7 @@ module.exports = [
     color: "#E0324B",
     description: "Manage itineraries, bookings, and CRM in one place.",
     detail:
-      "Building a package, chasing supplier rates, and following up with the client shouldn't need three different tools. We set up Zoho to handle the whole trip lifecycle — from the first quote to the final invoice — so nothing gets missed during peak season.",
+      "Quotes, supplier rates, bookings and invoices managed in one system across the full trip lifecycle. Nothing is missed between the first enquiry and the final payment, even in peak season.",
     // Modules shown in the panel's CRM diagram. These are the modules we'd
     // actually configure for this sector - a sketch of the setup, not a
     // screenshot of a live system, and no record data is ever shown.
@@ -85,7 +85,7 @@ module.exports = [
     color: "#EA9E16",
     description: "Accounting, approvals, audits, and analytics built for scale.",
     detail:
-      "Manual approvals and month-end reconciliation eat up time your finance team could spend on planning. We configure Zoho Books and Analytics around your actual approval chain and reporting needs, with proper audit trails built in from day one.",
+      "Approvals, reconciliations and reporting configured around your real approval chain. Zoho Books and Analytics give your finance team full audit trails from day one and more time for planning.",
     // Modules shown in the panel's CRM diagram. These are the modules we'd
     // actually configure for this sector - a sketch of the setup, not a
     // screenshot of a live system, and no record data is ever shown.
@@ -109,7 +109,7 @@ module.exports = [
     color: "#8C4DEE",
     description: "For clinics & hospitals with patient-first workflows.",
     detail:
-      "Patient records, appointments, and billing need to move fast without compromising on compliance. We set up Zoho for clinics and hospitals so front-desk staff, doctors, and billing teams all work from the same up-to-date record.",
+      "Front desk, doctors and billing teams work from one up-to-date patient record. Appointments, records and invoicing move quickly, with the access controls healthcare requires.",
     // Modules shown in the panel's CRM diagram. These are the modules we'd
     // actually configure for this sector - a sketch of the setup, not a
     // screenshot of a live system, and no record data is ever shown.
@@ -130,7 +130,7 @@ module.exports = [
     color: "#5B4FE0",
     description: "Perfect for agencies and consulting teams.",
     detail:
-      "Agencies and consulting teams live or die by utilization and timely billing. We configure Zoho Projects and Desk so project plans, support tickets, and timesheets all feed the same dashboard your team already checks daily.",
+      "Project plans, timesheets and support tickets feed a single dashboard. Zoho Projects and Desk keep utilisation visible and billing on time for agencies and consulting teams.",
     // Modules shown in the panel's CRM diagram. These are the modules we'd
     // actually configure for this sector - a sketch of the setup, not a
     // screenshot of a live system, and no record data is ever shown.
@@ -154,7 +154,7 @@ module.exports = [
     color: "#4B5563",
     description: "Production, inventory, and quality in one flow.",
     detail:
-      "A missed BOM update or an untracked batch can cascade into a costly recall. We set up Zoho to connect production planning, inventory, and quality control, so what's on the floor always matches what's in the system.",
+      "Production planning, inventory and quality control in one connected system. What is on the shop floor always matches what is in the system, reducing costly errors and recalls.",
     // Modules shown in the panel's CRM diagram. These are the modules we'd
     // actually configure for this sector - a sketch of the setup, not a
     // screenshot of a live system, and no record data is ever shown.

@@ -21,8 +21,8 @@ module.exports = function industriesSection() {
     <div class="container">
       <div class="section-head">
         <span class="kicker">Industries</span>
-        <h2>Our Service Sector</h2>
-        <p>Zoho configured around how each industry actually operates — not a generic template.</p>
+        <h2>Industries we serve</h2>
+        <p>Zoho configured around how each industry operates, not a generic template.</p>
       </div>
 
       <div class="industry-block" data-industry-block>
