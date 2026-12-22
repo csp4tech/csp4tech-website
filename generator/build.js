@@ -25,6 +25,7 @@ const productPageTpl = require("./templates/productPage");
 const crmPageTpl = require("./templates/crmPage");
 const vibePageTpl = require("./templates/vibePage");
 const getStartedTpl = require("./templates/getStarted");
+const faqTpl = require("./templates/faq");
 const blogIndexTpl = require("./templates/blogIndex");
 const blogPostTpl = require("./templates/blogPost");
 const privacyTpl = require("./templates/privacy");
@@ -248,6 +249,15 @@ function build() {
     path: "/get-started",
     bodyHtml: getStartedTpl(),
     extraHead: faqSchema(getStartedTpl.faqs),
+  });
+
+  // FAQ: the questions buyers ask before choosing a Zoho partner
+  emit("faq.html", {
+    title: "Zoho FAQ: Cost, Timelines, Arabic & E-Invoicing | CSP4TECH",
+    description: "Answers to what buyers ask about Zoho: implementation cost and timelines, Zoho vs Odoo, Arabic, LBP/USD, ZATCA and UAE e-invoicing, and working with a partner.",
+    path: "/faq",
+    bodyHtml: faqTpl(),
+    extraHead: faqSchema(faqTpl.faqs),
   });
 
   // Contact
@@ -671,6 +681,7 @@ function build() {
     { loc: "/", changefreq: "weekly", priority: "1.0" },
     { loc: "/about", changefreq: "monthly", priority: "0.7" },
     { loc: "/get-started", changefreq: "monthly", priority: "0.8" },
+    { loc: "/faq", changefreq: "monthly", priority: "0.7" },
     { loc: "/contact-us", changefreq: "monthly", priority: "0.8" },
     { loc: "/zoho-suites", changefreq: "monthly", priority: "0.7" },
     { loc: "/zoho-products/", changefreq: "weekly", priority: "0.9" },
@@ -779,6 +790,7 @@ ${allUrls
 - [Homepage](${config.domain}/): Overview of ${config.siteName}, services, and why to choose CSP4TECH as your Zoho implementation partner.
 - [About](${config.domain}/about): Company background, growth across the MENA region, founder Mohamad Zeib (Founder and Managing Director), Zoho Authorized Partner, ISO 9001:2015 and ISO 27001:2022 certified.
 - [Get Started](${config.domain}/get-started): Start a free trial of Zoho One or any of 40 Zoho apps through ${config.siteName}'s official partner sign-up links.
+- [FAQ](${config.domain}/faq): Answers on Zoho implementation cost and timelines, Zoho vs Odoo, Arabic, LBP/USD accounting, ZATCA, UAE and Egypt e-invoicing, and working with CSP4TECH.
 - [Zoho CRM](${config.domain}/zoho-products/crm): Full guide to Zoho CRM: features, 2025–2026 updates, editions, integrations, and how ${config.siteName} implements it.
 - [Zoho CRM for Everyone, Vibe](${config.domain}/zoho-products/crm/vibe): Building CRM screens and dashboards by describing them to Zia AI.
 - [Odoo](${config.domain}/odoo/): Odoo ERP implementation (experience, not a formal partnership).

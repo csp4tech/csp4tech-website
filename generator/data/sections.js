@@ -191,10 +191,10 @@ const SECTIONS = [
     label: "Where We Work",
     navLabel: "Where We Work",
     navCta: "Offices in Beirut, Riyadh, the UAE and Noida. Clients across the region and beyond.",
-    indexTitle: "Where We Work | Zoho Partner Across 18 Markets",
+    indexTitle: "Where We Work | Zoho Partner Across 23 Markets",
     indexDescription:
-      "Zoho partner for the Middle East, the GCC and worldwide: offices in Beirut, Riyadh and Noida, serving businesses across the Gulf, the Levant, Europe and beyond.",
-    indexH1: "Offices in Beirut, Riyadh, the UAE and Noida, Clients Across Eighteen Markets",
+      "Zoho partner for the Middle East, the GCC and worldwide: offices in Beirut, Riyadh and Noida, serving businesses across the Gulf, the Levant, North Africa, Europe and beyond.",
+    indexH1: "Offices in Beirut, Riyadh, the UAE and Noida, Clients Across Twenty-Three Markets",
     indexLead:
       "Every market below has its own page, because every market genuinely differs: which Zoho data centre is available, which currency and which working week the system has to be built around. Our offices are in Beirut, Riyadh and Noida, and every page says plainly where its market is served from. Together they make CSP4TECH a Zoho partner for the GCC, the wider Middle East and worldwide.",
     problemsHeading: "The things that usually bring people to us",
@@ -202,9 +202,14 @@ const SECTIONS = [
     relatedHeading: "Everywhere else we work",
     groups: [
       {
-        heading: "Middle East and North Africa",
+        heading: "Middle East",
         blurb: "Our home region: shared language, overlapping hours, and compliance detail we deal with routinely.",
         slugs: ["lebanon", "saudi-arabia", "uae", "qatar", "kuwait", "bahrain", "oman", "iraq", "jordan"],
+      },
+      {
+        heading: "North Africa",
+        blurb: "Delivered remotely from Beirut in Arabic and English, with e-invoicing and currency set up for each country.",
+        slugs: ["egypt", "morocco", "tunisia", "algeria", "libya"],
       },
       {
         heading: "Europe, Asia-Pacific and the Americas",

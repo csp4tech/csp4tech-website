@@ -368,6 +368,7 @@ module.exports = [
 
 // Posts from the December 2026 keyword study.
 module.exports.push(...require("./blogMore"));
+module.exports.push(...require("./blogGuides"));
 
 // Extra section on the existing "best CRM" post: lead management, automation
 // and the other CRM brands people compare. No prices, which change often.

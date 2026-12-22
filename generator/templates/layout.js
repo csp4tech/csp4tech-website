@@ -228,6 +228,9 @@ const FLAGS = {
   ng: '<svg class="fo-flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="10" height="20" fill="#008751"/><rect x="20" width="10" height="20" fill="#008751"/></svg>',
   ly: '<svg class="fo-flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#000"/><rect width="30" height="5" fill="#E70013"/><rect y="15" width="30" height="5" fill="#239E46"/><circle cx="14.2" cy="10" r="2.6" fill="#fff"/><circle cx="15" cy="10" r="2.1" fill="#000"/><polygon points="17.40,8.70 17.72,9.56 18.64,9.60 17.92,10.17 18.16,11.05 17.40,10.55 16.64,11.05 16.88,10.17 16.16,9.60 17.08,9.56" fill="#fff"/></svg>',
   jo: '<svg class="fo-flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#000"/><rect y="13.33" width="30" height="6.67" fill="#007A3D"/><path d="M0 0l13 10L0 20z" fill="#CE1126"/><polygon points="4.60,8.40 4.99,9.46 6.12,9.51 5.24,10.21 5.54,11.29 4.60,10.67 3.66,11.29 3.96,10.21 3.08,9.51 4.21,9.46" fill="#fff"/></svg>',
+  eg: '<svg class="fo-flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#CE1126"/><rect y="13.33" width="30" height="6.67" fill="#000"/><path d="M15 7.6l1.5 1.2v2.4L15 12.4l-1.5-1.2V8.8z" fill="#C09300"/></svg>',
+  tn: '<svg class="fo-flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#E70013"/><circle cx="15" cy="10" r="5" fill="#fff"/><circle cx="14.4" cy="10" r="3.7" fill="#E70013"/><circle cx="15.4" cy="10" r="3" fill="#fff"/><polygon points="14.00,10.00 15.29,9.56 15.31,8.19 16.13,9.29 17.44,8.88 16.65,10.00 17.44,11.12 16.13,10.71 15.31,11.81 15.29,10.44" fill="#E70013"/></svg>',
+  dz: '<svg class="fo-flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="15" height="20" fill="#006233"/><circle cx="15" cy="10" r="5" fill="#D21034"/><circle cx="16.2" cy="10" r="4" fill="#fff"/><polygon points="15.70,10.00 16.99,9.56 17.01,8.19 17.83,9.29 19.14,8.88 18.35,10.00 19.14,11.12 17.83,10.71 17.01,11.81 16.99,10.44" fill="#D21034"/></svg>',
   ae: '<svg class="fo-flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#00732F"/><rect y="13.33" width="30" height="6.67" fill="#000"/><rect width="8" height="20" fill="#FF0000"/></svg>',
   sy: '<svg class="fo-flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#007A3D"/><rect y="13.33" width="30" height="6.67" fill="#000"/><polygon points="9.00,8.10 9.47,9.35 10.81,9.41 9.76,10.25 10.12,11.54 9.00,10.80 7.88,11.54 8.24,10.25 7.19,9.41 8.53,9.35" fill="#CE1126"/><polygon points="15.00,8.10 15.47,9.35 16.81,9.41 15.76,10.25 16.12,11.54 15.00,10.80 13.88,11.54 14.24,10.25 13.19,9.41 14.53,9.35" fill="#CE1126"/><polygon points="21.00,8.10 21.47,9.35 22.81,9.41 21.76,10.25 22.12,11.54 21.00,10.80 19.88,11.54 20.24,10.25 19.19,9.41 20.53,9.35" fill="#CE1126"/></svg>',
 };
@@ -291,6 +294,7 @@ function footer(products) {
           <a href="/solutions/">Solutions</a>
           <a href="/solutions/">ERP in Lebanon</a>
           <a href="/solutions/crm-software-lebanon">CRM in Lebanon</a>
+          <a href="/faq">FAQ</a>
           <a href="/industries/">Industries</a>
           <a href="/integrations/">Integrations</a>
           <a href="/glossary">Glossary</a>
@@ -392,11 +396,14 @@ function footer(products) {
           <div class="fo-country-grid">
             ${[
               { flag: "bh", name: "Bahrain", href: "/markets/bahrain" },
-              { flag: "ma", name: "Morocco" },
               { flag: "om", name: "Oman", href: "/markets/oman" },
-              { flag: "ng", name: "Nigeria" },
-              { flag: "ly", name: "Libya" },
               { flag: "jo", name: "Jordan", href: "/markets/jordan" },
+              { flag: "eg", name: "Egypt", href: "/markets/egypt" },
+              { flag: "ma", name: "Morocco", href: "/markets/morocco" },
+              { flag: "tn", name: "Tunisia", href: "/markets/tunisia" },
+              { flag: "dz", name: "Algeria", href: "/markets/algeria" },
+              { flag: "ly", name: "Libya", href: "/markets/libya" },
+              { flag: "ng", name: "Nigeria" },
               { flag: "sy", name: "Syria" },
             ]
               .map((c) => c.href

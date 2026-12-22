@@ -2440,3 +2440,8 @@ i.busy { background: #E9A27A; } i.free { background: #7FC4A5; } i.clean { backgr
 .post-author:hover strong { color: var(--color-primary); }
 .hero-top { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 14px; padding: 6px 14px; border-radius: 999px; background: rgba(255,200,61,.16); border: 1px solid rgba(255,200,61,.55); color: #ffd66b; font-weight: 700; font-size: .92rem; letter-spacing: .01em; }
 @media (max-width: 900px) { .hero-top { font-size: .85rem; } }
+.faq-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.faq-jump a { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border, #d8e2df); font-weight: 600; font-size: .9rem; text-decoration: none; color: inherit; background: #fff; }
+.faq-jump a:hover { border-color: currentColor; }
+.hero .faq-jump { justify-content: center; }
+.faq-jump a { color: var(--brand, #0b6b5c); }
