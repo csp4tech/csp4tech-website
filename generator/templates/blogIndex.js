@@ -6,6 +6,7 @@ module.exports = function blogIndex(posts) {
   const rest = sorted.filter((b) => !featured.includes(b)).sort((a, b) => (a.thin === b.thin ? 0 : a.thin ? 1 : -1));
   const card = (b) => `
         <a href="/blog/${b.slug}" class="blog-card${b.featured ? " is-featured" : ""}">
+          ${b.coverSm ? `<img class="blog-cover" src="${b.coverSm}" alt="" width="640" height="336" loading="lazy" decoding="async">` : ""}
           <div class="body">
             <span class="meta">${b.featured ? '<span class="blog-tag">Zoho guide</span> ' : ""}${new Date(b.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} · ${b.readTime}</span>
             <h3>${b.title}</h3>

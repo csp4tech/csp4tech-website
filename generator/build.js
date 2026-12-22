@@ -582,7 +582,13 @@ function build() {
   });
 
   // Blog index (thin flags first, so the index can list full articles ahead of short ones)
-  blogPosts.forEach((b) => { b.thin = articleWords(b) < THIN_WORDS; });
+  blogPosts.forEach((b) => {
+    b.thin = articleWords(b) < THIN_WORDS;
+    // Cover image made by tools/blog-covers.js, used only if it exists.
+    const has = (f) => fs.existsSync(path.join(__dirname, "assets", "og", "blog", f));
+    b.cover = has(`${b.slug}.jpg`) ? `/images/og/blog/${b.slug}.jpg` : "";
+    b.coverSm = has(`${b.slug}-sm.jpg`) ? `/images/og/blog/${b.slug}-sm.jpg` : b.cover;
+  });
   emit("blog/index.html", {
     title: "Blog | Practical Zoho Guides | CSP4TECH",
     description: "Zoho guides for Lebanon, the Gulf and North Africa: CRM, Zoho One, Books, ZATCA and UAE e-invoicing, VAT and two-currency accounting, from a Zoho Authorized Partner.",
@@ -622,7 +628,9 @@ function build() {
       path: `/blog/${b.slug}`,
       bodyHtml: blogPostTpl(b, blogPosts),
       robots: b.thin ? "noindex, follow" : undefined,
-      extraHead: crumbs + articleSchema({ title: b.title, excerpt: b.excerpt, date: b.date, path: `/blog/${b.slug}` }),
+      ogImage: b.cover || undefined,
+      ogAlt: b.cover ? b.title : "",
+      extraHead: crumbs + articleSchema({ title: b.title, excerpt: b.excerpt, date: b.date, path: `/blog/${b.slug}`, image: b.cover }),
     });
   });
 

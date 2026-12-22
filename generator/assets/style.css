@@ -2447,3 +2447,5 @@ i.busy { background: #E9A27A; } i.free { background: #7FC4A5; } i.clean { backgr
 .faq-jump a { color: var(--brand, #0b6b5c); }
 .blog-card.is-featured { border-top: 3px solid var(--brand, #0b6b5c); }
 .blog-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(11,107,92,.1); color: var(--brand, #0b6b5c); font-weight: 700; font-size: .72rem; letter-spacing: .02em; margin-right: 4px; }
+.blog-card .blog-cover { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border-bottom: 1px solid var(--color-border); }
+.post-cover { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; border-radius: var(--radius-md); margin-top: 26px; box-shadow: var(--shadow-sm); }

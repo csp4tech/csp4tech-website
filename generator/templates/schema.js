@@ -114,7 +114,7 @@ function personSchema() {
   return ld({ "@context": "https://schema.org", ...founderPerson() });
 }
 
-function articleSchema({ title, excerpt, date, path }) {
+function articleSchema({ title, excerpt, date, path, image }) {
   return ld({
     "@context": "https://schema.org",
     "@type": "Article",
@@ -122,7 +122,7 @@ function articleSchema({ title, excerpt, date, path }) {
     description: excerpt,
     datePublished: date,
     dateModified: date,
-    image: `${config.domain}/images/og-banner.jpg`,
+    image: `${config.domain}${image || "/images/og-banner.jpg"}`,
     author: founderPerson(),
     publisher: {
       "@type": "Organization",

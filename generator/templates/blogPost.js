@@ -15,6 +15,7 @@ module.exports = function blogPost(post, allPosts) {
       <h1 style="font-size:clamp(1.7rem,3.4vw,2.3rem);">${post.title}</h1>
       <p class="lead" style="margin-top:14px;">${post.excerpt}</p>
       <a class="post-author" href="/about"><img src="/images/team/mohamad-zeib.jpg" alt="" width="44" height="44" loading="lazy"><span><strong>Mohamad Zeib</strong>Founder &amp; Managing Director, CSP4TECH · Zoho Authorized Partner</span></a>
+      ${post.cover ? `<img class="post-cover" src="${post.cover}" alt="${post.title.replace(/"/g, "&quot;")}" width="1200" height="630" fetchpriority="high" decoding="async">` : ""}
     </div>
   </section>
   <section style="padding-top:0;">
@@ -37,6 +38,7 @@ module.exports = function blogPost(post, allPosts) {
           .map(
             (b) => `
         <a href="/blog/${b.slug}" class="blog-card">
+          ${b.coverSm ? `<img class="blog-cover" src="${b.coverSm}" alt="" width="640" height="336" loading="lazy" decoding="async">` : ""}
           <div class="body">
             <span class="meta">${new Date(b.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} · ${b.readTime}</span>
             <h3>${b.title}</h3>
