@@ -120,39 +120,37 @@ function mobileIndustries() {
     </details>`;
 }
 
-function mobileSectionGroups(section) {
-  return section.groups
+function mobileSectionGroup(section, title) {
+  const body = section.groups
     .map(
-      (g) => `
-    <details>
-      <summary>${section.navLabel} — ${g.heading}</summary>
-      <div>
-        ${g.slugs
-          .map((slug) => {
-            const e = section.entries.find((x) => x.slug === slug);
-            return e ? `<a href="${section.base}${e.slug}">${e.kicker}</a>` : "";
-          })
-          .join("")}
-        <a href="${section.base}"><strong>All ${section.label.toLowerCase()}</strong></a>
-      </div>
-    </details>`
+      (g) => `<p class="mn-sub">${g.heading}</p>${g.slugs
+        .map((slug) => {
+          const e = section.entries.find((x) => x.slug === slug);
+          return e ? `<a href="${section.base}${e.slug}">${e.kicker}</a>` : "";
+        })
+        .join("")}`
     )
     .join("");
+  return `
+    <details>
+      <summary>${title || section.navLabel}</summary>
+      <div>${body}<a href="${section.base}" class="mn-all">All ${section.label.toLowerCase()} →</a></div>
+    </details>`;
 }
 
-function mobileProductGroups(products) {
-  const groups = groupByCategory(products);
-  return groups
+function mobileProductGroup(products) {
+  const body = groupByCategory(products)
     .map(
-      (g) => `
-    <details>
-      <summary>${g.category}</summary>
-      <div>
-        ${g.items.map((p) => `<a href="/zoho-products/${p.slug}">${p.logo ? `<img src="/images/logos/${p.logo}" alt="" width="16" height="16" class="nav-app-icon" loading="lazy" decoding="async">` : ""}${p.name}</a>`).join("")}
-      </div>
-    </details>`
+      (g) => `<p class="mn-sub">${g.category}</p>${g.items
+        .map((p) => `<a href="/zoho-products/${p.slug}">${p.logo ? `<img src="/images/logos/${p.logo}" alt="" width="16" height="16" class="nav-app-icon" loading="lazy" decoding="async">` : ""}${p.name}</a>`)
+        .join("")}`
     )
     .join("");
+  return `
+    <details>
+      <summary>Zoho Products</summary>
+      <div>${body}<a href="/zoho-products/" class="mn-all">All Zoho products →</a></div>
+    </details>`;
 }
 
 function header(products, activePath) {
@@ -197,18 +195,26 @@ function header(products, activePath) {
     </div>
   </header>
   <div class="mobile-nav">
-    ${mobileSectionGroups(SECTIONS.find((s) => s.key === "services"))}
-    ${mobileProductGroups(products)}
-    <a href="/about">About Us</a>
-    ${SECTIONS.filter((s) => s.key !== "services" && s.key !== "lebanon")
-      .map((section) => mobileSectionGroups(section) + (section.key === "solutions" ? mobileIndustries() : ""))
-      .join("")}
-    <a href="/zoho-suites">Zoho Suites</a>
-    <a href="/integrations/">Integrations</a>
-    <a href="/compare/">Compare</a>
-    <a href="/platforms/">Other Platforms</a>
-    <a href="/case-studies/">Case Studies</a>
-    <a href="/blog/">Blog</a>
+    ${mobileSectionGroup(SECTIONS.find((s) => s.key === "services"))}
+    ${mobileProductGroup(products)}
+    ${mobileSectionGroup(SECTIONS.find((s) => s.key === "solutions"))}
+    ${mobileIndustries()}
+    ${mobileSectionGroup(SECTIONS.find((s) => s.key === "aiApps"))}
+    ${mobileSectionGroup(SECTIONS.find((s) => s.key === "markets"))}
+    <details>
+      <summary>Company</summary>
+      <div>
+        <a href="/about">About Us</a>
+        <a href="/case-studies/">Case Studies</a>
+        <a href="/blog/">Blog</a>
+        <a href="/faq">FAQ</a>
+        <p class="mn-sub">Compare &amp; plan</p>
+        <a href="/zoho-suites">Zoho Suites</a>
+        <a href="/integrations/">Integrations</a>
+        <a href="/compare/">Compare</a>
+        <a href="/platforms/">Other Platforms</a>
+      </div>
+    </details>
     <a href="/contact-us">Contact Us</a>
     <a href="/contact-us" class="btn btn-outline-brand btn-block" style="margin-top:16px;" data-open-contact data-contact-mode="demo">Request a Demo or Quote</a>
     <a href="/get-started" class="btn btn-primary btn-block" style="margin-top:10px;">Start Free Trial</a>

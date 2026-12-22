@@ -847,4 +847,68 @@ document.addEventListener("DOMContentLoaded", function () {
     }, { rootMargin: "0px 0px 40px 0px" });
     Array.prototype.forEach.call(forms, function (f) { io.observe(f); });
   })();
+
+  // ---------- Shorter pages on phones ----------
+  // Usability review (Dec 2026): the footer was ~9 screens on a phone and some
+  // card grids ran for several screens. On small screens only, footer
+  // sections fold into tap-to-open headings and long grids show the first
+  // few cards with a "Show all" button. Everything stays in the HTML, so
+  // search engines and screen readers still get the full content.
+  (function () {
+    var mq = window.matchMedia("(max-width: 700px)");
+    if (!mq.matches) return;
+
+    // 1. Footer accordions
+    var heads = document.querySelectorAll(".site-footer .footer-col-title");
+    Array.prototype.forEach.call(heads, function (h, idx) {
+      var box = h.closest(".footer-offices") || h.parentElement;
+      if (!box || box.classList.contains("m-acc")) return;
+      box.classList.add("m-acc");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "m-acc-btn";
+      btn.setAttribute("aria-expanded", "false");
+      var id = "macc-" + idx;
+      btn.setAttribute("aria-controls", id);
+      box.id = box.id || id;
+      btn.innerHTML = h.innerHTML + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+      h.innerHTML = "";
+      h.appendChild(btn);
+      btn.addEventListener("click", function () {
+        var open = box.classList.toggle("is-open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    });
+
+    // 2. Long grids: first few cards, then "Show all"
+    var rules = [
+      [".czn-grid", 3], [".od-grid", 4], [".crm-points", 3], [".zia-features", 2],
+      ["main .grid", 4]
+    ];
+    var done = [];
+    rules.forEach(function (r) {
+      Array.prototype.forEach.call(document.querySelectorAll(r[0]), function (g) {
+        if (done.indexOf(g) >= 0 || g.closest(".site-footer, form, [data-hd]")) return;
+        done.push(g);
+        var items = Array.prototype.filter.call(g.children, function (c) { return c.offsetParent !== null || getComputedStyle(c).display !== "none"; });
+        var keep = r[1];
+        if (items.length <= keep + 1) return;
+        items.slice(keep).forEach(function (c) { c.classList.add("m-extra"); });
+        g.classList.add("m-clipped");
+        var more = document.createElement("button");
+        more.type = "button";
+        more.className = "btn btn-outline-brand m-more";
+        var label = "Show all " + items.length;
+        more.textContent = label;
+        more.setAttribute("aria-expanded", "false");
+        more.addEventListener("click", function () {
+          var open = g.classList.toggle("is-expanded");
+          more.textContent = open ? "Show less" : label;
+          more.setAttribute("aria-expanded", open ? "true" : "false");
+          if (!open) g.scrollIntoView({ block: "start" });
+        });
+        g.insertAdjacentElement("afterend", more);
+      });
+    });
+  })();
 })();
