@@ -911,4 +911,40 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
   })();
+
+  // ---------- Light / dark mode switch ----------
+  // theme.js (in the page head) has already applied the saved choice or the
+  // device setting; this wires up the sun/moon button and follows device
+  // changes until the visitor picks a mode themselves.
+  (function () {
+    var root = document.documentElement;
+    var btns = document.querySelectorAll("[data-theme-toggle]");
+    function label() {
+      var dark = root.getAttribute("data-theme") === "dark";
+      var t = dark ? "Switch to light mode" : "Switch to dark mode";
+      Array.prototype.forEach.call(btns, function (b) { b.setAttribute("aria-label", t); b.setAttribute("title", t); b.setAttribute("aria-pressed", dark ? "true" : "false"); });
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", dark ? "#0E141B" : "#ffffff");
+    }
+    function set(t, save) {
+      root.setAttribute("data-theme", t);
+      if (save) { try { localStorage.setItem("csp-theme", t); } catch (e) {} }
+      label();
+    }
+    Array.prototype.forEach.call(btns, function (b) {
+      b.addEventListener("click", function () {
+        set(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
+      });
+    });
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      var onChange = function (e) {
+        var saved = null;
+        try { saved = localStorage.getItem("csp-theme"); } catch (err) {}
+        if (!saved) set(e.matches ? "dark" : "light", false);
+      };
+      if (mq.addEventListener) mq.addEventListener("change", onChange); else if (mq.addListener) mq.addListener(onChange);
+    }
+    label();
+  })();
 })();

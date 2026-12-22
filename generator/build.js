@@ -100,8 +100,16 @@ function copyAssets() {
   fs.mkdirSync(path.join(DIST, "images", "clients"), { recursive: true });
   // Minified on the way out (comments and whitespace only): the stylesheet
   // is loaded by every page, so every KB counts on slower connections.
-  fs.writeFileSync(path.join(DIST, "css", "style.css"), minifyCss(fs.readFileSync(path.join(assetsDir, "style.css"), "utf8")));
+  {
+    // Light styles, then the dark-mode copy generated from them, then the
+    // hand-written dark-mode fixes (see generator/tools/darkcss.js).
+    const baseCss = fs.readFileSync(path.join(assetsDir, "style.css"), "utf8");
+    const darkCss = require("./tools/darkcss")(baseCss);
+    const darkFixes = fs.readFileSync(path.join(assetsDir, "dark.css"), "utf8");
+    fs.writeFileSync(path.join(DIST, "css", "style.css"), minifyCss(baseCss + "\n" + darkCss + "\n" + darkFixes));
+  }
   fs.copyFileSync(path.join(assetsDir, "main.js"), path.join(DIST, "js", "main.js"));
+  fs.copyFileSync(path.join(assetsDir, "theme.js"), path.join(DIST, "js", "theme.js"));
   // Real CSP4TECH brand assets (replaced the placeholder recreated mark).
   fs.copyFileSync(path.join(assetsDir, "logo-mark.png"), path.join(DIST, "images", "logo-mark.png"));
   // Site icons go to the ROOT, not under /images/: Google looks for

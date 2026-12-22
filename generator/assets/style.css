@@ -12,6 +12,9 @@
   --color-accent: #B86B35;       /* muted copper — small highlights only */
   --color-accent-dark: #94531F;
   --color-navy: #1E2A36;         /* secondary solid buttons */
+  --color-btn: #1E3A8A;          /* main buttons: dark blue (Dec 2026) */
+  --color-btn-hover: #172D6B;
+  --color-btn-light: #EEF2FB;
   --color-ink: #1C2430;
   --color-ink-soft: #4A5563;
   --color-border: #E3E8EC;
@@ -66,8 +69,8 @@ p { margin: 0 0 1em; color: var(--color-ink-soft); }
 }
 .btn:hover { transform: translateY(-1px); }
 .btn:active { transform: translateY(0) scale(0.97); }
-.btn-primary { background: var(--color-primary); color: #fff; box-shadow: var(--shadow-sm); }
-.btn-primary:hover { background: var(--color-primary-dark); box-shadow: var(--shadow-md); }
+.btn-primary { background: var(--color-btn); color: #fff; box-shadow: var(--shadow-sm); }
+.btn-primary:hover { background: var(--color-btn-hover); color: #fff; box-shadow: var(--shadow-md); }
 .btn-ghost { background: transparent; border-color: var(--color-border); color: var(--color-ink); }
 .btn-ghost:hover { border-color: var(--color-primary); color: var(--color-primary); }
 .btn-accent { background: var(--color-navy); color: #fff; }
@@ -2338,8 +2341,8 @@ i.busy { background: #E9A27A; } i.free { background: #7FC4A5; } i.clean { backgr
 .hero-badges .partner-badge { border-radius: 8px; }
 @media (max-width: 560px) { .hero-plat2 { height: 42px; } .hp-logo { padding: 0 10px; } .hp-odoo .hp-logo img { height: 17px; } .hp-bc .hp-logo img { width: 22px; height: 22px; } .hp-txt { font-size: .6rem; } .hp-txt b { font-size: .72rem; } }
 /* Header "Request a Demo" button */
-.btn-outline-brand { background: #fff; color: var(--color-primary); border: 1.5px solid var(--color-primary); }
-.btn-outline-brand:hover { background: var(--color-primary-light); color: var(--color-primary-dark); }
+.btn-outline-brand { background: #fff; color: var(--color-btn); border: 1.5px solid var(--color-btn); }
+.btn-outline-brand:hover { background: var(--color-btn-light); color: var(--color-btn-hover); }
 .nav-cta, .header-cta { display: flex; gap: 10px; align-items: center; }
 /* Contact dialog: request type */
 .cm-type { border: 0; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -2476,8 +2479,8 @@ i.busy { background: #E9A27A; } i.free { background: #7FC4A5; } i.clean { backgr
 .hx-lead a { color: var(--color-ink); text-decoration: underline; text-decoration-color: rgba(0,128,119,.45); text-underline-offset: 3px; }
 .hx-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .hx-btn-main, .hx-btn-dark { padding: 14px 26px; font-weight: 600; border-radius: 8px; font-size: 1rem; letter-spacing: 0; text-transform: none; }
-.hx-btn-main { background: var(--color-primary); color: #fff; box-shadow: 0 8px 20px rgba(0,128,119,.25); }
-.hx-btn-main:hover { background: var(--color-primary-dark); color: #fff; }
+.hx-btn-main { background: var(--color-btn); color: #fff; box-shadow: 0 8px 20px rgba(30,58,138,.25); }
+.hx-btn-main:hover { background: var(--color-btn-hover); color: #fff; }
 .hx-btn-dark { background: #fff; color: var(--color-ink); border: 1px solid #D5D9E0; }
 .hx-btn-dark:hover { border-color: var(--color-ink); color: var(--color-ink); }
 .hx-trust { margin-top: 34px; padding-top: 22px; border-top: 1px solid #ECEEF2; display: flex; flex-direction: column; gap: 14px; }
@@ -2584,8 +2587,8 @@ i.busy { background: #E9A27A; } i.free { background: #7FC4A5; } i.clean { backgr
 .hd-tabs b { border-bottom-color: #C9A27E; }
 .hd-col i { background: #CFE3E0; } .hd-col i.now { background: var(--color-primary); }
 /* On dark panels the main button is white, the standard professional pattern */
-.gs-one .btn-accent, .cta-band .btn-accent { background: #fff; color: var(--color-primary-dark); }
-.gs-one .btn-accent:hover, .cta-band .btn-accent:hover { background: #EEF5F4; color: var(--color-primary-dark); }
+.gs-one .btn-accent, .cta-band .btn-accent { background: #fff; color: var(--color-btn); }
+.gs-one .btn-accent:hover, .cta-band .btn-accent:hover { background: var(--color-btn-light); color: var(--color-btn-hover); }
 /* Interactive demo dashboard */
 .hd-tabs { display: flex; gap: 4px; margin-left: 12px; }
 .hd-tabs button { background: none; border: 0; color: #9FB0BE; font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 6px; cursor: pointer; }

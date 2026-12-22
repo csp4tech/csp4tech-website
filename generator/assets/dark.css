@@ -1,0 +1,100 @@
+/* Dark mode: hand-written part.
+   Loads after the automatically generated dark copy of style.css (see
+   generator/tools/darkcss.js). Holds the colour variables and the few places
+   the automatic pass cannot judge: logos, buttons and the switch itself. */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-primary: #1C9384;      /* fills with white text and links */
+  --color-primary-dark: #157A6E;  /* hover fills and gradients */
+  --color-primary-light: #12302D;
+  --color-accent: #E3A06C;
+  --color-accent-dark: #F0B98E;
+  --color-navy: #2B59C3;
+  --color-btn: #2B59C3;
+  --color-btn-hover: #3A6BD8;
+  --color-btn-light: #18223A;
+  --color-ink: #E7EDF3;
+  --color-ink-soft: #A9B6C3;
+  --color-border: #26323E;
+  --color-surface: #0E141B;
+  --color-surface-alt: #121A22;
+  --color-success: #4FBF8B;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, .35);
+  --shadow-lg: 0 20px 45px rgba(0, 0, 0, .45);
+}
+html[data-theme="dark"] body { background: #0E141B; color: var(--color-ink); }
+
+/* Header */
+html[data-theme="dark"] .site-header { background: rgba(14, 20, 27, .94); border-bottom-color: #1F2A35; }
+html[data-theme="dark"] .mega-menu,
+html[data-theme="dark"] .mobile-nav { background: #111921; border-color: #26323E; }
+
+/* Buttons: dark blue, white text */
+html[data-theme="dark"] .btn-primary { background: var(--color-btn); color: #fff; }
+html[data-theme="dark"] .btn-primary:hover { background: var(--color-btn-hover); color: #fff; }
+html[data-theme="dark"] .btn-outline-brand { background: transparent; color: #9DB8F5; border-color: #3A5FB8; }
+html[data-theme="dark"] .btn-outline-brand:hover { background: #18223A; color: #C3D4FA; }
+html[data-theme="dark"] .mobile-nav > a.btn-outline-brand { color: #9DB8F5; border-color: #3A5FB8; }
+
+/* Logos drawn for light backgrounds sit on a soft light tile so they stay
+   readable (client logos, partner badges, Odoo / Microsoft marks). */
+html[data-theme="dark"] .client-logo img,
+html[data-theme="dark"] .logo-marquee img,
+html[data-theme="dark"] .cs-logo img,
+html[data-theme="dark"] .cs-card-logo img,
+html[data-theme="dark"] .hx-trust img,
+html[data-theme="dark"] [class*="trusted"] img {
+  background: #F4F6F8; border-radius: 8px; padding: 4px 6px;
+}
+html[data-theme="dark"] img[src*="odoo"],
+html[data-theme="dark"] img[src*="microsoft"],
+html[data-theme="dark"] img[src*="dynamics"] { background: #F4F6F8; border-radius: 6px; padding: 3px 5px; }
+
+/* Form fields */
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea { background: #0B1117; color: var(--color-ink); border-color: #2C3946; }
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder { color: #6F7E8C; }
+
+/* Light / dark switch */
+.theme-toggle {
+  display: inline-grid; place-items: center; width: 38px; height: 38px; flex: none;
+  border-radius: 10px; border: 1px solid var(--color-border); background: transparent;
+  color: var(--color-ink); cursor: pointer; padding: 0; transition: background .2s, border-color .2s;
+}
+.theme-toggle:hover { background: var(--color-surface-alt); border-color: var(--color-ink-soft); }
+.theme-toggle:focus-visible { outline: 2px solid var(--color-btn); outline-offset: 2px; }
+.theme-toggle .tt-sun { display: none; }
+html[data-theme="dark"] .theme-toggle .tt-sun { display: block; }
+html[data-theme="dark"] .theme-toggle .tt-moon { display: none; }
+
+/* Brand text accents stay bright on dark */
+html[data-theme="dark"] .hx-kick, html[data-theme="dark"] .hx-h1-accent, html[data-theme="dark"] .kicker-teal { color: #4FD1C1; }
+html[data-theme="dark"] .od-accent { background: linear-gradient(90deg, #93B4FF, #C4A6FF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html[data-theme="dark"] .hx-btn-main { box-shadow: 0 8px 20px rgba(0, 0, 0, .35); }
+
+/* White buttons that sit on coloured bands stay white */
+html[data-theme="dark"] .gs-one .btn-accent,
+html[data-theme="dark"] .cta-band .btn-accent { background: #fff; color: #1E3A8A; }
+html[data-theme="dark"] .gs-one .btn-accent:hover,
+html[data-theme="dark"] .cta-band .btn-accent:hover { background: #EEF2FB; color: #172D6B; }
+html[data-theme="dark"] .zia-btn-main { background: #fff; color: #0A4641; }
+html[data-theme="dark"] .zia-btn-main:hover { background: #E8FBF8; color: #0A4641; }
+
+/* Grey client-logo strip: light tiles so the logos stay visible */
+html[data-theme="dark"] .cz-logos img { background: #F4F6F8; border-radius: 8px; padding: 5px 8px; height: 40px; opacity: .85; }
+
+/* Footer in the same dark family as the page */
+html[data-theme="dark"] .site-footer { background: #0A0F14; border-top: 1px solid #1B2530; }
+
+/* Mobile: the switch lives in the menu, not the crowded header */
+.mn-theme { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 14px 0; border-bottom: 1px solid var(--color-border); font-weight: 700; color: var(--color-ink); cursor: pointer; }
+.mn-theme:focus-visible { outline: 2px solid var(--color-btn); outline-offset: 2px; }
+.mn-theme .tt-sun, .mn-theme .tt-sun-label { display: none; }
+html[data-theme="dark"] .mn-theme .tt-sun, html[data-theme="dark"] .mn-theme .tt-sun-label { display: inline; }
+html[data-theme="dark"] .mn-theme .tt-moon, html[data-theme="dark"] .mn-theme .tt-moon-label { display: none; }
+@media (max-width: 1100px) { .site-header .theme-toggle { display: none; } }
+html[data-theme="dark"] .brand { color: #E7EDF3; }
