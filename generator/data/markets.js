@@ -411,9 +411,9 @@ module.exports = [
     country: "United Kingdom",
     kicker: "United Kingdom",
     title: "Zoho Implementation for United Kingdom Businesses",
-    metaTitle: "Zoho Partner for UK Businesses",
+    metaTitle: "Zoho Partner UK | Zoho Consulting, CRM & People Setup",
     metaDescription:
-      "CSP4TECH implements Zoho for United Kingdom businesses remotely from Beirut, covering VAT digital filing, post-Brexit data decisions and shared hours.",
+      "Zoho consulting partner for UK businesses: Zoho CRM, Books, People and Zoho One set up remotely, with Making Tax Digital VAT and UK GDPR covered.",
     facts: { dataCentre: "European region: Amsterdam (primary), Dublin (secondary)", currency: "GBP", week: "Saturday–Sunday weekend", languages: "English" },
     intro: [
       "The United Kingdom is one of the easier markets for us to serve from Beirut, and the reason is simple: the working day lines up. We are a Zoho Authorized Partner with offices in Beirut Digital District, Riyadh and Noida, implementing Zoho since 2018, and UK projects are delivered remotely from there. There is no London team and no UK entity.",
@@ -527,9 +527,9 @@ module.exports = [
     country: "Australia",
     kicker: "Australia",
     title: "Zoho Implementation for Businesses in Australia",
-    metaTitle: "Zoho Partner for Australia",
+    metaTitle: "Zoho Partner Australia | Zoho Consulting & CRM Setup",
     metaDescription:
-      "CSP4TECH implements Zoho for businesses in Australia remotely from Beirut, covering GST, Sydney data residency and an honest plan for the time-zone gap.",
+      "Zoho consulting partner for Australian businesses: Zoho CRM, Books and Zoho One set up remotely, covering GST, local data hosting and time zones.",
     facts: { dataCentre: "Sydney (primary), Melbourne (secondary) — in-country", currency: "AUD", week: "Saturday–Sunday weekend", languages: "English" },
     intro: [
       "Australia is the hardest of our remote markets to serve, and the reason is the clock. CSP4TECH is a Zoho Authorized Partner with offices in Beirut Digital District, Riyadh and Noida, implementing Zoho since 2018, and Australian work is delivered remotely from Beirut with no Australian entity, office or staff. Beirut and Australia overlap only at the edges of the day, so a project only works if both sides plan for that rather than hope around it.",
@@ -556,9 +556,9 @@ module.exports = [
     country: "Hungary",
     kicker: "Hungary",
     title: "Zoho Implementation for Businesses in Hungary",
-    metaTitle: "Zoho Partner for Hungary",
+    metaTitle: "Zoho Consulting Partner in Hungary | Zoho Setup",
     metaDescription:
-      "CSP4TECH implements Zoho for businesses in Hungary remotely from Beirut, covering real-time invoice reporting, GDPR, EU hosting and close working hours.",
+      "Zoho consulting partner in Hungary: Zoho CRM, Books and Zoho One set up remotely, covering NAV real-time invoice reporting, GDPR and EU hosting.",
     facts: { dataCentre: "European region: Amsterdam (primary), Dublin (secondary)", currency: "HUF", week: "Saturday–Sunday weekend", languages: "Hungarian (your content), English (our delivery)" },
     intro: [
       "Hungary is, in clock terms, our closest remote market: Beirut and Budapest are almost on the same working day. CSP4TECH is a Zoho Authorized Partner with offices in Beirut Digital District, Riyadh and Noida, implementing Zoho since 2018, and Hungarian projects are delivered remotely from there. We have no Hungarian entity, office or staff, which is worth saying before anything else.",

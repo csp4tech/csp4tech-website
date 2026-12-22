@@ -231,8 +231,8 @@ module.exports = [
     slug: "zoho-customization",
     kicker: "Customization",
     title: "Zoho Customization and Development Services",
-    metaTitle: "Zoho Customization & Development in Lebanon | CSP4TECH",
-    metaDescription: "Zoho customization from a Zoho Authorized Partner: custom modules, Deluge functions, Zoho Creator apps, portals and Canvas layouts, built only where needed.",
+    metaTitle: "Zoho Customisation & Customization Services | CSP4TECH",
+    metaDescription: "Zoho customisation by a Zoho Authorized Partner: custom modules, Deluge functions, Creator apps, portals and layouts, for Lebanon, MENA, the UK and beyond.",
     cardText: "Custom modules, Deluge functions, Zoho Creator apps and portals, for the parts of your process that standard Zoho does not cover.",
     intro: [
       "Standard Zoho covers most of what most businesses do. The rest is where a business is actually different: the way a quote is costed, the approval that depends on three conditions, the form a field team fills in on a phone with no signal.",
@@ -242,7 +242,8 @@ module.exports = [
       ["What can be customized in Zoho?", "Almost everything a user touches: modules, fields, page layouts, pipelines, buttons, validation, calculations, document templates and portals, plus whole custom apps in Zoho Creator."],
       ["What is Deluge?", "Zoho's own scripting language. It runs inside Zoho CRM, Books, Creator, Desk and most other apps, and it is how custom logic and connections between apps are written."],
       ["Who owns what you build?", "You do. Everything is built inside your Zoho account, where your own admin or another developer can read and change it."],
-      ["Do we always need custom development?", "No. A large share of the requests we receive are solved by configuration. We tell you when that is the case."]
+      ["Do we always need custom development?", "No. A large share of the requests we receive are solved by configuration. We tell you when that is the case."],
+      ["Do you customise Zoho for businesses outside Lebanon?", "Yes. Zoho customisation is done remotely, so we customise Zoho CRM, Books, Creator and the rest of the suite for businesses across the Middle East, Africa, the UK, Europe and Australia, in English or Arabic."]
     ],
     signsHeading: "When configuration stops being enough",
     signs: [
