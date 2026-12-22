@@ -913,9 +913,8 @@ document.addEventListener("DOMContentLoaded", function () {
   })();
 
   // ---------- Light / dark mode switch ----------
-  // theme.js (in the page head) has already applied the saved choice or the
-  // device setting; this wires up the sun/moon button and follows device
-  // changes until the visitor picks a mode themselves.
+  // theme.js (in the page head) has already applied dark, or light if the
+  // visitor chose it; this wires up the sun/moon button.
   (function () {
     var root = document.documentElement;
     var btns = document.querySelectorAll("[data-theme-toggle]");
@@ -936,15 +935,7 @@ document.addEventListener("DOMContentLoaded", function () {
         set(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
       });
     });
-    if (window.matchMedia) {
-      var mq = window.matchMedia("(prefers-color-scheme: dark)");
-      var onChange = function (e) {
-        var saved = null;
-        try { saved = localStorage.getItem("csp-theme"); } catch (err) {}
-        if (!saved) set(e.matches ? "dark" : "light", false);
-      };
-      if (mq.addEventListener) mq.addEventListener("change", onChange); else if (mq.addListener) mq.addListener(onChange);
-    }
+    // Dark is the default; the device setting is not followed (owner's choice).
     label();
   })();
 })();
