@@ -10,9 +10,9 @@ module.exports = [
     country: "Egypt",
     kicker: "Egypt",
     title: "Zoho Partner for Egypt, Delivered Remotely in Arabic and English",
-    metaTitle: "Zoho Partner in Egypt | CRM & ERP Setup",
+    metaTitle: "Zoho Partner in Egypt | ERP Software & CRM System",
     metaDescription:
-      "Zoho implementation for businesses in Egypt, delivered remotely from Beirut in Arabic and English: CRM, Zoho Books with ETA e-invoicing, EGP accounting and HR.",
+      "ERP software and CRM systems for businesses in Egypt: Zoho CRM, Books with ETA e-invoicing, EGP accounting and HR, set up remotely in Arabic and English.",
     facts: { dataCentre: "No in-country region — chosen at sign-up", currency: "EGP", week: "Friday–Saturday weekend", languages: "Arabic, English" },
     intro: [
       "Egypt is the largest market in the Arab world, and most of its companies run in Arabic first. We work with Egyptian businesses remotely from Beirut, in Arabic or English, on the same clock for most of the year. There is no CSP4TECH office or entity in Egypt, and every engagement is delivered remotely.",
@@ -39,9 +39,9 @@ module.exports = [
     country: "Morocco",
     kicker: "Morocco",
     title: "Zoho Implementation for Businesses in Morocco",
-    metaTitle: "Zoho Partner in Morocco | CRM & ERP Setup",
+    metaTitle: "Zoho Partner in Morocco | ERP Software & CRM System",
     metaDescription:
-      "Zoho implementation for companies in Morocco, delivered remotely from Beirut in Arabic and English, with MAD accounting and an honest plan for French content.",
+      "ERP software and CRM systems for companies in Morocco: Zoho set up remotely in Arabic and English, with MAD accounting and a clear plan for French content.",
     facts: { dataCentre: "No in-country region — chosen at sign-up", currency: "MAD", week: "Saturday–Sunday weekend", languages: "Arabic, English (French handled with your team)" },
     intro: [
       "We work with Moroccan businesses remotely from Beirut. CSP4TECH has no office, staff or entity in Morocco, and we say that first so nobody is surprised later. Morocco works a Saturday-Sunday week like Europe, and its clock runs one to two hours behind Beirut depending on the season, so most of the working day is shared.",
@@ -68,9 +68,9 @@ module.exports = [
     country: "Tunisia",
     kicker: "Tunisia",
     title: "Zoho Implementation for Businesses in Tunisia",
-    metaTitle: "Zoho Partner in Tunisia | CRM & ERP Setup",
+    metaTitle: "Zoho Partner in Tunisia | ERP Software & CRM System",
     metaDescription:
-      "Zoho implementation for companies in Tunisia, delivered remotely from Beirut in Arabic and English, with TND accounting, e-invoicing planning and CRM.",
+      "ERP software and CRM systems for companies in Tunisia: Zoho set up remotely in Arabic and English, with TND accounting and e-invoicing planning.",
     facts: { dataCentre: "No in-country region — chosen at sign-up", currency: "TND", week: "Saturday–Sunday weekend", languages: "Arabic, English (French handled with your team)" },
     intro: [
       "We work with Tunisian companies remotely from Beirut, with no office, staff or entity in Tunisia. Tunisia's clock runs one to two hours behind Beirut depending on the season, so most of the working day overlaps, and its Saturday-Sunday week matches Europe, where many Tunisian businesses sell.",
@@ -97,9 +97,9 @@ module.exports = [
     country: "Algeria",
     kicker: "Algeria",
     title: "Zoho Implementation for Businesses in Algeria",
-    metaTitle: "Zoho Partner in Algeria | CRM & ERP Setup",
+    metaTitle: "Zoho Partner in Algeria | ERP Software & CRM System",
     metaDescription:
-      "Zoho implementation for businesses in Algeria, delivered remotely from Beirut in Arabic and English, with DZD accounting, Arabic interfaces and CRM.",
+      "ERP software and CRM systems for businesses in Algeria: Zoho set up remotely in Arabic and English, with DZD accounting and Arabic interfaces.",
     facts: { dataCentre: "No in-country region — chosen at sign-up", currency: "DZD", week: "Friday–Saturday weekend", languages: "Arabic, English (French handled with your team)" },
     intro: [
       "We work with Algerian businesses remotely from Beirut. CSP4TECH has no office, staff or entity in Algeria. Algiers runs one to two hours behind Beirut depending on the season, and rests on Friday and Saturday, so calendars and service hours are configured for that week.",
@@ -126,9 +126,9 @@ module.exports = [
     country: "Libya",
     kicker: "Libya",
     title: "Zoho Implementation for Businesses in Libya",
-    metaTitle: "Zoho Partner in Libya | CRM & ERP Setup",
+    metaTitle: "Zoho Partner in Libya | ERP Software & CRM System",
     metaDescription:
-      "Zoho implementation for businesses in Libya, delivered remotely from Beirut in Arabic and English, with LYD and USD accounting, Arabic interfaces and CRM.",
+      "ERP software and CRM systems for businesses in Libya: Zoho set up remotely in Arabic and English, with LYD and USD accounting and Arabic interfaces.",
     facts: { dataCentre: "No in-country region — chosen at sign-up", currency: "LYD (USD often alongside)", week: "Friday–Saturday weekend", languages: "Arabic, English" },
     intro: [
       "We work with Libyan businesses remotely from Beirut, in Arabic or English, at most an hour apart. CSP4TECH has no office, staff or entity in Libya, and all work is delivered remotely.",
