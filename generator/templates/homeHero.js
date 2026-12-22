@@ -199,7 +199,7 @@ module.exports = function homeHero(config) {
         <h1><span class="hx-kick">Zoho Partner for the MENA Region &amp; Africa</span> The ERP and operating system <span class="hx-h1-accent">for your whole business</span></h1>
         <p class="hx-lead">One ERP that runs sales, accounting, inventory, HR and customer support together, built on Zoho One, Odoo or Microsoft Business Central. Set up for LBP and USD, VAT and Arabic by our team in Beirut, with offices in Riyadh, the UAE and Noida. Your partner for <a href="/solutions/">ERP in Lebanon</a> and <a href="/solutions/crm-software-lebanon">CRM</a>.</p>
         <div class="hx-actions">
-          <a href="/get-started" class="btn hx-btn-main">Get started</a>
+          <a href="/get-started" class="btn hx-btn-main">Start free trial</a>
           <a href="/contact-us" class="btn hx-btn-dark" data-open-contact data-contact-mode="demo">Request a demo <span aria-hidden="true">&rarr;</span></a>
         </div>
         <div class="hx-trust">

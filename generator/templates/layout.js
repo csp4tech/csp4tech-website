@@ -187,7 +187,7 @@ function header(products, activePath) {
       </nav>
       <div class="header-actions">
         <a href="/contact-us" class="btn btn-outline-brand btn-sm" data-open-contact data-contact-mode="demo">Request a Demo</a>
-        <a href="/get-started" class="btn btn-primary btn-sm">Get Started</a>
+        <a href="/get-started" class="btn btn-primary btn-sm">Start Free Trial</a>
         <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         </button>
@@ -208,7 +208,7 @@ function header(products, activePath) {
     <a href="/blog/">Blog</a>
     <a href="/contact-us">Contact Us</a>
     <a href="/contact-us" class="btn btn-outline-brand btn-block" style="margin-top:16px;" data-open-contact data-contact-mode="demo">Request a Demo or Quote</a>
-    <a href="/get-started" class="btn btn-primary btn-block" style="margin-top:10px;">Get Started: Free Zoho Trial</a>
+    <a href="/get-started" class="btn btn-primary btn-block" style="margin-top:10px;">Start Free Trial</a>
   </div>`;
 }
 
