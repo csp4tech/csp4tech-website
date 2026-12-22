@@ -130,6 +130,7 @@ function copyAssets() {
     fs.cpSync(path.join(assetsDir, "og"), path.join(DIST, "images", "og"), { recursive: true });
   }
   fs.copyFileSync(path.join(assetsDir, "zoho-partner-badge.png"), path.join(DIST, "images", "zoho-partner-badge.png"));
+  fs.copyFileSync(path.join(assetsDir, "zoho-logo.png"), path.join(DIST, "images", "zoho-logo.png"));
   // Real client logos for the "trusted by" marquee.
   for (const client of config.trustedByClients) {
     fs.copyFileSync(

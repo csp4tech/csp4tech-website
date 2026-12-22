@@ -2722,3 +2722,13 @@ i.busy { background: #E9A27A; } i.free { background: #7FC4A5; } i.clean { backgr
 @media (max-width: 640px) { .cs-grid { grid-template-columns: 1fr; } .cs-block { grid-template-columns: 1fr; } }
 .cs-list:not(.cs-check) { list-style: disc; }
 .cs-list:not(.cs-check) li::marker { color: var(--color-primary); }
+.site-footer a.footer-award { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 10px 14px 10px 10px; max-width: 300px; border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); text-decoration: none; transition: border-color .2s, background .2s; }
+.footer-award:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.28); }
+.footer-award .fa-logo { flex: none; display: grid; place-items: center; width: 58px; height: 42px; border-radius: 8px; background: #fff; }
+.footer-award .fa-logo img { width: 46px; height: auto; display: block; }
+.footer-award .fa-text { display: flex; flex-direction: column; line-height: 1.25; }
+.footer-award .fa-kick { display: inline-flex; align-items: center; gap: 5px; font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; color: #E0B07F; font-weight: 600; }
+.footer-award strong { color: #fff; font-size: .9rem; font-weight: 600; margin-top: 2px; }
+.footer-award .fa-sub { color: rgba(255,255,255,.65); font-size: .78rem; }
+a.ft-pill { text-decoration: none; }
+.footer-award .fa-kick, .footer-award strong { white-space: nowrap; }

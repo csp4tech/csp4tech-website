@@ -275,6 +275,10 @@ function footer(products) {
             </a>
           </div>
           <img src="/images/zoho-partner-badge.png" alt="Zoho Authorized Partner badge" class="footer-badge" style="margin-top:18px;" width="220" height="61">
+          <a class="footer-award" href="https://www.zoho.com/partners/awards.html" target="_blank" rel="noopener" aria-label="Zoho Partner Awards: CSP4TECH, Zoho Emerging Partner, Lebanon">
+            <span class="fa-logo"><img src="/images/zoho-logo.png" alt="Zoho" width="54" height="20" loading="lazy" decoding="async"></span>
+            <span class="fa-text"><span class="fa-kick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Zoho Partner Awards</span><strong>Zoho Emerging Partner</strong><span class="fa-sub">Lebanon</span></span>
+          </a>
         </div>
         ${groups
           .map(
@@ -426,6 +430,7 @@ function footer(products) {
       <!-- Trust strip: only credentials CSP4TECH holds in its own name. -->
       <div class="footer-trust">
         <span class="ft-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7L12 17.8 5.8 21.2l1.3-7L2 9.4l7-.9z"/></svg>Zoho Authorized Partner</span>
+        <a class="ft-pill" href="https://www.zoho.com/partners/awards.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Zoho Emerging Partner · Lebanon</a>
         <span class="ft-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>ISO 9001:2015 certified</span>
         <span class="ft-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ISO 27001:2022 certified</span>
         <span class="ft-pill">${config.stats.zohoAppsImplemented} Zoho apps implemented</span>
