@@ -2732,3 +2732,8 @@ i.busy { background: #E9A27A; } i.free { background: #7FC4A5; } i.clean { backgr
 .footer-award .fa-sub { color: rgba(255,255,255,.65); font-size: .78rem; }
 a.ft-pill { text-decoration: none; }
 .footer-award .fa-kick, .footer-award strong { white-space: nowrap; }
+/* Usability: phones */
+@media (max-width: 900px) {
+  input, select, textarea, .gs-search input { font-size: 16px !important; } /* stops iPhone zoom on tap */
+  body.form-in-view .wa-float, body.form-in-view .back-to-top { opacity: 0 !important; visibility: hidden; pointer-events: none; transition: opacity .2s, visibility .2s; }
+}

@@ -332,14 +332,15 @@ document.addEventListener("DOMContentLoaded", function () {
     var panel = overlay.querySelector(".cm-panel");
     var AUTO_KEY = "csp4tech:contactAutoCount";
     var CLOSED_KEY = "csp4tech:contactClosedAt";
-    // Owner's choice (Dec 2026): first opening 5 s after arrival, then again
-    // 30 s after each close. Stops for the visit once the form is sent
-    // (the submit handler sets the counter to 99). Desktop only: a pop-up
-    // that covers the page on phones is penalised by Google for mobile
-    // search ("intrusive interstitials").
-    var MAX_AUTO = 50;              // effectively "keep reminding"
-    var COOLDOWN = 30 * 1000;       // quiet time after a close
-    var FIRST_DELAY = 5 * 1000;
+    // Owner's choice (Dec 2026, usability review): at most twice per visit.
+    // First opening 20 s after arrival (or on exit intent), a second one no
+    // sooner than 3 minutes after it is closed. Stops for the visit once the
+    // form is sent (the submit handler sets the counter to 99). Desktop only:
+    // a pop-up that covers the page on phones is penalised by Google for
+    // mobile search ("intrusive interstitials").
+    var MAX_AUTO = 2;
+    var COOLDOWN = 3 * 60 * 1000;   // quiet time after a close
+    var FIRST_DELAY = 20 * 1000;
     var autoTimer = null;
     var lastFocus = null;
 
@@ -827,4 +828,23 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     show("overview");
   });
+
+  // ---------- Keep floating buttons off forms on phones ----------
+  // The WhatsApp bubble and back-to-top arrow sat on top of "Send message".
+  // While a form's send button is on screen, they step aside (CSS applies on small screens).
+  (function () {
+    if (!("IntersectionObserver" in window)) return;
+    var forms = document.querySelectorAll("form button[type=submit], form input[type=submit]");
+    if (!forms.length) return;
+    var onScreen = [];
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var k = onScreen.indexOf(en.target);
+        if (en.isIntersecting && k < 0) onScreen.push(en.target);
+        if (!en.isIntersecting && k >= 0) onScreen.splice(k, 1);
+      });
+      document.body.classList.toggle("form-in-view", onScreen.length > 0);
+    }, { rootMargin: "0px 0px 40px 0px" });
+    Array.prototype.forEach.call(forms, function (f) { io.observe(f); });
+  })();
 })();
