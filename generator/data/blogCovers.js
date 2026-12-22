@@ -5,6 +5,9 @@ const L = (n) => `logos/${n}`;
 const P = (n) => `platform-logos/${n}`;
 
 const RULES = [
+  [/microsoft-dynamics/, "Zoho vs Microsoft", [L("one.png"), P("microsoft.svg")]],
+  [/whats-new-in-zoho/, "What's new in Zoho", [L("zia.svg"), L("one.png"), L("cliq.svg")]],
+  [/top-business-software/, "Software in Lebanon", [L("crm.svg"), L("books.svg"), L("people.svg")]],
   [/zatca|uae-vat|egypt-e-invoicing|vat-multicurrency/, "E-invoicing & VAT", [L("books.svg"), L("invoice.svg")]],
   [/iraq-dinar/, "Multi-currency accounting", [L("books.svg")]],
   [/zoho-vs-odoo/, "Zoho vs Odoo", [L("one.png"), P("odoo-mark.svg")]],

@@ -1,3 +1,4 @@
+const newsletter = require("./newsletter");
 function renderBlock(block) {
   if (block.h2) return `<h2>${block.h2}</h2>`;
   if (block.p) return `<p>${block.p}</p>`;
@@ -6,7 +7,10 @@ function renderBlock(block) {
 }
 
 module.exports = function blogPost(post, allPosts) {
-  const more = allPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
+  // Related reading: other head-to-head comparisons for a comparison post,
+  // otherwise the newest full-length articles.
+  const pool = allPosts.filter((p) => p.slug !== post.slug && !p.thin).sort((a, b) => new Date(b.date) - new Date(a.date));
+  const more = (post.compare ? pool.filter((p) => p.compare).concat(pool.filter((p) => !p.compare)) : pool).slice(0, 3);
   return `
   <section style="padding-bottom:20px;">
     <div class="container" style="max-width:760px;">
@@ -27,6 +31,7 @@ module.exports = function blogPost(post, allPosts) {
       </div>
     </div>
   </section>
+  ${newsletter("article")}
   ${
     more.length
       ? `

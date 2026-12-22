@@ -584,6 +584,7 @@ function build() {
   // Blog index (thin flags first, so the index can list full articles ahead of short ones)
   blogPosts.forEach((b) => {
     b.thin = articleWords(b) < THIN_WORDS;
+    b.readTime = `${Math.max(1, Math.round(articleWords(b) / 200))} min read`;
     // Cover image made by tools/blog-covers.js, used only if it exists.
     const has = (f) => fs.existsSync(path.join(__dirname, "assets", "og", "blog", f));
     b.cover = has(`${b.slug}.jpg`) ? `/images/og/blog/${b.slug}.jpg` : "";

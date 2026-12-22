@@ -167,7 +167,7 @@ module.exports = async function handler(req, res) {
   FIELDS.forEach((f) => body.set(f, String(data[f] || "").trim()));
   // "Request a demo / quote / consultation" choice from the form. There is no
   // matching CRM field, so it leads the Lead's Description. Whitelisted.
-  const REQUEST_TYPES = { Demo: "Demo request", Quote: "Quote request", Consultation: "Consultation request" };
+  const REQUEST_TYPES = { Demo: "Demo request", Quote: "Quote request", Consultation: "Consultation request", Newsletter: "Newsletter sign-up" };
   const reqType = REQUEST_TYPES[String(data["Request Type"] || "").trim()];
   if (reqType) body.set("Description", reqType + "\n\n" + String(data.Description || "").trim());
 

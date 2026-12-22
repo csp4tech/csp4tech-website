@@ -1,9 +1,11 @@
+const newsletter = require("./newsletter");
 module.exports = function blogIndex(posts) {
   const sorted = [...posts].sort((a, b) => new Date(b.date) - new Date(a.date));
   // Zoho first: featured Zoho guides lead the page, then every other article,
   // with the indexable (full-length) ones ahead of the short ones.
   const featured = sorted.filter((b) => b.featured).slice(0, 6);
-  const rest = sorted.filter((b) => !featured.includes(b)).sort((a, b) => (a.thin === b.thin ? 0 : a.thin ? 1 : -1));
+  const compares = sorted.filter((b) => b.compare && !featured.includes(b));
+  const rest = sorted.filter((b) => !featured.includes(b) && !compares.includes(b)).sort((a, b) => (a.thin === b.thin ? 0 : a.thin ? 1 : -1));
   const card = (b) => `
         <a href="/blog/${b.slug}" class="blog-card${b.featured ? " is-featured" : ""}">
           ${b.coverSm ? `<img class="blog-cover" src="${b.coverSm}" alt="" width="640" height="336" loading="lazy" decoding="async">` : ""}
@@ -36,11 +38,23 @@ module.exports = function blogIndex(posts) {
   <section style="padding-top:0;">
     <div class="container">
       <div class="section-head" style="text-align:left;margin:0 0 24px;max-width:none;">
+        <span class="kicker">Head to head</span>
+        <h2>Zoho compared with other systems</h2>
+      </div>
+      <div class="grid grid-3">
+        ${compares.map(card).join("")}
+      </div>
+    </div>
+  </section>
+  <section style="padding-top:0;">
+    <div class="container">
+      <div class="section-head" style="text-align:left;margin:0 0 24px;max-width:none;">
         <h2>All articles</h2>
       </div>
       <div class="grid grid-3">
         ${rest.map(card).join("")}
       </div>
     </div>
-  </section>`;
+  </section>
+  ${newsletter("blog")}`;
 };

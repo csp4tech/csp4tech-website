@@ -2449,3 +2449,12 @@ i.busy { background: #E9A27A; } i.free { background: #7FC4A5; } i.clean { backgr
 .blog-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(11,107,92,.1); color: var(--brand, #0b6b5c); font-weight: 700; font-size: .72rem; letter-spacing: .02em; margin-right: 4px; }
 .blog-card .blog-cover { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border-bottom: 1px solid var(--color-border); }
 .post-cover { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; border-radius: var(--radius-md); margin-top: 26px; box-shadow: var(--shadow-sm); }
+.nl-sec { padding-top: 0; }
+.nl-box { display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; align-items: center; padding: 36px; border-radius: var(--radius-md); background: linear-gradient(135deg, #00403C, #005C56 60%, #0B8C82); color: #fff; }
+.nl-box h2 { color: #fff; margin: 6px 0 10px; }
+.nl-box p { color: #CDEEEA; margin: 0; }
+.nl-box .kicker { color: #FFB27A; }
+.nl-form { background: #fff; color: var(--color-ink); border-radius: var(--radius-md); padding: 22px; }
+.nl-form .form-row { margin-bottom: 12px; }
+.nl-form .btn { width: 100%; }
+@media (max-width: 860px) { .nl-box { grid-template-columns: 1fr; padding: 24px; } }
