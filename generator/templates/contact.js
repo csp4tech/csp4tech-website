@@ -77,7 +77,7 @@ module.exports = function contact() {
           <div class="office-card">
             <h3>Beirut, Lebanon — Head Office</h3>
             <p style="font-size:.9rem;">${config.address.lebanon}</p>
-            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${config.siteName}, ${config.address.lebanon}`)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="margin-top:12px;">Get Directions</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=${config.geo.lat},${config.geo.lng}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="margin-top:12px;">Get Directions</a>
           </div>
           <div class="office-card" style="margin-top:16px;">
             <h3>Riyadh, Saudi Arabia</h3>

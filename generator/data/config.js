@@ -33,12 +33,12 @@ module.exports = {
   // They must match CHARACTER FOR CHARACTER everywhere, so every template and
   // every schema block reads them from here. Never retype an address inline.
   address: {
-    street: "Beirut Digital District, Block 1499, Floor 1",
+    street: "Beirut Digital District, Building 1499, Floor 1, Nassif Yazigi Street, Bachoura",
     locality: "Beirut",
     region: "Beirut Governorate",
     country: "LB",
     // The one-line form used in visible copy and in directory listings.
-    lebanon: "Beirut Digital District, Block 1499, Floor 1, Beirut, Lebanon",
+    lebanon: "Beirut Digital District, Building 1499, Floor 1, Nassif Yazigi Street, Bachoura, Beirut, Lebanon",
   },
   // Second office, in Riyadh. Same rule as above: the one-line form is the
   // owner's own wording and must match the Business Profile and directories
@@ -145,11 +145,9 @@ module.exports = {
     "kapitano.png", "morocco-welcome.png", "rand-baghdad.png",
   ],
   // Geographic pin for the LocalBusiness schema. These are district-level
-  // coordinates for Beirut Digital District, not a surveyed building pin.
-  // Replace them with the exact latitude/longitude from the Google Business
-  // Profile once that is set up, so the two agree — Google treats the Business
-  // Profile as authoritative and a mismatch helps nobody.
-  geo: { lat: 33.8869, lng: 35.5131 },
+  // The owner's exact pin, dropped in Google Maps on 22 Dec 2026. The Google
+  // Business Profile pin must be set to the same point.
+  geo: { lat: 33.8916032, lng: 35.5056761 }, // owner's dropped pin at BDD Building 1499 (plus code VGR4+J7V)
 
   // Verification and analytics. Every value here is intentionally EMPTY: the
   // build emits nothing at all for a blank value, so the site never ships a

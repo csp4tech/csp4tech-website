@@ -351,7 +351,7 @@ function footer(products) {
             <a class="fo-link" href="mailto:${config.email}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>${config.email}</a>
             <div class="fo-actions">
               <a class="fo-btn fo-btn-wa" href="https://wa.me/${config.whatsapp}?text=${encodeURIComponent(`Hello CSP4TECH, I'd like to talk to your ${o.city} team about Zoho.`)}" target="_blank" rel="noopener">WhatsApp</a>
-              <a class="fo-btn" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(o.line)}" target="_blank" rel="noopener">Directions</a>
+              <a class="fo-btn" href="https://www.google.com/maps/search/?api=1&amp;query=${o.flag === "lb" ? `${config.geo.lat},${config.geo.lng}` : encodeURIComponent(o.line)}" target="_blank" rel="noopener">Directions</a>
             </div>
           </div>`
             )

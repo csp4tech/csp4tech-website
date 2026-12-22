@@ -75,7 +75,7 @@ function organizationSchema() {
       opens: "09:00",
       closes: "18:00",
     },
-    hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(FULL_ADDRESS)}`,
+    hasMap: `https://www.google.com/maps/search/?api=1&query=${config.geo.lat},${config.geo.lng}`,
     sameAs: Object.values(config.social),
   });
 }
