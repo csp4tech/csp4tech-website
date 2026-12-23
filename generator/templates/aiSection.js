@@ -60,17 +60,27 @@ const BOT = `
           <div class="aix-bot-say"><span data-aix-say>Hi! Watch me find stalled deals.</span></div>
           <svg class="aix-bot-svg" viewBox="0 0 200 230" width="200" height="230">
             <defs>
-              <linearGradient id="botBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3EAF4"/></linearGradient>
-              <linearGradient id="botScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E3A8A"/><stop offset="1" stop-color="#0B1B3F"/></linearGradient>
+              <linearGradient id="botBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E6ECF4"/></linearGradient>
+              <linearGradient id="botPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8FAFD"/><stop offset="1" stop-color="#EEF2F8"/></linearGradient>
+              <linearGradient id="botScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E3A8A"/><stop offset="1" stop-color="#0B1736"/></linearGradient>
               <radialGradient id="botGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#14B8A6" stop-opacity=".45"/><stop offset="1" stop-color="#14B8A6" stop-opacity="0"/></radialGradient>
             </defs>
-            <ellipse class="aix-bot-shadow" cx="100" cy="218" rx="46" ry="8" fill="#0F2A52" opacity=".12"/>
+            <ellipse class="aix-bot-shadow" cx="100" cy="220" rx="42" ry="7" fill="#0F2A52" opacity=".12"/>
             <g class="aix-bot-float">
-              <ellipse cx="100" cy="196" rx="34" ry="10" fill="url(#botGlow)"/>
-              <g class="aix-bot-arm-l"><path d="M58 128 q-18 6 -20 26" fill="none" stroke="#C9D4E4" stroke-width="10" stroke-linecap="round"/><circle cx="38" cy="156" r="8" fill="#fff" stroke="#C9D4E4" stroke-width="3"/></g>
-              <g class="aix-bot-arm-r"><path d="M142 128 q18 6 20 26" fill="none" stroke="#C9D4E4" stroke-width="10" stroke-linecap="round"/><circle cx="162" cy="156" r="8" fill="#fff" stroke="#C9D4E4" stroke-width="3"/></g>
-              <rect x="60" y="112" width="80" height="78" rx="30" fill="url(#botBody)" stroke="#D3DDEA" stroke-width="2"/>
-              <g transform="translate(100 150)">
+              <ellipse cx="100" cy="198" rx="32" ry="9" fill="url(#botGlow)"/>
+              <!-- arms: simple round hands on both sides -->
+              <g class="aix-bot-arm-l">
+                <path d="M68 132 q-16 8 -20 28" fill="none" stroke="#CBD5E1" stroke-width="9" stroke-linecap="round"/>
+                <circle cx="47" cy="162" r="8.5" fill="#fff" stroke="#CBD5E1" stroke-width="3"/>
+              </g>
+              <g class="aix-bot-arm-r">
+                <path d="M132 132 q26 -4 36 -34" fill="none" stroke="#CBD5E1" stroke-width="9" stroke-linecap="round"/>
+                <circle class="aix-bot-hand" cx="170" cy="92" r="8.5" fill="#fff" stroke="#CBD5E1" stroke-width="3"/>
+              </g>
+              <!-- body with chest panel -->
+              <rect x="64" y="114" width="72" height="72" rx="26" fill="url(#botBody)" stroke="#D6DFEA" stroke-width="1.5"/>
+              <rect x="76" y="126" width="48" height="44" rx="16" fill="url(#botPlate)" stroke="#E2E8F0" stroke-width="1.2"/>
+              <g transform="translate(100 148) scale(.82)">
                 <g stroke-width="4.2" stroke-linecap="round">
                   <line x1="0" y1="-15" x2="0" y2="-6" stroke="#00A896"/><line x1="10.6" y1="-10.6" x2="4.2" y2="-4.2" stroke="#F26522"/>
                   <line x1="15" y1="0" x2="6" y2="0" stroke="#C8203A"/><line x1="10.6" y1="10.6" x2="4.2" y2="4.2" stroke="#C8203A"/>
@@ -78,17 +88,25 @@ const BOT = `
                   <line x1="-15" y1="0" x2="-6" y2="0" stroke="#00A896"/><line x1="-10.6" y1="-10.6" x2="-4.2" y2="-4.2" stroke="#00A896"/>
                 </g>
               </g>
-              <rect x="88" y="100" width="24" height="16" rx="6" fill="#D3DDEA"/>
-              <line x1="100" y1="34" x2="100" y2="18" stroke="#C9D4E4" stroke-width="4" stroke-linecap="round"/>
-              <circle class="aix-bot-light" cx="100" cy="14" r="7" fill="#14B8A6"/>
-              <rect x="40" y="32" width="120" height="76" rx="30" fill="url(#botBody)" stroke="#D3DDEA" stroke-width="2"/>
-              <rect x="50" y="42" width="100" height="56" rx="22" fill="url(#botScreen)"/>
+              <circle cx="94" cy="177" r="2" fill="#14B8A6"/><circle cx="100" cy="177" r="2" fill="#CBD5E1"/><circle cx="106" cy="177" r="2" fill="#CBD5E1"/>
+              <!-- neck -->
+              <rect x="90" y="104" width="20" height="12" rx="4" fill="#CBD5E1"/>
+              <!-- antenna -->
+              <line x1="100" y1="30" x2="100" y2="16" stroke="#CBD5E1" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="100" cy="12" r="7" fill="none" stroke="#14B8A6" stroke-opacity=".3" stroke-width="2"/>
+              <circle class="aix-bot-light" cx="100" cy="12" r="4.5" fill="#14B8A6"/>
+              <!-- ear pods -->
+              <circle cx="43" cy="68" r="9" fill="#E2E8F0" stroke="#D6DFEA" stroke-width="1.5"/><circle cx="43" cy="68" r="3" fill="#14B8A6"/>
+              <circle cx="157" cy="68" r="9" fill="#E2E8F0" stroke="#D6DFEA" stroke-width="1.5"/><circle cx="157" cy="68" r="3" fill="#14B8A6"/>
+              <!-- head and visor -->
+              <rect x="46" y="30" width="108" height="76" rx="28" fill="url(#botBody)" stroke="#D6DFEA" stroke-width="1.5"/>
+              <rect x="56" y="41" width="88" height="54" rx="20" fill="url(#botScreen)"/>
+              <path d="M66 50 q14 -5 34 -4" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="4" stroke-linecap="round"/>
               <g class="aix-bot-eyes">
-                <rect class="aix-bot-eye" x="76" y="58" width="12" height="22" rx="6" fill="#7FE3D6"/>
-                <rect class="aix-bot-eye" x="112" y="58" width="12" height="22" rx="6" fill="#7FE3D6"/>
+                <rect class="aix-bot-eye" x="80" y="58" width="10" height="18" rx="5" fill="#5EEAD4"/>
+                <rect class="aix-bot-eye" x="110" y="58" width="10" height="18" rx="5" fill="#5EEAD4"/>
               </g>
-              <path class="aix-bot-smile" d="M92 88 q8 5 16 0" fill="none" stroke="#7FE3D6" stroke-width="3" stroke-linecap="round"/>
-              <rect x="34" y="58" width="8" height="24" rx="4" fill="#C9D4E4"/><rect x="158" y="58" width="8" height="24" rx="4" fill="#C9D4E4"/>
+              <path class="aix-bot-smile" d="M93 84 q7 4 14 0" fill="none" stroke="#5EEAD4" stroke-width="2.6" stroke-linecap="round"/>
             </g>
           </svg>
         </div>`;
