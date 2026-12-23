@@ -2,6 +2,7 @@ const config = require("../data/config");
 const { organizationSchema } = require("./schema");
 const SECTIONS = require("../data/sections");
 const INDUSTRIES = require("../data/industryHub");
+const INDUSTRY_ICONS = require("../data/industryIcons");
 const INTEGRATIONS = require("../data/integrationPages");
 const { cleanPath, cleanHtml } = require("../lib/urls");
 const { sizeAttrs } = require("../lib/imageSize");
@@ -96,7 +97,7 @@ function industriesMegaMenu() {
         ${INDUSTRIES.map(
           (i) => `
         <div class="ind-menu-group">
-          <a class="ind-menu-title" href="/industries/${i.slug}">${i.name}</a>
+          <a class="ind-menu-title" href="/industries/${i.slug}"><span class="ind-menu-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${INDUSTRY_ICONS[i.slug] || ""}</svg></span>${i.name}</a>
           ${i.businesses.map((b) => `<a class="ind-menu-sub" href="/industries/${i.slug}/${b.slug}">${b.name}</a>`).join("")}
         </div>`
         ).join("")}

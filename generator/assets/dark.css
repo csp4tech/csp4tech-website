@@ -108,3 +108,8 @@ html[data-theme="dark"] .mn-theme .tt-sun { color: #FACC15; }
 html[data-theme="dark"] .hx-l { stroke: #2A3945; }
 html[data-theme="dark"] .hx-hub { box-shadow: 0 24px 50px rgba(0, 0, 0, .45), inset 0 0 0 1px #26323E; }
 html[data-theme="dark"] .hx-hub img { background: #fff; border-radius: 14px; padding: 7px; width: 60px; }
+
+/* Industries menu titles in dark */
+html[data-theme="dark"] .ind-menu-title { color: #4FD1C1; }
+html[data-theme="dark"] .ind-menu-title:hover { color: #7FE3D6; }
+html[data-theme="dark"] .ind-menu-ico { background: #1A2430; color: #D7E0E8; }
