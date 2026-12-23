@@ -183,13 +183,13 @@ function vibeConversation(s, i) {
                   <b class="vb-title"><span class="t1">Vibe</span><span class="t2">Sales Performance</span></b>
                   <span class="vb-search">${vi(VI.search, 13)}Search records</span>
                   <span class="vb-ic">${vi(VI.bell, 15)}</span>
-                  <span class="vb-me">RK</span>
+                  <span class="vb-me">SK</span>
                 </div>
                 <div class="vb-canvas">
                   <!-- stage 1: greeting and prompt -->
                   <div class="vb-hello">
                     <span class="vb-orb">${SPARK}</span>
-                    <h4>Good afternoon, <span>Rana</span></h4>
+                    <h4>Good afternoon, <span>Sami</span></h4>
                     <p>What would you like to build today?</p>
                     <div class="vb-prompt"><span data-vb-typed></span><i class="vb-caret"></i><span class="vb-send">${vi('<path d="M12 19V5M5 12l7-7 7 7"/>', 14)}</span></div>
                     <div class="vb-sugg"><span>${vi(VI.dash, 13)}Pipeline tracker</span><span>${vi(VI.report, 13)}Commission calculator</span><span>${vi(VI.deal, 13)}Inventory tracker</span></div>
