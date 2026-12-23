@@ -2,6 +2,7 @@
 // CSP4TECH's own partner sign-up links so new accounts are mapped to us.
 const products = require("../data/products");
 const signup = require("../data/zohoSignup");
+const config = require("../data/config");
 
 const EXTRA = {
   marketingautomation: { logo: "marketingautomation.svg", name: "Zoho Marketing Automation", tagline: "Journeys, lead scoring and campaigns across email, SMS and social." },
@@ -43,12 +44,13 @@ function app(slug, group) {
           <p>${tagline}</p>
           <div class="gs-app-actions">
             <a href="${url}" class="btn btn-primary btn-sm" ${ext} aria-label="Start a free trial of ${name} (opens Zoho sign-up)">Start free trial ${arrow}</a>
-            ${p.slug ? `<a href="/zoho-products/${p.slug}" class="gs-more">Details</a>` : ""}
+            ${p.slug ? `<a href="/zoho-products/${p.slug}" class="gs-more">Learn more</a>` : ""}
           </div>
         </article>`;
 }
 
 const faqs = [
+  { q: "What happens after I click Start free trial?", a: "Zoho's official sign-up page opens in a new tab. You enter your name, email and company, and your trial account is ready in a few minutes. Because the account is linked to CSP4TECH, our team can help you set it up; you can also message us on WhatsApp at any time." },
   { q: "Is the trial really free?", a: "Yes. It is Zoho's own free trial, created on Zoho's sign-up page. Zoho shows you the trial terms when you sign up, and you can decide later whether to continue on a paid plan." },
   { q: "What does it mean that my account is linked to CSP4TECH?", a: "When you sign up through the buttons on this page, Zoho records CSP4TECH as your Zoho partner. That lets our team help you set up, configure and support your account, and lets Zoho involve us if you need help. You still own your account and your data." },
   { q: "I already have a Zoho account. Can I still work with you?", a: "Yes. Contact us and we will guide you through linking your existing account to CSP4TECH as your partner, without losing any data." },
@@ -56,19 +58,63 @@ const faqs = [
   { q: "Will you help me set it up?", a: "Yes. Implementation, data migration, integrations and training in Arabic or English are what we do. Start the trial, then request a demo or message us on WhatsApp and we will plan the setup with you." },
 ];
 
+// "What do you want to do?" picker: plain needs mapped to one app each.
+const PICKS = [
+  { need: "Track leads, quotes and sales", app: "crm", group: "sales", why: "Every lead and deal in one place, with follow-ups so no customer is forgotten." },
+  { need: "Send invoices and do my accounting", app: "books", group: "finance", why: "Invoices, expenses, banks and VAT, ready for your accountant." },
+  { need: "Manage stock and orders", app: "inventory", group: "finance", why: "Stock in every warehouse, purchase orders and reorder alerts." },
+  { need: "Run HR, attendance and payroll", app: "people", group: "hr", why: "Employee records, leave and attendance, with Zoho Payroll in the Gulf." },
+  { need: "Answer customer support requests", app: "desk", group: "service", why: "Email, WhatsApp and phone requests as tickets, each with an owner." },
+  { need: "Run the whole company on one system", app: "one", group: null, why: "All 45+ Zoho apps under one licence, connected from day one.", best: true },
+];
+function pick(k) {
+  const p = products.find((x) => x.slug === k.app) || {};
+  const name = p.name || "Zoho One";
+  const url = signup.url(k.app);
+  return `
+        <article class="gs-pick-card${k.best ? " is-best" : ""}">
+          ${k.best ? '<span class="gs-pick-flag">Most complete</span>' : ""}
+          <h3>${k.need}</h3>
+          <div class="gs-pick-app"><img src="/images/logos/${k.app}.png" alt="" width="32" height="32" loading="lazy"><span><small>We recommend</small><b>${name}</b></span></div>
+          <p>${k.why}</p>
+          <div class="gs-pick-actions">
+            <a href="${url}" class="btn btn-primary btn-sm" ${ext} aria-label="Start a free trial of ${name} (opens Zoho sign-up)">Start free trial ${arrow}</a>
+            ${k.group ? `<button type="button" class="gs-pick-more" data-gs-jump="${k.group}">See similar apps</button>` : `<a href="/zoho-products/one" class="gs-pick-more">What's included</a>`}
+          </div>
+        </article>`;
+}
+
 module.exports = function getStarted() {
   const one = signup.url("one");
   return `
   <section class="gs-hero">
     <div class="container">
-      <span class="eyebrow">Start with Zoho</span>
-      <h1>Start your free Zoho trial, <em>with a partner behind you</em></h1>
-      <p class="lead">Choose Zoho One or any Zoho app below and create your account on Zoho's secure sign-up page. Your account is linked to CSP4TECH as your Zoho partner, so our team in Beirut can help you set it up, connect it and train your staff.</p>
+      <span class="eyebrow">Free trial</span>
+      <h1>Try Zoho for free. <em>We help you set it up.</em></h1>
+      <p class="lead">Pick what your business needs, sign up on Zoho's official page in about two minutes, and our team helps you get started, in Arabic or English.</p>
+      <ul class="gs-trust">
+        <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free trial on Zoho's official site</li>
+        <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Your data stays in your own Zoho account</li>
+        <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Setup help from a Zoho Authorized Partner</li>
+      </ul>
       <ol class="gs-steps">
-        <li><b>1</b><span><strong>Choose an app</strong>Zoho One, or one app for one department.</span></li>
-        <li><b>2</b><span><strong>Sign up on Zoho</strong>Your free trial is created on store.zoho.com.</span></li>
-        <li><b>3</b><span><strong>Get help from us</strong>We set it up around how your business works.</span></li>
+        <li><b>1</b><span><strong>Pick what you need</strong>Answer one question below, or choose any app.</span></li>
+        <li><b>2</b><span><strong>Sign up on Zoho</strong>Zoho's page opens in a new tab. Fill in your name and email.</span></li>
+        <li><b>3</b><span><strong>We help you start</strong>We set it up the way your business works.</span></li>
       </ol>
+    </div>
+  </section>
+
+  <section class="gs-pick-sec" id="what-do-you-need">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Step 1</span>
+        <h2>What do you want to do?</h2>
+        <p>Choose the closest match. We show you the Zoho app that fits best.</p>
+      </div>
+      <div class="gs-pick">
+        ${PICKS.map(pick).join("")}
+      </div>
     </div>
   </section>
 
@@ -76,7 +122,7 @@ module.exports = function getStarted() {
     <div class="container">
       <div class="gs-one">
         <div class="gs-one-main">
-          <div class="gs-one-badge"><img src="/images/logos/one.png" alt="" width="56" height="56"><span>Recommended for growing businesses</span></div>
+          <div class="gs-one-badge"><img src="/images/logos/one.png" alt="" width="56" height="56"><span>Everything in one licence</span></div>
           <h2>Zoho One</h2>
           <p>The whole Zoho suite under one licence: 45+ apps for sales, marketing, finance, HR, customer service and operations, all sharing the same data and users.</p>
           <ul class="gs-one-list">
@@ -90,18 +136,18 @@ module.exports = function getStarted() {
           </div>
         </div>
         <div class="gs-one-apps" aria-hidden="true">
-          ${["crm", "books", "inventory", "people", "desk", "analytics", "creator", "commerce", "salesiq", "recruit", "payroll", "forms"].map((s) => `<span><img src="/images/logos/${s}.png" alt="" width="34" height="34" loading="lazy"></span>`).join("")}
+          ${[["crm","CRM"], ["books","Books"], ["inventory","Inventory"], ["people","People"], ["desk","Desk"], ["analytics","Analytics"], ["creator","Creator"], ["commerce","Commerce"], ["salesiq","SalesIQ"], ["recruit","Recruit"], ["payroll","Payroll"], ["forms","Forms"]].map(([s, n]) => `<span><img src="/images/logos/${s}.png" alt="" width="34" height="34" loading="lazy"><i>${n}</i></span>`).join("")}
         </div>
       </div>
     </div>
   </section>
 
-  <section class="gs-apps-sec">
+  <section class="gs-apps-sec" id="all-apps">
     <div class="container">
       <div class="gs-apps-head">
         <div>
-          <h2>Or start with a single app</h2>
-          <p>Every button opens Zoho's sign-up page with your account linked to CSP4TECH.</p>
+          <h2>All Zoho apps</h2>
+          <p>Already know the app you want? Find it here. Each button opens Zoho's sign-up page.</p>
         </div>
         <label class="gs-search"><span class="sr-only">Search Zoho apps</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -119,10 +165,15 @@ module.exports = function getStarted() {
         </div>
       </div>`).join("")}
       <p class="gs-empty" data-gs-empty hidden>No app matches that search. <a href="/contact-us" data-open-contact data-contact-mode="demo">Ask us which app fits</a>.</p>
-      <div class="gs-note">
-        <strong>Looking for Zoho Mail, Workplace, Bookings or another app?</strong>
-        <span>Tell us what you need and we will set up the trial with you.</span>
-        <a href="/contact-us" class="btn btn-outline-brand btn-sm" data-open-contact data-contact-mode="demo">Talk to us</a>
+      <div class="gs-help">
+        <div>
+          <h3>Not sure which one to pick?</h3>
+          <p>Tell us what your business does and we will recommend the right app, free. We can also set up apps not listed here, such as Zoho Mail, Workplace or Bookings.</p>
+        </div>
+        <div class="gs-help-actions">
+          <a href="https://wa.me/${config.whatsapp}?text=${encodeURIComponent("Hello CSP4TECH, which Zoho app should I start with?")}" class="btn btn-whatsapp" target="_blank" rel="noopener">Ask us on WhatsApp</a>
+          <a href="/contact-us" class="btn btn-outline-brand" data-open-contact data-contact-mode="demo">Book a free call</a>
+        </div>
       </div>
     </div>
   </section>

@@ -1044,3 +1044,15 @@ document.addEventListener("DOMContentLoaded", function () {
     }, { threshold: 0.25 }).observe(stage);
   })();
 })();
+
+// Get Started picker: "See similar apps" filters the app list and scrolls to it.
+(function () {
+  document.querySelectorAll("[data-gs-jump]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = document.querySelector('[data-gs-filter="' + b.getAttribute("data-gs-jump") + '"]');
+      if (f) f.click();
+      var target = document.getElementById("all-apps");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+})();
