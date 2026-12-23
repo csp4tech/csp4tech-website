@@ -86,6 +86,8 @@ const SECTIONS = [
           "human-resource-software",
           "biometric-attendance-software",
           "visitor-management-system",
+          "purchase-management-software",
+          "fleet-management-software",
           "zatca-e-invoicing",
           "ai-productivity-software",
           "microsoft-dynamics-365-services",

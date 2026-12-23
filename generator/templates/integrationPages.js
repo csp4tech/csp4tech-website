@@ -4,6 +4,7 @@ const INDUSTRIES = require("../data/industryHub");
 const { faqBlock, ctaBlock, appsBlock, esc } = require("./industryPages");
 
 const BASE = "/integrations/";
+const moduleShot = require("./moduleShot");
 const CHECK = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
 const WARN = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="17" x2="12" y2="17"/></svg>`;
 
@@ -131,6 +132,7 @@ function integrationPage(i, list, products) {
 
   <section>
     <div class="container">
+      ${moduleShot.regional(i.slug, i.name) ? moduleShot.regional(i.slug, i.name) + '<div style="height:56px"></div>' : ""}
       <div class="section-head">
         <span class="kicker">Before you start</span>
         <h2>The honest limits</h2>

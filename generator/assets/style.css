@@ -3019,3 +3019,24 @@ a.dm-item:hover .dm-arrow { opacity: .8; transform: none; }
 @media (prefers-reduced-motion: reduce) { .int-track { animation: none; flex-wrap: wrap; width: auto; } .int-logo[aria-hidden] { display: none; } }
 .int-logo.int-wide { padding: 11px 22px; }
 .int-logo.int-wide img { width: auto; height: 26px; max-width: 120px; }
+
+/* Module page sample screen + extras (Dec 2026) */
+.mod-shot { padding-top: 8px; }
+.mod-shot .dash { max-width: 1120px; margin: 0 auto; }
+.dash-brand span.dash-logo { background: #fff; border: 1px solid #E2E8F0; }
+.dash-brand span.dash-logo img { width: 18px; height: 18px; object-fit: contain; }
+.mod-gain { display: flex; gap: 14px; align-items: flex-start; }
+.mod-gain .check { margin-top: 3px; flex: none; }
+.mod-gain h3 { margin: 0 0 6px; }
+.mod-gain p { margin: 0; }
+/* Dashboards with four KPIs fill the row (Dec 2026) */
+.dash-kpis:has(> .dash-kpi:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 640px) {
+  .dash-kpis:has(> .dash-kpi:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dash-kpis:has(> .dash-kpi:nth-child(4):last-child) .dash-kpi:last-child { grid-column: auto; }
+}
+.mod-gains.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1000px; margin: 0 auto; }
+.card.mod-gain { display: flex; flex-direction: row; gap: 14px; align-items: flex-start; }
+.mod-gain > .check { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--color-primary-light, #E6F4F2); color: var(--color-primary); margin-top: 1px; }
+.mod-gain > .check svg { width: 13px; height: 13px; }
+@media (max-width: 700px) { .mod-gains.grid { grid-template-columns: minmax(0, 1fr); } }

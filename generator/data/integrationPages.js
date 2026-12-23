@@ -316,3 +316,11 @@ const extra = {
 module.exports.forEach((i) => {
   if (extra[i.slug]) i.faqs = [...i.faqs, ...extra[i.slug]];
 });
+
+// More FAQs for the integration pages (Dec 2026, data/moduleContent.js).
+{
+  const mc = require("./moduleContent");
+  module.exports.forEach((i) => {
+    if (mc[i.slug] && mc[i.slug].faqs) i.faqs = [...i.faqs, ...mc[i.slug].faqs];
+  });
+}

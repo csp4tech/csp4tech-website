@@ -325,3 +325,11 @@ const DESC_ADD = {
 module.exports.forEach((p) => {
   if (DESC_ADD[p.slug] && !p.description.includes(DESC_ADD[p.slug].trim())) p.description += DESC_ADD[p.slug];
 });
+
+// More FAQs for the thinner module pages (Dec 2026, data/moduleContent.js).
+{
+  const mc = require("./moduleContent");
+  module.exports.forEach((p) => {
+    if (mc[p.slug] && mc[p.slug].faqs && p.deep) p.deep.faqs = [...(p.deep.faqs || []), ...mc[p.slug].faqs];
+  });
+}

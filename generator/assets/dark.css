@@ -129,3 +129,6 @@ html[data-theme="dark"] .dm-ic { color: color-mix(in srgb, var(--dm) 40%, #fff);
 html[data-theme="dark"] a.dm-item:hover { background: color-mix(in srgb, var(--dm) 18%, #121A22); color: #fff; }
 html[data-theme="dark"] .int-logo img { background: #fff; border-radius: 6px; padding: 2px; }
 @media (max-width: 640px) { html[data-theme="dark"] .dm-item { background: color-mix(in srgb, var(--dm) 16%, #121A22); } }
+html[data-theme="dark"] .dash-frame { box-shadow: 0 30px 60px -20px rgba(0,0,0,.6), 0 0 0 6px rgba(255,255,255,.04); }
+html[data-theme="dark"] .dash-hl, html[data-theme="dark"] .dash-panel-head b, html[data-theme="dark"] .dash-row-item b, html[data-theme="dark"] .dash-prog b, html[data-theme="dark"] .dash-brand b { color: #E7EDF3; }
+html[data-theme="dark"] .dash-brand span.dash-logo { background: #fff; }

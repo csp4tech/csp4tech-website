@@ -7,6 +7,7 @@ const blogPosts = require("./data/blog");
 const platforms = require("./data/platforms");
 const compares = require("./data/compare");
 const solutions = require("./data/solutions");
+const moduleShot = require("./templates/moduleShot");
 const aiApps = require("./data/aiApps");
 const markets = require("./data/markets");
 const SECTIONS = require("./data/sections");
@@ -230,6 +231,14 @@ function articleWords(b) {
 }
 
 function emit(relPath, opts) {
+  // Module pages get a sample screen straight after their header.
+  if (opts.path && opts.bodyHtml) {
+    const shot = moduleShot(opts.path);
+    if (shot) {
+      const i = opts.bodyHtml.indexOf("</section>");
+      if (i > -1) opts = { ...opts, bodyHtml: opts.bodyHtml.slice(0, i + 10) + shot + opts.bodyHtml.slice(i + 10) };
+    }
+  }
   write(relPath, page({ ...opts, products }));
   pageCount++;
 }

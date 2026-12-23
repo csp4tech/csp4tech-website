@@ -1,4 +1,5 @@
 const { getStartedCta } = require("./getStarted");
+const moduleShot = require("./moduleShot");
 
 module.exports = function productPage(product, allProducts) {
   const related = allProducts
@@ -65,6 +66,8 @@ module.exports = function productPage(product, allProducts) {
     </div>
   </section>
   ` : ""}
+
+  ${moduleShot.extra(product.slug, product.name)}
 
   <section class="section-alt">
     <div class="container">
