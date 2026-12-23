@@ -94,6 +94,19 @@ const SECTIONS = [
         ],
       },
       {
+        heading: "UAE and Saudi Arabia",
+        blurb: "VAT, corporate tax, e-invoicing, Zakat and payroll in the UAE and Saudi Arabia, with Zoho Books and Zoho Payroll set up for each.",
+        slugs: [
+          "zoho-books-uae",
+          "uae-corporate-tax-software",
+          "uae-e-invoicing",
+          "payroll-software-uae",
+          "zoho-books-saudi-arabia",
+          "zatca-e-invoicing",
+          "payroll-software-saudi-arabia",
+        ],
+      },
+      {
         heading: "Popular in Lebanon and the Gulf",
         blurb: "The questions we are asked most: Zoho Books in Lebanon, POS, pricing, small business CRM, ERP, portals and Arabic.",
         slugs: [

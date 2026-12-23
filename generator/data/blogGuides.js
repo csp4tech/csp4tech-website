@@ -84,7 +84,7 @@ module.exports = [
       { p: "Under Ministerial Decisions No. 243 and No. 244 of 2025, the UAE is introducing mandatory e-invoicing for B2B and B2G transactions. It applies to businesses operating in the UAE whether or not they are VAT-registered, unless the law excludes them. Invoices are exchanged through Accredited Service Providers (ASPs) on the Peppol network, and reported to the tax authority." },
       { ul: [
         "<strong>1 July 2026:</strong> pilot with selected taxpayers.",
-        "<strong>1 January 2027:</strong> businesses with annual revenue of AED 50 million or more. They had to appoint an ASP by 31 July 2026.",
+        "<strong>1 January 2027:</strong> businesses with annual revenue of AED 50 million or more. They had to appoint an ASP by 30 October 2026.",
         "<strong>1 July 2027:</strong> businesses with annual revenue below AED 50 million. They must appoint an ASP by 31 March 2027.",
         "<strong>1 October 2027:</strong> government entities.",
       ] },

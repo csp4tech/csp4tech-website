@@ -3040,3 +3040,20 @@ a.dm-item:hover .dm-arrow { opacity: .8; transform: none; }
 .mod-gain > .check { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--color-primary-light, #E6F4F2); color: var(--color-primary); margin-top: 1px; }
 .mod-gain > .check svg { width: 13px; height: 13px; }
 @media (max-width: 700px) { .mod-gains.grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Government approvals strip on UAE/KSA pages (Dec 2026) */
+.gov-trust { padding: 8px 0 0; }
+.gov-trust-box { max-width: 1120px; margin: 0 auto; border: 1px solid #CFE3DD; background: linear-gradient(180deg, #F3FAF8, #fff); border-radius: 18px; padding: 20px 24px; }
+.gov-trust-head { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+.gov-trust-head b { display: block; font-size: 1.05rem; }
+.gov-trust-head small { color: var(--color-ink-soft); font-size: .84rem; }
+.gov-trust-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--color-primary); color: #fff; flex: none; }
+.gov-trust-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.gov-trust-item { display: flex; gap: 10px; align-items: flex-start; background: #fff; border: 1px solid #E5EEEB; border-radius: 12px; padding: 12px 14px; }
+.gov-trust-item b { display: block; font-size: .95rem; margin-bottom: 2px; }
+.gov-trust-item p { margin: 0; font-size: .86rem; color: var(--color-ink-soft); line-height: 1.45; }
+.gov-trust-item a { font-weight: 600; white-space: nowrap; }
+.gov-check { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #DDF3EE; color: var(--color-primary); flex: none; margin-top: 1px; }
+.gov-check svg { width: 11px; height: 11px; }
+@media (max-width: 860px) { .gov-trust-items { grid-template-columns: minmax(0, 1fr); } .gov-trust-box { padding: 16px; } }
+.gov-trust + .mod-shot { padding-top: 48px; } .gov-trust { padding-bottom: 8px; }

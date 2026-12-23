@@ -132,3 +132,6 @@ html[data-theme="dark"] .int-logo img { background: #fff; border-radius: 6px; pa
 html[data-theme="dark"] .dash-frame { box-shadow: 0 30px 60px -20px rgba(0,0,0,.6), 0 0 0 6px rgba(255,255,255,.04); }
 html[data-theme="dark"] .dash-hl, html[data-theme="dark"] .dash-panel-head b, html[data-theme="dark"] .dash-row-item b, html[data-theme="dark"] .dash-prog b, html[data-theme="dark"] .dash-brand b { color: #E7EDF3; }
 html[data-theme="dark"] .dash-brand span.dash-logo { background: #fff; }
+html[data-theme="dark"] .gov-trust-box { background: linear-gradient(180deg, #10201E, #121A22); border-color: #1F3A35; }
+html[data-theme="dark"] .gov-trust-item { background: #0E141B; border-color: #22303A; }
+html[data-theme="dark"] .gov-check { background: #163A34; color: #4FD1C1; }

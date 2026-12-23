@@ -144,6 +144,19 @@ module.exports = function marketPage(entry, siblings, products, section) {
 
   ${complianceTable(entry.compliance, entry.country)}
 
+  ${entry.guides ? `
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">From VAT to payroll</span>
+        <h2>Everything for ${entry.slug === "uae" ? "the UAE" : entry.country}: tax, e-invoicing and payroll</h2>
+      </div>
+      <div class="grid grid-4 mkt-guides">
+        ${entry.guides.map((g) => `<a class="card card-link-block" href="${g.href}"><h3>${g.t}</h3><p>${g.d}</p><span class="card-more">Read more &rarr;</span></a>`).join("")}
+      </div>
+    </div>
+  </section>` : ""}
+
   ${onTheGround(entry.onTheGround, entry.country)}
 
   <section class="section-alt">
