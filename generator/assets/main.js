@@ -975,6 +975,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     function finished(i) {
       select(i);
+      if (say) say.textContent = convs[i].getAttribute("data-aix-say-text") || "";
       stage.classList.add("is-chatting");
       var p = parts(convs[i]);
       [p.user, p.ai, p.act].forEach(function (el) { el.classList.add("is-in"); });
@@ -982,9 +983,29 @@ document.addEventListener("DOMContentLoaded", function () {
       p.dots.classList.remove("is-on");
       typed.textContent = "";
     }
+    var say = stage.querySelector("[data-aix-say]");
+    function speak(i) {
+      if (!say) return;
+      var text = convs[i].getAttribute("data-aix-say-text") || "";
+      var bubble = say.parentNode;
+      bubble.classList.add("is-swap");
+      setTimeout(function () { say.textContent = text; bubble.classList.remove("is-swap"); }, 250);
+    }
+    // The character's eyes follow the pointer while it is over the section.
+    var eyes = stage.querySelector(".aix-bot-eyes"), botSvg = stage.querySelector(".aix-bot-svg");
+    if (eyes && botSvg && !reduce) {
+      stage.closest("section").addEventListener("mousemove", function (e) {
+        var r = botSvg.getBoundingClientRect();
+        var cx = r.left + r.width / 2, cy = r.top + r.height * 0.3;
+        var dx = e.clientX - cx, dy = e.clientY - cy, d = Math.sqrt(dx * dx + dy * dy) || 1;
+        eyes.style.transform = "translate(" + (dx / d * 7).toFixed(1) + "px," + (dy / d * 4).toFixed(1) + "px)";
+      });
+      stage.closest("section").addEventListener("mouseleave", function () { eyes.style.transform = ""; });
+    }
     function play(i) {
       stop();
       current = i;
+      speak(i);
       select(i);
       stage.classList.remove("is-chatting");
       var c = convs[i], p = parts(c);

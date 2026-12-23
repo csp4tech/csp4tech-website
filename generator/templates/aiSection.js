@@ -21,21 +21,21 @@ const ico = (k, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" 
 
 const SCENARIOS = [
   {
-    tab: "Sales insight", tabText: "Find stalled deals and draft follow-ups", icon: "chart", model: "Zia",
+    say: "Hi! Watch me find stalled deals.", tab: "Sales insight", tabText: "Find stalled deals and draft follow-ups", icon: "chart", model: "Zia",
     q: "Which deals in Negotiation haven't moved in 14 days?",
     a: "<b>4 deals</b> worth <b>$182,400</b> are stalled. The oldest has waited 23 days.",
     rows: [["Cedar Logistics", "$64,000", "23 days"], ["Harbor Clinics", "$48,500", "17 days"], ["Northline Foods", "$41,900", "15 days"], ["Byblos Foods", "$28,000", "14 days"]],
     action: ["Follow-up agent", "drafted 4 emails", "Review &amp; send"],
   },
   {
-    tab: "Collect payments", tabText: "Spot overdue invoices and prepare reminders", icon: "invoice", model: "Claude",
+    say: "Now I'll chase overdue invoices.", tab: "Collect payments", tabText: "Spot overdue invoices and prepare reminders", icon: "invoice", model: "Claude",
     q: "Which customers have overdue invoices over $5,000?",
     a: "<b>3 customers</b> owe <b>$41,750</b> in total. Reminders are ready to send.",
     rows: [["Byblos Foods", "$18,200", "34 days"], ["Olaya Office Supply", "$14,300", "21 days"], ["Marina Clinics", "$9,250", "12 days"]],
     action: ["Payment agent", "prepared 3 reminders", "Approve &amp; send"],
   },
   {
-    tab: "Support at 2 a.m.", tabText: "Summarise tickets and answer the routine ones", icon: "support", model: "ChatGPT",
+    say: "Night shift? I answer tickets 24/7.", tab: "Support at 2 a.m.", tabText: "Summarise tickets and answer the routine ones", icon: "support", model: "ChatGPT",
     q: "Summarise today's urgent support tickets.",
     a: "<b>5 urgent tickets.</b> 3 are about delivery delays from one warehouse; 2 are routine and already answered.",
     rows: [["Delivery delay #5521", "Warehouse", "Assigned"], ["Delivery delay #5524", "Warehouse", "Assigned"], ["Password reset #5530", "Routine", "Answered"]],
@@ -50,9 +50,52 @@ const AGENTS = [
   ["mail.svg", "Email Responder", "Drafts replies in your tone for you to review and send."],
 ];
 
+
+// Original CSP4TECH assistant character (our own design, not a copy of any
+// brand's mascot): a rounded screen-head robot with a CSP4TECH star on its
+// chest. CSS makes it float, blink and wave; main.js makes its eyes follow
+// the pointer and changes its speech bubble with each demo example.
+const BOT = `
+        <div class="aix-bot" aria-hidden="true">
+          <div class="aix-bot-say"><span data-aix-say>Hi! Watch me find stalled deals.</span></div>
+          <svg class="aix-bot-svg" viewBox="0 0 200 230" width="200" height="230">
+            <defs>
+              <linearGradient id="botBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3EAF4"/></linearGradient>
+              <linearGradient id="botScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E3A8A"/><stop offset="1" stop-color="#0B1B3F"/></linearGradient>
+              <radialGradient id="botGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#14B8A6" stop-opacity=".45"/><stop offset="1" stop-color="#14B8A6" stop-opacity="0"/></radialGradient>
+            </defs>
+            <ellipse class="aix-bot-shadow" cx="100" cy="218" rx="46" ry="8" fill="#0F2A52" opacity=".12"/>
+            <g class="aix-bot-float">
+              <ellipse cx="100" cy="196" rx="34" ry="10" fill="url(#botGlow)"/>
+              <g class="aix-bot-arm-l"><path d="M58 128 q-18 6 -20 26" fill="none" stroke="#C9D4E4" stroke-width="10" stroke-linecap="round"/><circle cx="38" cy="156" r="8" fill="#fff" stroke="#C9D4E4" stroke-width="3"/></g>
+              <g class="aix-bot-arm-r"><path d="M142 128 q18 6 20 26" fill="none" stroke="#C9D4E4" stroke-width="10" stroke-linecap="round"/><circle cx="162" cy="156" r="8" fill="#fff" stroke="#C9D4E4" stroke-width="3"/></g>
+              <rect x="60" y="112" width="80" height="78" rx="30" fill="url(#botBody)" stroke="#D3DDEA" stroke-width="2"/>
+              <g transform="translate(100 150)">
+                <g stroke-width="4.2" stroke-linecap="round">
+                  <line x1="0" y1="-15" x2="0" y2="-6" stroke="#00A896"/><line x1="10.6" y1="-10.6" x2="4.2" y2="-4.2" stroke="#F26522"/>
+                  <line x1="15" y1="0" x2="6" y2="0" stroke="#C8203A"/><line x1="10.6" y1="10.6" x2="4.2" y2="4.2" stroke="#C8203A"/>
+                  <line x1="0" y1="15" x2="0" y2="6" stroke="#6A3580"/><line x1="-10.6" y1="10.6" x2="-4.2" y2="4.2" stroke="#2F6390"/>
+                  <line x1="-15" y1="0" x2="-6" y2="0" stroke="#00A896"/><line x1="-10.6" y1="-10.6" x2="-4.2" y2="-4.2" stroke="#00A896"/>
+                </g>
+              </g>
+              <rect x="88" y="100" width="24" height="16" rx="6" fill="#D3DDEA"/>
+              <line x1="100" y1="34" x2="100" y2="18" stroke="#C9D4E4" stroke-width="4" stroke-linecap="round"/>
+              <circle class="aix-bot-light" cx="100" cy="14" r="7" fill="#14B8A6"/>
+              <rect x="40" y="32" width="120" height="76" rx="30" fill="url(#botBody)" stroke="#D3DDEA" stroke-width="2"/>
+              <rect x="50" y="42" width="100" height="56" rx="22" fill="url(#botScreen)"/>
+              <g class="aix-bot-eyes">
+                <rect class="aix-bot-eye" x="76" y="58" width="12" height="22" rx="6" fill="#7FE3D6"/>
+                <rect class="aix-bot-eye" x="112" y="58" width="12" height="22" rx="6" fill="#7FE3D6"/>
+              </g>
+              <path class="aix-bot-smile" d="M92 88 q8 5 16 0" fill="none" stroke="#7FE3D6" stroke-width="3" stroke-linecap="round"/>
+              <rect x="34" y="58" width="8" height="24" rx="4" fill="#C9D4E4"/><rect x="158" y="58" width="8" height="24" rx="4" fill="#C9D4E4"/>
+            </g>
+          </svg>
+        </div>`;
+
 function conversation(s, i) {
   return `
-          <div class="aix-conv" data-aix-conv="${i}"${i ? " hidden" : ""}>
+          <div class="aix-conv" data-aix-conv="${i}" data-aix-say-text="${s.say.replace(/"/g, "&quot;")}"${i ? " hidden" : ""}>
             <div class="aix-msg aix-user"><p>${s.q}</p></div>
             <div class="aix-typing" aria-hidden="true"><span></span><span></span><span></span></div>
             <div class="aix-msg aix-ai">
@@ -87,6 +130,7 @@ module.exports = function aiSection() {
             <span class="aix-tab-bar" aria-hidden="true"><i></i></span>
           </button>`
           ).join("")}
+          ${BOT}
         </div>
 
         <div class="aix-win">

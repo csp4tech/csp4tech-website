@@ -123,3 +123,4 @@ html[data-theme="dark"] .aix-tab.is-active .aix-tab-ico, html[data-theme="dark"]
 html[data-theme="dark"] .aix-ava, html[data-theme="dark"] .aix-mcp-logo { background: #fff; }
 html[data-theme="dark"] .aix-chip .aix-mlogo, html[data-theme="dark"] .aix-model .aix-mlogo { background: #fff; border-radius: 4px; padding: 1px; }
 html[data-theme="dark"] .aix-mcp-mark { background: #fff; }
+html[data-theme="dark"] .aix-bot-say, html[data-theme="dark"] .aix-bot-say::after { background: #151E28; border-color: #26323E; }
