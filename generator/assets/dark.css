@@ -139,3 +139,12 @@ html[data-theme="dark"] .gs-pick-card.is-best { background: linear-gradient(180d
 html[data-theme="dark"] .gs-pick-app { background: #0E141B; }
 html[data-theme="dark"] .gs-pick-app img, html[data-theme="dark"] .gs-help img { background: #fff; border-radius: 8px; padding: 2px; }
 html[data-theme="dark"] .gs-help { background: linear-gradient(135deg, #10201E, #121A22); border-color: #1F3A35; }
+html[data-theme="dark"] .gs-one { background: linear-gradient(135deg, #0B1533 0%, #18307A 48%, #0D5F59 100%); }
+html[data-theme="dark"] .gs-pick-card.is-best { background: linear-gradient(180deg, #121C33, #121A22 60%); border-color: #2B59C3; }
+html[data-theme="dark"] .gs-one-apps button { background: #fff; }
+html[data-theme="dark"] .gs-one-apps button i { color: #334155; }
+html[data-theme="dark"] .gs-one-apps button.is-on i { color: #0F766E; }
+html[data-theme="dark"] .gs-one-badge img, html[data-theme="dark"] .gs-one-info img { background: #fff; }
+html[data-theme="dark"] .gs-one-incl { background: #5EEAD4; color: #0F1E4A; }
+html[data-theme="dark"] .gs-one .btn-ghost-light { color: #fff; border-color: rgba(255,255,255,.55); }
+html[data-theme="dark"] .gs-one-apps button.is-on, html[data-theme="dark"] .gs-one-apps button:hover { background: #fff; }

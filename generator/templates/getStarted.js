@@ -58,14 +58,16 @@ const faqs = [
   { q: "Will you help me set it up?", a: "Yes. Implementation, data migration, integrations and training in Arabic or English are what we do. Start the trial, then request a demo or message us on WhatsApp and we will plan the setup with you." },
 ];
 
+const ONE_APPS = [["crm", "CRM"], ["books", "Books"], ["inventory", "Inventory"], ["people", "People"], ["desk", "Desk"], ["analytics", "Analytics"], ["creator", "Creator"], ["commerce", "Commerce"], ["salesiq", "SalesIQ"], ["recruit", "Recruit"], ["payroll", "Payroll"], ["forms", "Forms"]];
+
 // "What do you want to do?" picker: plain needs mapped to one app each.
 const PICKS = [
+  { need: "Run the whole company on one system", app: "one", group: null, why: "All 45+ Zoho apps under one licence, connected from day one.", best: true },
   { need: "Track leads, quotes and sales", app: "crm", group: "sales", why: "Every lead and deal in one place, with follow-ups so no customer is forgotten." },
   { need: "Send invoices and do my accounting", app: "books", group: "finance", why: "Invoices, expenses, banks and VAT, ready for your accountant." },
   { need: "Manage stock and orders", app: "inventory", group: "finance", why: "Stock in every warehouse, purchase orders and reorder alerts." },
   { need: "Run HR, attendance and payroll", app: "people", group: "hr", why: "Employee records, leave and attendance, with Zoho Payroll in the Gulf." },
   { need: "Answer customer support requests", app: "desk", group: "service", why: "Email, WhatsApp and phone requests as tickets, each with an owner." },
-  { need: "Run the whole company on one system", app: "one", group: null, why: "All 45+ Zoho apps under one licence, connected from day one.", best: true },
 ];
 function pick(k) {
   const p = products.find((x) => x.slug === k.app) || {};
@@ -87,34 +89,19 @@ function pick(k) {
 module.exports = function getStarted() {
   const one = signup.url("one");
   return `
-  <section class="gs-hero">
+  <section class="gs-hero gs-hero-short">
     <div class="container">
-      <span class="eyebrow">Free trial</span>
-      <h1>Try Zoho for free. <em>We help you set it up.</em></h1>
-      <p class="lead">Pick what your business needs, sign up on Zoho's official page in about two minutes, and our team helps you get started, in Arabic or English.</p>
+      <h1>Try Zoho free. <em>We help you set it up.</em></h1>
+      <p class="lead">Sign up on Zoho in two minutes. Our team helps you start, in Arabic or English.</p>
+      <div class="gs-hero-cta">
+        <a href="${one}" class="btn btn-primary btn-lg" ${ext} aria-label="Start a free trial of Zoho One (opens Zoho sign-up)">Start free trial ${arrow}</a>
+        <a href="#what-do-you-need" class="btn btn-outline-brand btn-lg">Choose one app</a>
+      </div>
       <ul class="gs-trust">
-        <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free trial on Zoho's official site</li>
-        <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Your data stays in your own Zoho account</li>
-        <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Setup help from a Zoho Authorized Partner</li>
+        <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free trial</li>
+        <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Official Zoho sign-up</li>
+        <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Setup help included</li>
       </ul>
-      <ol class="gs-steps">
-        <li><b>1</b><span><strong>Pick what you need</strong>Answer one question below, or choose any app.</span></li>
-        <li><b>2</b><span><strong>Sign up on Zoho</strong>Zoho's page opens in a new tab. Fill in your name and email.</span></li>
-        <li><b>3</b><span><strong>We help you start</strong>We set it up the way your business works.</span></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="gs-pick-sec" id="what-do-you-need">
-    <div class="container">
-      <div class="section-head">
-        <span class="kicker">Step 1</span>
-        <h2>What do you want to do?</h2>
-        <p>Choose the closest match. We show you the Zoho app that fits best.</p>
-      </div>
-      <div class="gs-pick">
-        ${PICKS.map(pick).join("")}
-      </div>
     </div>
   </section>
 
@@ -135,9 +122,36 @@ module.exports = function getStarted() {
             <a href="/zoho-products/one" class="btn btn-ghost-light">What's in Zoho One</a>
           </div>
         </div>
-        <div class="gs-one-apps" aria-hidden="true">
-          ${[["crm","CRM"], ["books","Books"], ["inventory","Inventory"], ["people","People"], ["desk","Desk"], ["analytics","Analytics"], ["creator","Creator"], ["commerce","Commerce"], ["salesiq","SalesIQ"], ["recruit","Recruit"], ["payroll","Payroll"], ["forms","Forms"]].map(([s, n]) => `<span><img src="/images/logos/${s}.png" alt="" width="34" height="34" loading="lazy"><i>${n}</i></span>`).join("")}
+        <div class="gs-one-side" data-one>
+          <div class="gs-one-apps" role="group" aria-label="Some of the apps included in Zoho One">
+            ${ONE_APPS.map(([slug, n], i) => {
+              const pr = products.find((x) => x.slug === slug) || {};
+              return `<button type="button" class="${i === 0 ? "is-on" : ""}" data-one-app data-name="Zoho ${n}" data-text="${(pr.tagline || "").replace(/"/g, "&quot;")}" data-href="/zoho-products/${slug}" data-logo="/images/logos/${slug}.png" aria-pressed="${i === 0}"><img src="/images/logos/${slug}.png" alt="" width="34" height="34" loading="lazy"><i>${n}</i></button>`;
+            }).join("")}
+          </div>
+          <div class="gs-one-info" aria-live="polite">
+            <img src="/images/logos/crm.png" alt="" width="36" height="36" data-one-logo>
+            <div>
+              <b data-one-name>Zoho CRM</b>
+              <p data-one-text>${((products.find((x) => x.slug === "crm") || {}).tagline) || ""}</p>
+            </div>
+            <a class="gs-one-incl" href="/zoho-products/crm" data-one-link>Learn more</a>
+          </div>
+          <p class="gs-one-hint">Tap an app to see what it does. All of them come with Zoho One.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gs-pick-sec" id="what-do-you-need">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Or start smaller</span>
+        <h2>What do you want to do?</h2>
+        <p>Choose the closest match. We show you the Zoho app that fits best.</p>
+      </div>
+      <div class="gs-pick">
+        ${PICKS.map(pick).join("")}
       </div>
     </div>
   </section>

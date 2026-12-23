@@ -1056,3 +1056,43 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 })();
+
+// Get Started: Zoho One app tiles. Hover, focus or tap a tile to show what the
+// app does; tiles cycle slowly until the visitor touches one.
+(function () {
+  var box = document.querySelector("[data-one]");
+  if (!box) return;
+  var tiles = Array.prototype.slice.call(box.querySelectorAll("[data-one-app]"));
+  var logo = box.querySelector("[data-one-logo]"), name = box.querySelector("[data-one-name]"),
+      text = box.querySelector("[data-one-text]"), link = box.querySelector("[data-one-link]"),
+      info = box.querySelector(".gs-one-info");
+  var idx = 0, timer = null;
+  function show(i) {
+    idx = i;
+    var t = tiles[i];
+    tiles.forEach(function (x) { x.classList.toggle("is-on", x === t); x.setAttribute("aria-pressed", x === t ? "true" : "false"); });
+    logo.src = t.getAttribute("data-logo");
+    name.textContent = t.getAttribute("data-name");
+    text.textContent = t.getAttribute("data-text");
+    link.href = t.getAttribute("data-href");
+    link.setAttribute("aria-label", "Learn more about " + t.getAttribute("data-name"));
+    info.classList.remove("is-swap"); void info.offsetWidth; info.classList.add("is-swap");
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  tiles.forEach(function (t, i) {
+    t.addEventListener("mouseenter", function () { stop(); show(i); });
+    t.addEventListener("focus", function () { stop(); show(i); });
+    t.addEventListener("click", function () { stop(); show(i); });
+  });
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting && !timer && !box.dataset.touched) timer = setInterval(function () { show((idx + 1) % tiles.length); }, 2600);
+        if (!e.isIntersecting) stop();
+      });
+    }, { threshold: 0.4 }).observe(box);
+    box.addEventListener("pointerdown", function () { box.dataset.touched = "1"; stop(); });
+    box.addEventListener("mouseenter", function () { box.dataset.touched = "1"; stop(); });
+  }
+})();
