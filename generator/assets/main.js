@@ -967,14 +967,27 @@ document.addEventListener("DOMContentLoaded", function () {
         var bar = t.querySelector(".aix-tab-bar i");
         if (bar) { bar.style.transition = "none"; bar.style.width = "0"; }
       });
-      each(models, function (m) { m.classList.toggle("is-on", m.getAttribute("data-aix-model") === MODELS[i]); });
+      var mname = convs[i].getAttribute("data-aix-model-name") || MODELS[i];
+      each(models, function (m) { m.classList.toggle("is-on", m.getAttribute("data-aix-model") === mname); });
       each(convs, function (c, k) { c.hidden = k !== i; });
     }
     function parts(c) {
       return { user: c.querySelector(".aix-user"), dots: c.querySelector(".aix-typing"), ai: c.querySelector(".aix-ai"), rows: c.querySelectorAll(".aix-rows li"), act: c.querySelector(".aix-act") };
     }
+    var VB_STAGES = ["st-type", "st-build", "st-done", "st-edit", "st-pub"];
+    function vibeStage(c, n) {
+      VB_STAGES.forEach(function (st, k) { c.classList.toggle(st, k < n); });
+    }
     function finished(i) {
       select(i);
+      if (convs[i].classList.contains("aix-vibe")) {
+        stage.classList.add("is-chatting", "is-vibe");
+        var vt = convs[i].querySelector("[data-vb-typed]");
+        if (vt) vt.textContent = convs[i].getAttribute("data-vb-q");
+        vibeStage(convs[i], 5);
+        if (say) say.textContent = convs[i].getAttribute("data-aix-say-text") || "";
+        return;
+      }
       if (say) say.textContent = convs[i].getAttribute("data-aix-say-text") || "";
       stage.classList.add("is-chatting");
       var p = parts(convs[i]);
@@ -1008,14 +1021,17 @@ document.addEventListener("DOMContentLoaded", function () {
       speak(i);
       select(i);
       stage.classList.remove("is-chatting");
-      var c = convs[i], p = parts(c);
+      var c = convs[i];
+      stage.classList.toggle("is-vibe", c.classList.contains("aix-vibe"));
+      if (c.classList.contains("aix-vibe")) { playVibe(i, c); return; }
+      var p = parts(c);
       [p.user, p.ai, p.act].forEach(function (el) { el.classList.remove("is-in"); });
       each(p.rows, function (r) { r.classList.remove("is-in"); });
       p.dots.classList.remove("is-on");
       typed.textContent = "";
-      var q = p.user.textContent.trim();
+      var q = (p.user.querySelector("p") || p.user).textContent.trim();
       var T = 40, t = 700;
-      var total = t + q.length * T + 350 + 1200 + p.rows.length * 230 + 450 + 3600;
+      var total = t + q.length * T + 350 + 1200 + p.rows.length * 230 + 450 + 3600 + (c.querySelector('.aix-dash') ? 2400 : 0) + (c.classList.contains('aix-vibe') ? 1500 : 0);
       var bar = tabs[i].querySelector(".aix-tab-bar i");
       if (bar) { void bar.offsetWidth; bar.style.transition = "width " + total + "ms linear"; bar.style.width = "100%"; }
       for (var k = 1; k <= q.length; k++) {
@@ -1023,11 +1039,38 @@ document.addEventListener("DOMContentLoaded", function () {
       }
       t += q.length * T + 350;
       later(function () { typed.textContent = ""; stage.classList.add("is-chatting"); p.user.classList.add("is-in"); p.dots.classList.add("is-on"); }, t);
-      t += 1200;
+      var isVibe = c.classList.contains("aix-vibe");
+      t += isVibe ? 2700 : 1200;
       later(function () { p.dots.classList.remove("is-on"); p.ai.classList.add("is-in"); }, t);
       each(p.rows, function (r, n) { later(function () { r.classList.add("is-in"); }, t + 250 + n * 230); });
       t += 250 + p.rows.length * 230 + 200;
       later(function () { p.act.classList.add("is-in"); }, t);
+      later(function () { if (visible) play((i + 1) % convs.length); }, total);
+    }
+
+    // Vibe builder: type on the Vibe page, build in a split view, show the
+    // app, then publish it as a new CRM tab.
+    function playVibe(i, c) {
+      var vt = c.querySelector("[data-vb-typed]");
+      var q = c.getAttribute("data-vb-q") || "";
+      vibeStage(c, 1);
+      stage.classList.add("is-chatting");
+      if (vt) vt.textContent = "";
+      var T = 38, t = 700;
+      for (var k = 1; k <= q.length; k++) {
+        (function (n) { later(function () { if (vt) vt.textContent = q.slice(0, n); }, t + n * T); })(k);
+      }
+      t += q.length * T + 500;
+      later(function () { vibeStage(c, 2); }, t);
+      t += 2600;
+      later(function () { vibeStage(c, 3); }, t);
+      t += 3400;
+      later(function () { vibeStage(c, 4); }, t);
+      t += 3000;
+      later(function () { vibeStage(c, 5); }, t);
+      var total = t + 4200;
+      var bar = tabs[i].querySelector(".aix-tab-bar i");
+      if (bar) { void bar.offsetWidth; bar.style.transition = "width " + total + "ms linear"; bar.style.width = "100%"; }
       later(function () { if (visible) play((i + 1) % convs.length); }, total);
     }
 

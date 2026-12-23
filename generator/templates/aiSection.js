@@ -14,12 +14,24 @@ const mlogo = (m, s = 16, cls = "aix-mlogo") => `<img class="${cls}" src="${MODE
 const SPARK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2z"/></svg>';
 const ICON = {
   chart: '<path d="M3 20h18M6 16V10M11 16V6M16 16v-4M21 16V8"/>',
+  dash: '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/>',
   invoice: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
   support: '<path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19a4 4 0 0 1-4 3h-2"/>',
 };
 const ico = (k, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 
 const SCENARIOS = [
+  {
+    say: "Describe it. I'll build it in seconds.", tab: "Build with Vibe", tabText: "Describe a dashboard or app, get it in seconds", icon: "dash", model: "Zia", vibe: true,
+    q: "Create a sales performance dashboard for December, by salesperson.",
+    a: "Sales Performance · December",
+    dash: {
+      kpis: [["Revenue", "$412K", "+12%"], ["Deals won", "38", "+6"], ["Win rate", "32%", "+4 pts"], ["Avg deal", "$10.8K", "+3%"]],
+      weeks: [["W1", 74], ["W2", 92], ["W3", 118], ["W4", 128]],
+      reps: [["Karim S.", "$128K", 100], ["Lara H.", "$96K", 75], ["Omar F.", "$84K", 66], ["Nour A.", "$62K", 48]],
+    },
+    action: ["Published", "as a new tab in Zoho CRM for the Sales team", "Open tab"],
+  },
   {
     say: "Hi! Watch me find stalled deals.", tab: "Sales insight", tabText: "Find stalled deals and draft follow-ups", icon: "chart", model: "Zia",
     q: "Which deals in Negotiation haven't moved in 14 days?",
@@ -111,16 +123,161 @@ const BOT = `
           </svg>
         </div>`;
 
-function conversation(s, i) {
+// A small dashboard the AI "builds" inside its answer. Each piece is an <li>
+// so the player reveals them one by one, like the rows in other examples.
+function dashAnswer(d) {
+  const max = Math.max(...d.weeks.map((w) => w[1]));
+  return `<ul class="aix-rows aix-dash">
+                  ${d.kpis.map(([l, v, c]) => `<li class="aix-kpi"><small>${l}</small><b>${v}</b><i>${c}</i></li>`).join("")}
+                  <li class="aix-dchart"><small>Revenue by week ($K)</small>
+                    <div class="aix-bars">${d.weeks.map(([w, v]) => `<span style="--h:${Math.round((v / max) * 100)}%"><em>${v}</em><i></i><small>${w}</small></span>`).join("")}</div>
+                  </li>
+                  <li class="aix-dreps"><small>Top salespeople</small>
+                    ${d.reps.map(([n, v, pct]) => `<div><span>${n}</span><b>${v}</b><u><i style="--w:${pct}%"></i></u></div>`).join("")}
+                  </li>
+                </ul>`;
+}
+
+// Vibe-style builder (inspired by Zoho CRM Vibe, our own design). A realistic
+// CRM app frame: the request is typed on the Vibe page, the app is built in a
+// split view, then published as a new tab. Played by its own timeline in
+// assets/main.js (stages st-type, st-build, st-done, st-pub on the frame).
+const vi = (d, s = 15) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const VI = {
+  home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  report: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  pie: '<path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',
+  lead: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
+  contact: '<circle cx="12" cy="9" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
+  deal: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2"/>',
+  fc: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  dash: '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+};
+const spark = (n) => `<svg viewBox="0 0 40 16" preserveAspectRatio="none" aria-hidden="true"><polyline points="${n}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+function vibeConversation(s, i) {
+  const d = s.dash;
+  const max = 140;
+  const bar = (v) => Math.round((v / max) * 100);
+  const reps = [["KS", "Karim Saad", 14, "$128K", 100, "#2563EB"], ["LH", "Lara Haddad", 11, "$96K", 75, "#059669"], ["OF", "Omar Fares", 8, "$84K", 66, "#D97706"], ["NA", "Nour Aoun", 5, "$62K", 48, "#7C3AED"]];
   return `
-          <div class="aix-conv" data-aix-conv="${i}" data-aix-say-text="${s.say.replace(/"/g, "&quot;")}"${i ? " hidden" : ""}>
+          <div class="aix-conv aix-vibe" data-aix-conv="${i}" data-aix-say-text="${s.say.replace(/"/g, "&quot;")}" data-aix-model-name="${s.model}" data-vb-q="${s.q.replace(/"/g, "&quot;")}"${i ? " hidden" : ""}>
+            <div class="vb-app">
+              <aside class="vb-side">
+                <div class="vb-brand"><img src="/images/logos/crm.svg" alt="" width="20" height="20" loading="lazy"><b>Zoho CRM</b></div>
+                <span class="vb-nav">${vi(VI.home)}<span>Home</span></span>
+                <span class="vb-nav">${vi(VI.report)}<span>Reports</span></span>
+                <span class="vb-nav">${vi(VI.pie)}<span>Analytics</span></span>
+                <span class="vb-nav is-on">${SPARK}<span>Vibe</span></span>
+                <span class="vb-nav vb-new">${vi(VI.dash)}<span>Sales Performance</span><em>New</em></span>
+                <small class="vb-sec">SALES</small>
+                <span class="vb-nav">${vi(VI.lead)}<span>Leads</span></span>
+                <span class="vb-nav">${vi(VI.contact)}<span>Contacts</span></span>
+                <span class="vb-nav">${vi(VI.deal)}<span>Deals</span></span>
+                <span class="vb-nav">${vi(VI.fc)}<span>Forecasts</span></span>
+              </aside>
+              <div class="vb-main">
+                <div class="vb-top">
+                  <b class="vb-title"><span class="t1">Vibe</span><span class="t2">Sales Performance</span></b>
+                  <span class="vb-search">${vi(VI.search, 13)}Search records</span>
+                  <span class="vb-ic">${vi(VI.bell, 15)}</span>
+                  <span class="vb-me">RK</span>
+                </div>
+                <div class="vb-canvas">
+                  <!-- stage 1: greeting and prompt -->
+                  <div class="vb-hello">
+                    <span class="vb-orb">${SPARK}</span>
+                    <h4>Good afternoon, <span>Rana</span></h4>
+                    <p>What would you like to build today?</p>
+                    <div class="vb-prompt"><span data-vb-typed></span><i class="vb-caret"></i><span class="vb-send">${vi('<path d="M12 19V5M5 12l7-7 7 7"/>', 14)}</span></div>
+                    <div class="vb-sugg"><span>${vi(VI.dash, 13)}Pipeline tracker</span><span>${vi(VI.report, 13)}Commission calculator</span><span>${vi(VI.deal, 13)}Inventory tracker</span></div>
+                  </div>
+                  <!-- stage 2+: build view -->
+                  <div class="vb-build">
+                    <div class="vb-chat">
+                      <p class="vb-ask">${s.q}</p>
+                      <div class="vb-steps">
+                        <b>${SPARK} Building Sales Performance</b>
+                        <span>${vi(VI.check, 11)}Read Deals, Users and Products fields</span>
+                        <span>${vi(VI.check, 11)}Planned KPIs, a revenue trend and a leaderboard</span>
+                        <span>${vi(VI.check, 11)}Built the layout and connected live data</span>
+                      </div>
+                      <p class="vb-done">Sales Performance is ready. Only field names were shared with the AI.</p>
+                      <div class="vb-edit-ask"><p>Change the headline to "Best December on record."</p><span>${vi('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/>', 12)}snip-selection.png</span></div>
+                      <p class="vb-think"><i></i>Thinking…</p>
+                      <p class="vb-edit-done">The headline now reads: <b>"Best December on record."</b></p>
+                      <div class="vb-input">Use @ to add context, / for quick prompts</div>
+                    </div>
+                    <div class="vb-preview">
+                      <div class="vb-ph">
+                        <span class="vb-ph-t">${SPARK}<b>Sales Performance</b>${vi('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>', 13)}</span>
+                        <span class="vb-ph-a">
+                          <i>${vi('<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>', 13)}</i>
+                          <i class="vb-snip">${vi('<path d="M4 4l7 17 2-7 7-2z"/>', 13)}</i>
+                          <i>${vi('<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>', 13)}</i>
+                          <em class="vb-cancel">Cancel</em>
+                          <span class="vb-pub"><span class="p1">Publish</span><span class="p2">Published</span></span>
+                        </span>
+                      </div>
+                      <div class="vb-skel"><i></i><i></i><i></i><i></i><i class="w2"></i><i class="w2"></i></div>
+                      <div class="vb-dash">
+                        <div class="vb-hero">
+                          <div>
+                            <small class="vb-kick">CEDAR TRADING · SALES TEAM</small>
+                            <h5 class="vb-hl"><span class="h1a">December is our strongest month this year.</span><span class="h1b">Best December on record.</span></h5>
+                            <p>Revenue, pipeline and the deals worth acting on this week.</p>
+                          </div>
+                          <span class="vb-status"><i></i>Month-end target <b>On track</b></span>
+                        </div>
+                        <div class="vb-kpis">
+                          ${[
+                            ['<path d="M12 3v18M17 7H9.5a2.5 2.5 0 0 0 0 5h5a2.5 2.5 0 0 1 0 5H7"/>', "Revenue", "$412K", "12.4%", "up", "vs. November", "#7C3AED"],
+                            ['<path d="M20 6 9 17l-5-5"/>', "Deals won", "38", "18.8%", "up", "6 more than Nov", "#059669"],
+                            ['<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>', "Win rate", "32%", "4 pts", "up", "of closed deals", "#2563EB"],
+                            ['<path d="M3 7h18l-2 12H5z"/><path d="M8 7V5h8v2"/>', "Open pipeline", "$1.24M", "3.1%", "down", "64 open deals", "#D97706"],
+                          ].map(([ic, l, v, c, dir, note, col]) => `<div class="vb-kpi"><div class="vb-kt"><span class="vb-ki" style="--c:${col}">${vi(ic, 13)}</span><em class="${dir}">${dir === "up" ? "&#8599;" : "&#8600;"} ${c}</em></div><small>${l}</small><b>${v}</b><span class="vb-kn">${note}</span></div>`).join("")}
+                        </div>
+                        <div class="vb-row">
+                          <div class="vb-card vb-perf">
+                            <div class="vb-ch"><div><small class="vb-kick">PERFORMANCE</small><b>Revenue trajectory</b></div><span class="vb-seg"><i class="on">Revenue</i><i>Deals</i></span></div>
+                            <div class="vb-fig"><div><small>Revenue in December</small><b>$412,000</b></div><em>&#8599; 12.4% above November</em></div>
+                            <svg class="vb-line" viewBox="0 0 300 92" preserveAspectRatio="none" aria-label="Revenue July to December">
+                              <defs><linearGradient id="vbArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C3AED" stop-opacity=".22"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></linearGradient></defs>
+                              <g stroke="#E2E8F0" stroke-dasharray="3 4"><line x1="0" y1="10" x2="300" y2="10"/><line x1="0" y1="46" x2="300" y2="46"/><line x1="0" y1="82" x2="300" y2="82"/></g>
+                              <path class="vb-area-f" d="M8,64 L64,58 L120,61 L176,46 L232,36 L292,14 L292,86 L8,86 Z" fill="url(#vbArea)"/>
+                              <polyline class="vb-path" points="8,64 64,58 120,61 176,46 232,36 292,14" fill="none" stroke="#6D28D9" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+                              <g fill="#fff" stroke="#6D28D9" stroke-width="2" vector-effect="non-scaling-stroke"><circle cx="8" cy="64" r="3"/><circle cx="64" cy="58" r="3"/><circle cx="120" cy="61" r="3"/><circle cx="176" cy="46" r="3"/><circle cx="232" cy="36" r="3"/><circle cx="292" cy="14" r="3.5" fill="#6D28D9"/></g>
+                            </svg>
+                            <div class="vb-xl"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+                          </div>
+                          <div class="vb-card vb-lead">
+                            <div class="vb-ch"><div><small class="vb-kick">TEAM</small><b>Top salespeople</b></div><span class="vb-chip">December</span></div>
+                            ${reps.map(([ini, n, deals, rev, pct, col]) => `<div class="vb-rep"><span class="vb-av" style="background:${col}">${ini}</span><div><b>${n}</b><u><i style="--w:${pct}%"></i></u></div><small>${deals} deals</small><strong>${rev}</strong></div>`).join("")}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="vb-toast">${vi(VI.check, 13)}<span><b>Published.</b> "Sales Performance" is now a tab in Zoho CRM for the Sales team.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>`;
+}
+
+function conversation(s, i) {
+  if (s.vibe) return vibeConversation(s, i);
+  return `
+          <div class="aix-conv" data-aix-conv="${i}" data-aix-say-text="${s.say.replace(/"/g, "&quot;")}" data-aix-model-name="${s.model}"${i ? " hidden" : ""}>
             <div class="aix-msg aix-user"><p>${s.q}</p></div>
             <div class="aix-typing" aria-hidden="true"><span></span><span></span><span></span></div>
             <div class="aix-msg aix-ai">
               <span class="aix-ava" aria-hidden="true">${mlogo(s.model, 18, "aix-ava-logo")}</span>
               <div class="aix-ans">
                 <p>${s.a}</p>
-                <ul class="aix-rows">${s.rows.map((r) => `<li><span>${r[0]}</span><span>${r[1]}</span><em>${r[2]}</em></li>`).join("")}</ul>
+                ${s.dash ? dashAnswer(s.dash) : `<ul class="aix-rows">${s.rows.map((r) => `<li><span>${r[0]}</span><span>${r[1]}</span><em>${r[2]}</em></li>`).join("")}</ul>`}
                 <div class="aix-act"><span class="aix-act-dot" aria-hidden="true"></span><span><b>${s.action[0]}</b> ${s.action[1]}</span><span class="aix-act-btn">${s.action[2]}</span></div>
               </div>
             </div>
