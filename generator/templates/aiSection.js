@@ -142,7 +142,7 @@ module.exports = function aiSection() {
             <span class="aix-chip">${mlogo("Claude", 18)}Claude</span><span class="aix-chip">${mlogo("ChatGPT", 18)}ChatGPT</span><span class="aix-chip aix-chip-soft">Other MCP apps</span>
           </div>
           <span class="aix-flow-line" aria-hidden="true"><i></i></span>
-          <div class="aix-flow-hub"><span>${SPARK}</span><b>Zoho MCP</b><small>Checks permissions first</small></div>
+          <div class="aix-flow-hub"><span class="aix-mcp-mark"><img src="/images/integration-logos/zoho-mcp.png" alt="Zoho MCP logo" width="42" height="27" loading="lazy" decoding="async"></span><b>Zoho MCP</b><small>Checks permissions first</small></div>
           <span class="aix-flow-line" aria-hidden="true"><i></i></span>
           <div class="aix-flow-col aix-flow-apps">
             ${["crm.svg", "books.svg", "desk.svg", "people.svg"].map((l) => `<img src="${L(l)}" alt="" width="26" height="26" loading="lazy" decoding="async">`).join("")}

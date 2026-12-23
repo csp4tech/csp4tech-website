@@ -2954,3 +2954,5 @@ a.ft-pill { text-decoration: none; }
 .aix-chip .aix-mlogo { width: 18px; height: 18px; }
 .aix-mcp-logos { display: flex; gap: 8px; margin-bottom: 12px; }
 .aix-mcp-logo { width: 42px; height: 42px; padding: 8px; border-radius: 12px; background: #fff; border: 1px solid #E2E8F0; box-shadow: 0 6px 14px rgba(15,30,60,.06); object-fit: contain; }
+.aix-mcp-mark { display: grid; place-items: center; width: 54px; height: 40px; margin-bottom: 4px; border-radius: 10px; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+.aix-mcp-mark img { width: 38px; height: auto; display: block; }
