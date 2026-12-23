@@ -124,3 +124,8 @@ html[data-theme="dark"] .aix-ava, html[data-theme="dark"] .aix-mcp-logo { backgr
 html[data-theme="dark"] .aix-chip .aix-mlogo, html[data-theme="dark"] .aix-model .aix-mlogo { background: #fff; border-radius: 4px; padding: 1px; }
 html[data-theme="dark"] .aix-mcp-mark { background: #fff; }
 html[data-theme="dark"] .aix-bot-say, html[data-theme="dark"] .aix-bot-say::after { background: #151E28; border-color: #26323E; }
+html[data-theme="dark"] .dm-badge { background: color-mix(in srgb, var(--dm) 22%, #121A22); color: color-mix(in srgb, var(--dm) 45%, #fff); }
+html[data-theme="dark"] .dm-ic { color: color-mix(in srgb, var(--dm) 40%, #fff); }
+html[data-theme="dark"] a.dm-item:hover { background: color-mix(in srgb, var(--dm) 18%, #121A22); color: #fff; }
+html[data-theme="dark"] .int-logo img { background: #fff; border-radius: 6px; padding: 2px; }
+@media (max-width: 640px) { html[data-theme="dark"] .dm-item { background: color-mix(in srgb, var(--dm) 16%, #121A22); } }

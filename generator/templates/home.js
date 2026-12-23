@@ -31,10 +31,11 @@ module.exports = function home(products, blogPosts) {
     <div class="container">
       <div class="section-head">
         <span class="kicker">Modules &amp; integrations</span>
-        <h2>Modules and integrations we implement</h2>
+        <h2>Every department, one connected system</h2>
+        <p>The modules we implement for each team, all sharing one set of customer, product and finance data.</p>
       </div>
-      <!-- Modules and integrations: two rows of pills scrolling in opposite
-           directions (same marquee mechanics as the client logos). -->
+      <!-- Departments grid (Dec 2026): modules grouped by the team that uses
+           them, then a strip of real logos for the integrations. -->
       ${(() => {
         const ICON = {
   crm: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>',
@@ -69,22 +70,32 @@ module.exports = function home(products, blogPosts) {
   fleet: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>',
   gps: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>'
 };
-        // Colour is set per position, so the duplicate copy matches the
-        // original exactly and the loop never shows a colour jump.
-        const pill = ([i, t, href], dup, n) => {
-          const cls = `module-pill mp-c${n % 6}${dup ? " trusted-dup" : ""}`;
-          const inner = `<span class="mp-ic">${ICON[i]}</span>${t}`;
-          return href
-            ? `<a class="${cls}" href="${href}"${dup ? ' aria-hidden="true" tabindex="-1"' : ""}>${inner}</a>`
-            : `<span class="${cls}"${dup ? ' aria-hidden="true"' : ""}>${inner}</span>`;
+        const DEPTS = [
+          ["crm", "Sales &amp; Marketing", "#1E3A8A", [["crm", "Sales &amp; CRM", "/solutions/crm-software-lebanon"], ["mkt", "Marketing Automation", "/zoho-products/campaigns"], ["chat", "Live Chat", "/zoho-products/salesiq"], ["sign", "E-signature", "/zoho-products/sign"], ["web", "Client Portals", "/solutions/client-portals"]]],
+          ["acc", "Finance", "#0F8A7E", [["acc", "Accounting", "/solutions/accounting-erp-software"], ["exp", "Expense Management", "/zoho-products/expense"], ["pur", "Purchase", ""], ["pos", "Point of Sale", "/solutions/pos-system-lebanon"], ["einv", "ZATCA E-invoicing", "/solutions/zatca-e-invoicing"]]],
+          ["erp", "Operations", "#B86B35", [["erp", "ERP", "/solutions/zoho-erp"], ["inv", "Inventory", "/solutions/inventory-management-software"], ["mfg", "Manufacturing", "/solutions/manufacturing-erp-software"], ["proj", "Project Management", "/zoho-products/projects"], ["fleet", "Fleet &amp; GPS", ""]]],
+          ["hr", "HR &amp; People", "#6A3580", [["hr", "HR &amp; Payroll", "/solutions/payroll-software-lebanon"], ["rec", "Recruitment", "/zoho-products/recruit"], ["bio", "Biometric Attendance", "/solutions/biometric-attendance-software"], ["vis", "Visitor Management", "/solutions/visitor-management-system"]]],
+          ["ticket", "Customer Service", "#C8203A", [["ticket", "Ticketing System", "/zoho-products/desk"], ["fsm", "Field Service Management", "/zoho-products/fsm"], ["tel", "Telephony &amp; Call Center", "/integrations/telephony-zoho-integration"], ["mob", "Mobile Apps", "/ai-apps/mobile-app-development"]]],
+          ["rep", "Data &amp; Reporting", "#2F6390", [["rep", "Reporting &amp; Dashboards", "/zoho-products/analytics"], ["mig", "Data Migration", "/services/zoho-migration"], ["erp", "SAP Integration", "/integrations/zoho-api-integration"], ["pay", "Payment Gateways", "/integrations/payment-gateway-zoho-integration"], ["shop", "Shopify &amp; E-commerce", "/integrations/shopify-zoho-integration"]]],
+        ];
+        const item = ([i, t, href]) => {
+          const inner = `<span class="dm-ic">${ICON[i] || ""}</span><span>${t}</span>`;
+          return href ? `<a class="dm-item" href="${href}">${inner}<svg class="dm-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></a>` : `<span class="dm-item">${inner}</span>`;
         };
-        const row = (list, reverse) => `<div class="trusted-marquee module-marquee${reverse ? " trusted-marquee-2" : ""}">
-        <div class="trusted-track module-track">
-          ${list.map((x, n) => pill(x, false, n + (reverse ? 3 : 0))).join("")}
-          ${list.map((x, n) => pill(x, true, n + (reverse ? 3 : 0))).join("")}
-        </div>
-      </div>`;
-        return row([["erp", "ERP", "/solutions/zoho-erp"], ["crm", "Sales &amp; CRM", "/solutions/crm-software-lebanon"], ["acc", "Accounting", "/solutions/accounting-erp-software"], ["hr", "HR &amp; Payroll", "/solutions/payroll-software-lebanon"], ["inv", "Inventory", "/solutions/inventory-management-software"], ["pur", "Purchase", ""], ["pos", "Point of Sale", "/solutions/pos-system-lebanon"], ["mfg", "Manufacturing", "/solutions/manufacturing-erp-software"], ["ticket", "Ticketing System", "/zoho-products/desk"], ["fsm", "Field Service Management", "/zoho-products/fsm"], ["proj", "Project Management", "/zoho-products/projects"], ["rec", "Recruitment", "/zoho-products/recruit"], ["exp", "Expense Management", "/zoho-products/expense"], ["mkt", "Marketing Automation", "/zoho-products/campaigns"], ["rep", "Reporting &amp; Dashboards", "/zoho-products/analytics"], ["zia", "Zia AI", "/ai-apps/ai-crm-integration"]], false) + row([["wa", "WhatsApp Integration", "/integrations/whatsapp-zoho-integration"], ["bio", "Biometric Attendance", "/solutions/biometric-attendance-software"], ["einv", "ZATCA E-invoicing", "/solutions/zatca-e-invoicing"], ["erp", "SAP Integration", "/integrations/zoho-api-integration"], ["pay", "Payment Gateways", "/integrations/payment-gateway-zoho-integration"], ["shop", "Shopify &amp; E-commerce", "/integrations/shopify-zoho-integration"], ["tel", "Telephony &amp; Call Center", "/integrations/telephony-zoho-integration"], ["chat", "Live Chat", "/zoho-products/salesiq"], ["sign", "E-signature", "/zoho-products/sign"], ["web", "Client Portals", "/solutions/client-portals"], ["vis", "Visitor Management", "/solutions/visitor-management-system"], ["mob", "Mobile Apps", "/ai-apps/mobile-app-development"], ["ai", "AI Agents", "/ai-apps/ai-agent-development"], ["mig", "Data Migration", "/services/zoho-migration"], ["fleet", "Fleet", ""], ["gps", "GPS &amp; Telematics", ""]], true);
+        const grid = `<div class="dm-grid">${DEPTS.map(([ic, name, col, items]) => `
+          <div class="dm-card" style="--dm:${col}">
+            <div class="dm-head"><span class="dm-badge">${ICON[ic] || ""}</span><h3>${name}</h3></div>
+            <div class="dm-list">${items.map(item).join("")}</div>
+          </div>`).join("")}
+        </div>`;
+        // Logos marked "wide" already contain the brand name, so they show alone.
+        const LOGOS = [["whatsapp.svg", "WhatsApp"], ["google-workspace.svg", "Google Workspace", 1], ["slack.svg", "Slack"], ["stripe.svg", "Stripe", 1], ["sap.svg", "SAP", 1], ["woocommerce.svg", "WooCommerce", 1], ["zapier.svg", "Zapier", 1], ["facebook.svg", "Facebook"], ["instagram.svg", "Instagram"]];
+        const logo = ([f, n, wide], dup) => `<span class="int-logo${wide ? " int-wide" : ""}"${dup ? ' aria-hidden="true"' : ""}><img src="/images/integration-logos/${f}" alt="${dup ? "" : n}" width="${wide ? 110 : 26}" height="26" loading="lazy" decoding="async">${wide ? "" : `<span>${n}</span>`}</span>`;
+        const strip = `<div class="int-strip">
+          <div class="int-strip-head"><h3>Connects to the tools you already use</h3><a href="/integrations/">See all integrations &rarr;</a></div>
+          <div class="int-marquee"><div class="int-track">${LOGOS.map((l) => logo(l, false)).join("")}${LOGOS.map((l) => logo(l, true)).join("")}</div></div>
+        </div>`;
+        return grid + strip;
       })()}
     </div>
   </section>
