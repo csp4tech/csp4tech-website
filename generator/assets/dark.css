@@ -113,3 +113,12 @@ html[data-theme="dark"] .hx-hub img { background: #fff; border-radius: 14px; pad
 html[data-theme="dark"] .ind-menu-title { color: #4FD1C1; }
 html[data-theme="dark"] .ind-menu-title:hover { color: #7FE3D6; }
 html[data-theme="dark"] .ind-menu-ico { background: #1A2430; color: #D7E0E8; }
+
+/* AI section in dark */
+html[data-theme="dark"] .aix-agent-art img, html[data-theme="dark"] .aix-flow-apps img { background: #fff; }
+html[data-theme="dark"] .aix-model.is-on { color: #9DB8F5; }
+html[data-theme="dark"] .aix-kicker, html[data-theme="dark"] .aix-title { color: #9DB8F5; }
+html[data-theme="dark"] .aix-grad { background: linear-gradient(90deg, #7FA6F0, #4FD1C1); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html[data-theme="dark"] .aix-tab.is-active .aix-tab-ico, html[data-theme="dark"] .aix-user p, html[data-theme="dark"] .aix-send { background: #2B59C3; }
+html[data-theme="dark"] .aix-ava, html[data-theme="dark"] .aix-mcp-logo { background: #fff; }
+html[data-theme="dark"] .aix-chip .aix-mlogo, html[data-theme="dark"] .aix-model .aix-mlogo { background: #fff; border-radius: 4px; padding: 1px; }

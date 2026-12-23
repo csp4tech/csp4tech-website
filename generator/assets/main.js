@@ -938,4 +938,88 @@ document.addEventListener("DOMContentLoaded", function () {
     // Light is the default; the device setting is not followed (owner's choice).
     label();
   })();
+
+  // ---------- Homepage AI demo ("Ask AI" window) ----------
+  // Plays each conversation like a short video: the question is typed, the
+  // AI "thinks", the answer and its rows appear, then the next example. The
+  // tabs jump to an example; a bar on the active tab shows its progress.
+  // Pauses off screen; reduced-motion visitors see finished answers.
+  (function () {
+    var stage = document.querySelector("[data-aix]");
+    if (!stage) return;
+    var tabs = stage.querySelectorAll("[data-aix-tab]");
+    var convs = stage.querySelectorAll("[data-aix-conv]");
+    var models = stage.querySelectorAll("[data-aix-model]");
+    var typed = stage.querySelector("[data-aix-typed]");
+    var MODELS = ["Zia", "Claude", "ChatGPT"];
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var timers = [], current = 0, visible = false;
+
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function stop() { timers.forEach(clearTimeout); timers = []; }
+    function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+
+    function select(i) {
+      each(tabs, function (t, k) {
+        var on = k === i;
+        t.classList.toggle("is-active", on);
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        var bar = t.querySelector(".aix-tab-bar i");
+        if (bar) { bar.style.transition = "none"; bar.style.width = "0"; }
+      });
+      each(models, function (m) { m.classList.toggle("is-on", m.getAttribute("data-aix-model") === MODELS[i]); });
+      each(convs, function (c, k) { c.hidden = k !== i; });
+    }
+    function parts(c) {
+      return { user: c.querySelector(".aix-user"), dots: c.querySelector(".aix-typing"), ai: c.querySelector(".aix-ai"), rows: c.querySelectorAll(".aix-rows li"), act: c.querySelector(".aix-act") };
+    }
+    function finished(i) {
+      select(i);
+      stage.classList.add("is-chatting");
+      var p = parts(convs[i]);
+      [p.user, p.ai, p.act].forEach(function (el) { el.classList.add("is-in"); });
+      each(p.rows, function (r) { r.classList.add("is-in"); });
+      p.dots.classList.remove("is-on");
+      typed.textContent = "";
+    }
+    function play(i) {
+      stop();
+      current = i;
+      select(i);
+      stage.classList.remove("is-chatting");
+      var c = convs[i], p = parts(c);
+      [p.user, p.ai, p.act].forEach(function (el) { el.classList.remove("is-in"); });
+      each(p.rows, function (r) { r.classList.remove("is-in"); });
+      p.dots.classList.remove("is-on");
+      typed.textContent = "";
+      var q = p.user.textContent.trim();
+      var T = 40, t = 700;
+      var total = t + q.length * T + 350 + 1200 + p.rows.length * 230 + 450 + 3600;
+      var bar = tabs[i].querySelector(".aix-tab-bar i");
+      if (bar) { void bar.offsetWidth; bar.style.transition = "width " + total + "ms linear"; bar.style.width = "100%"; }
+      for (var k = 1; k <= q.length; k++) {
+        (function (n) { later(function () { typed.textContent = q.slice(0, n); }, t + n * T); })(k);
+      }
+      t += q.length * T + 350;
+      later(function () { typed.textContent = ""; stage.classList.add("is-chatting"); p.user.classList.add("is-in"); p.dots.classList.add("is-on"); }, t);
+      t += 1200;
+      later(function () { p.dots.classList.remove("is-on"); p.ai.classList.add("is-in"); }, t);
+      each(p.rows, function (r, n) { later(function () { r.classList.add("is-in"); }, t + 250 + n * 230); });
+      t += 250 + p.rows.length * 230 + 200;
+      later(function () { p.act.classList.add("is-in"); }, t);
+      later(function () { if (visible) play((i + 1) % convs.length); }, total);
+    }
+
+    each(tabs, function (t, k) {
+      t.addEventListener("click", function () { if (reduce) finished(k); else play(k); });
+    });
+
+    if (reduce || !("IntersectionObserver" in window)) { finished(0); return; }
+    new IntersectionObserver(function (entries) {
+      var was = visible;
+      visible = entries[0].isIntersecting;
+      if (visible && !was) play(current);
+      if (!visible && was) stop();
+    }, { threshold: 0.25 }).observe(stage);
+  })();
 })();
