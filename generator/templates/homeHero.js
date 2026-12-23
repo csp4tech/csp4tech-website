@@ -145,12 +145,83 @@ const VIEWS = {
             <div class="hd-ev"><b>Status</b><span>December payroll<small>Ready for approval · 50 employees</small></span></div>
             <div class="hd-ev"><b>NSSF</b><span>Contributions calculated<small>Lebanon entity</small></span></div>`)}
         </div>`,
+  // App views opened from the sidebar only (no top tab). SAMPLE DATA.
+  support: () => `${bar("Desk · Support", ["Today", "All channels"])}
+        <div class="hd-kpis hd-kpis5">
+          ${kpi("desk.svg", "14", "Open tickets", "3 from WhatsApp")}
+          ${kpi("desk.svg", "1h 12m", "First response", "Target 2h", "up")}
+          ${kpi("desk.svg", "94%", "SLA met", "▲ 3% this month", "up")}
+          ${kpi("desk.svg", "4.7/5", "Satisfaction", "212 ratings", "up")}
+          ${kpi("desk.svg", "2", "Overdue", "Escalated to manager", "warn")}
+        </div>
+        <div class="hd-grid">
+          ${card("desk.svg", "Tickets per day", cols([["Mon", 72], ["Tue", 84], ["Wed", 78], ["Thu", 90], ["Fri", 64, 1]], ["40", "20", "0"], (h, m) => `${m}: ${Math.round(h * 0.42)} tickets`))}
+          ${card("desk.svg", "Tickets by channel", donut([["WhatsApp", 41, T.teal], ["Email", 29, T.teal2], ["Phone", 18, T.sand], ["Web form", 12, T.copper]]))}
+          ${card("desk.svg", "Agent workload", bars([[who("Maya A."), "6 open", 100, T.teal], [who("Omar F."), "4 open", 67, T.teal2], [who("Lina M."), "3 open", 50, T.sand], [who("Sara B."), "1 open", 17, T.green]]))}
+          ${card("desk.svg", "Open tickets", table(["Ticket", "Subject", "Channel", "Agent", "Status"], [["#5521", "Delivery date for order", tag("WhatsApp", "ok"), av("Maya A."), tag("Due in 1h", "due")], ["#5524", "Wrong item received", tag("Email", "info"), av("Omar F."), tag("Overdue", "late")], ["#5530", "VAT invoice copy", tag("Email", "info"), av("Lina M."), tag("Waiting", "info")], ["#5533", "Login help for new user", tag("Phone", "due"), av("Sara B."), tag("Solved", "ok")]]), "hd-wide")}
+          ${card("desk.svg", "Help centre", `
+            <div class="hd-ev"><b>340</b><span>Article views this week<small>Arabic and English</small></span></div>
+            <div class="hd-ev"><b>28</b><span>Tickets avoided<small>Answered by articles and Zia</small></span></div>`)}
+        </div>`,
+  projects: () => `${bar("Projects", ["This month", "All clients"])}
+        <div class="hd-kpis hd-kpis5">
+          ${kpi("projects.svg", "8", "Active projects", "2 due this month")}
+          ${kpi("projects.svg", "126", "Tasks done", "▲ 14% vs last month", "up")}
+          ${kpi("projects.svg", "9", "Overdue tasks", "Across 3 projects", "warn")}
+          ${kpi("projects.svg", "1,480", "Hours logged", "92% billable")}
+          ${kpi("projects.svg", "3", "Milestones this week", "1 waiting for client")}
+        </div>
+        <div class="hd-grid">
+          ${card("projects.svg", "Project progress", bars([["Cedar · Zoho One", "82%", 82, T.green], ["Byblos · Books", "64%", 64, T.teal], ["Marina · CRM", "45%", 45, T.teal2], ["HR · Payroll app", "21%", 21, T.sand]]))}
+          ${card("projects.svg", "Tasks by status", tiles([["38", "Open", "#E6F1EF"], ["14", "In review", "#F6EFE7"], ["9", "Overdue", "#F7E9E6"], ["126", "Done this month", "#EAF2EC"]]))}
+          ${card("projects.svg", "Hours logged per week", cols([["W1", 78], ["W2", 86], ["W3", 81], ["W4", 92, 1]], ["400h", "200h", "0"], (h, m) => `${m}: ${Math.round(h * 4)} hours`))}
+          ${card("projects.svg", "Tasks due soon", table(["Task", "Project", "Owner", "Due"], [["Data migration sign-off", "Cedar", av("Rana H."), tag("Today", "late")], ["Train finance team", "Byblos", av("Karim S."), tag("Tue", "due")], ["WhatsApp templates", "Marina", av("Maya A."), tag("Thu", "info")], ["Payslip layout", "HR team", av("Omar F."), tag("Fri", "info")]]), "hd-wide")}
+          ${card("projects.svg", "Milestones", `
+            <div class="hd-ev"><b>Mon</b><span>Go-live · Cedar Trading SAL<small>Zoho One</small></span></div>
+            <div class="hd-ev"><b>Wed</b><span>UAT sign-off · Byblos Foods<small>Waiting for client</small></span></div>
+            <div class="hd-ev"><b>Fri</b><span>Design approval · Marina Clinics<small>CRM layouts</small></span></div>`)}
+        </div>`,
+  analytics: () => `${bar("Analytics · Management", ["This year", "All entities"])}
+        <div class="hd-kpis hd-kpis5">
+          ${kpi("analytics.svg", "$1.94M", "Revenue this year", "▲ 18% vs last year", "up")}
+          ${kpi("analytics.svg", "28.4%", "Gross margin", "▲ 1.2 pts", "up")}
+          ${kpi("analytics.svg", "31 days", "Average collection", "Target 30 days")}
+          ${kpi("analytics.svg", "312", "Active customers", "▲ 24 this quarter", "up")}
+          ${kpi("analytics.svg", "3", "Alerts", "Margin below 20%", "warn")}
+        </div>
+        <div class="hd-grid">
+          ${card("analytics.svg", "Revenue by month", cols([["Jul", 58], ["Aug", 64], ["Sep", 60], ["Oct", 72], ["Nov", 78], ["Dec", 88, 1]], ["$400K", "$200K", "$0"], (h, m) => `${m}: $${Math.round(h * 4)}K`), "hd-wide", "USD")}
+          ${card("analytics.svg", "Revenue by country", donut([["Lebanon", 52, T.teal], ["Saudi Arabia", 27, T.teal2], ["UAE", 14, T.sand], ["Other", 7, T.copper]]))}
+          ${card("analytics.svg", "Margin by product line", bars([["Support plans", "41%", 100, T.green], ["Software licences", "34%", 83, T.teal], ["Implementation", "29%", 71, T.teal2], ["Hardware", "14%", 34, T.sand]]))}
+          ${card("analytics.svg", "Top customers this year", table(["Customer", "Country", "Revenue", "Trend"], [["Cedar Trading SAL", "Lebanon", "$212,400", tag("▲ 22%", "ok")], ["Olaya Office Supply", "Saudi Arabia", "$148,900", tag("▲ 9%", "ok")], ["Marina Clinics", "UAE", "$96,300", tag("▼ 4%", "due")], ["Byblos Foods", "Lebanon", "$88,700", tag("▲ 15%", "ok")]]), "hd-wide")}
+        </div>`,
+  apps: () => `${bar("Creator · Custom apps", ["This month", "All apps"])}
+        <div class="hd-kpis hd-kpis5">
+          ${kpi("creator.svg", "4", "Custom apps", "Built for your workflows")}
+          ${kpi("creator.svg", "2,184", "Records this month", "▲ 16% vs last month", "up")}
+          ${kpi("creator.svg", "9,620", "Automations run", "Saved about 120 hours", "up")}
+          ${kpi("creator.svg", "5", "Approvals waiting", "2 over 24 hours", "warn")}
+          ${kpi("creator.svg", "18", "Mobile users", "Field and warehouse")}
+        </div>
+        <div class="hd-grid">
+          ${card("creator.svg", "Your apps", table(["App", "Users", "Records", "Status"], [["Field Service", "12", "846", tag("Live", "ok")], ["Purchase Requests", "24", "512", tag("Live", "ok")], ["Visitor Desk", "4", "640", tag("Live", "ok")], ["Lebanese Payroll", "3", "186", tag("Testing", "info")]]), "hd-wide")}
+          ${card("creator.svg", "Automations this week", cols([["Mon", 70], ["Tue", 82], ["Wed", 76], ["Thu", 91], ["Fri", 64, 1]], ["3K", "1.5K", "0"], (h, m) => `${m}: ${Math.round(h * 26)} runs`))}
+          ${card("creator.svg", "Approvals waiting", `
+            <div class="hd-ev"><b>PR-118</b><span>Laptops for sales team<small>${who("Karim S.")} · $6,400</small></span></div>
+            <div class="hd-ev"><b>PR-121</b><span>Warehouse shelving<small>${who("Ali K.")} · $2,150</small></span></div>
+            <div class="hd-ev"><b>LV-44</b><span>Annual leave, 5 days<small>${who("Nour T.")}</small></span></div>`)}
+          ${card("creator.svg", "Field service today", `
+            <div class="hd-ev"><b>09:00</b><span>Installation · Dbayeh<small>${who("Ali K.")}</small></span></div>
+            <div class="hd-ev"><b>11:30</b><span>Maintenance · Hamra<small>${who("Joe M.")}</small></span></div>
+            <div class="hd-ev"><b>14:00</b><span>Site survey · Jounieh<small>${who("Ali K.")}</small></span></div>`)}
+        </div>`,
 };
+const APP_VIEWS = [["support", "Desk"], ["projects", "Projects"], ["analytics", "Analytics"], ["apps", "Creator"]];
 
 const TABS = [["overview", "Overview"], ["sales", "Sales"], ["finance", "Finance"], ["operations", "Operations"], ["team", "Team"]];
 const SIDEBAR = [
   ["crm.svg", "CRM", "sales"], ["books.svg", "Books", "finance"], ["inventory.svg", "Inventory", "operations"], ["people.svg", "People", "team"],
-  ["desk.svg", "Desk", "overview"], ["projects.svg", "Projects", "team"], ["analytics.svg", "Analytics", "sales"], ["creator.svg", "Creator", "operations"],
+  ["desk.svg", "Desk", "support"], ["projects.svg", "Projects", "projects"], ["analytics.svg", "Analytics", "analytics"], ["creator.svg", "Creator", "apps"],
 ];
 
 function dashboard() {
@@ -172,6 +243,7 @@ function dashboard() {
       </nav>
       <div class="hd-main">
         ${TABS.map(([k], i) => `<div class="hd-panel" role="tabpanel" id="hd-${k}" aria-labelledby="hdt-${k}" data-hd-panel="${k}"${i ? " hidden" : ""}>${VIEWS[k]()}</div>`).join("")}
+        ${APP_VIEWS.map(([k, n]) => `<div class="hd-panel" role="region" aria-label="${n} view" data-hd-panel="${k}" hidden>${VIEWS[k]()}</div>`).join("")}
       </div>
     </div>
   </div>`;
