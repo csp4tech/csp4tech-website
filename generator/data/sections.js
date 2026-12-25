@@ -59,6 +59,17 @@ const SECTIONS = [
     relatedHeading: "Other industries and capabilities we set up",
     groups: [
       {
+        heading: "ERP and Zoho in Lebanon",
+        blurb: "Choosing an ERP and an implementation partner in Lebanon: ERP for SMEs, CRM and ERP together, and Zoho One, set up for USD/LBP, VAT and Arabic.",
+        slugs: [
+          "erp-solutions-lebanon",
+          "erp-implementation-companies-lebanon",
+          "erp-software-for-smes-lebanon",
+          "crm-erp-implementation-lebanon",
+          "zoho-one-implementation-lebanon",
+        ],
+      },
+      {
         heading: "By industry",
         blurb: "Sector-specific setups, including the parts of the process that no standard product models.",
         slugs: [
@@ -177,12 +188,12 @@ const SECTIONS = [
     label: "Lebanon",
     navLabel: "Lebanon",
     navCta: "Our home market. Our Lebanon office is in Beirut — and real on-site work across the country.",
-    indexTitle: "Zoho Across Lebanon: Beirut, Tripoli, Sidon & More",
+    indexTitle: "Zoho Partner in Lebanon | Zoho Authorized Partner | CSP4TECH",
     indexDescription:
-      "Zoho implementation across Lebanon: Beirut, Tripoli, Sidon, Tyre, Zahle, Jounieh, Byblos and Baabda. Our Lebanon office is in Beirut Digital District.",
-    indexH1: "Zoho in Lebanon, City by City",
+      "CSP4TECH is a Zoho Authorized Partner in Lebanon since 2018, based in Beirut Digital District: Zoho One, CRM, Books and ERP across Beirut, Tripoli, Sidon, Zahle and more.",
+    indexH1: "Zoho Partner in Lebanon, in Every City",
     indexLead:
-      "Lebanon is our home market and the only one where we work on site as a matter of routine. Each page below covers a different part of the country, because the work genuinely differs: a Bekaa producer needs batch costing, a Tripoli manufacturer needs stock he can trust, and a Beirut agency needs neither. Our Lebanon office is in Beirut Digital District, and every page says so.",
+      "CSP4TECH is a Zoho Authorized Partner in Lebanon, implementing Zoho since 2018 from our head office in Beirut Digital District. Lebanon is our home market and the only one where we work on site as a matter of routine. Each page below covers a different part of the country, because the work genuinely differs: a Bekaa producer needs batch costing, a Tripoli manufacturer needs stock he can trust, and a Beirut agency needs neither. Our Lebanon office is in Beirut Digital District, and every page says so.",
     problemsHeading: "The things that usually bring people to us",
     relatedKicker: "Elsewhere in Lebanon",
     relatedHeading: "Other cities and districts we work in",

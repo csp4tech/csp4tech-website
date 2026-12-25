@@ -195,3 +195,8 @@ html[data-theme="dark"] .st-done .vb-pub { background: #7C3AED; }
 html[data-theme="dark"] .st-pub .vb-pub { background: #059669; }
 html[data-theme="dark"] .aix-vibe .vb-seg i.on { background: #121A22; }
 html[data-theme="dark"] .aix-vibe .vb-chip { color: #C3CEDA; }
+html[data-theme="dark"] .hx::before { background: radial-gradient(900px 420px at 85% 10%, rgba(79,209,193,.08), transparent 70%),
+  linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 100% 48px,
+  linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 48px 100%; }
+html[data-theme="dark"] .hx-pill { color: #FFE3AE; border-color: #8A5A17; background: linear-gradient(135deg, #3A2A10, #4A3412 60%, #5A3E12); box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+html[data-theme="dark"] .hx-pill::after { background: linear-gradient(100deg, transparent, rgba(255,230,170,.18), transparent); }
