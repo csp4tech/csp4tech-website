@@ -9,6 +9,7 @@ const testimonials = require("../data/testimonials");
 const industriesSection = require("./industries");
 const odooApps = require("../data/odooApps");
 const odooTpl = require("./odoo");
+const homeLebanonErp = require("./homeLebanonErp");
 
 module.exports = function home(products, blogPosts) {
   // Shown in this order. Payroll gets its own card text below: Zoho Payroll
@@ -122,6 +123,8 @@ module.exports = function home(products, blogPosts) {
       })()}
     </div>
   </section>
+
+  ${homeLebanonErp()}
 
   <section class="section-alt">
     <div class="container">

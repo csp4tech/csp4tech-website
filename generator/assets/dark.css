@@ -200,3 +200,6 @@ html[data-theme="dark"] .hx::before { background: radial-gradient(900px 420px at
   linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 48px 100%; }
 html[data-theme="dark"] .hx-pill { color: #FFE3AE; border-color: #8A5A17; background: linear-gradient(135deg, #3A2A10, #4A3412 60%, #5A3E12); box-shadow: 0 6px 18px rgba(0,0,0,.35); }
 html[data-theme="dark"] .hx-pill::after { background: linear-gradient(100deg, transparent, rgba(255,230,170,.18), transparent); }
+html[data-theme="dark"] .lerp-cta .btn-primary { background: #fff; color: #0B1F3A; border-color: #fff; }
+html[data-theme="dark"] .lerp-card-main .lerp-ic { background: #2DD4BF; color: #0B1F3A; }
+html[data-theme="dark"] .lerp-card-main .lerp-ic svg { color: #0B1F3A; stroke: #0B1F3A; }
