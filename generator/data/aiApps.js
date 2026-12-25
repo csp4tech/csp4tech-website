@@ -572,3 +572,6 @@ const MORE_FAQS = {
 module.exports.forEach((e) => {
   if (MORE_FAQS[e.slug]) e.faqs = [...e.faqs, ...MORE_FAQS[e.slug]];
 });
+
+// Ready-made agent pages (ERP, CRM, Accounting, HR), each with a worked example.
+module.exports.push(...require("./aiAgents"));

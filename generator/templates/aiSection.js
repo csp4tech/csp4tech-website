@@ -338,14 +338,14 @@ module.exports = function aiSection() {
         </div>
         <div class="aix-agent-grid">
           ${AGENTS.map(
-            ([logo, name, text], i) => `<article class="aix-agent">
+            ([logo, name, text], i) => `<a class="aix-agent" href="/ai-apps/${["erp-ai-agent","crm-ai-agent","accounting-ai-agent","hr-ai-agent"][i]}">
             <div class="aix-agent-art aix-art-${i}" aria-hidden="true">
               <span class="aix-agent-ring"></span>
               <img src="${L(logo)}" alt="" width="40" height="40" loading="lazy" decoding="async">
               <span class="aix-agent-tag">${SPARK} ${["ERP","CRM","Accounting","HR"][i]}</span>
             </div>
-            <div class="aix-agent-body"><h4>${name}</h4><p>${text}</p></div>
-          </article>`
+            <div class="aix-agent-body"><h4>${name}</h4><p>${text}</p><span class="aix-agent-more">See a real example →</span></div>
+          </a>`
           ).join("")}
         </div>
       </div>

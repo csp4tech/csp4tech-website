@@ -203,3 +203,18 @@ html[data-theme="dark"] .hx-pill::after { background: linear-gradient(100deg, tr
 html[data-theme="dark"] .lerp-cta .btn-primary { background: #fff; color: #0B1F3A; border-color: #fff; }
 html[data-theme="dark"] .lerp-card-main .lerp-ic { background: #2DD4BF; color: #0B1F3A; }
 html[data-theme="dark"] .lerp-card-main .lerp-ic svg { color: #0B1F3A; stroke: #0B1F3A; }
+html[data-theme="dark"] .agx { background: #151B23; border-color: #263140; box-shadow: 0 24px 48px rgba(0,0,0,.4); }
+html[data-theme="dark"] .agx-bar { background: #1A222C; border-bottom-color: #263140; }
+html[data-theme="dark"] .agx-app, html[data-theme="dark"] .agx-col h3, html[data-theme="dark"] .agx-trigger b, html[data-theme="dark"] .agx-trigger dd, html[data-theme="dark"] .agx-out-head b, html[data-theme="dark"] .agx-table td, html[data-theme="dark"] .agx-chips span { color: #F1F5F9; }
+html[data-theme="dark"] .agx-who, html[data-theme="dark"] .agx-steps li, html[data-theme="dark"] .agx-msg { color: #CBD5E1; }
+html[data-theme="dark"] .agx-col { border-color: #222C38; }
+html[data-theme="dark"] .agx-col:last-child { background: color-mix(in srgb, var(--ac) 6%, #151B23); }
+html[data-theme="dark"] .agx-trigger, html[data-theme="dark"] .agx-out { background: #111820; border-color: #263140; }
+html[data-theme="dark"] .agx-out-head, html[data-theme="dark"] .agx-actions, html[data-theme="dark"] .agx-table td { border-color: #222C38; }
+html[data-theme="dark"] .agx-steps li span { background: color-mix(in srgb, var(--ac) 22%, #111820); }
+html[data-theme="dark"] .agx-chips span { background: color-mix(in srgb, var(--ac) 14%, #111820); border-color: color-mix(in srgb, var(--ac) 30%, #111820); }
+html[data-theme="dark"] .agx-score i { background: #222C38; }
+html[data-theme="dark"] .agx-actions span:not(.agx-primary) { border-color: #334155; color: #CBD5E1; }
+html[data-theme="dark"] .agx-actions .agx-primary { background: var(--ac); color: #fff; }
+html[data-theme="dark"] .agx-result { background: #0F2A1C; border-color: #263140; }
+html[data-theme="dark"] .agx-result p { color: #BBF7D0; }

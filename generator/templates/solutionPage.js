@@ -89,9 +89,54 @@ module.exports = function solutionPage(entry, siblings, products, section) {
         ${entry.bestFor ? `<div><dt>Best for</dt><dd>${entry.bestFor}</dd></div>` : ""}
         ${apps.length ? `<div><dt>Zoho apps</dt><dd>${apps.map((p) => p.name).join(", ")}</dd></div>` : ""}
         ${ints.length ? `<div><dt>Connects with</dt><dd>${ints.map((i) => i.name).join(", ")}</dd></div>` : ""}
-        <div><dt>Where we work</dt><dd>Beirut (head office), Riyadh and Noida. On site in Lebanon, remote across the region.</dd></div>
+        <div><dt>Where we work</dt><dd>Beirut (head office), Riyadh, the UAE and Noida. On site in Lebanon, remote across the region.</dd></div>
         <div><dt>Languages</dt><dd>Arabic and English, for the system and the training</dd></div>
       </dl>
+    </div>`);
+  }
+
+  if (entry.example) {
+    const x = entry.example;
+    const TICK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+    const o = x.output;
+    const outBody = o.kind === "table"
+      ? `<table class="agx-table"><thead><tr>${o.head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${o.rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody><tfoot><tr><td colspan="${o.head.length - 1}">${o.total[0]}</td><td>${o.total[1]}</td></tr></tfoot></table>`
+      : `${o.score ? `<div class="agx-score"><span>Lead score</span><b>${o.score}</b><i style="--w:${o.score}%"></i></div>` : ""}${o.chips ? `<div class="agx-chips">${o.chips.map(([k, v]) => `<span><small>${k}</small>${v}</span>`).join("")}</div>` : ""}<p class="agx-msg">${o.body}</p>`;
+    blocks.push(`
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">A real example</span>
+        <h2>Watch the ${x.agent} at work</h2>
+        <p>One run of the agent from start to finish, exactly as it happens inside ${x.app}.</p>
+      </div>
+      <div class="agx" style="--ac:${x.ac}">
+        <div class="agx-bar">
+          <span class="agx-app"><img src="/images/logos/${x.logo}" alt="" width="22" height="22">${x.app}</span>
+          <span class="agx-who"><i></i>${x.agent} · ${x.company}</span>
+        </div>
+        <div class="agx-cols">
+          <div class="agx-col">
+            <span class="agx-step-no">1</span><h3>What happened</h3>
+            <div class="agx-trigger"><small>${x.trigger.when}</small><b>${x.trigger.title}</b>
+              <dl>${x.trigger.rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+            </div>
+          </div>
+          <div class="agx-col">
+            <span class="agx-step-no">2</span><h3>What the agent did</h3>
+            <ol class="agx-steps">${x.steps.map((st) => `<li><span>${TICK}</span>${st}</li>`).join("")}</ol>
+          </div>
+          <div class="agx-col">
+            <span class="agx-step-no">3</span><h3>What it prepared</h3>
+            <div class="agx-out">
+              <div class="agx-out-head"><b>${o.title}</b><span>${o.note}</span></div>
+              ${outBody}
+              <div class="agx-actions">${o.actions.map((a, n) => `<span class="${n === 0 ? "agx-primary" : ""}">${a}</span>`).join("")}</div>
+            </div>
+          </div>
+        </div>
+        <div class="agx-result"><span>${TICK}</span><p><b>Result.</b> ${x.result}</p></div>
+      </div>
+      <p class="agx-note">Example with sample data: ${x.company} and every name and figure shown are invented for illustration. On your system the agent works on your own records.</p>
     </div>`);
   }
 
