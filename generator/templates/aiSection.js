@@ -56,10 +56,10 @@ const SCENARIOS = [
 ];
 
 const AGENTS = [
-  ["crm.svg", "Lead Qualifier", "Scores new leads and routes them to the right salesperson in minutes."],
-  ["books.svg", "Payment Follow-up", "Chases overdue invoices with polite reminders you approve first."],
-  ["desk.svg", "Support Responder", "Answers routine tickets around the clock and hands the rest to your team."],
-  ["mail.svg", "Email Responder", "Drafts replies in your tone for you to review and send."],
+  ["inventory.svg", "ERP Agent", "Watches stock and orders, flags shortages and drafts purchase orders for your approval."],
+  ["crm.svg", "CRM Agent", "Scores new leads, routes them to the right salesperson and reminds them to follow up."],
+  ["books.svg", "Accounting Agent", "Matches payments to invoices and drafts polite reminders for overdue customers."],
+  ["people.svg", "HR Agent", "Answers staff questions on leave and policies, and prepares requests for HR to approve."],
 ];
 
 
@@ -342,7 +342,7 @@ module.exports = function aiSection() {
             <div class="aix-agent-art aix-art-${i}" aria-hidden="true">
               <span class="aix-agent-ring"></span>
               <img src="${L(logo)}" alt="" width="40" height="40" loading="lazy" decoding="async">
-              <span class="aix-agent-tag">${SPARK} AI agent</span>
+              <span class="aix-agent-tag">${SPARK} ${["ERP","CRM","Accounting","HR"][i]}</span>
             </div>
             <div class="aix-agent-body"><h4>${name}</h4><p>${text}</p></div>
           </article>`
