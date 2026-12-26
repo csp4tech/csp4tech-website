@@ -56,7 +56,7 @@ const T = { teal: "#0F5E57", teal2: "#3F8A82", sand: "#C9A27E", copper: "#B86B35
 const VIEWS = {
   overview: () => `${bar("Overview", ["This month", "All entities"])}
         <div class="hd-kpis">
-          <div class="hd-kpi hd-date"><span>Today</span><strong>22</strong><span class="hd-foot">December · Beirut</span></div>
+          <div class="hd-kpi hd-date"><span>Today</span><strong>22</strong><span class="hd-foot">December</span></div>
           ${kpi("crm.svg", "$184,300", "Sales this month", "▲ 12% vs last month", "up")}
           ${kpi("books.svg", "27", "Invoices due", "$41,900 · 4 overdue", "warn")}
           ${kpi("inventory.svg", "6", "Low-stock items", "2 purchase orders sent")}
@@ -259,6 +259,14 @@ const NODES = [
   ["analytics.svg", "Analytics", 14, 26, "#F26522"],
 ];
 
+// Countries with their own page, Gulf first, then the Levant and Africa.
+const FLAGS = require("../data/flags");
+const WHERE = [
+  ["sa", "saudi-arabia", "Saudi Arabia"], ["ae", "uae", "United Arab Emirates"], ["qa", "qatar", "Qatar"], ["kw", "kuwait", "Kuwait"],
+  ["bh", "bahrain", "Bahrain"], ["om", "oman", "Oman"], ["iq", "iraq", "Iraq"], ["jo", "jordan", "Jordan"], ["lb", "lebanon", "Lebanon"],
+  ["eg", "egypt", "Egypt"], ["ma", "morocco", "Morocco"], ["tn", "tunisia", "Tunisia"], ["dz", "algeria", "Algeria"], ["ly", "libya", "Libya"],
+];
+
 module.exports = function homeHero(config) {
   const trust = [
     `<b>${config.stats.projectsDelivered}</b> projects delivered`,
@@ -269,14 +277,19 @@ module.exports = function homeHero(config) {
   <section class="hx">
     <div class="container hx-top">
       <div class="hx-text">
-        <p class="hx-pill"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>Top Zoho Partner in Lebanon · 2026</p>
+        <p class="hx-pill"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>Zoho Authorized Partner</p>
         <h1><span class="hx-kick">Zoho Partner for the MENA Region &amp; Africa</span> The ERP and operating system <span class="hx-h1-accent">for your whole business</span></h1>
-        <p class="hx-lead">One connected system for sales, accounting, stock, HR and customer service, set up by our team in Beirut. See <a href="/solutions/erp-solutions-lebanon">ERP in Lebanon</a> and <a href="/solutions/crm-software-lebanon">CRM</a>.</p>
+        <p class="hx-lead">One connected system for sales, accounting, stock, HR and customer service, set up for companies across the Middle East and Africa, in Arabic or English.</p>
         <div class="hx-actions">
           <a href="/get-started" class="btn hx-btn-main">Start free trial</a>
           <a href="/contact-us" class="hx-second" data-open-contact data-contact-mode="demo">Request a demo</a>
         </div>
         <ul class="hx-facts">${trust.map((t) => `<li>${t}</li>`).join("")}</ul>
+        <div class="hx-where">
+          <p>Countries we serve</p>
+          <ul>${WHERE.map(([k, slug, n]) => `<li><a href="/markets/${slug}" title="${n}" aria-label="${n}">${FLAGS[k]}</a></li>`).join("")}</ul>
+          <a class="hx-all" href="/markets/">See all countries</a>
+        </div>
       </div>
       <div class="hx-art" aria-hidden="true">
         <span class="hx-orbit hx-orbit-1"></span>

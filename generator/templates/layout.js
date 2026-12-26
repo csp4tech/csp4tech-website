@@ -185,7 +185,7 @@ function contactModal(path) {
   const picks = pickFiles
     .map((f) => config.trustedByClients.find((c) => c.file === f))
     .filter(Boolean);
-  const markets = ["Lebanon", "Saudi Arabia", "UAE", "Iraq", "Qatar", "Kuwait"];
+  const markets = ["Saudi Arabia", "UAE", "Qatar", "Kuwait", "Iraq", "Lebanon", "Egypt", "Morocco"];
   return `
   <div class="cm-overlay" data-contact-modal hidden>
     <div class="cm-panel cm-split" role="dialog" aria-modal="true" aria-labelledby="cmTitle" aria-describedby="cmLead">
