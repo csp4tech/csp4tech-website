@@ -22,7 +22,7 @@ const ico = (k, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" 
 
 const SCENARIOS = [
   {
-    say: "Describe it. I'll build it in seconds.", tab: "Build with Vibe", tabText: "Describe a dashboard or app, get it in seconds", icon: "dash", model: "Zia", vibe: true,
+    say: "AI Support", tab: "Build with Vibe", tabText: "Describe a dashboard or app, get it in seconds", icon: "dash", model: "Zia", vibe: true,
     q: "Create a sales performance dashboard for December, by salesperson.",
     a: "Sales Performance · December",
     dash: {
@@ -33,21 +33,21 @@ const SCENARIOS = [
     action: ["Published", "as a new tab in Zoho CRM for the Sales team", "Open tab"],
   },
   {
-    say: "Hi! Watch me find stalled deals.", tab: "Sales insight", tabText: "Find stalled deals and draft follow-ups", icon: "chart", model: "Zia",
+    say: "AI Support", tab: "Sales insight", tabText: "Find stalled deals and draft follow-ups", icon: "chart", model: "Zia",
     q: "Which deals in Negotiation haven't moved in 14 days?",
     a: "<b>4 deals</b> worth <b>$182,400</b> are stalled. The oldest has waited 23 days.",
     rows: [["Cedar Logistics", "$64,000", "23 days"], ["Harbor Clinics", "$48,500", "17 days"], ["Northline Foods", "$41,900", "15 days"], ["Byblos Foods", "$28,000", "14 days"]],
     action: ["Follow-up agent", "drafted 4 emails", "Review &amp; send"],
   },
   {
-    say: "Now I'll chase overdue invoices.", tab: "Collect payments", tabText: "Spot overdue invoices and prepare reminders", icon: "invoice", model: "Claude",
+    say: "AI Support", tab: "Collect payments", tabText: "Spot overdue invoices and prepare reminders", icon: "invoice", model: "Claude",
     q: "Which customers have overdue invoices over $5,000?",
     a: "<b>3 customers</b> owe <b>$41,750</b> in total. Reminders are ready to send.",
     rows: [["Byblos Foods", "$18,200", "34 days"], ["Olaya Office Supply", "$14,300", "21 days"], ["Marina Clinics", "$9,250", "12 days"]],
     action: ["Payment agent", "prepared 3 reminders", "Approve &amp; send"],
   },
   {
-    say: "Night shift? I answer tickets 24/7.", tab: "Support at 2 a.m.", tabText: "Summarise tickets and answer the routine ones", icon: "support", model: "ChatGPT",
+    say: "AI Support", tab: "Support at 2 a.m.", tabText: "Summarise tickets and answer the routine ones", icon: "support", model: "ChatGPT",
     q: "Summarise today's urgent support tickets.",
     a: "<b>5 urgent tickets.</b> 3 are about delivery delays from one warehouse; 2 are routine and already answered.",
     rows: [["Delivery delay #5521", "Warehouse", "Assigned"], ["Delivery delay #5524", "Warehouse", "Assigned"], ["Password reset #5530", "Routine", "Answered"]],
@@ -69,7 +69,7 @@ const AGENTS = [
 // the pointer and changes its speech bubble with each demo example.
 const BOT = `
         <div class="aix-bot" aria-hidden="true">
-          <div class="aix-bot-say"><span data-aix-say>Hi! Watch me find stalled deals.</span></div>
+          <div class="aix-bot-say"><span data-aix-say>AI Support</span></div>
           <svg class="aix-bot-svg" viewBox="0 0 200 230" width="200" height="230">
             <defs>
               <linearGradient id="botBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E6ECF4"/></linearGradient>
