@@ -4,7 +4,7 @@
 = CSP4TECH
 = Zoho
 = ERP
-= CRM
+CRM => إدارة العملاء
 = Odoo
 = Business Central
 = Microsoft Dynamics
@@ -109,7 +109,7 @@ Work email * => البريد الإلكتروني للعمل *
 Phone (with country code) * => رقم الهاتف (مع رمز البلد) *
 Company name * => اسم الشركة *
 What are you interested in, and what are you trying to solve? * => ما الذي يهمك، وما المشكلة التي تريد حلها؟ *
-What you need - ERP, CRM, accounting, HR, a custom app or AI, or not sure yet - and the problem you want solved. => ما تحتاج إليه: نظام ERP أو CRM أو محاسبة أو موارد بشرية أو تطبيق خاص أو ذكاء اصطناعي، أو لم تقرر بعد، والمشكلة التي تريد حلها.
+What you need - ERP, CRM, accounting, HR, a custom app or AI, or not sure yet - and the problem you want solved. => ما تحتاج إليه: نظام ERP أو إدارة عملاء أو محاسبة أو موارد بشرية أو تطبيق خاص أو ذكاء اصطناعي، أو لم تقرر بعد، والمشكلة التي تريد حلها.
 Send message => أرسل الرسالة
 Prefer to talk? => تفضّل التحدث معنا؟
 WhatsApp +961 78 744 789 => واتساب ⁦+961 78 744 789⁩

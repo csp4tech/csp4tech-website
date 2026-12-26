@@ -185,7 +185,7 @@ module.exports = [
       heading: "How a Zoho migration runs",
       lead: "Seven stages. The trial load is the one most projects skip and the one that prevents most of the trouble.",
       steps: [
-        { name: "Inventory", text: "We list what exists: which tables, how many records, which fields are really used, what is attached. Half of what is in an old system is usually not worth moving, and this is where we find out which half.", youGet: "A list of what is there and what is worth keeping" },
+        { name: "Data inventory", text: "We list what exists: which tables, how many records, which fields are really used, what is attached. Half of what is in an old system is usually not worth moving, and this is where we find out which half.", youGet: "A list of what is there and what is worth keeping" },
         { name: "Cleaning", text: "Duplicates merged, dead records set aside, formats made consistent: phone numbers, country names, currencies, dates. Done before the move, because cleaning inside the new system is slower and nobody ever finishes it.", youGet: "Data you would be willing to trust" },
         { name: "Field mapping", text: "Every field in the old system is mapped to a field in Zoho, or deliberately dropped. Picklist values are matched one by one. You review the mapping and sign it.", youGet: "A signed mapping document" },
         { name: "Trial load", text: "The data is loaded once as a rehearsal. Relationships are checked: every contact under the right company, every deal with the right owner, every invoice against the right customer.", youGet: "Proof the mapping works before it matters" },
@@ -467,7 +467,7 @@ module.exports = [
         { name: "Sessions built on your system", text: "The exercises use your own pipeline, your own products and your own templates. If the system is not ready for that, it is not ready for training.", youGet: "Material that matches your own screens" },
         { name: "User sessions", text: "Hands on the keyboard, not watching a screen. Each person does the real task: creates the lead, converts the deal, raises the invoice, closes the ticket.", youGet: "People who have already done the work once" },
         { name: "Admin session", text: "A deeper session for whoever will look after the system: adding users, changing fields and picklists, building a report, reading the audit log, and knowing what not to touch.", youGet: "An admin who does not need us for small changes" },
-        { name: "Reference and follow-up", text: "Short written guides for the common tasks, and recordings of the sessions if you want them. Once real questions have come up from real work, a follow-up session answers them.", youGet: "Something to look back at, and a second pass" }
+        { name: "Follow-up", text: "Recordings of the sessions if you want them. Once real questions have come up from real work, a follow-up session answers them.", youGet: "Answers to the questions that come up after the start" }
       ]
     },
     includedHeading: "What the training covers",
@@ -476,7 +476,6 @@ module.exports = [
       { title: "Manager training", text: "How to read the dashboards, build and schedule a report, and see what the team is doing without asking." },
       { title: "Administrator training", text: "User management, permissions, fields, layouts, templates and basic automation, so that everyday changes stay in-house." },
       { title: "Training for new joiners", text: "A repeatable session for new staff, so that knowledge does not depend on who happens to sit nearby." },
-      { title: "Short guides", text: "Step-by-step notes for the tasks people do rarely and forget, such as a credit note or a year-end step." },
       { title: "Refresher sessions", text: "For teams that were trained once, long ago, and have drifted back to old habits or missed newer Zoho features." }
     ],
     limitsHeading: "What our training is not",
