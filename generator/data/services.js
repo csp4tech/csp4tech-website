@@ -153,7 +153,7 @@ module.exports = [
       { q: "Which Zoho apps does my business need?", a: "It depends on where the work gets stuck. A sales-led business usually starts with Zoho CRM. A business whose pain is invoicing and VAT starts with Zoho Books. A trading business starts with Zoho Inventory and Books together. We work that out from your process, not from a product list." },
       { q: "Should we buy Zoho One or individual apps?", a: "Zoho One makes sense when you will genuinely use several apps across most of the company. If you need two apps for a handful of people, buying those two is usually the better choice. We set out both options for your real user count before you commit." },
       { q: "Can you advise us if we are not sure Zoho is the right platform?", a: "Yes. We also have hands-on experience with Odoo, Microsoft Dynamics 365, Oracle NetSuite and Salesforce, as implementation experience rather than as a partner of those vendors, so we can say where Zoho fits and where it does not." },
-      { q: "Do you work with companies outside Lebanon?", a: "Yes. We consult for businesses across Lebanon, the Gulf, Iraq and North Africa, on site in Lebanon, from our offices in Riyadh, the UAE and Noida, and remotely elsewhere." }
+      { q: "Do you work with companies outside Lebanon?", a: "Yes. We consult for businesses across Lebanon, the Gulf, Iraq and North Africa, on site in Lebanon, from our offices in Riyadh and Noida, and remotely in the UAE and elsewhere." }
     ]
   },
 

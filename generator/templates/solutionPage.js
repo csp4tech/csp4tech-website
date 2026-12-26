@@ -90,7 +90,7 @@ module.exports = function solutionPage(entry, siblings, products, section) {
         ${entry.bestFor ? `<div><dt>Best for</dt><dd>${entry.bestFor}</dd></div>` : ""}
         ${apps.length ? `<div><dt>Zoho apps</dt><dd>${apps.map((p) => p.name).join(", ")}</dd></div>` : ""}
         ${ints.length ? `<div><dt>Connects with</dt><dd>${ints.map((i) => i.name).join(", ")}</dd></div>` : ""}
-        <div><dt>Where we work</dt><dd>Beirut (head office), Riyadh, the UAE and Noida. On site in Lebanon, remote across the region.</dd></div>
+        <div><dt>Where we work</dt><dd>Offices in Beirut (head office), Riyadh and Noida, and active in the UAE. On site in Lebanon, remote across the region.</dd></div>
         <div><dt>Languages</dt><dd>Arabic and English, for the system and the training</dd></div>
       </dl>
     </div>`);

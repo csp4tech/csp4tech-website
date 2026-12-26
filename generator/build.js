@@ -277,7 +277,7 @@ function build() {
     ["clients", "Clients", clientsTpl, "Our Clients in Lebanon and the Gulf | CSP4TECH", "Companies in Lebanon, Saudi Arabia, the UAE, Qatar, Kuwait, Iraq and Morocco that run on systems delivered by CSP4TECH, with success stories."],
     ["partnerships", "Partnerships", partnershipsTpl, "Partnerships and Certifications | CSP4TECH", "CSP4TECH is a Zoho Authorized Partner, a Zoho Emerging Partner award winner for Lebanon, and certified to ISO 9001:2015 and ISO 27001:2022."],
     ["ecosystem", "Ecosystem", ecosystemTpl, "Business Software Ecosystem and Integrations | CSP4TECH", "Zoho, Odoo and Microsoft Dynamics 365 connected to WhatsApp, Shopify, online payments, Google Workspace, Microsoft 365 and AI assistants by CSP4TECH."],
-    ["locations", "Locations", locationsTpl, "Offices in Beirut, Riyadh, UAE and Noida | CSP4TECH", "Addresses and contact details for CSP4TECH in Beirut, Riyadh, the UAE and Noida, and the countries we serve in the Gulf, Iraq and North Africa."],
+    ["locations", "Locations", locationsTpl, "Offices in Beirut, Riyadh and Noida | CSP4TECH", "Addresses and contact details for CSP4TECH in Beirut, Riyadh and Noida, and the countries we serve: the UAE, the Gulf, Iraq and North Africa."],
   ].forEach(([slug, name, tpl, title, description]) =>
     emit(`${slug}.html`, { title, description, path: `/${slug}`, bodyHtml: tpl(), extraHead: breadcrumbSchema([{ name: "Home", url: "/" }, { name, url: `/${slug}` }]) })
   );
@@ -893,7 +893,7 @@ ${allUrls
 - [Zoho Products](${config.domain}/zoho-products/): Index of the Zoho apps ${config.siteName} implements.
 - [Industries](${config.domain}/industries/): Zoho CRM dashboards for ${industryHub.reduce((n, i) => n + i.businesses.length, 0)} business types across ${industryHub.length} industries, each with a sample screen, the modules we set up and what gets automated.
 - [Solutions](${config.domain}/solutions/): ERP and business solutions by industry (manufacturing, retail, distribution, real estate, contracting, healthcare, education, agriculture, NGOs) and by function (accounting, inventory, HR, attendance, visitor management, ZATCA e-invoicing, AI productivity, Dynamics 365).
-- [Where We Work](${config.domain}/markets/): One page per market CSP4TECH serves, covering the Zoho data centre available, currency, working week and language for each. CSP4TECH's head office is in Beirut Digital District, Lebanon, with offices in Riyadh, Saudi Arabia (${config.riyadh.line}), the UAE, and Noida, India (${config.noida.line}); other markets are served remotely.
+- [Where We Work](${config.domain}/markets/): One page per market CSP4TECH serves, covering the Zoho data centre available, currency, working week and language for each. CSP4TECH's head office is in Beirut Digital District, Lebanon, with offices in Riyadh, Saudi Arabia (${config.riyadh.line}), and Noida, India (${config.noida.line}). CSP4TECH works with companies in the UAE but has no office there; other markets are served remotely.
 - [AI & Apps](${config.domain}/ai-apps/): AI agents, chatbots, document processing, voice agents, knowledge bases and AI in CRM/sales/support, plus custom software, web, mobile and e-commerce development.
 - [Other Platforms](${config.domain}/platforms/): Odoo, Microsoft, Oracle, and Salesforce implementation experience beyond the Zoho specialty.
 - [Blog](${config.domain}/blog/): Practical, Lebanon-specific guides on using Zoho apps.

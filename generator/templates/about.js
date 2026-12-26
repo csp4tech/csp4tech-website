@@ -11,7 +11,7 @@ const FAQS = [
   },
   {
     q: "Where is CSP4TECH based?",
-    a: "Our head office is in Beirut, Lebanon, with offices in Riyadh, the UAE and Noida. From these locations we serve clients across the Middle East and North Africa.",
+    a: "Our head office is in Beirut, Lebanon, with offices in Riyadh and Noida. We also work with companies in the UAE and across the Middle East and North Africa.",
   },
   {
     q: "Can you deliver projects and training in Arabic?",
@@ -46,7 +46,7 @@ const ICONS = {
 const JOURNEY = [
   { when: String(config.stats.founded), icon: "flag", title: "Founded in Lebanon", text: "CSP4TECH is established in Beirut with a clear purpose: to deliver Zoho implementation and support grounded in a real understanding of how local businesses operate." },
   { when: "Partnership", icon: "badge", title: "Zoho Authorized Partner", text: "Our certified consultants across CRM, Books, People and Creator earn CSP4TECH recognition as a Zoho Authorized Partner." },
-  { when: "Growth", icon: "globe", title: "Expanding across the MENA region", text: "New offices in Riyadh and the UAE, supported by a delivery centre in Noida, extend our reach across the Middle East and North Africa, from the Gulf and Iraq to Morocco." },
+  { when: "Growth", icon: "globe", title: "Expanding across the MENA region", text: "A new office in Riyadh and our work in the UAE, supported by a delivery centre in Noida, extend our reach across the Middle East and North Africa, from the Gulf and Iraq to Morocco." },
   { when: "More platforms", icon: "code", title: "Odoo and Business Central", text: "We broaden our offering beyond Zoho to include Odoo and Microsoft Dynamics 365 Business Central, giving every client the platform that best fits their operations." },
   { when: "Today", icon: "spark", title: "AI and automation", text: "Zia agents, AI assistants and custom applications now automate routine work, so our clients' teams can focus on growth." },
 ];
@@ -58,7 +58,7 @@ function about() {
     <div class="container">
       <span class="about-eyebrow">About us</span>
       <h1>Making business software simple for every team we work with</h1>
-      <p>CSP4TECH is a Zoho Authorized Partner headquartered in Beirut, with offices in Riyadh, the UAE and Noida. We help organisations across the MENA region unify their operations on one connected platform.</p>
+      <p>CSP4TECH is a Zoho Authorized Partner headquartered in Beirut, with offices in Riyadh and Noida, and active in the UAE. We help organisations across the MENA region unify their operations on one connected platform.</p>
     </div>
   </section>
 

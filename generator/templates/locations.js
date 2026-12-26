@@ -11,7 +11,7 @@ const OFFICES = [
   { flag: "lb", place: "Beirut, Lebanon", tag: "Head office", line: config.address.lebanon, phone: true, map: `${config.geo.lat},${config.geo.lng}` },
   { flag: "sa", place: "Riyadh, Saudi Arabia", tag: "Gulf office", line: config.riyadh.line, map: encodeURIComponent(config.riyadh.line) },
   { flag: "in", place: "Noida, India", tag: "India office", line: config.noida.line, map: encodeURIComponent(config.noida.line) },
-  { flag: "ae", place: "United Arab Emirates", tag: "UAE office", line: "Setup, training and support for companies across the UAE.", href: "/markets/uae" },
+  { flag: "ae", place: "United Arab Emirates", tag: "We work here", line: "Setup, training and support for companies across the UAE.", href: "/markets/uae" },
 ];
 const FLAG_OF = { lebanon: "lb", "saudi-arabia": "sa", uae: "ae", qatar: "qa", kuwait: "kw", bahrain: "bh", oman: "om", iraq: "iq", jordan: "jo", egypt: "eg", morocco: "ma", tunisia: "tn", algeria: "dz", libya: "ly", india: "in" };
 const region = markets.filter((m) => FLAG_OF[m.slug]);
@@ -23,7 +23,7 @@ module.exports = function locations() {
     <div class="container">
       <p class="breadcrumb"><a href="/">Home</a><span>/</span>Locations</p>
       <h1>Our offices and the countries we serve</h1>
-      <p class="lead">Our head office is in Beirut, with offices in Riyadh, the UAE and Noida. We work in Arabic and English, ${config.hours.replace(" (Beirut)", ", Beirut time")}.</p>
+      <p class="lead">Our head office is in Beirut, with offices in Riyadh and Noida, and we work with companies across the UAE. We work in Arabic and English, ${config.hours.replace(" (Beirut)", ", Beirut time")}.</p>
     </div>
   </section>
 

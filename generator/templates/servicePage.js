@@ -77,7 +77,7 @@ module.exports = function servicePage(entry, siblings, products, section) {
         <a href="/contact-us" class="btn btn-primary" data-open-contact>Get a Free Consultation</a>
         <a href="#how-it-works" class="btn btn-ghost">See how it runs</a>
       </div>
-      <p class="hero-note">Offices in Beirut, Riyadh, the UAE and Noida · on site across Lebanon · Arabic and English</p>
+      <p class="hero-note">Offices in Beirut, Riyadh and Noida · active in the UAE · on site across Lebanon · Arabic and English</p>
     </div>
   </section>
 

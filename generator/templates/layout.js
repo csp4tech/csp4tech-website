@@ -207,7 +207,7 @@ function contactModal(path) {
         <ul class="cm-clients">
           ${picks.map((c) => `<li><img src="/images/clients/${c.file}" alt=""${sizeAttrs(`clients/${c.file}`)} loading="lazy"><span>${c.name}</span></li>`).join("")}
         </ul>
-        <p class="cm-offices">Offices in Beirut, Riyadh, the UAE and Noida &middot; Arabic and English</p>
+        <p class="cm-offices">Offices in Beirut, Riyadh and Noida &middot; Active in the UAE &middot; Arabic and English</p>
       </aside>
       <div class="cm-form">
       <h2 id="cmTitle">Let's talk about your project</h2>
