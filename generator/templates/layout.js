@@ -210,7 +210,7 @@ function contactModal(path) {
         <p class="cm-offices">Offices in Beirut, Riyadh and Noida &middot; Active in the UAE &middot; Arabic and English</p>
       </aside>
       <div class="cm-form">
-      <h2 id="cmTitle">Let's talk about your project</h2>
+      <h2 id="cmTitle">Let's talk about your business requirements</h2>
       <p id="cmLead" class="cm-lead">Tell us what you are trying to solve. A real person reads every message and replies within one business day, with no obligation.</p>
       <form data-contact-form novalidate action="/api/lead" method="POST" accept-charset="UTF-8">
         <input type="text" name="aG9uZXlwb3Q" value="" style="display:none;" tabindex="-1" autocomplete="off" aria-hidden="true">

@@ -6,7 +6,7 @@ module.exports = function contact() {
     <div class="container hero-inner has-media">
       <div class="hero-text">
         <span class="eyebrow">Contact CSP4TECH</span>
-        <h1>Let's talk about your Zoho setup</h1>
+        <h1>Let's talk about your business requirements</h1>
         <p class="lead">Free initial consultation. Typical reply time: one business day.</p>
       </div>
       <div class="hero-media">
