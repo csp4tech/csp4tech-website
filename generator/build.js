@@ -330,7 +330,7 @@ function build() {
   // Contact
   emit("contact-us.html", {
     title: "Contact CSP4TECH | Free Zoho Consultation",
-    description: "Get in touch with CSP4TECH for a free Zoho consultation. Headquartered in Beirut, serving Lebanon, the Gulf and North Africa. Reply within one business day.",
+    description: "Get in touch with CSP4TECH for a free ERP and CRM consultation. Headquartered in Beirut, serving Lebanon, the Gulf and North Africa. Reply within one business day.",
     path: "/contact-us",
     bodyHtml: contactTpl(),
   });

@@ -106,8 +106,12 @@ const SECTIONS = [
       },
       {
         heading: "UAE and Saudi Arabia",
-        blurb: "VAT, corporate tax, e-invoicing, Zakat and payroll in the UAE and Saudi Arabia, with Zoho Books and Zoho Payroll set up for each.",
+        blurb: "ERP, CRM, accounting, e-invoicing and payroll set up for the rules of each country.",
         slugs: [
+          "erp-software-saudi-arabia",
+          "crm-software-saudi-arabia",
+          "erp-software-uae",
+          "crm-software-uae",
           "zoho-books-uae",
           "uae-corporate-tax-software",
           "uae-e-invoicing",

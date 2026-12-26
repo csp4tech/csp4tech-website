@@ -259,9 +259,9 @@ module.exports = function solutionPage(entry, siblings, products, section) {
     blocks.push(`
     <div class="container">
       <div class="section-head">
-        <span class="kicker">By market</span>
-        <h2>Lebanon, Saudi Arabia and the region</h2>
-        <p>The same setup is adjusted for currency, tax and language in each market we work in.</p>
+        <span class="kicker">${entry.marketsKicker || "By market"}</span>
+        <h2>${entry.marketsHeading || "Lebanon, Saudi Arabia and the region"}</h2>
+        <p>${entry.marketsLead || "The same setup is adjusted for currency, tax and language in each market we work in."}</p>
       </div>
       <div class="grid grid-3 grid-3-fixed">
         ${entry.markets.map((m) => `<div class="card"><h3>${m.t}</h3><p>${m.d}</p></div>`).join("")}

@@ -110,6 +110,8 @@ module.exports = [
     software: "Where the standard apps stop, we build. That means Zoho Creator apps or custom web and mobile software for sector-specific work, integrations to banks, payment providers, logistics partners and government portals, and AI assistance such as extracting data from Arabic paperwork or drafting bilingual replies. These are designed as Arabic and English from the first screen, not translated at the end.",
     zohoApps: ["crm", "books", "people", "desk", "analytics"],
     guides: [
+      { href: "/solutions/erp-software-saudi-arabia", t: "ERP software in Saudi Arabia", d: "Sales, stock, accounts and payroll in one system, ready for ZATCA." },
+      { href: "/solutions/crm-software-saudi-arabia", t: "CRM software in Saudi Arabia", d: "Leads, WhatsApp chats and quotes in riyals, in Arabic and English." },
       { href: "/solutions/zoho-books-saudi-arabia", t: "Zoho Books Saudi Arabia", d: "15% VAT, SAR, Arabic invoices and books ready for Zakat or income tax." },
       { href: "/solutions/zatca-e-invoicing", t: "ZATCA e-invoicing", d: "Phase 2 integration with Fatoora, including Wave 25 (turnover above SAR 187,500)." },
       { href: "/solutions/payroll-software-saudi-arabia", t: "Saudi payroll", d: "GOSI old and new systems, Mudad WPS files and end-of-service benefits." },
@@ -145,6 +147,8 @@ module.exports = [
     software: "Alongside the standard apps we build custom web and mobile software, customer and partner portals, and integrations to payment gateways, courier and delivery APIs, e-commerce storefronts and accounting systems you intend to keep. AI work tends to be practical: classifying inbound enquiries, extracting fields from supplier documents, and answering routine customer questions in Arabic or English before a person steps in.",
     zohoApps: ["one", "crm", "books", "desk", "analytics"],
     guides: [
+      { href: "/solutions/erp-software-uae", t: "ERP software in the UAE", d: "Sales, stock, accounts and HR with VAT, corporate tax and WPS payroll." },
+      { href: "/solutions/crm-software-uae", t: "CRM software in the UAE", d: "Leads from every channel, follow-ups and quotes in dirhams." },
       { href: "/solutions/zoho-books-uae", t: "Zoho Books UAE", d: "5% VAT, VAT returns filed to EmaraTax and corporate tax reports." },
       { href: "/solutions/uae-corporate-tax-software", t: "UAE corporate tax", d: "9% above AED 375,000 and Small Business Relief to 2029." },
       { href: "/solutions/uae-e-invoicing", t: "UAE e-invoicing", d: "Live from 1 January 2027 (AED 50M+) and 1 July 2027 for everyone else." },

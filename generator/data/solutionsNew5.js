@@ -15,9 +15,9 @@ module.exports = [
   {
     slug: "erp-solutions-lebanon",
     kicker: "ERP in Lebanon",
-    title: "ERP Solutions in Lebanon: One System for Sales, Accounting, Stock and HR",
-    metaTitle: "ERP Solutions in Lebanon | Zoho, Odoo & Business Central",
-    metaDescription: "ERP solutions in Lebanon from CSP4TECH, a Zoho Authorized Partner in Beirut since 2018: Zoho One, Odoo or Business Central, set up for USD/LBP, VAT and Arabic.",
+    title: "ERP Software in Lebanon: One System for Sales, Accounting, Stock and HR",
+    metaTitle: "ERP Software in Lebanon | USD & LBP, VAT, HR in One System",
+    metaDescription: "ERP software in Lebanon for sales, stock, accounting and HR, in USD and LBP with 11% VAT. Set up by CSP4TECH in Beirut since 2018. Book a free demo.",
     intro: [
       "An ERP (enterprise resource planning) system puts sales, purchasing, stock, accounting, HR and reporting in one connected system, so each number is entered once and everyone works from the same figures. For a Lebanese company that usually means replacing a mix of Excel sheets, an old desktop accounting program and WhatsApp messages.",
       "CSP4TECH is a Zoho Authorized Partner with its head office in Beirut Digital District, implementing ERP for Lebanese companies since 2018. Most of our ERP projects run on Zoho One. We also have hands-on implementation experience with Odoo and Microsoft Dynamics 365 Business Central (we are not an official partner of either), so we can tell you honestly which one fits your business.",
