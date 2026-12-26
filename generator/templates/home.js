@@ -1,7 +1,8 @@
-// Homepage, December 2026: eight clear sections, one job each. Everything that
+// Homepage, December 2026: nine clear sections, one job each. Everything that
 // used to repeat here (app grids, Odoo and CRM showcases, services, reviews,
 // blog, FAQ) lives on its own page and is reached from the menu.
 const homeHero = require("./homeHero");
+const aiSection = require("./aiSection");
 const credentials = require("./credentials");
 const config = require("../data/config");
 const sectors = require("../data/sectors");
@@ -109,4 +110,4 @@ const contact = () => `
     </div>
   </section>`;
 
-module.exports = () => homeHero(config) + about() + solutions() + partners() + why() + sectorTiles() + clients() + contact() + '\n  <script src="/js/home.js" defer></script>';
+module.exports = () => homeHero(config) + aiSection() + about() + solutions() + partners() + why() + sectorTiles() + clients() + contact() + '\n  <script src="/js/home.js" defer></script>';
