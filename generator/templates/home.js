@@ -13,23 +13,19 @@ const svg = (d, s = 24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" 
 
 const about = () => `
   <section class="ab" data-squares="dark">
+    <img class="ab-bg" src="/images/hero/hero-bg-1000.webp" srcset="/images/hero/hero-bg-1000.webp 1000w, /images/hero/hero-bg-1600.webp 1600w" sizes="100vw" alt="Illustration of a CSP4TECH consultant with a headset and laptop, overlooking the Lebanese coast" width="1600" height="900" loading="lazy" decoding="async">
     <div class="container">
-      <div class="ab-cols ab-top">
-        <div>
-          <p class="ab-label">About us</p>
-          <h2>ERP, CRM and AI solutions for growing businesses</h2>
-          <p>CSP4TECH is a Lebanese technology company headquartered in Beirut. Since ${config.stats.founded}, we have delivered more than ${config.stats.projectsDelivered.replace("+", "")} projects for businesses in ${config.regions.line}.</p>
-          <p>Our work covers four areas: ERP and CRM, accounting and HR, AI and custom applications, and training and support. We serve companies of every size, and we set up each system around the way the client works.</p>
-        </div>
-        <img src="/images/hero/hero-bg-1000.webp" srcset="/images/hero/hero-bg-1000.webp 1000w, /images/hero/hero-bg-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 560px" alt="Illustration of a CSP4TECH consultant with a headset and laptop, overlooking the Lebanese coast" width="1600" height="900" loading="lazy" decoding="async">
-      </div>
-      <div class="ab-cols">
+      <div class="ab-in">
+        <p class="ab-label">About us</p>
+        <h2>ERP, CRM and AI solutions for growing businesses</h2>
+        <p>CSP4TECH is a Lebanese technology company headquartered in Beirut. Since ${config.stats.founded}, we have delivered more than ${config.stats.projectsDelivered.replace("+", "")} projects for businesses in ${config.regions.line}.</p>
+        <p>Our work covers four areas: ERP and CRM, accounting and HR, AI and custom applications, and training and support. We serve companies of every size, and we set up each system around the way the client works.</p>
         <p>We are a Zoho Authorized Partner and were named Zoho Emerging Partner for Lebanon in the 2024 Zoho Partner Awards. We are certified to ISO 9001 and ISO 27001, and our team also implements Odoo and Microsoft Dynamics 365 Business Central.</p>
         <p>We know how business is done here: dollars and pounds in the same accounts, VAT, NSSF, and teams that work in Arabic and English. Our consultants stay with you from the first meeting to everyday use.</p>
-      </div>
-      <div class="ab-actions">
-        <a href="/about" class="btn ab-main">About our company</a>
-        <a href="/locations" class="ab-link">See our locations</a>
+        <div class="ab-actions">
+          <a href="/about" class="btn ab-main">About our company</a>
+          <a href="/locations" class="ab-link">See our locations</a>
+        </div>
       </div>
     </div>
   </section>`;
