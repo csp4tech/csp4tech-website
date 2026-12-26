@@ -18,7 +18,7 @@ const about = () => `
       <div class="ab-in">
         <p class="ab-label">About us</p>
         <h2>ERP, CRM and AI solutions for growing businesses</h2>
-        <p>CSP4TECH is a technology company with offices in Beirut, Riyadh and Noida, and active in the UAE. Since ${config.stats.founded}, we have delivered more than ${config.stats.projectsDelivered.replace("+", "")} projects for businesses in the Gulf, Iraq, the Levant and North Africa.</p>
+        <p>CSP4TECH is a technology company with offices in Beirut, Riyadh and Noida, and active in the UAE. Since ${config.stats.founded}, we have delivered more than ${config.stats.projectsDelivered.replace("+", "")} projects for businesses in Lebanon, the Gulf, Iraq and North Africa.</p>
         <p>Our work covers four areas: ERP and CRM, accounting and HR, AI and custom applications, and training and support. We serve companies of every size, and we set up each system around the way the client works.</p>
         <p>We choose the platform that fits you: Zoho, Odoo or Microsoft Dynamics 365 Business Central. We are certified to ISO 9001 and ISO 27001, we are a Zoho Authorized Partner, and we were named Zoho Emerging Partner for Lebanon in the 2024 Zoho Partner Awards.</p>
         <p>We know how business is done in the region: more than one currency in the same accounts, different tax and payroll rules in each country, and teams that work in Arabic and English. Our consultants stay with you from the first meeting to everyday use.</p>

@@ -104,7 +104,7 @@ text{font-family:Inter,"Segoe UI",Arial,sans-serif}
 <circle cx="1352.4" cy="374.6" r="34" fill="url(#gT)"/>
 <circle class="pulse" style="animation-delay:1.5s" cx="1352.4" cy="374.6" r="9" fill="none" stroke="#93EADD" stroke-width="1.8"/>
 <circle class="pop" style="animation-delay:0.8s" cx="1352.4" cy="374.6" r="6.5" fill="#93EADD" stroke="#fff" stroke-width="2.5"/>
-<g class="fade" style="animation-delay:1.2s"><rect x="1364" y="325" width="58" height="38" rx="9" fill="#032826" fill-opacity=".72" stroke="#93EADD" stroke-opacity=".55"/><text x="1374" y="341" font-size="14" font-weight="700" fill="#fff">UAE</text><text x="1374" y="355" font-size="10.5" font-weight="600" letter-spacing=".6" fill="#93EADD">OFFICE</text></g>
+<g class="fade" style="animation-delay:1.2s"><rect x="1364" y="325" width="58" height="38" rx="9" fill="#032826" fill-opacity=".72" stroke="#93EADD" stroke-opacity=".55"/><text x="1374" y="341" font-size="14" font-weight="700" fill="#fff">UAE</text><text x="1374" y="355" font-size="10.5" font-weight="600" letter-spacing=".6" fill="#93EADD">ACTIVE</text></g>
 <circle cx="1549.1" cy="342.2" r="34" fill="url(#gT)"/>
 <circle class="pulse" style="animation-delay:2.25s" cx="1549.1" cy="342.2" r="9" fill="none" stroke="#93EADD" stroke-width="1.8"/>
 <circle class="pop" style="animation-delay:1.0999999999999999s" cx="1549.1" cy="342.2" r="6.5" fill="#93EADD" stroke="#fff" stroke-width="2.5"/>

@@ -1,10 +1,11 @@
 // Arabic pages, keyed by the English address. Add a line here (and its texts
 // in a .txt file) and the build makes the page, the language links on both
 // versions and the sitemap entry. Modern Standard Arabic.
-const page = (en, texts, title, description) => [en, {
-  path: `/ar${en === "/" ? "" : en}`, file: en === "/" ? "ar/index.html" : `ar${en}.html`,
-  from: en === "/" ? "index.html" : `${en.slice(1)}.html`, texts, title, description,
-}];
+const FOLDERS = ["/", "/services", "/industries"]; // addresses that are a folder's index.html
+const page = (en, texts, title, description) => {
+  const p = en === "/" ? "" : en, end = FOLDERS.includes(en) ? "/index.html" : ".html";
+  return [en, { path: `/ar${p}`, file: `ar${p}${end}`, from: `${p}${end}`.slice(1), texts, title, description }];
+};
 
 module.exports = Object.fromEntries([
   page("/", ["home"], "نظام ERP وCRM وشريك زوهو في لبنان والشرق الأوسط | CSP4TECH", "حلول ERP وCRM والمحاسبة والموارد البشرية والذكاء الاصطناعي للشركات في الشرق الأوسط وأفريقيا، على Zoho وOdoo وMicrosoft Dynamics 365. بالعربية والإنجليزية."),
@@ -35,4 +36,11 @@ module.exports = Object.fromEntries([
   page("/markets/tunisia", ["home", "business", "markets"], "شريك زوهو في تونس | نظام ERP وCRM", "أنظمة ERP وCRM للشركات في تونس من شريك معتمد من Zoho: المبيعات والفوترة الإلكترونية والمحاسبة بالدينار التونسي، بالعربية والإنجليزية."),
   page("/markets/algeria", ["home", "business", "markets"], "شريك زوهو في الجزائر | نظام ERP وCRM", "أنظمة ERP وCRM للشركات في الجزائر من شريك معتمد من Zoho: المبيعات والمخزون والمحاسبة بالدينار الجزائري، بالعربية والإنجليزية."),
   page("/markets/libya", ["home", "business", "markets"], "شريك زوهو في ليبيا | نظام ERP وCRM", "أنظمة ERP وCRM للشركات في ليبيا من شريك معتمد من Zoho: المبيعات والمخزون والمحاسبة بالدينار والدولار، بالعربية والإنجليزية."),
+  page("/about", ["home", "business", "markets", "company"], "من نحن | شركة ERP وCRM في بيروت منذ 2018 | CSP4TECH", "تعرّف إلى CSP4TECH: شركة أنظمة ERP وCRM مقرّها بيروت منذ 2018، ولها مكتبان في الرياض ونويدا وتعمل في الإمارات. شريك معتمد من Zoho وحاصلة على ISO."),
+  page("/clients", ["home", "business", "markets", "company"], "عملاؤنا | مشاريع ERP وCRM في لبنان والخليج | CSP4TECH", "شركات في لبنان والسعودية والإمارات وقطر والكويت والبحرين والعراق والمغرب تعمل على أنظمة سلّمتها CSP4TECH. شاهد العملاء وقصصهم."),
+  page("/partnerships", ["home", "business", "markets", "company"], "شريك معتمد من زوهو | ISO 9001 وISO 27001 | CSP4TECH", "CSP4TECH شريك معتمد من Zoho، مكرّمة في جوائز شركاء Zoho لعام 2024، وحاصلة على شهادتي ISO 27001 لأمن المعلومات وISO 9001 للجودة."),
+  page("/ecosystem", ["home", "business", "markets", "company"], "ربط الأنظمة | واتساب والمتجر والمدفوعات مع ERP", "نربط واتساب ووسائل التواصل والمتجر الإلكتروني وبوابات الدفع وأدوات المكتب بنظام أعمال واحد على Zoho أو Odoo أو Microsoft Dynamics 365."),
+  page("/get-started", ["home", "business", "markets", "company"], "تجربة زوهو المجانية | ابدأ Zoho One أو CRM أو Books", "ابدأ تجربة Zoho المجانية لتطبيق Zoho One أو CRM أو Books أو أي تطبيق آخر، ويساعدك فريق CSP4TECH على التجهيز بالعربية أو الإنجليزية."),
+  page("/services", ["home", "business", "markets", "company"], "خدمات زوهو في لبنان والخليج | من التنفيذ إلى الدعم", "خدمات Zoho من شريك معتمد: الاستشارات والتراخيص والتنفيذ ونقل البيانات والتخصيص والربط والأتمتة والتدريب والدعم، بالعربية أو الإنجليزية."),
+  page("/industries", ["home", "business", "markets", "company"], "برامج CRM وERP حسب القطاع | لوحات توضيحية", "لوحات Zoho CRM توضيحية لـ 165 نوعاً من الأعمال: التجزئة والعقارات والعيادات والسفر والمقاولات والصناعة وغيرها. اختر قطاعك وشاهد لوحته."),
 ]);

@@ -163,7 +163,7 @@ const SPECS = {
     minis: [["PARTS", "Used today", "46", "#EA580C"], ["CONTRACTS", "Visits due", "18", "#2563EB"], ["RATING", "Customer", "4.8", "#047857"]],
   },
   "/zoho-products/analytics": {
-    app: "Zoho Analytics", logo: "/images/logos/analytics.svg", accent: "#1E3A8A", label: "REPORTING", company: "Levant Distribution",
+    app: "Zoho Analytics", logo: "/images/logos/analytics.svg", accent: "#1E3A8A", label: "REPORTING", company: "Blue Coast Distribution",
     newButton: "+ New Report", headline: "One dashboard for sales, stock and cash.", sub: "Data from Zoho CRM, Books and Inventory combined, refreshed automatically.",
     groups: [["DASHBOARDS", [["Management"], ["Sales"], ["Finance"], ["Inventory"]]], ["DATA", [["Zoho CRM"], ["Zoho Books"], ["Zoho Inventory"], ["Excel uploads"]]], ["SHARE", [["Scheduled emails", "6"], ["Ask Zia"]]]],
     kpis: [["Revenue", "$412K", "This quarter"], ["Gross margin", "28.4%", "+1.2 pts"], ["Receivables", "$96K", "31 days avg"], ["Stock value", "$238K", "4 warehouses"]],

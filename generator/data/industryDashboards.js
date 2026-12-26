@@ -14497,7 +14497,7 @@ module.exports = [
 "code": "LW-04",
 "industry": "logistics",
 "slug": "import-export-companies",
-"company": "Levant Trade Co.",
+"company": "Blue Coast Trade Co.",
 "chartSvg": "<svg aria-label=\"Containers per month trend chart\" preserveAspectRatio=\"none\" role=\"img\" viewBox=\"0 0 520 200\"><line stroke=\"#E2E8F0\" stroke-width=\"1\" x1=\"0\" x2=\"520\" y1=\"50\" y2=\"50\"></line><line stroke=\"#E2E8F0\" stroke-width=\"1\" x1=\"0\" x2=\"520\" y1=\"100\" y2=\"100\"></line><line stroke=\"#E2E8F0\" stroke-width=\"1\" x1=\"0\" x2=\"520\" y1=\"150\" y2=\"150\"></line><path d=\"M0,200 L0,114 L104,99 L208,103 L312,97 L416,78 L520,78 L520,200 Z\" fill=\"#2563EB\" fill-opacity=\"0.16\"></path><polyline fill=\"none\" points=\"0,137 104,122 208,122 312,112 416,95 520,112\" stroke=\"#94A3B8\" stroke-dasharray=\"7 6\" stroke-width=\"2.5\" vector-effect=\"non-scaling-stroke\"></polyline><polyline fill=\"none\" points=\"0,114 104,99 208,103 312,97 416,78 520,78\" stroke=\"#2563EB\" stroke-linejoin=\"round\" stroke-width=\"3\" vector-effect=\"non-scaling-stroke\"></polyline></svg>",
 "donutSvg": "<svg aria-label=\"Shipments by status breakdown\" role=\"img\" viewBox=\"0 0 42 42\"><circle cx=\"21\" cy=\"21\" fill=\"none\" r=\"15.9\" stroke=\"#F1F5F9\" stroke-width=\"6\"></circle><circle cx=\"21\" cy=\"21\" fill=\"none\" r=\"15.9\" stroke=\"#2563EB\" stroke-dasharray=\"15.8 84.2\" stroke-dashoffset=\"25.0\" stroke-width=\"6\"></circle><circle cx=\"21\" cy=\"21\" fill=\"none\" r=\"15.9\" stroke=\"#059669\" stroke-dasharray=\"24.1 75.9\" stroke-dashoffset=\"8.2\" stroke-width=\"6\"></circle><circle cx=\"21\" cy=\"21\" fill=\"none\" r=\"15.9\" stroke=\"#F59E0B\" stroke-dasharray=\"11.3 88.7\" stroke-dashoffset=\"-16.9\" stroke-width=\"6\"></circle><circle cx=\"21\" cy=\"21\" fill=\"none\" r=\"15.9\" stroke=\"#7C3AED\" stroke-dasharray=\"44.8 55.2\" stroke-dashoffset=\"-29.2\" stroke-width=\"6\"></circle></svg>"
 },
@@ -20992,7 +20992,7 @@ module.exports = [
 "code": "FI-01",
 "industry": "finance",
 "slug": "banks",
-"company": "Levant Commercial Bank",
+"company": "Blue Coast Commercial Bank",
 "chartSvg": "<svg aria-label=\"Accounts per month trend chart\" preserveAspectRatio=\"none\" role=\"img\" viewBox=\"0 0 520 200\"><line stroke=\"#E2E8F0\" stroke-width=\"1\" x1=\"0\" x2=\"520\" y1=\"50\" y2=\"50\"></line><line stroke=\"#E2E8F0\" stroke-width=\"1\" x1=\"0\" x2=\"520\" y1=\"100\" y2=\"100\"></line><line stroke=\"#E2E8F0\" stroke-width=\"1\" x1=\"0\" x2=\"520\" y1=\"150\" y2=\"150\"></line><path d=\"M0,200 L0,106 L87,106 L173,91 L260,89 L347,86 L433,65 L520,44 L520,200 Z\" fill=\"#2563EB\" fill-opacity=\"0.16\"></path><polyline fill=\"none\" points=\"0,124 87,124 173,106 260,110 347,110 433,80 520,70\" stroke=\"#94A3B8\" stroke-dasharray=\"7 6\" stroke-width=\"2.5\" vector-effect=\"non-scaling-stroke\"></polyline><polyline fill=\"none\" points=\"0,106 87,106 173,91 260,89 347,86 433,65 520,44\" stroke=\"#2563EB\" stroke-linejoin=\"round\" stroke-width=\"3\" vector-effect=\"non-scaling-stroke\"></polyline></svg>",
 "donutSvg": null
 },

@@ -102,7 +102,7 @@ function about() {
         <div><div class="about-stat-num">${config.stats.founded}</div><div class="about-stat-label">Year founded</div></div>
         <div><div class="about-stat-num">${config.stats.businessesServed}</div><div class="about-stat-label">Businesses served</div></div>
         <div><div class="about-stat-num">${config.stats.zohoAppsImplemented}</div><div class="about-stat-label">Zoho applications</div></div>
-        <div><div class="about-stat-num">4</div><div class="about-stat-label">Regional offices</div></div>
+        <div><div class="about-stat-num">3</div><div class="about-stat-label">Offices</div></div>
       </div>
     </div>
   </section>

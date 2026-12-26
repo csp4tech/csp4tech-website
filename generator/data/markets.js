@@ -506,7 +506,7 @@ module.exports = [
       { q: "Do you have an office in India?", a: "Yes. CSP4TECH has an office in Noida, at 2nd Floor, A-139, Sector 63, Noida 201309, Uttar Pradesh, alongside our head office in Beirut Digital District and our office in Riyadh. Meetings in Noida can be arranged." },
       { q: "How do the working hours line up?", a: "Our Noida office keeps Indian working hours, so day-to-day contact happens in your own day. Where specialists in Beirut are involved, we book recurring calls inside the overlap with Indian time and run the rest asynchronously, with written updates waiting for your team at the start of their day." },
       { q: "Can you set up GST and e-invoicing in Zoho Books?", a: "We configure the registrations, tax groups, place of supply rules and e-invoicing workflow in Zoho Books, and test them against your real transaction types. The treatment of specific supplies and the correctness of your filings are confirmed with your own chartered accountant at project start. We do not give tax advice." },
-      { q: "Why choose CSP4TECH over other Indian partners?", a: "Sometimes you should not, and we will say so if another partner is the better fit. Where we add the most is bilingual Arabic and English systems, businesses with Gulf or Levant operations in the same Zoho account, and deep platform work where you want a team that does only Zoho." }
+      { q: "Why choose CSP4TECH over other Indian partners?", a: "Sometimes you should not, and we will say so if another partner is the better fit. Where we add the most is bilingual Arabic and English systems, businesses with operations in Lebanon or the Gulf in the same Zoho account, and deep platform work where you want a team that does only Zoho." }
     ]
   },
   {

@@ -99,7 +99,7 @@ Prices, costs and payments move between dollars and lira, and the old system can
 Stock on the shelf never matches stock in the system. => المخزون على الرف لا يطابق أبداً المخزون في النظام.
 Management reports take days to prepare and are already out of date when they arrive. => تقارير الإدارة تحتاج إلى أيام لتجهيزها، وتصل بعد فوات وقتها.
 What we set up => ما الذي نجهّزه
-What's included => ماذا يشمل العمل
+What's included => ماذا يتضمن
 A system chosen for your business => نظام نختاره على قياس شركتك
 We compare Zoho One, Odoo and Business Central against how you actually sell, buy, stock and report, and say which one fits and why, before you pay for anything. => نقارن Zoho One وOdoo وBusiness Central بطريقة البيع والشراء والتخزين والتقارير الفعلية لديك، ونقول لك أيها يناسبك ولماذا، قبل أن تدفع أي مبلغ.
 Sales, purchasing and stock => المبيعات والمشتريات والمخزون

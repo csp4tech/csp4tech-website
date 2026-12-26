@@ -67,6 +67,7 @@ function toArabic(html, page) {
     .replace('<link rel="stylesheet" href="/css/style.css">', '<link rel="preload" href="/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/css/rtl.css">')
     .replace('<script src="/js/main.js" defer>', '<script src="/js/ar.js" defer></script>\n  <script src="/js/main.js" defer>')
     // Pieces around bold words whose order differs in Arabic.
+    .replace("/hero/about-network.svg", "/hero/about-network-ar.svg")
     .replace("</b> &amp; <b>ISO 27001</b> certified", "</b> و<b>ISO 27001</b> certified");
 
   // Questions and the page path, as Google reads them: only what is translated.

@@ -29,3 +29,5 @@ a[href^="tel:"], a[href^="mailto:"] { direction: ltr; unicode-bidi: isolate; tex
 .inv [lang="ar"] { display: none; }
 /* The "back to top" button stays on the other side from WhatsApp, as on the English site. */
 .back-to-top { left: 22px; right: auto; }
+.about-hero .hero-bg img { object-position: 0 50%; }
+@media (min-width: 861px) { .about-hero .hero-bg::after { background: linear-gradient(270deg, rgba(3,42,39,.75) 0%, rgba(3,42,39,.35) 38%, rgba(3,42,39,0) 55%); } }

@@ -228,7 +228,7 @@ const SECTIONS = [
     navCta: "Offices in Beirut, Riyadh and Noida, and active in the UAE. Clients across the region and beyond.",
     indexTitle: "Where We Work | Zoho Partner Across 23 Markets",
     indexDescription:
-      "Zoho partner for the Middle East, the GCC and worldwide: offices in Beirut, Riyadh and Noida, serving businesses across the Gulf, the Levant, North Africa, Europe and beyond.",
+      "Zoho partner for the Middle East, the GCC and worldwide: offices in Beirut, Riyadh and Noida, serving businesses across Lebanon, the Gulf, North Africa, Europe and beyond.",
     indexH1: "Offices in Beirut, Riyadh and Noida, Clients Across Twenty-Three Markets",
     indexLead:
       "Every market below has its own page, because every market genuinely differs: which Zoho data centre is available, which currency and which working week the system has to be built around. Our offices are in Beirut, Riyadh and Noida, and every page says plainly where its market is served from. Together they make CSP4TECH a Zoho partner for the GCC, the wider Middle East and worldwide.",

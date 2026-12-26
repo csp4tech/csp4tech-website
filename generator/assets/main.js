@@ -736,6 +736,12 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!search && !btns.length) return;
   var apps = document.querySelectorAll(".gs-app");
   var sections = document.querySelectorAll("[data-gs-section]");
+  // Arabic visitors search by what an app does ("المحاسبة"), with or without "ال".
+  function arabicHit(a, q) {
+    if (document.documentElement.dir !== "rtl") return false;
+    var sec = a.closest("[data-gs-section]");
+    return ((sec ? sec.firstElementChild.textContent + " " : "") + a.querySelector("p").textContent).indexOf(q.replace(/^ال/, "")) !== -1;
+  }
   var empty = document.querySelector("[data-gs-empty]");
   var current = "all";
   function apply() {
@@ -743,7 +749,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var shown = 0;
     apps.forEach(function (a) {
       var ok = (current === "all" || a.getAttribute("data-gs-group") === current) &&
-        (!q || a.getAttribute("data-gs-name").indexOf(q) !== -1);
+        (!q || a.getAttribute("data-gs-name").indexOf(q) !== -1 || arabicHit(a, q));
       a.hidden = !ok;
       if (ok) shown++;
     });
