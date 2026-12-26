@@ -10,6 +10,7 @@ const solutions = require("./data/solutions");
 const moduleShot = require("./templates/moduleShot");
 const aiApps = require("./data/aiApps");
 const markets = require("./data/markets");
+const arabic = require("./lib/arabic");
 const SECTIONS = require("./data/sections");
 const services = require("./data/services");
 const industryHub = require("./data/industryHub");
@@ -113,10 +114,15 @@ function copyAssets() {
     const darkCss = require("./tools/darkcss")(baseCss);
     const darkFixes = fs.readFileSync(path.join(assetsDir, "dark.css"), "utf8");
     fs.writeFileSync(path.join(DIST, "css", "style.css"), minifyCss(baseCss + "\n" + darkCss + "\n" + darkFixes));
+    // The same styles mirrored for Arabic pages, plus the Arabic typeface.
+    const rtlFixes = fs.readFileSync(path.join(assetsDir, "rtl.css"), "utf8");
+    fs.writeFileSync(path.join(DIST, "css", "rtl.css"), require("./lib/rtl")(minifyCss(baseCss + "\n" + darkCss + "\n" + darkFixes)) + minifyCss(rtlFixes));
+    fs.writeFileSync(path.join(DIST, "js", "ar.js"), arabic.runtimeJs());
   }
   fs.copyFileSync(path.join(assetsDir, "main.js"), path.join(DIST, "js", "main.js"));
   for (const f of ["squares.js", "home.js"]) fs.copyFileSync(path.join(assetsDir, f), path.join(DIST, "js", f));
   fs.cpSync(path.join(assetsDir, "home"), path.join(DIST, "images", "home"), { recursive: true });
+  fs.cpSync(path.join(assetsDir, "fonts"), path.join(DIST, "fonts"), { recursive: true });
   fs.copyFileSync(path.join(assetsDir, "theme.js"), path.join(DIST, "js", "theme.js"));
   // Real CSP4TECH brand assets (replaced the placeholder recreated mark).
   fs.copyFileSync(path.join(assetsDir, "logo-mark.png"), path.join(DIST, "images", "logo-mark.png"));
@@ -751,11 +757,20 @@ function build() {
     })
   );
 
+  // Arabic versions, made from the finished English pages (see lib/arabic.js).
+  for (const p of Object.values(arabic.PAGES)) {
+    const { html, missing } = arabic.toArabic(fs.readFileSync(path.join(DIST, p.from), "utf8"), p);
+    write(p.file, html.replace(/<a class="((?:mn-lang )?lang-switch)" href="[^"]*" lang="ar" hreflang="ar">[^<]*<\/a>/g, `<a class="$1" href="${Object.keys(arabic.PAGES).find((k) => arabic.PAGES[k] === p)}" lang="en" hreflang="en">English</a>`));
+    pageCount++;
+    if (missing.length) console.log(`Arabic ${p.path}: ${missing.length} texts still in English:\n  ${missing.join("\n  ")}`);
+  }
+
   // sitemap.xml — lastmod/changefreq/priority so crawlers can prioritize and
   // detect freshness rather than treating every URL identically.
   const buildDate = new Date().toISOString().slice(0, 10);
   const staticUrls = [
     { loc: "/", changefreq: "weekly", priority: "1.0" },
+    ...Object.values(arabic.PAGES).filter((p) => p.path !== "/ar/thank-you").map((p) => ({ loc: p.path, changefreq: "weekly", priority: "0.8" })),
     { loc: "/about", changefreq: "monthly", priority: "0.7" },
     { loc: "/clients", changefreq: "monthly", priority: "0.8" },
     { loc: "/solutions/accounting-mena", changefreq: "monthly", priority: "0.8" },

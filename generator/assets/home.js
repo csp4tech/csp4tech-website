@@ -8,12 +8,13 @@
     function state() {
       var max = track.scrollWidth - track.clientWidth;
       nav.hidden = max < 8;
-      prev.disabled = track.scrollLeft < 8; next.disabled = track.scrollLeft > max - 8;
+      var at = Math.abs(track.scrollLeft); // negative on right-to-left pages
+      prev.disabled = at < 8; next.disabled = at > max - 8;
     }
     function go(d) {
       var card = track.querySelector(".sol-card");
       var step = card.getBoundingClientRect().width + 20;
-      track.scrollBy({ left: d * step * Math.max(1, Math.floor(track.clientWidth / step) - 1), behavior: smooth ? "smooth" : "auto" });
+      track.scrollBy({ left: (document.documentElement.dir === "rtl" ? -d : d) * step * Math.max(1, Math.floor(track.clientWidth / step) - 1), behavior: smooth ? "smooth" : "auto" });
     }
     prev.addEventListener("click", function () { go(-1); }); next.addEventListener("click", function () { go(1); });
     track.addEventListener("scroll", state, { passive: true }); window.addEventListener("resize", state); state();
@@ -66,7 +67,7 @@
     requestAnimationFrame(step);
   }
   function find(root, sel, text) {
-    return Array.prototype.filter.call(root.querySelectorAll(sel), function (e) { return e.textContent.trim().indexOf(text) === 0; })[0];
+    return Array.prototype.filter.call(root.querySelectorAll(sel), function (e) { return (e.getAttribute("data-k") || e.textContent).trim().indexOf(text) === 0; })[0];
   }
   function kpi(p, label) { var t = find(p, ".hd-kpi-top span", label); return t && t.closest(".hd-kpi"); }
   // Adds d to the first number in an element, keeping whatever is around it.
@@ -86,36 +87,36 @@
     var s = find(p, ".hd-stage > span", name).parentNode;
     s.querySelector("b").textContent = n; s.querySelector(".hd-bar i").style.setProperty("--w", Math.min(100, n / S.leads * 100) + "%"); flash(s);
   }
-  function owed(p) { foot(p, "Invoices due", usd(S.owed) + " \u00b7 " + S.late + " overdue"); }
+  function owed(p) { foot(p, "Invoices due", usd(S.owed) + " \u00b7 " + S.late + " " + CSPL("overdue")); }
   function sale(who, amount) {
     return function (p) {
       var k = kpi(p, "Sales this month"), v = k.querySelector("strong");
       roll(v, S.sales, S.sales + amount, usd); S.sales += amount;
-      k.querySelector(".hd-foot").textContent = "\u25b2 " + Math.round((S.sales / LAST - 1) * 100) + "% vs last month"; flash(k, "+" + usd(amount));
-      var bar = p.querySelector(".hd-col i.now"); bar.style.setProperty("--h", Math.min(100, S.sales / 2090) + "%"); bar.setAttribute("data-tip", "Dec: $" + Math.round(S.sales / 1000) + "K");
+      k.querySelector(".hd-foot").textContent = "\u25b2 " + Math.round((S.sales / LAST - 1) * 100) + "% " + CSPL("vs last month"); flash(k, "+" + usd(amount));
+      var bar = p.querySelector(".hd-col i.now"); bar.style.setProperty("--h", Math.min(100, S.sales / 2090) + "%"); bar.setAttribute("data-tip", CSPL("Dec") + ": $" + Math.round(S.sales / 1000) + "K");
       stage(p, "Negotiation", --S.nego); stage(p, "Won", ++S.won);
       S.due++; S.owed += amount; bump(p, "Invoices due", 1); owed(p);
       var body = p.querySelector(".hd-inv tbody"), tr = document.createElement("tr");
-      ["INV-" + (++S.inv), who, usd(amount)].forEach(function (t) { var td = document.createElement("td"); td.textContent = t; tr.appendChild(td); });
-      var td = document.createElement("td"); td.innerHTML = '<em class="due">Due</em>'; tr.appendChild(td);
+      ["INV-" + (++S.inv), CSPL(who), usd(amount)].forEach(function (t) { var td = document.createElement("td"); td.textContent = t; tr.appendChild(td); });
+      var td = document.createElement("td"); td.innerHTML = '<em class="due">' + CSPL("Due") + "</em>"; tr.appendChild(td);
       body.insertBefore(tr, body.firstChild); body.removeChild(body.lastChild); flash(tr);
     };
   }
   function paid(who, dollars, wasLate) {
     return function (p) {
-      var tr = Array.prototype.filter.call(p.querySelectorAll(".hd-inv tr"), function (r) { return r.textContent.indexOf(who) > -1; })[0];
+      var tr = Array.prototype.filter.call(p.querySelectorAll(".hd-inv tr"), function (r) { return r.textContent.indexOf(CSPL(who)) > -1; })[0];
       if (!tr) return;
-      var e = tr.querySelector("em"); e.className = "ok"; e.textContent = "Paid"; flash(tr);
+      var e = tr.querySelector("em"); e.className = "ok"; e.textContent = CSPL("Paid"); flash(tr);
       S.due--; S.owed -= dollars; if (wasLate) S.late--; bump(p, "Invoices due", -1); owed(p);
     };
   }
   function ticket(ch, cls, text) {
     return function (p) {
       var card = p.querySelector(".hd-support"), rows = card.querySelectorAll(".hd-tk"), d = document.createElement("div");
-      d.className = "hd-tk"; d.innerHTML = '<span class="ch ' + cls + '"></span><small>just now</small>';
-      d.firstChild.textContent = ch; d.insertBefore(document.createTextNode(text), d.lastChild);
+      d.className = "hd-tk"; d.innerHTML = '<span class="ch ' + cls + '"></span><small>' + CSPL("just now") + "</small>";
+      d.firstChild.textContent = CSPL(ch); d.insertBefore(document.createTextNode(CSPL(text)), d.lastChild);
       card.insertBefore(d, rows[0]); card.removeChild(rows[rows.length - 1]); flash(d);
-      S.tickets++; if (cls === "wa") S.wa++; bump(p, "Open tickets", 1); foot(p, "Open tickets", S.wa + " from WhatsApp");
+      S.tickets++; if (cls === "wa") S.wa++; bump(p, "Open tickets", 1); foot(p, "Open tickets", S.wa + " " + CSPL("from WhatsApp"));
     };
   }
   var OVERVIEW = [
@@ -126,7 +127,7 @@
     paid("Olaya Office Supply", 2560, true),
     sale("Rawda Contracting", 2650),
     function (p) { S.tickets--; bump(p, "Open tickets", -1); },
-    function (p) { S.low--; S.po--; bump(p, "Low-stock items", -1); foot(p, "Low-stock items", S.po + " purchase order sent"); },
+    function (p) { S.low--; S.po--; bump(p, "Low-stock items", -1); foot(p, "Low-stock items", S.po + " " + CSPL("purchase order sent")); },
     paid("Nour Pharmacy", 3400),
     ticket("WhatsApp", "wa", "Please resend my invoice")
   ];
@@ -159,7 +160,7 @@
   hd.addEventListener("click", function () { wait = 3; });
   if (pauseBtn) {
     pauseBtn.hidden = false;
-    pauseBtn.addEventListener("click", function () { paused = !paused; pauseBtn.textContent = paused ? "Play the live numbers" : "Pause the live numbers"; });
+    pauseBtn.addEventListener("click", function () { paused = !paused; pauseBtn.textContent = CSPL(paused ? "Play the live numbers" : "Pause the live numbers"); });
   }
   setInterval(function () {
     if (!seen || paused || document.hidden) return;

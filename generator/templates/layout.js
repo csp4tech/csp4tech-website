@@ -1,4 +1,5 @@
 const TITLES = require("../data/titles");
+const { arabicOf, alternates } = require("../lib/arabic");
 const config = require("../data/config");
 const { organizationSchema } = require("./schema");
 const { NAV, FOOTER } = require("../data/mainNav");
@@ -62,6 +63,7 @@ function header(products, activePath) {
         </ul>
       </nav>
       <div class="header-actions">
+        <a class="lang-switch" href="${arabicOf(activePath)}" lang="ar" hreflang="ar">عربي</a>
         <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
           <svg class="tt-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
           <svg class="tt-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -75,6 +77,7 @@ function header(products, activePath) {
     </div>
   </header>
   <div class="mobile-nav">
+    <a class="mn-lang lang-switch" href="${arabicOf(activePath)}" lang="ar" hreflang="ar">عربي</a>
     ${NAV.map(mobileMenu).join("")}
     <button type="button" class="mn-theme" data-theme-toggle aria-label="Switch to dark mode">
       <span class="mn-theme-label"><span class="tt-moon-label">Dark mode</span><span class="tt-sun-label">Light mode</span></span>
@@ -266,6 +269,7 @@ function page({ title, description, path, bodyHtml, products, extraHead = "", ro
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${config.domain}${path}">
+${alternates(path, config.domain)}
 <!-- The logo mark is 192x214. Google wants a SQUARE icon and will skip or
      awkwardly crop one that is not, which is why these are generated padded
      to a square rather than pointing straight at the mark. -->

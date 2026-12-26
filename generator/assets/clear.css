@@ -288,3 +288,9 @@ main > .section-alt:not(.about-hero) { background: rgba(15,94,87,.045); }
 @keyframes conLoop { to { transform: translateX(-50%); } }
 @media (max-width: 560px) { .con li { width: 126px; } .con li span { width: 88px; height: 88px; } .con li a { font-size: .86rem; } .con-track { animation-duration: 36s; } }
 @media (prefers-reduced-motion: reduce) { .con-track { animation: none; } .con-line { overflow-x: auto; -webkit-mask-image: none; mask-image: none; } .con ul[aria-hidden] { display: none; } .con li span { transition: none; } }
+
+/* ---------- Language button (English / Arabic) ---------- */
+.header-actions .lang-switch { display: inline-flex; align-items: center; height: 40px; padding: 0 12px; border-radius: 8px; font-size: .95rem; font-weight: 600; color: var(--color-ink); white-space: nowrap; }
+.header-actions .lang-switch:hover, .header-actions .lang-switch:focus-visible { background: var(--color-primary-light); color: var(--color-primary-dark); }
+.mobile-nav .mn-lang { display: block; padding: 14px 0; border-bottom: 1px solid var(--color-border); font-weight: 600; font-size: 1.05rem; color: var(--color-btn); }
+@media (max-width: 640px) { .header-actions .lang-switch { display: none; } }

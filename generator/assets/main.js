@@ -1,3 +1,5 @@
+// Arabic pages load js/ar.js first, which replaces this with a translator.
+window.CSPL = window.CSPL || function (s) { return s; };
 // Zero-dependency site JS: mobile nav toggle + basic contact form UX feedback.
 document.addEventListener("DOMContentLoaded", function () {
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -108,7 +110,7 @@ document.addEventListener("DOMContentLoaded", function () {
         // but don't actually send anything.
         e.preventDefault();
         if (status) {
-          status.textContent = "Thanks — we've received your message and will reply within one business day.";
+          status.textContent = CSPL("Thanks — we've received your message and will reply within one business day.");
           status.style.color = "#059669";
         }
         form.reset();
@@ -124,7 +126,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!valid) {
         e.preventDefault();
         if (status) {
-          status.textContent = "Please fill in all required fields.";
+          status.textContent = CSPL("Please fill in all required fields.");
           status.style.color = "#B91C1C";
         }
         return;
@@ -135,7 +137,7 @@ document.addEventListener("DOMContentLoaded", function () {
       // navigating lets a rejection be shown in place - which matters for the
       // dialog, where a page change would throw away what was typed.
       if (status) {
-        status.textContent = "Sending\u2026";
+        status.textContent = CSPL("Sending\u2026");
         status.style.color = "";
       }
       var submitBtn = form.querySelector("button[type=submit]");
@@ -146,7 +148,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!window.fetch || !window.FormData || !window.URLSearchParams) return;
 
       e.preventDefault();
-      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Sending\u2026"; }
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = CSPL("Sending\u2026"); }
 
       function fail(message) {
         if (status) {
@@ -178,12 +180,12 @@ document.addEventListener("DOMContentLoaded", function () {
         if (out && out.ok) {
           // Enquiry sent: the pop-up never opens by itself again this visit.
           try { window.sessionStorage.setItem("csp4tech:contactAutoCount", "99"); } catch (err) {}
-          window.location.assign("/thank-you");
+          window.location.assign(CSPL("/thank-you"));
         } else {
-          fail((out && out.error) || "We could not send that just now. Please email info@csp4tech.com.");
+          fail((out && out.error) || CSPL("We could not send that just now. Please email info@csp4tech.com."));
         }
       }).catch(function () {
-        fail("That did not send \u2014 check your connection and try again, or message us on WhatsApp.");
+        fail(CSPL("That did not send \u2014 check your connection and try again, or message us on WhatsApp."));
       });
     });
   });
@@ -367,9 +369,9 @@ document.addEventListener("DOMContentLoaded", function () {
     var DEFAULT_LEAD = cmLead ? cmLead.textContent : "";
     function setMode(mode) {
       var demo = mode === "demo";
-      if (cmTitle) cmTitle.textContent = demo ? "Request a demo or quote" : DEFAULT_TITLE;
+      if (cmTitle) cmTitle.textContent = demo ? CSPL("Request a demo or quote") : DEFAULT_TITLE;
       if (cmLead) cmLead.textContent = demo
-        ? "Fill in your details and we will arrange a live demo on your use case, or send you a tailored quote, within one business day."
+        ? CSPL("Fill in your details and we will arrange a live demo on your use case, or send you a tailored quote, within one business day.")
         : DEFAULT_LEAD;
       var pick = panel.querySelector('input[name="Request Type"][value="' + (demo ? "Demo" : "Consultation") + '"]');
       if (pick) pick.checked = true;
@@ -920,7 +922,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var btns = document.querySelectorAll("[data-theme-toggle]");
     function label() {
       var dark = root.getAttribute("data-theme") === "dark";
-      var t = dark ? "Switch to light mode" : "Switch to dark mode";
+      var t = dark ? CSPL("Switch to light mode") : CSPL("Switch to dark mode");
       Array.prototype.forEach.call(btns, function (b) { b.setAttribute("aria-label", t); b.setAttribute("title", t); b.setAttribute("aria-pressed", dark ? "true" : "false"); });
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute("content", dark ? "#0E141B" : "#ffffff");
