@@ -194,14 +194,14 @@ function contactModal(path) {
       </button>
       <aside class="cm-why">
         <span class="cm-pill">Why businesses choose ${config.siteName}</span>
-        <p class="cm-why-title">Zoho built around how your business really works, by a team that picks up the phone.</p>
+        <p class="cm-why-title">Systems built around how your business really works, by a team that picks up the phone.</p>
         <ul class="cm-markets" aria-label="Where we work">
           ${markets.map((m) => `<li>${m}</li>`).join("")}
         </ul>
         <div class="cm-stats">
-          <div><strong>${config.stats.founded}</strong><span>Implementing Zoho since</span></div>
+          <div><strong>${config.stats.founded}</strong><span>Implementing since</span></div>
           <div><strong>${config.stats.projectsDelivered}</strong><span>Projects delivered</span></div>
-          <div><strong>${config.stats.zohoAppsImplemented}</strong><span>Zoho apps we implement</span></div>
+          <div><strong>3</strong><span>Platforms: Zoho, Odoo, Microsoft</span></div>
         </div>
         <p class="cm-why-kicker">Selected clients we work with</p>
         <ul class="cm-clients">
@@ -210,7 +210,6 @@ function contactModal(path) {
         <p class="cm-offices">Offices in Beirut, Riyadh, the UAE and Noida &middot; Arabic and English</p>
       </aside>
       <div class="cm-form">
-      <img src="/images/zoho-partner-badge.png" alt="Zoho Authorized Partner" class="cm-badge" width="150" height="42">
       <h2 id="cmTitle">Let's talk about your project</h2>
       <p id="cmLead" class="cm-lead">Tell us what you are trying to solve. A real person reads every message and replies within one business day, with no obligation.</p>
       <form data-contact-form novalidate action="/api/lead" method="POST" accept-charset="UTF-8">
@@ -241,7 +240,7 @@ function contactModal(path) {
         <div class="form-row">
           <label for="cmMessage">What are you interested in, and what are you trying to solve? *</label>
           <textarea id="cmMessage" name="Description" rows="4" required
-            placeholder="Which Zoho apps you have in mind - CRM, Books, People, Zoho One, a custom Creator app, or not sure yet - and the problem you want solved."></textarea>
+            placeholder="What you need - ERP, CRM, accounting, HR, a custom app or AI, or not sure yet - and the problem you want solved."></textarea>
         </div>
         <button type="submit" class="btn btn-primary btn-block">Send message</button>
         <p data-form-status class="cm-status"></p>

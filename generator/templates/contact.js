@@ -58,7 +58,7 @@ module.exports = function contact() {
           <div class="form-row">
             <label for="message">What are you interested in, and what are you trying to solve? *</label>
             <textarea id="message" name="Description" rows="5" required
-              placeholder="Which Zoho apps you have in mind - CRM, Books, People, Zoho One, a custom Creator app, or not sure yet - and the problem you want solved."></textarea>
+              placeholder="What you need - ERP, CRM, accounting, HR, a custom app or AI, or not sure yet - and the problem you want solved."></textarea>
           </div>
           <button type="submit" class="btn btn-primary btn-block">Send message</button>
           <p data-form-status style="font-size:.85rem;margin-top:10px;min-height:1.2em;"></p>

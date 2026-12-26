@@ -255,8 +255,8 @@ function build() {
 
   // Home
   emit("index.html", {
-    title: "Zoho Partner in Lebanon, the Gulf & Africa | CSP4TECH",
-    description: "Zoho Authorized Partner for the Middle East and Africa. CRM, Books, HR and ERP set up in Arabic or English, with offices in Beirut, Riyadh and the UAE.",
+    title: "ERP, CRM & Zoho Partner in Lebanon & MENA | CSP4TECH",
+    description: "ERP, CRM, accounting, HR and AI solutions for companies in the Middle East and Africa, on Zoho, Odoo and Microsoft Dynamics 365. In Arabic or English.",
     path: "/",
     bodyHtml: homeTpl(products, blogPosts),
     extraHead: websiteSchema(),

@@ -269,9 +269,8 @@ module.exports = function homeHero(config) {
   <section class="hx">
     <div class="container hx-top">
       <div class="hx-text">
-        <p class="hx-pill"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>Zoho Authorized Partner</p>
-        <h1><span class="hx-kick">Zoho Partner for the MENA Region &amp; Africa</span> The ERP and operating system <span class="hx-h1-accent">for your whole business</span></h1>
-        <p class="hx-lead">One connected system for sales, accounting, stock, HR and customer service, set up for companies across the Middle East and Africa, in Arabic or English.</p>
+        <h1><span class="hx-kick">ERP, CRM and AI solutions for MENA &amp; Africa</span> The ERP and operating system <span class="hx-h1-accent">for your whole business</span></h1>
+        <p class="hx-lead">We connect your sales, accounting, stock, HR and customer service in one system. We work with Zoho, Odoo and Microsoft Dynamics 365, and we build custom apps and AI agents.</p>
         <div class="hx-actions">
           <a href="/get-started" class="btn hx-btn-main">Start free trial</a>
           <a href="/contact-us" class="hx-second" data-open-contact data-contact-mode="demo">Request a demo</a>
