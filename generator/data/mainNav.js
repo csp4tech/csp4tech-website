@@ -20,6 +20,20 @@ const NAV = [
     foot: [["All Zoho apps", "/zoho-products/"], ["All solutions", "/solutions/"]],
   },
   {
+    name: "Ecosystem", href: "/ecosystem", wide: true,
+    items: [
+      { name: "Zoho", href: "/zoho-products/", icon: "logos/one.png" },
+      { name: "WhatsApp", href: "/integrations/whatsapp-zoho-integration", icon: "integration-logos/whatsapp.svg" },
+      { name: "Odoo", href: "/odoo/", icon: "platform-logos/odoo-mark.svg" },
+      { name: "Shopify", href: "/integrations/shopify-zoho-integration", icon: "platform-logos/shopify.svg" },
+      { name: "Microsoft Dynamics", href: "/solutions/microsoft-dynamics-365-services", icon: "platform-logos/microsoft.svg" },
+      { name: "Online payments", href: "/integrations/payment-gateway-zoho-integration", icon: "logos/checkout.png" },
+      { name: "AI assistants", href: "/ai-apps/", icon: "integration-logos/claude.svg" },
+      { name: "Google and Office", href: "/integrations/google-workspace-microsoft-365-zoho", icon: "integration-logos/google.svg" },
+    ],
+    foot: [["See the whole ecosystem", "/ecosystem"], ["All connections", "/integrations/"]],
+  },
+  {
     name: "Services", href: "/services/",
     items: [
       { name: "Implementation", href: "/services/zoho-implementation" },

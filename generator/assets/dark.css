@@ -244,3 +244,11 @@ html[data-theme="dark"] :is(.acc-rules-wrap, .inv) { background: #131C26; border
 html[data-theme="dark"] .acc-switch a[aria-current] { border-color: #6D95F5; color: #fff; }
 html[data-theme="dark"] :is(.acc-rules td:nth-child(2), .inv-t) { color: #9DB8F5; }
 html[data-theme="dark"] .inv dl { background: #0F2A2A; } html[data-theme="dark"] .inv-qr { color: #111827; background: #fff; padding: 5px; border-radius: 6px; }
+
+/* Ecosystem map: the platform rows stay white so the logos keep their colours */
+html[data-theme="dark"] .eco-hub li a, html[data-theme="dark"] .eco-hub .eco-mark { background: #fff; }
+html[data-theme="dark"] .eco-hub li small { color: #41506A; }
+html[data-theme="dark"] .eco-hub li img { background: none; padding: 0; }
+html[data-theme="dark"] .eco-logos img[alt="ChatGPT"], html[data-theme="dark"] .eco-logos img[alt="Google Workspace"] { filter: brightness(0) invert(1); }
+html[data-theme="dark"] .eco-wires path { stroke: #33455F; }
+html[data-theme="dark"] .eco-wires .eco-flow { stroke: #4FD1C1; }

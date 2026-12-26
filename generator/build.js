@@ -47,6 +47,7 @@ const clientsTpl = require("./templates/clients");
 const partnershipsTpl = require("./templates/partnerships");
 const accountingMenaTpl = require("./templates/accountingMena");
 const locationsTpl = require("./templates/locations");
+const ecosystemTpl = require("./templates/ecosystem");
 const industryTpl = require("./templates/industryPages");
 const integrationTpl = require("./templates/integrationPages");
 const integrationPages = require("./data/integrationPages");
@@ -275,6 +276,7 @@ function build() {
   [
     ["clients", "Clients", clientsTpl, "Our Clients in Lebanon and the Gulf | CSP4TECH", "Companies in Lebanon, Saudi Arabia, the UAE, Qatar, Kuwait, Iraq and Morocco that run on systems delivered by CSP4TECH, with success stories."],
     ["partnerships", "Partnerships", partnershipsTpl, "Partnerships and Certifications | CSP4TECH", "CSP4TECH is a Zoho Authorized Partner, a Zoho Emerging Partner award winner for Lebanon, and certified to ISO 9001:2015 and ISO 27001:2022."],
+    ["ecosystem", "Ecosystem", ecosystemTpl, "Business Software Ecosystem and Integrations | CSP4TECH", "Zoho, Odoo and Microsoft Dynamics 365 connected to WhatsApp, Shopify, online payments, Google Workspace, Microsoft 365 and AI assistants by CSP4TECH."],
     ["locations", "Locations", locationsTpl, "Offices in Beirut, Riyadh, UAE and Noida | CSP4TECH", "Addresses and contact details for CSP4TECH in Beirut, Riyadh, the UAE and Noida, and the countries we serve in the Gulf, Iraq and North Africa."],
   ].forEach(([slug, name, tpl, title, description]) =>
     emit(`${slug}.html`, { title, description, path: `/${slug}`, bodyHtml: tpl(), extraHead: breadcrumbSchema([{ name: "Home", url: "/" }, { name, url: `/${slug}` }]) })
@@ -759,6 +761,7 @@ function build() {
     { loc: "/solutions/accounting-mena", changefreq: "monthly", priority: "0.8" },
     { loc: "/partnerships", changefreq: "monthly", priority: "0.6" },
     { loc: "/locations", changefreq: "monthly", priority: "0.7" },
+    { loc: "/ecosystem", changefreq: "monthly", priority: "0.7" },
     { loc: "/get-started", changefreq: "monthly", priority: "0.8" },
     { loc: "/faq", changefreq: "monthly", priority: "0.7" },
     { loc: "/case-studies/", changefreq: "monthly", priority: "0.8" },
