@@ -387,6 +387,15 @@ const SPECS = {
     list: { title: "Rep activity today", rows: [["S", "Sami K. · Beirut", "9 visits · 4 orders", "On route", "blue"], ["L", "Layla H. · Saida", "7 visits · 3 orders", "On route", "blue"], ["T", "Tony A. · Zahle", "11 visits · 6 orders", "Done", "green"], ["N", "Nada F. · Tripoli", "Offline 2h · will sync", "Offline", "amber"]] },
     minis: [["OFFLINE SYNC", "Records today", "312", "#BE185D"], ["VERSION", "Live", "2.4", "#2563EB"], ["CRASHES", "This week", "0", "#047857"]],
   },
+  "/solutions/zoho-books-lebanon": {
+    app: "Zoho Books Lebanon", logo: "/images/logos/books.svg", accent: "#1E3A8A", label: "ACCOUNTING · LEBANON", company: "Byblos Foods SAL",
+    newButton: "+ New Invoice", headline: "Dollars, pounds and 11% VAT in one set of books.", sub: "Invoices in USD, payments in both currencies, and the VAT return ready each quarter.",
+    groups: [["SALES", [["Invoices", "128"], ["Payments USD"], ["Payments LBP", "64"]]], ["PURCHASES", [["Bills", "57"], ["Expenses"]]], ["TAX", [["VAT return"], ["Chart of accounts"], ["Exchange rates"]]]],
+    kpis: [["Cash in USD", "$84,300", "2 accounts"], ["Cash in LBP", "LBP 1.9B", "= $21,230"], ["Receivables", "$61,750", "28 days avg"], ["VAT due Q4", "$7,480", "Due 31 Jan"], ["Exchange gain", "$312", "This quarter"]],
+    chart: { title: "Money received per month ($K)", x: M, main: ["In US dollars", "#1E3A8A", [42, 46, 44, 51, 54, 58]], comp: ["In Lebanese pounds", [12, 13, 15, 14, 16, 17]] },
+    list: { title: "Latest payments", rows: [["C", "INV-2061 · Cedar Trading", "$600 + LBP 45,645,000", "Paid", "green"], ["M", "INV-2058 · Marina Clinics", "$1,850", "Paid", "green"], ["R", "INV-2055 · Rawda Group", "$2,400 of $4,000", "Part paid", "amber"], ["Z", "INV-2049 · Zeina Stores", "$930, 12 days late", "Overdue", "red"]] },
+    minis: [["RATE TODAY", "LBP per USD", "89,500", "#1E3A8A"], ["BANK MATCH", "To check", "11", "#2563EB"], ["CHART", "Ministry of Finance", "Loaded", "#047857"]],
+  },
   "/solutions/zoho-books-uae": {
     app: "Zoho Books UAE", logo: "/images/logos/books.svg", accent: "#047857", label: "ACCOUNTING · UAE", company: "Al Noor Trading LLC",
     newButton: "File VAT 201", headline: "VAT, corporate tax and e-invoicing from one set of books.", sub: "5% VAT returns filed to EmaraTax, corporate tax reports, AED and multi-currency.",

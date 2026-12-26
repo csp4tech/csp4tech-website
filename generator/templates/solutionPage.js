@@ -4,6 +4,7 @@
 // breadcrumb label and the wording around the related-pages strip.
 const INDUSTRIES = require("../data/industryHub");
 const INTEGRATIONS = require("../data/integrationPages");
+const accounting = require("./accountingCountry");
 
 const WARN = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="17" x2="12" y2="17"/></svg>`;
 const CHECK = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
@@ -94,6 +95,8 @@ module.exports = function solutionPage(entry, siblings, products, section) {
       </dl>
     </div>`);
   }
+
+  if (section.key === "solutions") blocks.push(...accounting.blocks(entry.slug));
 
   if (entry.example) {
     const x = entry.example;
@@ -317,6 +320,7 @@ module.exports = function solutionPage(entry, siblings, products, section) {
   <section class="product-hero">
     <div class="container">
       <p class="breadcrumb"><a href="/">Home</a><span>/</span><a href="${section.base}">${section.label}</a><span>/</span>${entry.kicker}</p>
+      ${section.key === "solutions" && [...accounting.SLUGS, "accounting-erp-software"].includes(entry.slug) ? accounting.switcher(entry.slug) : ""}
       <div class="product-hero-icon-row">
         <span class="category-tag" style="margin-bottom:0;">${entry.kicker}</span>
       </div>

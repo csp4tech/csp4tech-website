@@ -117,9 +117,14 @@ function footer() {
           </div>
         </div>
       </div>
+      <ul class="foot-creds" aria-label="Partnerships and certifications">
+        <li><img src="/images/zoho-partner-badge.png" alt="Zoho Authorized Partner" width="150" height="42" loading="lazy"></li>
+        <li><b>Zoho Emerging Partner, Lebanon</b><a href="https://www.zoho.com/partners/awards.html" target="_blank" rel="noopener">Zoho Partner Awards 2024</a></li>
+        <li><b>ISO 27001:2022</b><span>Information security</span></li>
+        <li><b>ISO 9001:2015</b><span>Quality management</span></li>
+      </ul>
       <div class="foot-bottom">
         <a class="foot-brand" href="/"><img src="/images/logo-mark.png" alt="" width="28" height="31" loading="lazy">CSP4TECH</a>
-        <img src="/images/zoho-partner-badge.png" alt="Zoho Authorized Partner" width="150" height="42" loading="lazy">
         <span>&copy; ${new Date().getFullYear()} CSP4TECH. All rights reserved. <a href="/privacy-policy">Privacy Policy</a> <a href="/terms">Terms of Use</a></span>
       </div>
     </div>

@@ -3,9 +3,8 @@
 // blog, FAQ) lives on its own page and is reached from the menu.
 const homeHero = require("./homeHero");
 const aiSection = require("./aiSection");
-const credentials = require("./credentials");
 const config = require("../data/config");
-const sectors = require("../data/sectors");
+const sectorArch = require("./sectorArch");
 const ICONS = require("../data/industryIcons");
 const { SOLUTIONS } = require("../data/mainNav");
 const { sizeAttrs } = require("../lib/imageSize");
@@ -45,21 +44,12 @@ const solutions = () => `
       <a class="sol-card" href="${s.href}">
         <img src="/images/home/solutions/${s.shot}.webp" alt="" width="760" height="680" loading="lazy" decoding="async">
         <span class="sol-panel">
-          <h3>${s.name}</h3>
+          <h3>${s.title || s.name}</h3>
           <span class="sol-more"><span><p>${s.text}</p><b class="btn">Read more</b></span></span>
         </span>
       </a>`).join("")}
     </div>
     <p class="container sol-note">Example screens with sample data.</p>
-  </section>`;
-
-const partners = () => `
-  <section>
-    <div class="container">
-      <div class="section-head"><h2>Partners and certifications</h2></div>
-      ${credentials}
-      <p class="center-link"><a href="/partnerships">See all partnerships and platforms</a></p>
-    </div>
   </section>`;
 
 const WHY = [
@@ -76,13 +66,7 @@ const why = () => `
     </div>
   </section>`;
 
-const sectorTiles = () => `
-  <section>
-    <div class="container">
-      <div class="section-head"><h2>Sectors we serve</h2></div>
-      <div class="sec-grid">${sectors.map((s) => `<a href="${s.href}">${svg(ICONS[s.icon], 28)}<h3>${s.name}</h3><p>${s.text}</p></a>`).join("")}</div>
-    </div>
-  </section>`;
+const sectorTiles = () => sectorArch((k) => svg(ICONS[k], 28));
 
 const clients = () => {
   const all = config.trustedByClients;
@@ -110,4 +94,4 @@ const contact = () => `
     </div>
   </section>`;
 
-module.exports = () => homeHero(config) + aiSection() + about() + solutions() + partners() + why() + sectorTiles() + clients() + contact() + '\n  <script src="/js/home.js" defer></script>';
+module.exports = () => homeHero(config) + aiSection() + about() + solutions() + why() + sectorTiles() + clients() + contact() + '\n  <script src="/js/home.js" defer></script>';

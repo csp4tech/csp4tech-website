@@ -45,6 +45,7 @@ const marketPageTpl = require("./templates/marketPage");
 const servicePageTpl = require("./templates/servicePage");
 const clientsTpl = require("./templates/clients");
 const partnershipsTpl = require("./templates/partnerships");
+const accountingMenaTpl = require("./templates/accountingMena");
 const locationsTpl = require("./templates/locations");
 const industryTpl = require("./templates/industryPages");
 const integrationTpl = require("./templates/integrationPages");
@@ -278,6 +279,15 @@ function build() {
   ].forEach(([slug, name, tpl, title, description]) =>
     emit(`${slug}.html`, { title, description, path: `/${slug}`, bodyHtml: tpl(), extraHead: breadcrumbSchema([{ name: "Home", url: "/" }, { name, url: `/${slug}` }]) })
   );
+
+  // Accounting for the region: leads to the three country pages.
+  emit("solutions/accounting-mena.html", {
+    title: "Accounting Software in Saudi Arabia, UAE & Lebanon | CSP4TECH",
+    description: "Zoho Books set up for companies across the MENA region: ZATCA e-invoicing in Saudi Arabia, VAT and corporate tax in the UAE, USD and LBP in Lebanon.",
+    path: "/solutions/accounting-mena",
+    bodyHtml: accountingMenaTpl(),
+    extraHead: breadcrumbSchema([{ name: "Home", url: "/" }, { name: "Solutions", url: "/solutions/" }, { name: "Accounting", url: "/solutions/accounting-mena" }]),
+  });
 
   // Get started: free Zoho trials through CSP4TECH's partner sign-up links
   emit("get-started.html", {
@@ -746,6 +756,7 @@ function build() {
     { loc: "/", changefreq: "weekly", priority: "1.0" },
     { loc: "/about", changefreq: "monthly", priority: "0.7" },
     { loc: "/clients", changefreq: "monthly", priority: "0.8" },
+    { loc: "/solutions/accounting-mena", changefreq: "monthly", priority: "0.8" },
     { loc: "/partnerships", changefreq: "monthly", priority: "0.6" },
     { loc: "/locations", changefreq: "monthly", priority: "0.7" },
     { loc: "/get-started", changefreq: "monthly", priority: "0.8" },

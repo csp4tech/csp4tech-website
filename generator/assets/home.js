@@ -19,6 +19,25 @@
     track.addEventListener("scroll", state, { passive: true }); window.addEventListener("resize", state); state();
   });
 
+  // ---------- Sectors: circles fly out from the centre, movement only while
+  // the section is on screen, and the line below follows the chosen sector ----------
+  var sa = document.querySelector("[data-sectors]");
+  if (sa) {
+    var line = sa.querySelector(".sa-text span"), rest = line.textContent;
+    sa.querySelectorAll("a[data-text]").forEach(function (a) {
+      var on = function () { line.textContent = a.getAttribute("data-text"); }, off = function () { line.textContent = rest; };
+      a.addEventListener("mouseenter", on); a.addEventListener("focus", on); a.addEventListener("mouseleave", off); a.addEventListener("blur", off);
+    });
+    if (window.IntersectionObserver && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      sa.classList.add("anim");
+      new IntersectionObserver(function (e) {
+        var here = e[0].isIntersecting;
+        sa.classList.toggle("seen", here);
+        if (here && !sa.classList.contains("in")) { sa.classList.add("in"); setTimeout(function () { sa.classList.remove("anim", "in"); }, 1900); }
+      }, { threshold: 0.12 }).observe(sa.querySelector(".sa-stage"));
+    }
+  }
+
   // ---------- Live numbers. ALL FIGURES ARE SAMPLE DATA ----------
   // One thing happens at a time (a sale, a payment, a message) and every
   // number that depends on it changes with it, as in a real system.

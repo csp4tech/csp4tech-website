@@ -240,3 +240,7 @@ html[data-theme="dark"] .hub-sectors > div:target { background: #131C26; box-sha
 html[data-theme="dark"] .hd-col i.now { background: #2DD4BF; }
 @keyframes hdFlashDark { 0%, 45% { background-color: #1D4A46; } }
 html[data-theme="dark"] :is(.hd-kpi.hd-flash, .hd-stage.hd-flash, .hd-tk.hd-flash, .hd-table tr.hd-flash td, .hd-tiles div.hd-flash) { animation-name: hdFlashDark; }
+html[data-theme="dark"] :is(.acc-rules-wrap, .inv) { background: #131C26; border-color: #263443; }
+html[data-theme="dark"] .acc-switch a[aria-current] { border-color: #6D95F5; color: #fff; }
+html[data-theme="dark"] :is(.acc-rules td:nth-child(2), .inv-t) { color: #9DB8F5; }
+html[data-theme="dark"] .inv dl { background: #0F2A2A; } html[data-theme="dark"] .inv-qr { color: #111827; background: #fff; padding: 5px; border-radius: 6px; }

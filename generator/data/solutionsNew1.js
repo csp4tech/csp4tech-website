@@ -29,6 +29,7 @@ module.exports = [
     zohoApps: ["books", "expense", "inventory", "billing", "analytics"],
     faqs: [
       { q: "Does Zoho Books support Lebanese pounds and US dollars together?", a: "Yes. Zoho Books is a multi-currency accounting system. We usually keep US dollars as the base currency, add Lebanese pounds, and record the rate on each invoice and payment so gains and losses are calculated automatically." },
+      { q: "Is VAT in Lebanon 11% or 12%?", a: "It was still 11% when we checked on 26 December 2026. The Cabinet approved a rise to 12% in February 2026, but the change needs a law from Parliament. In Zoho Books the rate is one setting, so we add the new rate from its start date and older invoices keep the old one." },
       { q: "Can Zoho Books handle 11% VAT in Lebanon?", a: "Yes. VAT is set up as tax codes on items, invoices and bills, and Zoho Books produces the VAT summary for the period. Your accountant still files the return; the numbers come from the system rather than from folders." },
       { q: "Is Zoho Books good accounting software for small Lebanese companies?", a: "For most small and mid-sized companies, yes. It is online accounting software, a bookkeeping application and invoicing software in one, with a mobile app, and it grows into inventory, projects and payroll inputs later." },
       { q: "Do you also support Zoho Books after setup?", a: "Yes. As a Zoho Books partner we stay available for questions, changes and new entities after go-live." },

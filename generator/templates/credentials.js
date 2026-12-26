@@ -1,4 +1,4 @@
-// Credentials CSP4TECH holds in its own name. Used on the homepage and /clients.
+// Credentials CSP4TECH holds in its own name. The full cards; the footer (layout.js) carries the short row.
 module.exports = `<ul class="creds">
         <li><span class="cred-mark"><img src="/images/zoho-partner-badge.png" alt="Zoho Authorized Partner badge" width="150" height="42" loading="lazy"></span><h3>Zoho Authorized Partner</h3><p>Licences, setup and support through an official Zoho partner.</p></li>
         <li><span class="cred-mark"><img src="/images/zoho-logo.png" alt="Zoho" width="86" height="32" loading="lazy"></span><h3>Zoho Emerging Partner, Lebanon</h3><p>Zoho Partner Awards 2024. <a href="https://www.zoho.com/partners/awards.html" target="_blank" rel="noopener">See it on Zoho's website</a></p></li>
