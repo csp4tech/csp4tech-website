@@ -81,4 +81,4 @@ function page(s) {
   </section>`;
 }
 
-module.exports = { index, page, studies };
+module.exports = { card, index, page, studies };

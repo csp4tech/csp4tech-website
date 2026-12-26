@@ -325,6 +325,8 @@ function solutionLinks(slugs, solutions) {
 // ---------------------------------------------------------------------------
 // Hub: /industries
 // ---------------------------------------------------------------------------
+const SECTORS = require("../data/sectors");
+
 function hubPage(industries, hub, products) {
   const total = industries.reduce((n, i) => n + i.businesses.length, 0);
   const featured = industries.find((i) => i.slug === hub.featured.industry).businesses.find((b) => b.slug === hub.featured.business);
@@ -337,14 +339,8 @@ function hubPage(industries, hub, products) {
       <p class="tagline lead" style="max-width:760px;">${hub.lead}</p>
       <div class="hero-actions" style="justify-content:flex-start;margin-bottom:0;">
         <a href="/contact-us" class="btn btn-primary" data-open-contact>Book your free demo</a>
-        <a href="#all-industries" class="btn btn-ghost">Find your industry</a>
+        <a href="#all-industries" class="btn btn-ghost">Find your sector</a>
       </div>
-      <ul class="ind-facts">
-        <li><b>${industries.length}</b><span>industries</span></li>
-        <li><b>${total}</b><span>business types</span></li>
-        <li><b>1</b><span>place to work: your Zoho CRM</span></li>
-        <li><b>AR / EN</b><span>training language</span></li>
-      </ul>
     </div>
   </section>
 
@@ -353,7 +349,7 @@ function hubPage(industries, hub, products) {
       <div class="section-head">
         <span class="kicker">What it looks like</span>
         <h2>One example: ${featured.name.toLowerCase()}</h2>
-        <p>Every business type below has a screen like this one, with its own modules, numbers and charts. <a href="${BASE}${featured.industry}/${featured.slug}">See the full ${featured.name.toLowerCase()} page</a>.</p>
+        <p>We build a screen like this for each type of business, with its own modules, numbers and charts. <a href="${BASE}${featured.industry}/${featured.slug}">See the full ${featured.name.toLowerCase()} page</a>.</p>
       </div>
       ${dashboard(featured)}
     </div>
@@ -362,27 +358,16 @@ function hubPage(industries, hub, products) {
   <section class="section-alt" id="all-industries">
     <div class="container">
       <div class="section-head">
-        <span class="kicker">Pick yours</span>
-        <h2>${industries.length} industries, ${total} business types</h2>
-        <p>Open your industry for the overview, or go straight to your type of business to see its dashboard.</p>
+        <h2>The sectors we work in</h2>
+        <p>Open your sector to see how we set it up and which dashboards it uses.</p>
       </div>
-      <div class="ind-grid">
-        ${industries
-          .map(
-            (ind) => `
-        <div class="ind-card" style="--acc:${ind.accent}">
-          <div class="ind-card-head">
-            <h3><a href="${BASE}${ind.slug}">${ind.name}</a></h3>
-            <span>${ind.businesses.length} types</span>
-          </div>
-          <p>${ind.cardText}</p>
-          <ul>
-            ${ind.businesses.map((b) => `<li><a href="${BASE}${ind.slug}/${b.slug}">${b.name}</a></li>`).join("")}
-          </ul>
-          <a class="ind-card-more" href="${BASE}${ind.slug}">${ind.name} overview ${ARROW}</a>
-        </div>`
-          )
-          .join("")}
+      <div class="hub-sectors">
+        ${SECTORS.map((s) => `
+        <div id="${s.id}">
+          <h3>${s.name}</h3>
+          <p>${s.text}</p>
+          ${s.pages.map((slug) => { const ind = industries.find((i) => i.slug === slug); return `<a href="${BASE}${slug}">${ind.name}</a>`; }).join("")}
+        </div>`).join("")}
       </div>
     </div>
   </section>

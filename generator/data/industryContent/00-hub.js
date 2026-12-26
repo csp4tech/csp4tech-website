@@ -1,8 +1,8 @@
 // Copy for the /industries hub page.
 module.exports = {
   hub: {
-    metaTitle: "Zoho CRM by Industry | 165 Dashboards | CSP4TECH",
-    metaDescription: "Zoho CRM dashboards for 165 types of business in 19 industries, from clinics and gyms to contractors and NGOs, built on your live data by a Zoho partner.",
+    metaTitle: "Zoho CRM by Industry | Sample Dashboards | CSP4TECH",
+    metaDescription: "Zoho CRM set up for your sector: retail, distribution, manufacturing, construction, healthcare, hospitality, services and education, with sample dashboards.",
     h1: "Zoho CRM dashboards, made for your industry",
     lead: "Mini-apps built right inside your Zoho CRM, running on your live data. Pick your type of business and see the screen we would build for it: the modules, the numbers and the follow-ups that run by themselves.",
     featured: { industry: "healthcare", business: "dentists" },

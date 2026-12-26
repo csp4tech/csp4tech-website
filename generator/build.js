@@ -43,6 +43,9 @@ const solutionsIndexTpl = require("./templates/solutionsIndex");
 const solutionPageTpl = require("./templates/solutionPage");
 const marketPageTpl = require("./templates/marketPage");
 const servicePageTpl = require("./templates/servicePage");
+const clientsTpl = require("./templates/clients");
+const partnershipsTpl = require("./templates/partnerships");
+const locationsTpl = require("./templates/locations");
 const industryTpl = require("./templates/industryPages");
 const integrationTpl = require("./templates/integrationPages");
 const integrationPages = require("./data/integrationPages");
@@ -104,12 +107,14 @@ function copyAssets() {
   {
     // Light styles, then the dark-mode copy generated from them, then the
     // hand-written dark-mode fixes (see generator/tools/darkcss.js).
-    const baseCss = fs.readFileSync(path.join(assetsDir, "style.css"), "utf8");
+    const baseCss = ["style.css", "clear.css"].map((f) => fs.readFileSync(path.join(assetsDir, f), "utf8")).join("\n");
     const darkCss = require("./tools/darkcss")(baseCss);
     const darkFixes = fs.readFileSync(path.join(assetsDir, "dark.css"), "utf8");
     fs.writeFileSync(path.join(DIST, "css", "style.css"), minifyCss(baseCss + "\n" + darkCss + "\n" + darkFixes));
   }
   fs.copyFileSync(path.join(assetsDir, "main.js"), path.join(DIST, "js", "main.js"));
+  for (const f of ["squares.js", "home.js"]) fs.copyFileSync(path.join(assetsDir, f), path.join(DIST, "js", f));
+  fs.cpSync(path.join(assetsDir, "home"), path.join(DIST, "images", "home"), { recursive: true });
   fs.copyFileSync(path.join(assetsDir, "theme.js"), path.join(DIST, "js", "theme.js"));
   // Real CSP4TECH brand assets (replaced the placeholder recreated mark).
   fs.copyFileSync(path.join(assetsDir, "logo-mark.png"), path.join(DIST, "images", "logo-mark.png"));
@@ -253,7 +258,7 @@ function build() {
     description: "Top Zoho Partner in Lebanon for 2026. Zoho Authorized Partner in Beirut since 2018, ISO 27001 certified: CRM, Books, HR and ERP setup in Arabic or English.",
     path: "/",
     bodyHtml: homeTpl(products, blogPosts),
-    extraHead: websiteSchema() + faqSchema(faq),
+    extraHead: websiteSchema(),
   });
 
   // About
@@ -264,6 +269,15 @@ function build() {
     bodyHtml: aboutTpl(),
     extraHead: faqSchema(aboutTpl.faqs) + personSchema(),
   });
+
+  // Clients, partnerships and locations (menu structure, Dec 2026)
+  [
+    ["clients", "Clients", clientsTpl, "Our Clients in Lebanon and the Gulf | CSP4TECH", "Companies in Lebanon, Saudi Arabia, the UAE, Qatar, Kuwait, Iraq and Morocco that run on systems delivered by CSP4TECH, with success stories."],
+    ["partnerships", "Partnerships", partnershipsTpl, "Partnerships and Certifications | CSP4TECH", "CSP4TECH is a Zoho Authorized Partner, a Zoho Emerging Partner award winner for Lebanon, and certified to ISO 9001:2015 and ISO 27001:2022."],
+    ["locations", "Locations", locationsTpl, "Offices in Beirut, Riyadh, UAE and Noida | CSP4TECH", "Addresses and contact details for CSP4TECH in Beirut, Riyadh, the UAE and Noida, and the countries we serve in the Gulf, Iraq and North Africa."],
+  ].forEach(([slug, name, tpl, title, description]) =>
+    emit(`${slug}.html`, { title, description, path: `/${slug}`, bodyHtml: tpl(), extraHead: breadcrumbSchema([{ name: "Home", url: "/" }, { name, url: `/${slug}` }]) })
+  );
 
   // Get started: free Zoho trials through CSP4TECH's partner sign-up links
   emit("get-started.html", {
@@ -731,6 +745,9 @@ function build() {
   const staticUrls = [
     { loc: "/", changefreq: "weekly", priority: "1.0" },
     { loc: "/about", changefreq: "monthly", priority: "0.7" },
+    { loc: "/clients", changefreq: "monthly", priority: "0.8" },
+    { loc: "/partnerships", changefreq: "monthly", priority: "0.6" },
+    { loc: "/locations", changefreq: "monthly", priority: "0.7" },
     { loc: "/get-started", changefreq: "monthly", priority: "0.8" },
     { loc: "/faq", changefreq: "monthly", priority: "0.7" },
     { loc: "/case-studies/", changefreq: "monthly", priority: "0.8" },

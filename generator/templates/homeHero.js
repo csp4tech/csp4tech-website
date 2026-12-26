@@ -271,19 +271,12 @@ module.exports = function homeHero(config) {
       <div class="hx-text">
         <p class="hx-pill"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>Top Zoho Partner in Lebanon · 2026</p>
         <h1><span class="hx-kick">Zoho Partner for the MENA Region &amp; Africa</span> The ERP and operating system <span class="hx-h1-accent">for your whole business</span></h1>
-        <p class="hx-lead">One connected system for sales, accounting, inventory, HR and customer service, built on Zoho One, Odoo or Microsoft Business Central. Configured for local currencies, VAT and Arabic by our team in Beirut, with offices in Riyadh, the UAE and Noida. Your partner for <a href="/solutions/erp-solutions-lebanon">ERP in Lebanon</a> and <a href="/solutions/crm-software-lebanon">CRM</a>.</p>
+        <p class="hx-lead">One connected system for sales, accounting, stock, HR and customer service, set up by our team in Beirut. See <a href="/solutions/erp-solutions-lebanon">ERP in Lebanon</a> and <a href="/solutions/crm-software-lebanon">CRM</a>.</p>
         <div class="hx-actions">
           <a href="/get-started" class="btn hx-btn-main">Start free trial</a>
-          <a href="/contact-us" class="btn hx-btn-dark" data-open-contact data-contact-mode="demo">Request a demo <span aria-hidden="true">&rarr;</span></a>
+          <a href="/contact-us" class="hx-second" data-open-contact data-contact-mode="demo">Request a demo</a>
         </div>
-        <div class="hx-trust">
-          <div class="hx-partners">
-            <img src="/images/zoho-partner-badge.png" alt="Zoho Authorized Partner" width="150" height="42">
-            <span class="hx-p"><img src="/images/platform-logos/odoo.svg" alt="Odoo" width="58" height="18"><small>ERP solutions</small></span>
-            <span class="hx-p"><img src="/images/platform-logos/microsoft.svg" alt="Microsoft" width="20" height="20"><small>Dynamics 365<br>Business Central</small></span>
-          </div>
-          <ul class="hx-facts">${trust.map((t) => `<li>${t}</li>`).join("")}</ul>
-        </div>
+        <ul class="hx-facts">${trust.map((t) => `<li>${t}</li>`).join("")}</ul>
       </div>
       <div class="hx-art" aria-hidden="true">
         <span class="hx-orbit hx-orbit-1"></span>
@@ -304,7 +297,7 @@ module.exports = function homeHero(config) {
     <div class="hx-band">
       <div class="container">
         ${dashboard()}
-        <p class="hx-note">Interactive example with sample data: click the tabs or the apps on the left. We build yours around your own sales, finance and operations.</p>
+        <p class="hx-note">Interactive example with sample data: choose a tab to see each department. <button type="button" data-hd-pause hidden>Pause the live numbers</button></p>
       </div>
     </div>
   </section>`;
