@@ -252,3 +252,6 @@ html[data-theme="dark"] .eco-hub li img { background: none; padding: 0; }
 html[data-theme="dark"] .eco-logos img[alt="ChatGPT"], html[data-theme="dark"] .eco-logos img[alt="Google Workspace"] { filter: brightness(0) invert(1); }
 html[data-theme="dark"] .eco-wires path { stroke: #33455F; }
 html[data-theme="dark"] .eco-wires .eco-flow { stroke: #4FD1C1; }
+
+html[data-theme="dark"] .con li span { background: #fff; }
+html[data-theme="dark"] .con li img { background: none; padding: 0; filter: none; }

@@ -269,3 +269,22 @@ main > .section-alt:not(.about-hero) { background: rgba(15,94,87,.045); }
 }
 @media (max-width: 760px) { .eco-col { grid-template-columns: 1fr; gap: 14px; } .eco-hub { padding: 28px 18px; } }
 @media (prefers-reduced-motion: reduce) { .eco-flow { display: none; } .eco-card, .eco-hub li a { transition: none; } }
+
+/* Homepage: "connected to your tools", one line of round logos that loops */
+.con .section-head { max-width: none; margin-bottom: 26px; } .con h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); max-width: none; } .con .section-head p { max-width: none; margin-top: 10px; } .con .center-link { margin-top: 20px; }
+.hx ~ section.con { padding: 34px 0 54px; }
+.con-line { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.con-track { display: flex; width: max-content; animation: conLoop 44s linear infinite; }
+.con-line:hover .con-track, .con-line:focus-within .con-track { animation-play-state: paused; }
+.con ul { list-style: none; display: flex; margin: 0; padding: 8px 0; }
+.con li { flex: 0 0 auto; width: 158px; }
+.con li a { display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--color-ink); font-size: .92rem; font-weight: 600; white-space: nowrap; }
+.con li span { display: flex; align-items: center; justify-content: center; width: 104px; height: 104px; border: 1px solid var(--color-border); border-radius: 50%; background: #fff; box-sizing: border-box; transition: border-color .2s, transform .2s; }
+.con li a:is(:hover, :focus-visible) span { border-color: var(--color-primary); transform: scale(1.05); }
+.con li img { width: auto; height: auto; max-width: 70px; max-height: 42px; min-height: 0; }
+.con li img:not([src*="woo"], [src*="sap"], [src*="stripe"]) { height: 42px; }
+.con li img:is([src*="woo"], [src*="sap"], [src*="stripe"]) { width: 70px; }
+.con li img[src*="whatsapp"] { transform: scale(1.4); }
+@keyframes conLoop { to { transform: translateX(-50%); } }
+@media (max-width: 560px) { .con li { width: 126px; } .con li span { width: 88px; height: 88px; } .con li a { font-size: .86rem; } .con-track { animation-duration: 36s; } }
+@media (prefers-reduced-motion: reduce) { .con-track { animation: none; } .con-line { overflow-x: auto; -webkit-mask-image: none; mask-image: none; } .con ul[aria-hidden] { display: none; } .con li span { transition: none; } }

@@ -52,6 +52,34 @@ const solutions = () => `
     <p class="container sol-note">Example screens with sample data.</p>
   </section>`;
 
+// Small on purpose: one line of round logos that loops. The full map is /ecosystem.
+// Logos name the tools only; no partnership is claimed.
+const TOOLS = [
+  ["WhatsApp", "integration-logos/whatsapp.svg", "/integrations/whatsapp-zoho-integration"],
+  ["Instagram", "integration-logos/instagram.svg", "/integrations/whatsapp-zoho-integration"],
+  ["Facebook", "integration-logos/facebook.svg", "/integrations/whatsapp-zoho-integration"],
+  ["SAP", "integration-logos/sap.svg", "/integrations/zoho-api-integration"],
+  ["Shopify", "platform-logos/shopify.svg", "/integrations/shopify-zoho-integration"],
+  ["WooCommerce", "integration-logos/woocommerce.svg", "/integrations/shopify-zoho-integration"],
+  ["Google Workspace", "integration-logos/google.svg", "/integrations/google-workspace-microsoft-365-zoho"],
+  ["Microsoft 365", "platform-logos/microsoft.svg", "/integrations/google-workspace-microsoft-365-zoho"],
+  ["Stripe", "integration-logos/stripe.svg", "/integrations/payment-gateway-zoho-integration"],
+  ["Slack", "integration-logos/slack.svg", "/integrations/google-workspace-microsoft-365-zoho"],
+  ["Claude", "integration-logos/claude.svg", "/ai-apps/"],
+  ["ChatGPT", "integration-logos/openai.svg", "/ai-apps/"],
+];
+const connects = () => {
+  const list = (dup) => `<ul${dup ? ' aria-hidden="true"' : ""}>${TOOLS.map(([n, f, h]) => `<li><a href="${h}"${dup ? ' tabindex="-1"' : ""}><span><img src="/images/${f}" alt="" fetchpriority="low" decoding="async"></span>${n}</a></li>`).join("")}</ul>`;
+  return `
+  <section class="con">
+    <div class="container">
+      <div class="section-head"><h2>Connected to the tools you already use</h2><p>WhatsApp, social media, SAP, your online shop and your email work together with your business system.</p></div>
+      <div class="con-line"><div class="con-track">${list()}${list(true)}</div></div>
+      <p class="center-link"><a href="/ecosystem">See what we connect</a></p>
+    </div>
+  </section>`;
+};
+
 const WHY = [
   ['<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>', "We listen first", "We learn how your business works before we recommend any software."],
   ['<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>', "Set up for your market", "Your currencies, VAT, payroll and e-invoicing rules, country by country."],
@@ -94,4 +122,4 @@ const contact = () => `
     </div>
   </section>`;
 
-module.exports = () => homeHero(config) + aiSection() + about() + solutions() + why() + sectorTiles() + clients() + contact() + '\n  <script src="/js/home.js" defer></script>';
+module.exports = () => homeHero(config) + aiSection() + about() + solutions() + connects() + why() + sectorTiles() + clients() + contact() + '\n  <script src="/js/home.js" defer></script>';
