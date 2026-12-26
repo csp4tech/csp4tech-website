@@ -259,14 +259,6 @@ const NODES = [
   ["analytics.svg", "Analytics", 14, 26, "#F26522"],
 ];
 
-// Countries with their own page, Gulf first, then the Levant and Africa.
-const FLAGS = require("../data/flags");
-const WHERE = [
-  ["sa", "saudi-arabia", "Saudi Arabia"], ["ae", "uae", "United Arab Emirates"], ["qa", "qatar", "Qatar"], ["kw", "kuwait", "Kuwait"],
-  ["bh", "bahrain", "Bahrain"], ["om", "oman", "Oman"], ["iq", "iraq", "Iraq"], ["jo", "jordan", "Jordan"], ["lb", "lebanon", "Lebanon"],
-  ["eg", "egypt", "Egypt"], ["ma", "morocco", "Morocco"], ["tn", "tunisia", "Tunisia"], ["dz", "algeria", "Algeria"], ["ly", "libya", "Libya"],
-];
-
 module.exports = function homeHero(config) {
   const trust = [
     `<b>${config.stats.projectsDelivered}</b> projects delivered`,
@@ -285,11 +277,6 @@ module.exports = function homeHero(config) {
           <a href="/contact-us" class="hx-second" data-open-contact data-contact-mode="demo">Request a demo</a>
         </div>
         <ul class="hx-facts">${trust.map((t) => `<li>${t}</li>`).join("")}</ul>
-        <div class="hx-where">
-          <p>Countries we serve</p>
-          <ul>${WHERE.map(([k, slug, n]) => `<li><a href="/markets/${slug}" title="${n}" aria-label="${n}">${FLAGS[k]}</a></li>`).join("")}</ul>
-          <a class="hx-all" href="/markets/">See all countries</a>
-        </div>
       </div>
       <div class="hx-art" aria-hidden="true">
         <span class="hx-orbit hx-orbit-1"></span>

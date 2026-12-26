@@ -92,6 +92,13 @@ function onTheGround(g, country) {
   </section>`;
 }
 
+// Arab country pages share one clear heading that matches their title tag.
+// Lebanon keeps its own: /lebanon/ already targets "Zoho Partner in Lebanon".
+const ARAB = {
+  "saudi-arabia": "Saudi Arabia", uae: "the UAE", qatar: "Qatar", kuwait: "Kuwait", bahrain: "Bahrain", oman: "Oman", iraq: "Iraq",
+  jordan: "Jordan", egypt: "Egypt", morocco: "Morocco", tunisia: "Tunisia", algeria: "Algeria", libya: "Libya",
+};
+
 module.exports = function marketPage(entry, siblings, products, section) {
   const others = siblings.filter((e) => e.slug !== entry.slug);
   const apps = entry.zohoApps.map((s) => products.find((p) => p.slug === s)).filter(Boolean);
@@ -103,7 +110,7 @@ module.exports = function marketPage(entry, siblings, products, section) {
       <div class="product-hero-icon-row">
         <span class="category-tag" style="margin-bottom:0;">${entry.kicker}</span>
       </div>
-      <h1>${entry.title}</h1>
+      <h1>${ARAB[entry.slug] ? `Zoho Partner in ${ARAB[entry.slug]}: ERP and CRM Systems` : entry.title}</h1>
       <p class="tagline lead" style="margin-bottom:24px;max-width:760px;">${entry.intro[0]}</p>
       <p style="margin:-8px 0 22px;font-weight:600;color:var(--color-primary-dark);">Your Zoho partner in ${entry.country}: CSP4TECH is a Zoho Authorized Partner.</p>
       <div class="hero-actions" style="justify-content:flex-start;margin-bottom:0;">

@@ -235,13 +235,3 @@ main > .section-alt:not(.about-hero) { background: rgba(15,94,87,.045); }
   .sa-stage ul { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 46px 22px; padding: 26px 0 24px; } .sa-stage li { position: relative; left: auto; top: auto; width: 100%; max-width: 158px; margin: 0 auto; } .sa-stage li:last-child:nth-child(odd) { grid-column: 1 / -1; } .sa-stage strong { font-size: .92rem; } .sa-text { font-size: 1rem; min-height: 3.4em; }
 }
 @media (prefers-reduced-motion: reduce) { .sa-orbit, .sa-wave, .sa-hub::before, .sa-stage li { animation: none; } .sa-stage a { transition: none !important; } }
-
-/* Hero: the countries we serve */
-.hx-where { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 26px; font-size: .9rem; }
-.hx-where p { margin: 0; flex-basis: 100%; font-weight: 600; color: var(--color-ink); }
-.hx-where ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; }
-.hx-where li a { display: block; border-radius: 5px; transition: transform .2s; }
-.hx-where li a:hover { transform: translateY(-3px); }
-.hx-where .fo-flag { display: block; width: 33px; height: 22px; border-radius: 4px; box-shadow: 0 0 0 1px rgba(20,30,45,.16); }
-.hx-all { font-weight: 600; color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .hx-where li a { transition: none; } .hx-where li a:hover { transform: none; } }
