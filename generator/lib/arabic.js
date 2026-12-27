@@ -23,8 +23,23 @@ const decode = (s) => s.replace(/&(#\d+|#x[\da-f]+|[a-z]+);/gi, (m, e) => (e[0] 
 const encode = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const NUM = /\d[\d,.]*\d|\d/g;
 
-function translator(names, missing) {
-  const d = new Map(names.flatMap((n) => [...load(n)]));
+// Same English word, other meaning on some pages: data/ar/fixes.txt.
+function fixesFor(p) {
+  const slug = p.split("/").pop();
+  return fs.readFileSync(path.join(DIR, "fixes.txt"), "utf8").split("\n").flatMap((l) => {
+    const m = l.match(/^([a-z][a-z, -]*) \| (.+?) => (.+)$/);
+    return m && m[1].split(", ").includes(slug) ? [[m[2], m[3]]] : [];
+  });
+}
+
+// Initials beside a name on the industry dashboards, taken from the Arabic name.
+const initials = (name) => {
+  const w = (name.match(/[\u0621-\u064a]+|[A-Za-z]+/g) || []).map((x) => x.replace(/^ال(?=..)/, "")).filter((x, i) => !(i === 0 && /^(د|السيد|السيدة|الآنسة|سيد|سيدة|آنسة)$/.test(x)));
+  return w.slice(0, 2).map((x) => x[0]).join(" ");
+};
+
+function translator(names, missing, fixes = []) {
+  const d = new Map([...names.flatMap((n) => [...load(n)]), ...fixes]);
   const one = (s) => {
     if (!/[A-Za-z]/.test(s)) return s;
     if (d.has(s)) return d.get(s);
@@ -53,7 +68,7 @@ const attr = (s) => encode(s).replace(/"/g, "&quot;");
 
 function toArabic(html, page) {
   const missing = new Set();
-  const t = translator(["common", ...[].concat(page.texts)], missing);
+  const t = translator(["common", ...[].concat(page.texts)], missing, fixesFor(page.path));
   const links = Object.fromEntries(Object.entries(PAGES).map(([en, p]) => [en, p.path]));
 
   html = html
@@ -76,7 +91,7 @@ function toArabic(html, page) {
     .replace("</b> &amp; <b>ISO 27001</b> certified", "</b> و<b>ISO 27001</b> certified");
 
   // Questions and the page path, as Google reads them: only what is translated.
-  const quiet = translator(["common", ...[].concat(page.texts)], new Set());
+  const quiet = translator(["common", ...[].concat(page.texts)], new Set(), fixesFor(page.path));
   html = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>\n?/g, (m, src) => {
     const j = JSON.parse(src);
     if (j["@type"] === "FAQPage") {
@@ -129,6 +144,10 @@ function toArabic(html, page) {
     tokens[i] = lead + encode(ar) + k.match(/\s*$/)[0];
   }
   html = head + tokens.join("");
+  if (/^\/ar\/industries\/.+\//.test(page.path)) {
+    html = html.replace(/(<span class="dash-av"[^>]*>)[^<]*(<\/span>\s*<div><b>)([^<]*)/g, (m, a, b, n) => a + encode(initials(decode(n))) + b + n)
+      .replace(/(<div class="dash-brand"><span>)[^<]*(<\/span><b>)([^<]*)/, (m, a, b, n) => a + encode(decode(n).replace(/^ال(?=..)/, "")[0]) + b + n);
+  }
   return { html, missing: [...missing] };
 }
 
