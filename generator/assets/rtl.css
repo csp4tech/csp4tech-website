@@ -10,7 +10,7 @@ body, button, input, textarea, select, h1, h2, h3, h4, h5, h6 { font-family: var
 *, *::before, *::after { letter-spacing: 0 !important; }
 .ab::before { background: linear-gradient(-90deg, #0B1F3A 0%, rgba(11,31,58,.96) 38%, rgba(11,31,58,.8) 52%, rgba(11,31,58,.12) 72%, rgba(11,31,58,0) 100%); }
 .ab-bg { transform: scaleX(-1); }
-.sol-nav svg { transform: scaleX(-1); }
+.sol-nav svg, .ind-biz-go svg { transform: scaleX(-1); }
 a[href^="tel:"], a[href^="mailto:"] { direction: ltr; unicode-bidi: isolate; text-align: right; }
 .con-line, .con-track, .trusted-marquee, .trusted-track { direction: ltr; }
 .con-track a, .con-track li { direction: rtl; }

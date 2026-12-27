@@ -187,7 +187,7 @@ module.exports = [
       { feature: "Time-off / leave management", cells: [true, true, "Basic"] },
       { feature: "Onboarding workflows", cells: [true, true, true] },
       { feature: "Performance reviews", cells: ["Higher tier", "Higher tier", "Higher tier"] },
-      { feature: "Native payroll", cells: ["Add-on (US/India/UAE)", "Add-on", "Yes (US only)"] },
+      { feature: "Native payroll", cells: ["Add-on (US, India, GCC)", "Add-on", "Yes (US only)"] },
       { feature: "Org chart", cells: [true, true, true] },
       { feature: "Custom workflow automation", cells: [true, "Basic", false] },
       { feature: "Multi-country HR support", cells: ["Partial", "Partial", false] },
@@ -213,7 +213,7 @@ module.exports = [
       },
       {
         q: "Does Zoho People include payroll?",
-        a: "Not natively in the base HR plans. Zoho People integrates with Zoho Payroll, a separate product currently available only in the US, India, and UAE — elsewhere, payroll needs a separate tool.",
+        a: "Not natively in the base HR plans. Zoho People integrates with Zoho Payroll, a separate product available in a limited set of countries, including the US, India and the six GCC countries. Elsewhere, Lebanon included, payroll needs a separate tool.",
       },
       {
         q: "Does Gusto work outside the United States?",

@@ -68,6 +68,9 @@ function toArabic(html, page) {
     .replace('<script src="/js/main.js" defer>', '<script src="/js/ar.js" defer></script>\n  <script src="/js/main.js" defer>')
     // Client quotes are the clients' own English words: not translated, not shown.
     .replace(/\s*<figure class="cs-quote">[\s\S]*?<\/figure>/g, "")
+    // Client reviews on the CRM page: left out on the owner's request.
+    .replace(/\s*<section>\s*<div class="container">\s*<div class="section-head">\s*<span class="kicker" id="crm-reviews">[\s\S]*?<\/section>/, "")
+    .replace(/<a href="#crm-reviews">[\s\S]*?<\/a>/g, "")
     // Pieces around bold words whose order differs in Arabic.
     .replace("/hero/about-network.svg", "/hero/about-network-ar.svg")
     .replace("</b> &amp; <b>ISO 27001</b> certified", "</b> و<b>ISO 27001</b> certified");
@@ -90,6 +93,9 @@ function toArabic(html, page) {
       });
     } else if (j["@type"] === "Service") {
       Object.assign(j, { name: page.title, serviceType: page.title, description: page.description, inLanguage: "ar", url: j.url && j.url.replace(/^(https:\/\/[^/]+).*/, `$1${page.path}`) });
+    } else if (j["@type"] === "Article" || j["@type"] === "BlogPosting") {
+      const u = (j.url || j.mainEntityOfPage || "https://www.csp4tech.com").replace(/^(https:\/\/[^/]+).*/, `$1${page.path}`);
+      Object.assign(j, { headline: quiet(j.headline) || page.title, description: page.description, inLanguage: "ar", mainEntityOfPage: u });
     } else return m;
     return `<script type="application/ld+json">${JSON.stringify(j)}</script>\n`;
   });

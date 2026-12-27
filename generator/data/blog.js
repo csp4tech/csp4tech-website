@@ -99,7 +99,7 @@ module.exports = [
         "Leave policies configured to Lebanese labor norms and your own company policy",
         "Self-service leave requests and approvals, no more WhatsApp messages to HR",
         "Onboarding checklists so nothing gets missed with a new hire",
-        "Integration with Zoho Payroll so leave and pay stay in sync",
+        "Leave linked to payroll built on Zoho Creator, because Zoho Payroll does not cover Lebanon",
       ] },
       { p: "The rollout itself is usually the fast part — the real work is agreeing on the leave and approval policies up front, since the system will now enforce whatever you configure. We spend most of the project time on that conversation, not the software." },
     ],
