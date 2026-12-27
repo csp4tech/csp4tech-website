@@ -5,7 +5,7 @@ module.exports = function terms() {
   <section class="hero" style="padding-bottom:32px;">
     <div class="container hero-inner">
       <h1>Terms of Use</h1>
-      <p class="lead">Last updated: ${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
+      <p class="lead">Last updated: 27 December 2026</p>
     </div>
   </section>
   <section style="padding-top:0;">
@@ -36,8 +36,6 @@ module.exports = function terms() {
 
         <h2>Contact us</h2>
         <p>Questions about these terms can be sent to <a href="mailto:${config.email}">${config.email}</a>.</p>
-
-        <p style="font-size:.85rem;color:#9C9AC4;margin-top:32px;">This page is a general template and has not been reviewed by a lawyer. Before relying on it, have it checked against the requirements that apply to your business in Lebanon.</p>
       </div>
     </div>
   </section>`;

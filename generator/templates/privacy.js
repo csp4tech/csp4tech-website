@@ -5,7 +5,7 @@ module.exports = function privacy() {
   <section class="hero" style="padding-bottom:32px;">
     <div class="container hero-inner">
       <h1>Privacy Policy</h1>
-      <p class="lead">Last updated: ${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
+      <p class="lead">Last updated: 27 December 2026</p>
     </div>
   </section>
   <section style="padding-top:0;">
@@ -18,7 +18,7 @@ module.exports = function privacy() {
         <p>We do not sell, rent, or trade your personal information to third parties.</p>
 
         <h2>Cookies and analytics</h2>
-        <p>This site does not currently use tracking or advertising cookies. If we add analytics tools in the future to understand site usage, we will update this policy to describe what is collected and how to opt out.</p>
+        <p>This site uses Google Analytics. It sets cookies in your browser and shows us how visitors use the site: for example, which pages they open and whether they click our phone, WhatsApp or free trial links. We do not use advertising cookies. You can block or delete these cookies at any time in your browser settings.</p>
 
         <h2>How we use your information</h2>
         <ul>
@@ -38,8 +38,6 @@ module.exports = function privacy() {
 
         <h2>Contact us</h2>
         <p>Questions about this policy can be sent to <a href="mailto:${config.email}">${config.email}</a> or by post to ${config.address.lebanon}.</p>
-
-        <p style="font-size:.85rem;color:#9C9AC4;margin-top:32px;">This policy is a general template and has not been reviewed by a lawyer. Before relying on it, have it checked against the data-protection requirements that apply to your business in Lebanon and any other countries your clients are based in.</p>
       </div>
     </div>
   </section>`;

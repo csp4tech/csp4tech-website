@@ -66,6 +66,8 @@ function toArabic(html, page) {
     .replace('content="en_US"', 'content="ar_AR"')
     .replace('<link rel="stylesheet" href="/css/style.css">', '<link rel="preload" href="/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/css/rtl.css">')
     .replace('<script src="/js/main.js" defer>', '<script src="/js/ar.js" defer></script>\n  <script src="/js/main.js" defer>')
+    // Client quotes are the clients' own English words: not translated, not shown.
+    .replace(/\s*<figure class="cs-quote">[\s\S]*?<\/figure>/g, "")
     // Pieces around bold words whose order differs in Arabic.
     .replace("/hero/about-network.svg", "/hero/about-network-ar.svg")
     .replace("</b> &amp; <b>ISO 27001</b> certified", "</b> و<b>ISO 27001</b> certified");

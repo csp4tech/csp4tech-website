@@ -1,7 +1,7 @@
 // Arabic pages, keyed by the English address. Add a line here (and its texts
 // in a .txt file) and the build makes the page, the language links on both
 // versions and the sitemap entry. Modern Standard Arabic.
-const FOLDERS = ["/", "/services", "/industries", "/solutions", "/ai-apps", "/odoo", "/integrations"]; // addresses that are a folder's index.html
+const FOLDERS = ["/", "/services", "/industries", "/solutions", "/ai-apps", "/odoo", "/integrations", "/case-studies", "/compare"]; // addresses that are a folder's index.html
 const page = (en, texts, title, description) => {
   const p = en === "/" ? "" : en, end = FOLDERS.includes(en) ? "/index.html" : ".html";
   return [en, { path: `/ar${p}`, file: `ar${p}${end}`, from: `${p}${end}`.slice(1), texts, title, description }];
@@ -70,4 +70,18 @@ module.exports = Object.fromEntries([
   page("/integrations/shopify-zoho-integration", ["home", "business", "markets", "company", "services", "solutions", "ai", "integrations"], "ربط Shopify مع Zoho | الطلبات والمخزون والفواتير", "اربط Shopify مع Zoho Inventory وBooks وZoho CRM: الطلبات والمخزون والدفع عند الاستلام والفواتير في مسار واحد."),
   page("/integrations/google-workspace-microsoft-365-zoho", ["home", "business", "markets", "company", "services", "solutions", "ai", "integrations"], "ربط Zoho CRM مع Gmail وOutlook وMicrosoft 365", "اربط Zoho CRM مع Gmail وOutlook وTeams: الرسائل والاجتماعات والملفات في سجل العميل من دون نسخ."),
   page("/integrations/payment-gateway-zoho-integration", ["home", "business", "markets", "company", "services", "solutions", "ai", "integrations"], "ربط بوابات الدفع مع Zoho | روابط دفع وبطاقات", "اربط بوابة دفع مع Zoho Books: رابط دفع على كل فاتورة، وتسجيل تلقائي للمدفوعات، وأقساط ودفعات مقدمة."),
+  page("/faq", ["home", "business", "markets", "company", "services", "solutions", "ai", "integrations", "info"], "أسئلة شائعة عن زوهو | الكلفة والمدة والعربية", "أجوبة صريحة عن كلفة تنفيذ Zoho ومدته، والعمل بالعربية، والليرة والدولار، والفوترة الإلكترونية، والعمل مع شريك معتمد من Zoho."),
+  page("/glossary", ["home", "business", "markets", "company", "services", "solutions", "ai", "integrations", "info"], "مصطلحات إدارة العملاء CRM وERP وزوهو | شرح بسيط", "83 مصطلحاً في إدارة العملاء (CRM) وERP وZoho، مشروحة بالعربية بلغة بسيطة، مع روابط إلى الصفحات ذات الصلة."),
+  page("/privacy-policy", ["home", "business", "markets", "company", "services", "solutions", "ai", "integrations", "info"], "سياسة الخصوصية | CSP4TECH", "ما المعلومات التي تجمعها CSP4TECH عبر هذا الموقع، وكيف نستخدمها، والخيارات المتاحة لك."),
+  page("/terms", ["home", "business", "markets", "company", "services", "solutions", "ai", "integrations", "info"], "شروط الاستخدام | CSP4TECH", "الشروط التي تنظم استخدامك لموقع CSP4TECH."),
+  page("/zoho-suites", ["home", "business", "markets", "company", "services", "solutions", "ai", "integrations", "info"], "مقارنة حزم زوهو | Zoho One وCRM Plus وغيرها", "قارن حزم Zoho: ‏Zoho One وCRM Plus وFinance Plus وPeople Plus وService Plus، واعرف أيها يناسب حجم فريقك."),
+  page("/compare", ["home", "business", "markets", "company", "services", "solutions", "ai", "integrations", "info"], "مقارنة زوهو مع Salesforce وQuickBooks وغيرهما", "مقارنات صادقة بين تطبيقات Zoho وSalesforce وHubSpot وQuickBooks وXero وBambooHR وZendesk في الأسعار والمزايا."),
+  page("/case-studies", ["home", "business", "markets", "company", "services", "solutions", "ai", "integrations", "info"], "قصص عملاء | مشاريع ERP وإدارة العملاء في المنطقة", "قصص شركات في المدفوعات والعقارات والاستيراد والتجارة الإلكترونية والنقل، وما الذي بنته لها CSP4TECH على Zoho."),
+  page("/case-studies/areeba", ["home", "business", "markets", "company", "services", "solutions", "ai", "integrations", "info"], "قصة areeba | أتمتة قبول التجار على Zoho CRM", "كيف أتمتت areeba قرارات قبول التجار في لبنان والعراق على Zoho CRM، مع متابعة المستندات الناقصة."),
+  page("/case-studies/atelier33", ["home", "business", "markets", "company", "services", "solutions", "ai", "integrations", "info"], "قصة Atelier33 | عروض أسعار بالتكلفة الواصلة", "كيف تسعّر Atelier33 مشاريع الإضاءة من التكلفة الواصلة الحقيقية داخل Zoho CRM، حسب المسار وشرط التسليم والعملة."),
+  page("/case-studies/class-a-properties", ["home", "business", "markets", "company", "services", "solutions", "ai", "integrations", "info"], "قصة Class A Properties | Zoho CRM للعقارات", "كيف تدير Class A Properties الاستفسارات والمعاينات والصفقات العقارية في Zoho CRM."),
+  page("/case-studies/avais-real-estate", ["home", "business", "markets", "company", "services", "solutions", "ai", "integrations", "info"], "قصة Avais Real Estate | Zoho One للعقارات", "كيف جمعت Avais Real Estate Group المبيعات والمالية والموارد البشرية على Zoho One."),
+  page("/case-studies/allo-taxi", ["home", "business", "markets", "company", "services", "solutions", "ai", "integrations", "info"], "قصة Allo Taxi | خدمة العملاء على Zoho CRM Plus", "كيف جمعت Allo Taxi علاقات العملاء وحسابات الشركات وطلبات الخدمة على Zoho CRM Plus."),
+  page("/case-studies/kapitano", ["home", "business", "markets", "company", "services", "solutions", "ai", "integrations", "info"], "قصة Kapitano | ربط متجر إلكتروني مع Zoho CRM", "كيف ربطت Kapitano متجرها الإلكتروني في سوريا مع Zoho CRM ليصل كل عميل وطلب تلقائياً."),
+  page("/case-studies/morocco-welcome", ["home", "business", "markets", "company", "services", "solutions", "ai", "integrations", "info"], "قصة Morocco Welcome | عملاء ومستندات وفواتير على Zoho", "كيف ربطت Morocco Welcome العملاء والمستندات والفواتير على Zoho CRM وWriter وBooks."),
 ]);
