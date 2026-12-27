@@ -29,6 +29,30 @@ module.exports = {
     ["NSSF", "Employer 8% + 6% + 5%, employee 3%", "Sickness and maternity, family benefits and end of service, with monthly limits on the first two. Zoho Payroll does not cover Lebanon. We build the calculation in Zoho Creator, using the rules your accountant confirms."],
     ["Language", "Arabic and English", "Each user picks a language. Invoices and quotes can carry both."],
   ],
+  money: {
+    title: "Accounting and payroll for Lebanon",
+    text: "From the first invoice to the trial balance, and from attendance to the payslip, everything ends up in the same books.",
+    items: [
+      ["Accounting", "Invoices, bills, expenses and bank accounts in Zoho Books, on the Ministry of Finance chart of accounts."],
+      ["Trial balance", "Ready at any date, not only at year end. Open an account to see the entries behind it."],
+      ["VAT", "11% on sales and purchases, recorded as you work, with a VAT report ready for your accountant to file."],
+      ["Multi-currency", "Dollars and pounds side by side. The rate stays on every invoice and payment, and exchange gains and losses are recorded."],
+      ["Payroll", "Salaries in dollars, pounds or both, calculated in an app we build in Zoho Creator, then posted to your accounts."],
+      ["NSSF", "Employer and employee shares calculated each month with their limits, together with the end-of-service amount."],
+    ],
+    links: [["Zoho Books in Lebanon", "/solutions/zoho-books-lebanon"], ["Payroll software in Lebanon", "/solutions/payroll-software-lebanon"]],
+  },
+  // Sample figures. Debits and credits both total 430,900.
+  trial: {
+    rows: [
+      ["1", "Capital", 0, 120000], ["2", "Equipment and vehicles", 68000, 0], ["3", "Stock", 54000, 0], ["4", "Customers", 47500, 0],
+      ["4", "Suppliers", 0, 38200], ["4", "VAT to pay", 0, 6300], ["4", "NSSF to pay", 0, 3400], ["5", "Bank account in dollars", 41300, 0],
+      ["5", "Cash in Lebanese pounds", 5000, 0], ["6", "Purchases and expenses", 152600, 0], ["6", "Salaries and NSSF", 62500, 0], ["7", "Sales", 0, 263000],
+    ],
+  },
+  // Sample payslip: salary of $1,000 at LBP 89,500. Rates and limits from PwC
+  // (reviewed July 2026): 8% and 3% up to LBP 120m, 6% up to LBP 18m, 5% with no limit.
+  pay: { salary: 1000, rate: 89500 },
   steps: [
     ["We listen", "A free first meeting, at your office or online. You show us how the work runs today."],
     ["We plan", "You get the list of apps, what each one will do, and a plan with dates before you commit."],
@@ -48,6 +72,7 @@ module.exports = {
     { q: "Can I buy Zoho licences through you?", a: "Yes. We supply Zoho licences for new and existing customers, and we help you choose the right edition so you do not pay for users or apps you will not use." },
     { q: "Does Zoho work with Lebanese VAT and two currencies?", a: "Yes, once it is set up for Lebanon. Zoho Books handles 11% VAT and invoices in US dollars and Lebanese pounds. The base currency and the exchange rates must be set correctly before the first invoice, so we do that at the start." },
     { q: "Does Zoho Payroll work in Lebanon?", a: "No, Zoho Payroll does not cover Lebanon. We keep employee data in Zoho People and build the salary and NSSF calculation in Zoho Creator, using the rules your accountant confirms." },
+    { q: "Can I get a trial balance on the Lebanese chart of accounts?", a: "Yes. We load the Ministry of Finance chart of accounts into Zoho Books, or the chart your accountant uses, and the trial balance follows it. You can open it for any date and export it for your accountant." },
     { q: "Do you visit companies outside Beirut?", a: "Yes. Our Lebanon office is in Beirut, and we work on site in Tripoli, Sidon, Tyre, Zahle, Jounieh, Byblos and Baabda too. We plan full working days there and do the rest online." },
     { q: "How long does it take to set up Zoho?", a: "One app, such as Zoho CRM or Zoho Books, usually takes weeks, not months. A full system takes longer, depending on the number of apps and the state of your data. You get a plan with dates before you commit." },
     { q: "How much does it cost?", a: "The first meeting is free, and we quote once we agree on what you need. Zoho licences are billed separately." },
