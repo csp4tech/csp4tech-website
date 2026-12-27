@@ -7,9 +7,9 @@ module.exports = [
   {
     slug: "erp-software-saudi-arabia",
     kicker: "ERP in Saudi Arabia",
-    title: "ERP Software in Saudi Arabia: Sales, Stock, Accounting and Payroll, Ready for ZATCA",
-    metaTitle: "ERP Software in Saudi Arabia | ZATCA, VAT & GOSI Payroll",
-    metaDescription: "ERP software in Saudi Arabia, in Arabic and English: sales, stock, accounting and HR with ZATCA e-invoicing, 15% VAT and GOSI payroll. Riyadh office. Free demo.",
+    title: "ERP Software in Saudi Arabia for Riyadh, Jeddah and Dammam, Ready for ZATCA",
+    metaTitle: "ERP Software in Saudi Arabia | Riyadh, Jeddah & Dammam",
+    metaDescription: "ERP software for Riyadh, Jeddah, Dammam and all Saudi Arabia: sales, stock, accounting and HR with ZATCA e-invoicing, 15% VAT and GOSI. Riyadh office.",
     intro: [
       "An ERP system in Saudi Arabia has to do more than join sales, stock and accounts. Once ZATCA calls your company, invoices go through its Fatoora platform. VAT is 15%, salaries are paid with a wage file for Mudad, and GOSI now runs two sets of rates side by side. If these sit outside the ERP, your team does the work twice.",
       "CSP4TECH has an office in Al Olaya, Riyadh, and has implemented business systems since 2018. We are a Zoho Authorized Partner, and we also have implementation experience with Odoo and Microsoft Dynamics 365 Business Central (we are not an official partner of either), so we can recommend the platform that fits your company and explain why.",
@@ -66,15 +66,16 @@ module.exports = [
     integrations: ["pos-zoho-integration", "payment-gateway-zoho-integration", "whatsapp-zoho-integration"],
     extraFaqs: [
       { q: "How long does an ERP project take?", a: "A focused setup for a small company takes a few weeks. Several departments with stock, payroll and migration usually take two to four months. We agree the plan after you sign off the requirements." },
+      { q: "Do you work with companies in Jeddah and Dammam?", a: "Yes. We set up ERP systems for companies in Jeddah, Dammam, Khobar and other Saudi cities from our Riyadh office, with online sessions and visits agreed in the plan." },
       { q: "Can we start with accounting and e-invoicing only?", a: "Yes. Many companies start with accounting and ZATCA, then add stock, CRM and HR on the same system." },
     ],
   },
   {
     slug: "erp-software-uae",
     kicker: "ERP in the UAE",
-    title: "ERP Software in the UAE: One System for Sales, Stock, Accounting and HR",
-    metaTitle: "ERP Software in UAE | VAT, Corporate Tax & WPS Payroll",
-    metaDescription: "ERP software in the UAE for sales, stock, accounting and HR, with 5% VAT, corporate tax, WPS payroll and e-invoicing for 2027. In Arabic and English. Free demo.",
+    title: "ERP Software in the UAE: One System for Companies in Dubai and Abu Dhabi",
+    metaTitle: "ERP Software in UAE | Dubai & Abu Dhabi, VAT & WPS Payroll",
+    metaDescription: "ERP software for companies in Dubai, Abu Dhabi and the UAE: sales, stock, accounting and HR, with 5% VAT, corporate tax, WPS and e-invoicing. Free demo.",
     intro: [
       "For a company in the UAE, an ERP now has to be ready for four things at once: 5% VAT, 9% corporate tax above AED 375,000 of taxable income, salaries through the Wage Protection System, and e-invoicing, which starts in 2027. When sales, stock and accounts are in different systems, each of these becomes a separate project.",
       "CSP4TECH puts them in one system. We are a Zoho Authorized Partner active in the UAE, implementing business systems since 2018, and we also have implementation experience with Odoo and Microsoft Dynamics 365 Business Central (we are not an official partner of either). We recommend the platform after we understand your work, not before.",
@@ -131,6 +132,7 @@ module.exports = [
     integrations: ["pos-zoho-integration", "shopify-zoho-integration", "payment-gateway-zoho-integration"],
     extraFaqs: [
       { q: "How long does an ERP project take?", a: "A focused setup for a small company takes a few weeks. Several departments with stock, payroll and migration usually take two to four months. We agree the plan after you sign off the requirements." },
+      { q: "Do you set up ERP for companies in Dubai and Abu Dhabi?", a: "Yes. We implement ERP for trading, contracting, manufacturing and service companies in Dubai, Abu Dhabi, Sharjah and the other emirates. To compare the main systems first, read our guide to the <a href=\"/blog/best-erp-software-uae-dubai\">best ERP software in the UAE</a>." },
       { q: "Can you move us from Tally, QuickBooks or Excel?", a: "Yes. We move customers, suppliers, items, opening balances and open invoices, and check the totals with your accountant before go-live." },
     ],
   },

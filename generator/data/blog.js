@@ -372,6 +372,7 @@ module.exports.push(...require("./blogZoho"));
 module.exports.push(...require("./blogZoho2"));
 module.exports.push(...require("./blogZoho3"));
 module.exports.push(...require("./blogLeads"));
+module.exports.push(...require("./blogErpUae"));
 const compare = require("./blogCompare");
 module.exports.push(...compare.posts);
 // Fuller head-to-head rewrites of older posts, kept at the same addresses.

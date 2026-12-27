@@ -728,7 +728,7 @@ module.exports = [
 
 // New pages from the December 2026 keyword study. Their FAQs are split into
 // `faqs` and `extraFaqs` only to keep the files readable; joined here.
-[...require("./solutionsNew1"), ...require("./solutionsNew2"), ...require("./solutionsNew3"), ...require("./solutionsNew4"), ...require("./solutionsNew5"), ...require("./solutionsNew6"), ...require("./solutionsNew7")].forEach((e) => {
+[...require("./solutionsNew1"), ...require("./solutionsNew2"), ...require("./solutionsNew3"), ...require("./solutionsNew4"), ...require("./solutionsNew5"), ...require("./solutionsNew6"), ...require("./solutionsNew7"), ...require("./solutionsNew8")].forEach((e) => {
   const { extraFaqs, ...rest } = e;
   module.exports.push({ ...rest, faqs: [...rest.faqs, ...(extraFaqs || [])] });
 });

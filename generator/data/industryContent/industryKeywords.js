@@ -125,7 +125,7 @@ module.exports = {
     "LW-05": { faq2: { q: "Is this a freight forwarding ERP?", a: "For many forwarders, yes: quotes, bookings, sea, air and road shipments, documents and costs in one Zoho setup." } },
     "LW-09": { faq2: { q: "Is this an ERP for cold storage?", a: "Yes. It works as an ERP for cold storage: rooms, pallets, temperatures, movements and storage billing." } },
     "LW-07": { faq2: { q: "Is Zoho good for courier and logistics companies?", a: "Yes. Zoho for courier and logistics companies tracks parcels, drivers, cash on delivery and merchant payouts." } },
-    "RE-04": { faq2: { q: "Is this facility management software?", a: "Yes. It is facility management software on Zoho: sites, assets, work orders, planned maintenance and SLAs." } },
+    "RE-04": { faq2: { q: "Is this facility management software?", a: "Yes. It is facility management software on Zoho: sites, assets, work orders, planned maintenance and SLAs. For the UAE and the Gulf, see <a href=\"/solutions/facility-maintenance-management-software\">facility and maintenance management software</a>." } },
     "RE-05": { faq2: { q: "Is Zoho good for coworking spaces?", a: "Yes. Zoho for coworking spaces covers members, desks, meeting room bookings, tours and invoices." } },
     "NP-05": { faq2: { q: "Is Zoho used by government entities?", a: "Zoho for government entities such as municipalities covers citizen requests, permits, inspections and projects." } },
     "MI-05": { faq2: { q: "Is this a chemical manufacturing ERP?", a: "For small and mid-sized producers, yes: batches, formulas, quality tests, safety data sheets and distributors in Zoho." } },
