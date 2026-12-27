@@ -295,7 +295,7 @@ module.exports = {
       { q: "Can you migrate us from Dynamics to Zoho?", a: "Yes. If moving to Zoho makes sense, we plan and run the migration of accounts, contacts, deals and history." },
       { q: "Can Dynamics and Zoho work side by side?", a: "Yes, through their APIs, for example Dynamics for sales and Zoho for another department. We check whether that is worth the complexity." },
       { q: "Do you build Power Apps?", a: "Yes, where Dynamics configuration alone cannot do the job." },
-      { q: "Do you work on Business Central or Finance?", a: "Our Dynamics work focuses on Sales, Customer Service and the Power Platform. We tell you if a request is outside that." },
+      { q: "Do you work on Business Central or Finance?", a: "Yes for Business Central: we implement it as an ERP option, from hands-on experience. For Dynamics 365 Finance, tell us what you need and we will say plainly if it is outside our work." },
     ],
   },
   "crm-software-lebanon": {
