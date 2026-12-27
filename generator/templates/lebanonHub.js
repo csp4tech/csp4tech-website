@@ -30,7 +30,7 @@ module.exports = function lebanonHub(entries, section) {
         <thead><tr><th>Topic</th><th>In Lebanon</th><th>How we set it up</th></tr></thead>
         <tbody>${H.rules.map(([a, b, d]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${d}</td></tr>`).join("")}</tbody>
       </table></div>
-      <p class="acc-checked">VAT rules checked on ${ACC.CHECKED}. Rules can change, so confirm your own case with your accountant or on the website of the <a href="https://www.finance.gov.lb" target="_blank" rel="noopener">Lebanese Ministry of Finance</a>.</p>
+      <p class="acc-checked">VAT rules checked on ${ACC.CHECKED}, NSSF rates against the <a href="https://taxsummaries.pwc.com/lebanon/individual/other-taxes" target="_blank" rel="noopener">PwC tax summary</a> of July 2026. Rules can change, so confirm your own case with your accountant or on the website of the <a href="https://www.finance.gov.lb" target="_blank" rel="noopener">Lebanese Ministry of Finance</a>.</p>
     </div>`, `
     <div class="container">
       <div class="section-head"><h2>Companies in Lebanon we have worked with</h2><p>What each one needed, what we built and what changed.</p></div>

@@ -20,13 +20,13 @@ module.exports = {
     ["one.png", "ERP on Zoho One", "Sales, purchasing, stock, accounting and HR working together as one system.", "/solutions/erp-solutions-lebanon", "ERP software in Lebanon"],
     ["people.svg", "HR and payroll", "Employee files, leave and attendance in Zoho People, with NSSF and salaries in a payroll app made for Lebanon.", "/solutions/payroll-software-lebanon", "Payroll software in Lebanon"],
     ["inventory.svg", "Stock and point of sale", "Know what is in each warehouse and branch, with sales at the counter reaching your accounts.", "/solutions/pos-system-lebanon", "POS systems in Lebanon"],
-    ["creator.svg", "Custom apps and integrations", "When Zoho does not cover something, we build it, or connect Zoho to the program you already use.", "/services/zoho-customization", "Zoho customization"],
+    ["creator.svg", "Custom apps and integrations", "When Zoho does not cover something, we build it: web and mobile apps, AI assistants, or a link to the program you already use.", "/services/zoho-customization", "Zoho customization"],
   ],
   rules: [
-    ["VAT", "11%, returns every quarter", "Invoices, credit notes and the VAT return use one tax setting, so a change in the rate takes effect on the right date."],
+    ["VAT", "11%, returns every quarter", "Registration starts above LBP 5 billion of turnover, and each return is due within one month. Invoices, credit notes and the VAT return use one tax setting, so a change in the rate takes effect on the right date."],
     ["Two currencies", "US dollars and Lebanese pounds", "One invoice can be paid partly in each. Every payment keeps its own rate, and the exchange difference is recorded."],
     ["Chart of accounts", "Ministry of Finance chart", "Loaded with the official account numbers, or the chart your accountant already uses."],
-    ["NSSF", "Employer and employee shares", "Zoho Payroll does not cover Lebanon. We build the calculation in Zoho Creator, using the rules your accountant confirms."],
+    ["NSSF", "Employer 8% + 6% + 5%, employee 3%", "Sickness and maternity, family benefits and end of service, with monthly limits on the first two. Zoho Payroll does not cover Lebanon. We build the calculation in Zoho Creator, using the rules your accountant confirms."],
     ["Language", "Arabic and English", "Each user picks a language. Invoices and quotes can carry both."],
   ],
   steps: [
@@ -50,6 +50,7 @@ module.exports = {
     { q: "Does Zoho Payroll work in Lebanon?", a: "No, Zoho Payroll does not cover Lebanon. We keep employee data in Zoho People and build the salary and NSSF calculation in Zoho Creator, using the rules your accountant confirms." },
     { q: "Do you visit companies outside Beirut?", a: "Yes. Our Lebanon office is in Beirut, and we work on site in Tripoli, Sidon, Tyre, Zahle, Jounieh, Byblos and Baabda too. We plan full working days there and do the rest online." },
     { q: "How long does it take to set up Zoho?", a: "One app, such as Zoho CRM or Zoho Books, usually takes weeks, not months. A full system takes longer, depending on the number of apps and the state of your data. You get a plan with dates before you commit." },
+    { q: "How much does it cost?", a: "The first meeting is free, and we quote once we agree on what you need. Zoho licences are billed separately." },
     { q: "We already use Zoho, but it is not working well. Can you help?", a: "Yes. We review what was set up, tell you what to keep and what to fix, and then repair it, even if another company set it up." },
   ],
 };

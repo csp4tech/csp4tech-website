@@ -92,7 +92,9 @@ function header(products, activePath) {
 // One short block: company, solutions, resources, contact. The long lists it
 // used to carry live on their own pages (/services/, /solutions/, /industries/,
 // /locations, /markets/), each linked once.
-function footer() {
+function footer(path) {
+  // The owner wants the homepage left as it is (27 Dec 2026), so this link is on every page but that one.
+  const extra = { Company: path === "/" ? [] : [["Zoho in Lebanon", "/lebanon"]] };
   return `
   <footer class="site-footer foot" data-squares="dark">
     <div class="container">
@@ -100,7 +102,7 @@ function footer() {
         ${FOOTER.map(([title, links]) => `
         <div>
           <h2 class="foot-title">${title}</h2>
-          ${links.map(([t, h]) => `<a href="${h}">${t}</a>`).join("")}
+          ${[...links, ...(extra[title] || [])].map(([t, h]) => `<a href="${h}">${t}</a>`).join("")}
         </div>`).join("")}
         <div class="foot-contact">
           <h2 class="foot-title">Contact</h2>
@@ -306,7 +308,7 @@ ${header(products, path)}
 <main>
 ${bodyHtml}
 </main>
-${footer()}
+${footer(path)}
 ${contactModal(path)}
 </body>
 </html>`);

@@ -525,6 +525,7 @@ function build() {
     });
 
     section.entries.forEach((e) => {
+      if (section.key === "markets" && e.slug === "lebanon") return; // merged into /lebanon
       const crumbs = breadcrumbSchema([
         { name: "Home", url: "/" },
         { name: section.label, url: section.base },
@@ -826,7 +827,7 @@ function build() {
   ];
   const sectionUrls = SECTIONS.flatMap((section) => [
     { loc: section.base, lastmod: buildDate, changefreq: "weekly", priority: "0.9" },
-    ...section.entries.map((e) => ({
+    ...section.entries.filter((e) => !(section.key === "markets" && e.slug === "lebanon")).map((e) => ({
       loc: `${section.base}${e.slug}`,
       lastmod: buildDate,
       changefreq: "monthly",

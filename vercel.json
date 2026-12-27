@@ -3,6 +3,10 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/markets/lebanon", "destination": "/lebanon", "permanent": true },
+    { "source": "/ar/markets/lebanon", "destination": "/ar/lebanon", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

@@ -1,7 +1,7 @@
 // Arabic pages, keyed by the English address. Add a line here (and its texts
 // in a .txt file) and the build makes the page, the language links on both
 // versions and the sitemap entry. Modern Standard Arabic.
-const FOLDERS = ["/", "/services", "/industries", "/solutions", "/ai-apps", "/odoo", "/integrations", "/case-studies", "/compare"]; // addresses that are a folder's index.html
+const FOLDERS = ["/", "/services", "/industries", "/solutions", "/ai-apps", "/odoo", "/integrations", "/case-studies", "/compare", "/lebanon"]; // addresses that are a folder's index.html
 const page = (en, texts, title, description) => {
   const p = en === "/" ? "" : en, end = FOLDERS.includes(en) ? "/index.html" : ".html";
   return [en, { path: `/ar${p}`, file: `ar${p}${end}`, from: `${p}${end}`.slice(1), texts, title, description }];
@@ -22,7 +22,7 @@ module.exports = Object.fromEntries([
   page("/solutions/zoho-books-saudi-arabia", ["home", "business"], "Zoho Books في السعودية | ضريبة 15% وZATCA والزكاة", "Zoho Books في السعودية: ضريبة 15%، والمرحلة الثانية من فوترة ZATCA، وفواتير عربية، وحسابات جاهزة للزكاة. تجهيز من مكتبنا في الرياض."),
   page("/solutions/zoho-books-uae", ["home", "business"], "Zoho Books في الإمارات | ضريبة 5% وضريبة الشركات", "Zoho Books في الإمارات: ضريبة 5% مع التقديم إلى EmaraTax، وتقارير ضريبة الشركات، والاستعداد للفوترة الإلكترونية في 2027."),
   page("/solutions/zoho-books-lebanon", ["home", "business"], "Zoho Books في لبنان | الدولار والليرة وضريبة 11%", "Zoho Books في لبنان: فواتير بالدولار، ومدفوعات بالدولار والليرة، وضريبة 11%، ودليل حسابات وزارة المالية. تجهيز وتدريب بالعربية."),
-  page("/markets/lebanon", ["home", "business", "markets"], "برامج إدارة الشركات في لبنان | ERP وإدارة العملاء والمحاسبة", "Zoho في لبنان مجهّز لضريبة 11% والضمان الاجتماعي والليرة والدولار، مع عمل حضوري في مكتبك من فريق CSP4TECH في بيروت."),
+  page("/lebanon", ["home", "business", "markets", "company", "services", "solutions", "info", "lebanon"], "شريك زوهو في لبنان | معتمد في بيروت منذ 2018", "شريك معتمد من Zoho في بيروت منذ 2018. Zoho CRM وBooks والموارد البشرية وERP مجهّزة للضريبة والدولار والليرة، بالعربية والإنجليزية، مع عمل حضوري في كل لبنان."),
   page("/markets/saudi-arabia", ["home", "business", "markets"], "شريك زوهو في السعودية | نظام ERP وإدارة العملاء CRM", "نظام ERP وإدارة العملاء (CRM) في السعودية من شريك معتمد من Zoho له مكتب في الرياض: Zoho بالعربية والإنجليزية، وفوترة ZATCA الإلكترونية، وبيانات داخل المملكة."),
   page("/markets/uae", ["home", "business", "markets"], "شريك زوهو في الإمارات ودبي | نظام ERP وإدارة العملاء CRM", "أنظمة ERP وإدارة العملاء (CRM) لشركات الإمارات من شريك معتمد من Zoho: تجهيز لعدة كيانات بالعربية والإنجليزية، مع ضريبة القيمة المضافة والفوترة الإلكترونية."),
   page("/markets/qatar", ["home", "business", "markets"], "شريك زوهو في قطر | نظام ERP وإدارة العملاء CRM", "أنظمة ERP وإدارة العملاء (CRM) للشركات في قطر من شريك معتمد من Zoho: المشاريع والمناقصات والفوترة المرحلية بالريال القطري، بالعربية والإنجليزية."),
