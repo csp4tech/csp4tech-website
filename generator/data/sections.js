@@ -90,6 +90,7 @@ const SECTIONS = [
         blurb: "The capabilities most businesses need regardless of sector, plus the two platforms outside Zoho we work on.",
         slugs: [
           "crm-software-lebanon",
+          "custom-crm-development",
           "accounting-erp-software",
           "payroll-software-lebanon",
           "inventory-management-software",

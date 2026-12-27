@@ -95,6 +95,7 @@ const industries = ORDER.map((slug) => {
           a: `The top row tracks ${list(kpiNames)}. Below it are ${d.chartTitle.toLowerCase()} and ${d.listTitle.toLowerCase()}, and the menu on the left holds ${list(modules.slice(0, 8))}${modules.length > 8 ? " and more" : ""}. Every number is a live Zoho CRM report, and we change any of them to match how you work.`,
         },
         ...(c.faq2 ? [c.faq2] : []),
+        ...(c.moreFaqs || []),
       ];
       const term = c.term;
       return {

@@ -576,9 +576,9 @@ module.exports = [
   {
     slug: "microsoft-dynamics-365-services",
     kicker: "Dynamics 365",
-    title: "Dynamics 365 and Power Platform Support",
+    title: "Microsoft Dynamics 365 in Lebanon: Business Central, Sales and Power Platform",
     metaTitle: "Dynamics 365 Services in Lebanon | CSP4TECH",
-    metaDescription: "Dynamics 365 and Power Platform implementation and support from CSP4TECH. Hands-on experience, not a Microsoft partnership. Zoho is our main specialty.",
+    metaDescription: "Microsoft Dynamics 365 in Lebanon: Business Central, Sales and Power Platform setup and support. Hands-on experience, not a Microsoft partnership.",
     intro: [
       "Some teams are already standardised on Microsoft. Outlook, Teams and Excel run the day, and Dynamics 365 was bought to bring sales and service into the same place. Then it was deployed close to out of the box, the sales team went back to their own spreadsheet, and the licences keep renewing.",
       "We work on Dynamics 365 and the Power Platform for companies in that position. One thing to be clear about: our formal partner status is with Zoho, and for Dynamics this is hands-on implementation experience rather than a Microsoft partnership or certification. Zoho is the house specialty, and if Zoho is the better fit for what you described, we will say so."
@@ -591,6 +591,7 @@ module.exports = [
     ],
     included: [
       { title: "Review before building", text: "We go through how your sales and service teams work now, what Dynamics is doing today and what is being avoided. The output is a scope with what gets configured, what gets dropped and what is better left outside Dynamics." },
+      { title: "Business Central for finance and stock", text: "Chart of accounts, VAT, currencies and opening balances first, then purchasing, inventory and sales. For companies in Lebanon, dollar and Lebanese pound handling is agreed before the first entry is posted." },
       { title: "Sales and Customer Service configuration", text: "Pipeline stages, forms, business rules, queues and routing are set to your process, with role-based views so people see their own work. Dashboards are built for the figures your managers ask for each week." },
       { title: "Power Platform for the gaps", text: "Where Dynamics does not cover something, we build it with Power Apps and Power Automate and document each flow in writing. Anything we build is handed over in a form your own IT can maintain." },
       { title: "Data migration and cleanup", text: "Records from spreadsheets or an older CRM are deduplicated, mapped and imported with a test run first. You sign off on the test data before the live load happens." },
@@ -599,6 +600,7 @@ module.exports = [
     zohoApps: [],
     faqs: [
       { q: "Are you a Microsoft partner?", a: "No. CSP4TECH is a Zoho Authorized Partner, and we hold no Microsoft partnership or certification. Our Dynamics 365 and Power Platform work rests on hands-on implementation experience, and we would rather you know that before engaging us than find out later." },
+      { q: "Do you implement Business Central in Lebanon?", a: "Yes. We set up Microsoft Dynamics 365 Business Central for companies in Lebanon from our Beirut office: finance, VAT, currencies, purchasing, inventory and sales. It is hands-on implementation experience, not a Microsoft partnership, and you buy the licences from Microsoft or your reseller." },
       { q: "Should we go with Dynamics or Zoho?", a: "It depends on how deep you already are in Microsoft, what your budget per user looks like, and how much custom work you need. We give you an honest comparison for your case, and when Zoho is clearly the better fit we say so even though it means a different project." },
       { q: "Can you take over a Dynamics setup another vendor built?", a: "Often yes. We review the existing configuration, flows and integrations first and report what is sound, what is undocumented and what should be rebuilt, so you can decide where to spend. If something genuinely needs a certified Microsoft partner, we tell you that instead of attempting it." },
       { q: "Do you resell Microsoft licences?", a: "No. You buy licences directly from Microsoft or through your own Microsoft reseller, and we work inside the tenant you already have. We will advise on which user types your scope needs so you are not paying for more than you use." }
@@ -726,7 +728,7 @@ module.exports = [
 
 // New pages from the December 2026 keyword study. Their FAQs are split into
 // `faqs` and `extraFaqs` only to keep the files readable; joined here.
-[...require("./solutionsNew1"), ...require("./solutionsNew2"), ...require("./solutionsNew3"), ...require("./solutionsNew4"), ...require("./solutionsNew5"), ...require("./solutionsNew6")].forEach((e) => {
+[...require("./solutionsNew1"), ...require("./solutionsNew2"), ...require("./solutionsNew3"), ...require("./solutionsNew4"), ...require("./solutionsNew5"), ...require("./solutionsNew6"), ...require("./solutionsNew7")].forEach((e) => {
   const { extraFaqs, ...rest } = e;
   module.exports.push({ ...rest, faqs: [...rest.faqs, ...(extraFaqs || [])] });
 });
@@ -749,6 +751,7 @@ Object.keys(EXTRA).forEach((slug) => {
 // Extra FAQs from the December 2026 keyword study, on existing pages.
 const KW_FAQS = {
   "crm-software-lebanon": [
+    { q: "Can you build a custom CRM for our company?", a: "Yes. We customize Zoho CRM with your own modules, stages and approvals, and add custom apps where it stops. See <a href=\"/solutions/custom-crm-development\">custom CRM development</a>." },
     { q: "What is a CRM system?", a: "A customer relationship management system keeps every lead, customer, deal and conversation in one place, with reminders and reports. For a company it means follow-ups no longer depend on memory. See also our <a href=\"/glossary\">glossary</a>." },
     { q: "Can a CRM work with AI?", a: "Yes. Zoho CRM includes Zia for predictions, summaries and suggestions, and can be connected to custom AI agents for automation. See <a href=\"/ai-apps/ai-crm-integration\">AI CRM integration</a>." },
     { q: "Is Zoho CRM cloud-based, mobile and scalable?", a: "Yes. It is a cloud-based CRM with a mobile CRM app, easy to use for small teams and scalable to large ones, with integrations for email, WhatsApp, phone and accounting." },

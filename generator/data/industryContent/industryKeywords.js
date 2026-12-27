@@ -95,7 +95,10 @@ module.exports = {
     "HW-03": { faq2: { q: "Is this a CRM for dentists?", a: "Yes. It is a dental clinic CRM: recalls, treatment plans, lab cases and installments, built in Zoho CRM for dentists." } },
     "HW-14": { faq2: { q: "Is this a CRM for nutritionists?", a: "Yes. It is a CRM for nutritionists and dietitians: clients, check-ins, meal plans and renewals." } },
     "FS-01": { faq2: { q: "Is this a gym CRM?", a: "Yes. It is a CRM for gyms: members, check-ins, renewals and trial passes." } },
-    "RT-01": { faq2: { q: "Is this a CRM for an online business?", a: "Yes. It is a CRM for online businesses and e-commerce websites: orders, carts, repeat buyers and cash on delivery." } },
+    "RT-01": { h1: "CRM for e-commerce websites and online stores, built inside Zoho CRM", metaDescription: "CRM for e-commerce and online businesses: orders, abandoned carts, repeat buyers and cash on delivery on one Zoho CRM screen. Works with Shopify.", moreFaqs: [
+      { q: "What does a CRM for e-commerce do that the store platform does not?", a: "The store records the order. The CRM records the customer: every order, message, return and follow-up across the website, WhatsApp and Instagram, so you know who to contact and what to offer next." },
+      { q: "Can it connect to Shopify?", a: "Yes. Orders and customers from Shopify can flow into Zoho CRM, with stock in Zoho Inventory and invoices in Zoho Books. See <a href=\"/platforms/shopify\">Shopify and Zoho</a>." },
+    ], faq2: { q: "Is this a CRM for an online business?", a: "Yes. It is a CRM for online businesses and e-commerce websites: orders, carts, repeat buyers and cash on delivery." } },
     "RT-02": { faq2: { q: "Is this a CRM for a fashion business?", a: "Yes. It is a CRM for fashion businesses: customers, sizes, collections and loyalty, with stock in Zoho Inventory." } },
     "RT-04": { faq2: { q: "Is this a CRM for jewellery shops?", a: "Yes. It is a CRM for jewellery businesses: VIP clients, custom orders, repairs and gold stock." } },
     "BP-07": { faq2: { q: "Can this work as a perfume and oud ERP?", a: "For most perfume and oud shops, yes: sales, fragrances, testers and branches in Zoho CRM and Inventory, with accounts in Zoho Books." } },
@@ -107,8 +110,13 @@ module.exports = {
     "PS-02": { faq2: { q: "Is Zoho good for lawyers?", a: "Yes. Zoho for lawyers covers matters, hearings, deadlines, time and retainers in Zoho CRM and Books." } },
     "PS-03": { faq2: { q: "Is Zoho good for consultants?", a: "Yes. Zoho for consultants covers proposals, projects, hours, expenses and invoices." } },
     "PS-01": { faq2: { q: "Is Zoho good for accounting firms and bookkeeping?", a: "Yes. Zoho for accounting firms combines Zoho Practice for client work with Zoho Books for bookkeeping." } },
-    "PS-10": { faq2: { q: "Is this a CRM for insurance agents?", a: "Yes. It is a CRM for insurance agents and brokers: quotes, policies, renewals, claims and commissions." } },
-    "FI-06": { faq2: { q: "Is this a CRM for insurance companies?", a: "Yes. It is a CRM for insurance companies, including health insurance: policies, claims, brokers and renewals." } },
+    "PS-10": { h1: "CRM for insurance agents and brokers, built inside Zoho CRM", metaDescription: "CRM for insurance agents and brokers in Lebanon and the Gulf: quotes, policies, renewals, claims and commissions on one Zoho CRM screen.", moreFaqs: [
+      { q: "Can one client have policies with several insurers?", a: "Yes. Each policy is its own record linked to the client and the insurer, so motor, medical and property cover from different companies show on one client page." },
+    ], faq2: { q: "Is this a CRM for insurance agents?", a: "Yes. It is a CRM for insurance agents and brokers: quotes, policies, renewals, claims and commissions." } },
+    "FI-06": { h1: "CRM for insurance companies, built inside Zoho CRM", metaDescription: "CRM for insurance companies in Lebanon and the Gulf: policies, claims, renewals and agents on one Zoho CRM screen, next to your core insurance system.", moreFaqs: [
+      { q: "Does a CRM for an insurance company replace the core policy system?", a: "No. Policy administration, underwriting and claims payment stay in your core system. The CRM handles the relationship side: leads, quotes, renewals, agents, service requests and claim follow-up, and the two can be connected." },
+      { q: "Do you also set up a CRM for insurance brokers and agents?", a: "Yes. Brokers work across several insurers and live on renewals and commissions, so they have their own setup. See <a href=\"/industries/professional-services/insurance-brokers\">CRM for insurance agents and brokers</a>." },
+    ], faq2: { q: "Is this a CRM for insurance companies?", a: "Yes. It is a CRM for insurance companies, including health insurance: policies, claims, brokers and renewals." } },
     "FI-01": { faq2: { q: "Is Zoho used by banks?", a: "Zoho for banks covers the relationship side: leads, onboarding, KYC reviews and cases, next to the core banking system." } },
     "FI-05": { faq2: { q: "Is Zoho suitable for investment funds?", a: "Yes, for client relationships, prospects, meetings, reviews and reporting, alongside your portfolio system." } },
     "FH-07": { faq2: { q: "Is this a CRM for the hotel industry?", a: "Yes. It is a CRM for hotels: guests, preferences, corporate accounts, requests and feedback, next to your property system." } },

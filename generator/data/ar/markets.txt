@@ -1,6 +1,6 @@
 # Country pages. Same format as common.txt.
 Where We Work => أين نعمل
-Zoho Partner in Saudi Arabia: ERP and CRM Systems => شريك زوهو في السعودية: أنظمة ERP وإدارة العملاء
+Zoho Partner in Riyadh, Saudi Arabia: ERP and CRM Systems => شريك زوهو في الرياض، السعودية: أنظمة ERP وإدارة العملاء
 Two things shape the start of a Saudi Zoho rollout: where the data sits, and how invoices are issued. Zoho operates data centres inside the Kingdom, with Riyadh as the primary site and Jeddah as secondary, so a Saudi account can be created on in-country infrastructure from day one. That region is chosen when the account is set up, and moving it afterwards is disruptive, which is why we settle it before anything is purchased. => أمران يحددان بداية أي مشروع Zoho في السعودية: أين تُحفظ البيانات، وكيف تصدر الفواتير. لدى Zoho مراكز بيانات داخل المملكة، الأساسي في الرياض والثانوي في جدة، فيمكن إنشاء الحساب السعودي على بنية محلية من اليوم الأول. تُختار هذه المنطقة عند إنشاء الحساب، ونقلها لاحقاً مُربك، ولذلك نحسمها قبل شراء أي شيء.
 Your Zoho partner in Saudi Arabia: CSP4TECH is a Zoho Authorized Partner. => شريكك لأنظمة Zoho في السعودية: CSP4TECH شريك معتمد من Zoho.
 Zoho data centre => مركز بيانات Zoho
@@ -477,3 +477,5 @@ Zoho's mobile apps keep working with weak connections for many tasks and sync wh
 Can teams in different Libyan cities use the same system? => هل تستطيع الفرق في مدن ليبية مختلفة استخدام النظام نفسه؟
 Yes. Zoho runs in the cloud, so branches in Tripoli, Benghazi or elsewhere work in one system with their own roles and permissions, and management sees all branches together. => نعم. يعمل Zoho في السحابة، فتعمل الفروع في طرابلس وبنغازي وغيرهما على نظام واحد بأدوارها وصلاحياتها، وترى الإدارة كل الفروع معاً.
 Working in Libya? => هل تعمل في ليبيا؟
+Do you offer Zoho implementation, consulting and support in Riyadh? => هل تقدّمون تنفيذ Zoho والاستشارات والدعم في الرياض؟
+Yes. Our Riyadh office covers Zoho implementation, consulting, training and support for companies in Riyadh, together with our team in Beirut. Meetings in Riyadh are by arrangement, and day-to-day support is remote. => نعم. يغطي مكتبنا في الرياض تنفيذ Zoho والاستشارات والتدريب والدعم للشركات في الرياض، بالتعاون مع فريقنا في بيروت. تُعقد الاجتماعات في الرياض بموعد مسبق، ويُقدَّم الدعم اليومي عن بُعد.

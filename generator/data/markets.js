@@ -119,6 +119,7 @@ module.exports = [
     ],
     faqs: [
       { q: "Do you have an office in Saudi Arabia?", a: "Yes. CSP4TECH has an office in Riyadh, at 7235, Asma Bint Malik, 2492, Al Olaya, 12244, Riyadh, alongside our head office in Beirut Digital District, Lebanon. Saudi projects are run between our Riyadh and Beirut offices, and meetings in Riyadh can be arranged." },
+      { q: "Do you offer Zoho implementation, consulting and support in Riyadh?", a: "Yes. Our Riyadh office covers Zoho implementation, consulting, training and support for companies in Riyadh, together with our team in Beirut. Meetings in Riyadh are by arrangement, and day-to-day support is remote." },
       { q: "Can our Zoho data stay in Saudi Arabia?", a: "Yes. Zoho has in-country data centres in Riyadh and Jeddah, and the hosting region is selected when the account is created. We confirm the requirement with you in writing first, because changing region later means a migration rather than a setting." },
       { q: "Will Zoho Books handle ZATCA e-invoicing?", a: "Zoho Books includes Saudi e-invoicing functionality. Which parts you need depends on your obligations, so we ask your tax advisor to confirm them at project start, then configure, test with your own documents and train your finance team." },
       { q: "Do you work in Arabic?", a: "Yes, in Arabic and English, including right-to-left layouts, bilingual print templates and training materials in either language. You can choose which language each team uses." }

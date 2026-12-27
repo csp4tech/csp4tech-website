@@ -195,7 +195,7 @@ module.exports = [
   {
     slug: "crm-for-small-business",
     kicker: "CRM for Small Business",
-    title: "CRM for Small Business: Bigin and Zoho CRM, Set Up Right",
+    title: "Best CRM for Small Business: Bigin or Zoho CRM, Set Up Right",
     metaTitle: "CRM for Small Business in Lebanon | CSP4TECH",
     metaDescription: "The best CRM for a small business is one your team uses. Bigin and Zoho CRM for small businesses in Lebanon and the Gulf: simple pipelines, WhatsApp and mobile.",
     intro: [

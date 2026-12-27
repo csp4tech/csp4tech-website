@@ -163,6 +163,7 @@ module.exports = [
     zohoApps: ["one", "books", "inventory", "crm", "bigin", "people", "creator"],
     faqs: [
       { q: "What is the best ERP software for an SME in Lebanon?", a: "For most Lebanese SMEs, Zoho One gives the best mix of coverage, price per user and ease of use, with USD/LBP and Arabic support. Odoo is a good alternative for SMEs with manufacturing or very specific workflows. We recommend after looking at how you work." },
+      { q: "Are these SaaS solutions?", a: "Yes. Zoho One and Zoho Books are SaaS solutions (software as a service): you pay a subscription and use them online, with updates and backups handled by Zoho. For companies in Lebanon that means no server to buy, power or repair, and staff can work from any branch or from home." },
       { q: "Is ERP too expensive for a small company?", a: "Cloud ERP is priced per user per month, with no servers to buy. A small team can start with a few apps or users and grow. See <a href=\"/solutions/zoho-pricing-lebanon\">Zoho pricing in Lebanon</a> for the software side." },
       { q: "Can we try it before committing?", a: "Yes. Zoho One and most Zoho apps have a free trial you can start from our <a href=\"/get-started\">Get Started page</a>, and we can show it on your own processes in a free consultation." },
       { q: "We have 3 people. Do we need ERP?", a: "Maybe not yet. A very small team may only need Zoho Books, or Zoho Bigin as a simple CRM. We will tell you if a full ERP is more than you need." },

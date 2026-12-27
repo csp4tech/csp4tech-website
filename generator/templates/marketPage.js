@@ -95,7 +95,7 @@ function onTheGround(g, country) {
 // Arab country pages share one clear heading that matches their title tag.
 // Lebanon keeps its own: /lebanon/ already targets "Zoho Partner in Lebanon".
 const ARAB = {
-  "saudi-arabia": "Saudi Arabia", uae: "the UAE", qatar: "Qatar", kuwait: "Kuwait", bahrain: "Bahrain", oman: "Oman", iraq: "Iraq",
+  "saudi-arabia": "Riyadh, Saudi Arabia", uae: "the UAE", qatar: "Qatar", kuwait: "Kuwait", bahrain: "Bahrain", oman: "Oman", iraq: "Iraq",
   jordan: "Jordan", egypt: "Egypt", morocco: "Morocco", tunisia: "Tunisia", algeria: "Algeria", libya: "Libya",
 };
 
