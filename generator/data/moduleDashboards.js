@@ -90,6 +90,15 @@ const M = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const W = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 const SPECS = {
+  "/lebanon": {
+    app: "Zoho One", logo: "/images/logos/one.png", accent: "#1D4ED8", label: "MANAGEMENT VIEW", company: "Byblos Foods SAL",
+    newButton: "+ Report", headline: "Sales, stock and cash on one screen.", sub: "Beirut, Tripoli and Zahle branches, in US dollars.",
+    groups: [["SALES", [["Leads", "38"], ["Quotes", "14"], ["Orders", "27"]]], ["FINANCE", [["Invoices", "112"], ["Payments", "64"], ["VAT return"]]], ["OPERATIONS", [["Stock"], ["Employees", "46"]]]],
+    kpis: [["Sales this month", "$184,200", "3 branches"], ["Collected", "$151,600", "USD and LBP"], ["VAT to declare", "$20,262", "11% on sales"], ["Overdue", "$12,900", "9 invoices"]],
+    chart: { title: "Monthly sales (thousand USD)", x: M, main: ["This year", "#1D4ED8", [128, 136, 149, 158, 171, 184]], comp: ["Last year", [112, 118, 121, 134, 140, 152]] },
+    list: { title: "Payments received today", count: "4", rows: [["C", "Cedar Trading SAL", "INV-2061 · paid in USD", "$1,110", "green"], ["R", "Raouche Market", "INV-2058 · paid in LBP", "LBP 45.6M", "blue"], ["B", "Bekaa Fresh SARL", "INV-2049 · part payment", "$600", "amber"], ["N", "North Star Stores", "INV-2044 · paid in USD", "$2,350", "green"]] },
+    minis: [["STOCK", "Items running low", "7", "#B45309"], ["LEAVE", "Requests waiting", "3", "#1D4ED8"], ["QUOTES", "Waiting for a reply", "14", "#047857"]],
+  },
   "/zoho-products/desk": {
     app: "Zoho Desk", logo: "/images/logos/desk.svg", accent: "#0E9F6E", label: "SUPPORT", company: "Cedar Appliances",
     newButton: "+ New Ticket", headline: "Every request answered, nothing lost.", sub: "Tickets from email, WhatsApp, phone and the web, with SLAs and owners.",

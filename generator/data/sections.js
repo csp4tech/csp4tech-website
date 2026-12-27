@@ -200,10 +200,8 @@ const SECTIONS = [
     navCta: "Our home market. Our Lebanon office is in Beirut — and real on-site work across the country.",
     indexTitle: "Zoho Partner in Lebanon | Zoho Authorized Partner | CSP4TECH",
     indexDescription:
-      "CSP4TECH is a Zoho Authorized Partner in Lebanon since 2018, based in Beirut Digital District: Zoho One, CRM, Books and ERP across Beirut, Tripoli, Sidon, Zahle and more.",
-    indexH1: "Zoho Partner in Lebanon, in Every City",
-    indexLead:
-      "CSP4TECH is a Zoho Authorized Partner in Lebanon, implementing Zoho since 2018 from our head office in Beirut Digital District. Lebanon is our home market and the only one where we work on site as a matter of routine. Each page below covers a different part of the country, because the work genuinely differs: a Bekaa producer needs batch costing, a Tripoli manufacturer needs stock he can trust, and a Beirut agency needs neither. Our Lebanon office is in Beirut Digital District, and every page says so.",
+      "Zoho Authorized Partner in Beirut since 2018. Zoho CRM, Books, HR and ERP set up for VAT, dollars and pounds, in Arabic and English, on site across Lebanon.",
+    indexH1: "Zoho Partner in Lebanon",
     problemsHeading: "The things that usually bring people to us",
     relatedKicker: "Elsewhere in Lebanon",
     relatedHeading: "Other cities and districts we work in",

@@ -43,6 +43,7 @@ module.exports = [
         "<strong>HubSpot:</strong> Arabic not listed for the interface; strongest for inbound marketing.",
         "<strong>Odoo CRM:</strong> Arabic yes; best when manufacturing ERP is the main need.",
       ] },
+      { p: "Working in Lebanon? See how we set up <a href=\"/solutions/crm-software-lebanon\">CRM software in Lebanon</a>, with WhatsApp and quotes in dollars and pounds." },
       { h2: "Our recommendation" },
       { p: "For most companies in Lebanon, the Gulf and North Africa, Zoho CRM gives the best balance of Arabic support, local data options, connected apps and cost. We are a Zoho Authorized Partner, so we are not neutral, but we also implement Odoo and Microsoft Business Central, and we will tell you if another system fits you better. Read <a href=\"/blog/zoho-vs-odoo\">Zoho vs Odoo</a>, see <a href=\"/solutions/crm-software-lebanon\">CRM in Lebanon</a>, or <a href=\"/contact-us\" data-open-contact>book a free consultation</a>." },
     ],

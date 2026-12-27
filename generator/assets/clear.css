@@ -294,3 +294,11 @@ main > .section-alt:not(.about-hero) { background: rgba(15,94,87,.045); }
 .header-actions .lang-switch:hover, .header-actions .lang-switch:focus-visible { background: var(--color-primary-light); color: var(--color-primary-dark); }
 .mobile-nav .mn-lang { display: block; padding: 14px 0; border-bottom: 1px solid var(--color-border); font-weight: 600; font-size: 1.05rem; color: var(--color-btn); }
 @media (max-width: 640px) { .header-actions .lang-switch { display: none; } }
+
+/* /lebanon: the Zoho partner in Lebanon page */
+.lb-glance { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lb-glance > div:first-child { grid-column: auto; }
+.lb-work .card { display: flex; flex-direction: column; } .lb-work img { width: 36px; height: 36px; object-fit: contain; margin-bottom: 14px; } .lb-work .card-more { margin-top: auto; }
+.lb-stories { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lb-more { margin: 32px 0 0; text-align: center; }
+.lb-notfit { max-width: 820px; margin: 0 auto; } .lb-faq { max-width: 760px; }
+@media (max-width: 860px) { .lb-glance { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .lb-glance, .lb-stories { grid-template-columns: minmax(0, 1fr); } }

@@ -41,6 +41,7 @@ const odooApps = require("./data/odooApps");
 const compareIndexTpl = require("./templates/compareIndex");
 const comparePageTpl = require("./templates/comparePage");
 const solutionsIndexTpl = require("./templates/solutionsIndex");
+const lebanonHubTpl = require("./templates/lebanonHub");
 const solutionPageTpl = require("./templates/solutionPage");
 const marketPageTpl = require("./templates/marketPage");
 const servicePageTpl = require("./templates/servicePage");
@@ -506,6 +507,8 @@ function build() {
       bodyHtml:
         section.key === "services"
           ? servicesTpl(section.entries, section)
+          : section.key === "lebanon"
+          ? lebanonHubTpl(section.entries, section)
           : solutionsIndexTpl(section.entries, section, products),
       extraHead:
         breadcrumbSchema([
@@ -515,7 +518,10 @@ function build() {
         itemListSchema(
           section.entries.map((e) => ({ name: e.title, url: `${section.base}${e.slug}` })),
           { name: section.indexH1 }
-        ),
+        ) +
+        (section.key === "lebanon"
+          ? serviceSchema({ name: "Zoho", slug: "", description: section.indexDescription }, "/lebanon", ["Lebanon"]) + faqSchema(require("./data/lebanonHub").faqs)
+          : ""),
     });
 
     section.entries.forEach((e) => {

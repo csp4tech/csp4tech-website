@@ -55,7 +55,7 @@ const NAV = [
 ];
 
 const FOOTER = [
-  ["Company", [["About Us", "/about"], ["Clients", "/clients"], ["Partnerships", "/partnerships"], ["Locations", "/locations"], ["Contact", "/contact-us"]]],
+  ["Company", [["About Us", "/about"], ["Clients", "/clients"], ["Partnerships", "/partnerships"], ["Locations", "/locations"], ["Zoho in Lebanon", "/lebanon/"], ["Contact", "/contact-us"]]],
   ["Solutions", [["ERP", "/solutions/erp-solutions-lebanon"], ["CRM", "/solutions/crm-software-lebanon"], ["Accounting", "/solutions/accounting-mena"], ["HR and Payroll", "/solutions/payroll-software-lebanon"], ["All solutions", "/solutions/"]]],
   ["Resources", [["Blog", "/blog/"], ["FAQ", "/faq"], ["Compare", "/compare/"], ["All services", "/services/"], ["All industries", "/industries/"]]],
 ];

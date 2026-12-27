@@ -58,6 +58,7 @@ About Us => من نحن
 Company => الشركة
 Partnerships => الشراكات
 Locations => مواقعنا
+Zoho in Lebanon => Zoho في لبنان
 Contact => اتصل بنا
 Switch to dark mode => التبديل إلى الوضع الداكن
 Request a Demo => اطلب عرضاً توضيحياً

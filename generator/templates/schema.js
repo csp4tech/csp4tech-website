@@ -133,7 +133,7 @@ function articleSchema({ title, excerpt, date, path, image }) {
   });
 }
 
-function serviceSchema(product, basePath) {
+function serviceSchema(product, basePath, area) {
   // basePath defaults to the Zoho product pages for backward compatibility;
   // pass "/platforms/" for the non-Zoho platform pages.
   const base = basePath || "/zoho-products/";
@@ -144,7 +144,7 @@ function serviceSchema(product, basePath) {
     name: `${product.name} Implementation`,
     description: product.description,
     provider: { "@type": "Organization", name: config.siteName, url: config.domain },
-    areaServed: config.regions.schema,
+    areaServed: area || config.regions.schema,
     url: `${config.domain}${base}${product.slug}`,
   });
 }
