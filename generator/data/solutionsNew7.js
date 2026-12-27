@@ -55,7 +55,7 @@ module.exports = [
       { t: "Gulf and Iraq", d: "One CRM for several countries, with currencies, teams and approvals per company." },
     ],
     notFit: [
-      "If one simple pipeline covers your work, take a standard <a href=\"/solutions/crm-for-small-business\">small business CRM</a> and spend nothing on customization.",
+      "If one simple pipeline covers your work, take a standard small business CRM such as Bigin and spend nothing on customization.",
       "If nobody can describe the current process yet, agree that first. Software will not decide it for you.",
     ],
     integrations: ["whatsapp-zoho-integration", "zoho-api-integration", "telephony-zoho-integration"],
