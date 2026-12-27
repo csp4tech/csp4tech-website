@@ -2,6 +2,7 @@
 // design canvas (industryDashboards.js) plus the hand-written copy for each
 // industry and business type (industryContent/*.js). The build fails loudly if
 // a page is missing copy, so a half-written page can never ship.
+const low = (t) => t.toLowerCase().replace(/\b(ac|hr|pr|mep|cctv|tv)\b/g, (m) => m.toUpperCase()).replace(/\bngos\b/g, "NGOs").replace(/^it /, "IT ").replace("airbnb", "Airbnb");
 const fs = require("fs");
 const path = require("path");
 const dashboards = require("./industryDashboards");
@@ -91,7 +92,7 @@ const industries = ORDER.map((slug) => {
       const faqs = [
         c.faq,
         {
-          q: `What does the ${d.name.toLowerCase()} dashboard show?`,
+          q: `What does the ${low(d.name)} dashboard show?`,
           a: `The top row tracks ${list(kpiNames)}. Below it are ${d.chartTitle.toLowerCase()} and ${d.listTitle.toLowerCase()}, and the menu on the left holds ${list(modules.slice(0, 8))}${modules.length > 8 ? " and more" : ""}. Every number is a live Zoho CRM report, and we change any of them to match how you work.`,
         },
         ...(c.faq2 ? [c.faq2] : []),

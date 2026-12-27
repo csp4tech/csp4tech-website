@@ -15,6 +15,10 @@ function esc(s) {
     .replace(/"/g, "&quot;");
 }
 
+// "an agricultural supplier", "a university", "an MEP company"
+const an = (t) => (/^([aeio]|u(?!ni|se)|(?:MEP|NGO|HR)\b)/i.test(t) ? "an " : "a ") + t;
+// Lower case, with short names such as HR and AC left in capitals.
+const low = (t) => t.toLowerCase().replace(/\b(ac|hr|pr|mep|cctv|tv)\b/g, (m) => m.toUpperCase()).replace(/\bngos\b/g, "NGOs").replace(/^it /, "IT ").replace("airbnb", "Airbnb");
 const BASE = "/industries/";
 const INTEGRATIONS = require("../data/integrationPages");
 
@@ -180,7 +184,7 @@ function dashboard(d0, { caption = true } = {}) {
     </div>
     ${
       caption
-        ? `<figcaption>Sample dashboard for ${esc(d.name.toLowerCase())}, built inside Zoho CRM. ${esc(d.company)} and every figure on it are invented for illustration; yours runs on your own live data.</figcaption>`
+        ? `<figcaption>Sample dashboard for ${esc(low(d.name))}, built inside Zoho CRM. ${esc(d.company)} and every figure on it are invented for illustration; yours runs on your own live data.</figcaption>`
         : ""
     }
   </figure>`;
@@ -238,7 +242,7 @@ const APP_ROLE = {
   analytics: () => "Owner reports that combine sales, finance and operations.",
   inventory: () => "Stock, purchase orders, warehouses and reorder alerts.",
   commerce: () => "Your online store, with orders flowing into stock and accounts.",
-  creator: (b) => `Custom screens for the parts of a ${b.single} that no standard app covers.`,
+  creator: (b) => `Custom screens for the parts of ${an(b.single)} that no standard app covers.`,
   marketingplus: () => "WhatsApp, email and social campaigns that bring customers back.",
   forms: () => "Online forms for enquiries, registrations and intake.",
   expense: () => "Staff expenses, receipts and approvals.",
@@ -256,8 +260,8 @@ function appsNeeded(b, products) {
     <div class="container">
       <div class="section-head">
         <span class="kicker">Zoho apps you need</span>
-        <h2>The Zoho platform for a ${esc(b.single)}</h2>
-        <p>The apps we set up for ${esc(b.name.toLowerCase())}, and what each one does. Start with the core and add the rest when you need them.</p>
+        <h2>The Zoho platform for ${an(esc(b.single))}</h2>
+        <p>The apps we set up for ${esc(low(b.name))}, and what each one does. Start with the core and add the rest when you need them.</p>
       </div>
       <div class="ind-apps-grid">
         ${apps
@@ -348,8 +352,8 @@ function hubPage(industries, hub, products) {
     <div class="container">
       <div class="section-head">
         <span class="kicker">What it looks like</span>
-        <h2>One example: ${featured.name.toLowerCase()}</h2>
-        <p>We build a screen like this for each type of business, with its own modules, numbers and charts. <a href="${BASE}${featured.industry}/${featured.slug}">See the full ${featured.name.toLowerCase()} page</a>.</p>
+        <h2>One example: ${low(featured.name)}</h2>
+        <p>We build a screen like this for each type of business, with its own modules, numbers and charts. <a href="${BASE}${featured.industry}/${featured.slug}">See the full ${low(featured.name)} page</a>.</p>
       </div>
       ${dashboard(featured)}
     </div>
@@ -454,7 +458,7 @@ function industryPage(ind, industries, products, solutions) {
       <div class="section-head">
         <span class="kicker">Example dashboard</span>
         <h2>${featured.name}: what the screen looks like</h2>
-        <p>${featured.tagline} <a href="${BASE}${ind.slug}/${featured.slug}">Open the full ${featured.name.toLowerCase()} page</a>.</p>
+        <p>${featured.tagline} <a href="${BASE}${ind.slug}/${featured.slug}">Open the full ${low(featured.name)} page</a>.</p>
       </div>
       ${dashboard(featured)}
     </div>
@@ -464,7 +468,7 @@ function industryPage(ind, industries, products, solutions) {
     <div class="container">
       <div class="section-head">
         <span class="kicker">Pick your business</span>
-        <h2>${ind.businesses.length} ${ind.name.toLowerCase()} dashboards</h2>
+        <h2>${ind.businesses.length} ${low(ind.name)} dashboards</h2>
         <p>Each one has its own modules, numbers and charts. Open yours to see the screen and what we would set up.</p>
       </div>
       <div class="ind-biz-grid">
@@ -539,7 +543,7 @@ function industryPage(ind, industries, products, solutions) {
     <div class="container">
       <div class="section-head">
         <span class="kicker">Zia AI</span>
-        <h2>Where AI helps ${ind.name.toLowerCase()} teams</h2>
+        <h2>Where AI helps ${low(ind.name)} teams</h2>
         <p>Zia is the AI built into Zoho. What it can do depends on your Zoho edition and on how clean your data is, so we check both first.</p>
       </div>
       <div class="grid grid-3 grid-3-fixed">
@@ -558,7 +562,7 @@ function industryPage(ind, industries, products, solutions) {
     <div class="container">
       <div class="section-head">
         <span class="kicker">Integrations</span>
-        <h2>Connected to the tools ${ind.name.toLowerCase()} businesses use</h2>
+        <h2>Connected to the tools ${low(ind.name)} businesses use</h2>
       </div>
       <div class="int-grid">
         ${ind.integrations
@@ -615,7 +619,7 @@ function businessPage(b, ind, products, solutions) {
       <p class="tagline lead" style="max-width:760px;">${b.intro}</p>
       <div class="hero-actions" style="justify-content:flex-start;margin-bottom:0;">
         <a href="/contact-us" class="btn btn-primary" data-open-contact>Book your free demo</a>
-        <a href="${BASE}${ind.slug}" class="btn btn-ghost">All ${ind.name.toLowerCase()} dashboards</a>
+        <a href="${BASE}${ind.slug}" class="btn btn-ghost">All ${low(ind.name)} dashboards</a>
       </div>
     </div>
   </section>
@@ -632,7 +636,7 @@ function businessPage(b, ind, products, solutions) {
     <div class="container">
       <div class="section-head">
         <span class="kicker">The top row</span>
-        <h2>The five numbers a ${b.single} checks first</h2>
+        <h2>The five numbers ${an(b.single)} checks first</h2>
         <p>Each one is a live report on your CRM records, so it is right the moment someone saves a change. The figures shown are examples.</p>
       </div>
       <div class="ind-kpi-grid">
@@ -650,7 +654,7 @@ function businessPage(b, ind, products, solutions) {
     <div class="container split-head">
       <div>
         <span class="kicker">Where it usually hurts</span>
-        <h2>What we hear from ${b.name.toLowerCase()}</h2>
+        <h2>What we hear from ${low(b.name)}</h2>
       </div>
       <p class="split-head-aside">${b.why}</p>
     </div>
@@ -711,7 +715,7 @@ function businessPage(b, ind, products, solutions) {
     <div class="container">
       <div class="section-head">
         <span class="kicker">${ind.name}</span>
-        <h2>Other ${ind.name.toLowerCase()} dashboards</h2>
+        <h2>Other ${low(ind.name)} dashboards</h2>
       </div>
       <div class="related-products" style="margin-bottom:18px;">
         ${siblings.map((s) => `<a href="${BASE}${ind.slug}/${s.slug}">${s.name}</a>`).join("")}

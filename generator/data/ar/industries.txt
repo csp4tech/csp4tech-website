@@ -1481,7 +1481,7 @@ Keep beneficiaries, activities, donors and grants in one system, so reporting to
 Zoho CRM, Zoho Forms, Zoho Books, Zoho Creator, Zoho Analytics => Zoho CRM وZoho Forms وZoho Books وZoho Creator وZoho Analytics
 NGOs: what the screen looks like => المنظمات غير الحكومية: كيف تبدو الشاشة
 Programs, beneficiaries and donors. => البرامج والمستفيدون والمانحون.
-Open the full ngos page => افتح صفحة المنظمات غير الحكومية الكاملة
+Open the full NGOs page => افتح صفحة المنظمات غير الحكومية الكاملة
 PROGRAMS => البرامج
 Programs => البرامج
 Beneficiaries => المستفيدون
@@ -1515,7 +1515,7 @@ FIELD => الميدان
 Visits this week => زيارات هذا الأسبوع
 BUDGET => الميزانية
 Spent => المصروف
-Sample dashboard for ngos, built inside Zoho CRM. Hand in Hand NGO and every figure on it are invented for illustration; yours runs on your own live data. => لوحة توضيحية للمنظمات غير الحكومية، مبنية داخل Zoho CRM. جمعية يداً بيد وكل رقم فيها من نسج الخيال للتوضيح، أما لوحتك فتعمل على بياناتك الفعلية.
+Sample dashboard for NGOs, built inside Zoho CRM. Hand in Hand NGO and every figure on it are invented for illustration; yours runs on your own live data. => لوحة توضيحية للمنظمات غير الحكومية، مبنية داخل Zoho CRM. جمعية يداً بيد وكل رقم فيها من نسج الخيال للتوضيح، أما لوحتك فتعمل على بياناتك الفعلية.
 6 non-profit & public sector dashboards => 6 لوحات للمنظمات غير الربحية والقطاع العام
 Donors, campaigns and aid. => المانحون والحملات والمساعدات.
 Members, dues and events. => الأعضاء والاشتراكات والفعاليات.
