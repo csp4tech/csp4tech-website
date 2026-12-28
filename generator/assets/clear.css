@@ -209,7 +209,7 @@ main > .section-alt:not(.about-hero) { background: rgba(15,94,87,.045); }
 
 /* ---------- Sectors we serve: circles around a half circle ---------- */
 /* Light green, the tint of the website's green; the dark mode keeps a dark blue one. */
-.sa { --sa-bg: #E6F4F1; --sa-1: #A9DACF; --sa-2: #D3ECE6; --sa-line: #7FBFB4; overflow: hidden; background: var(--sa-bg); color: var(--color-ink); } .sa .section-head { margin-bottom: 30px; } .sa .section-head p { color: #3B4A58; font-size: 1.2rem; }
+.sa { --sa-bg: #D9F2E5; --sa-1: #85CDB0; --sa-2: #B5E0CC; --sa-line: #5FB395; overflow: hidden; background: var(--sa-bg); color: var(--color-ink); } .sa .section-head { margin-bottom: 30px; } .sa .section-head p { color: #3B4A58; font-size: 1.2rem; }
 .sa-s1 { stop-color: var(--sa-1); } .sa-s2 { stop-color: var(--sa-2); } .sa-base { stroke: var(--sa-line); stroke-width: 1.5; }
 .sa-stage { position: relative; max-width: 1100px; margin: 0 auto; aspect-ratio: 1100 / 642; container-type: inline-size; }
 .sa-stage ul { margin: 0; padding: 0; list-style: none; } .sa-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -333,12 +333,12 @@ main > .section-alt:not(.about-hero) { background: rgba(15,94,87,.045); }
 
 /* AI section: the original design on the owner's colours (28 Dec 2026):
    light green, cream, soft peach, white. Light theme only. */
-html:not([data-theme="dark"]) main > .aix { border: 0; background: linear-gradient(180deg, #D8EEE9 0%, #E1EFE8 22%, #EFEDE3 44%, #FBEDE2 64%, #FDF6F0 82%, #FFFFFF 100%); }
+html:not([data-theme="dark"]) main > .aix { border: 0; background: linear-gradient(180deg, #BCE6D1 0%, #CFEBDB 22%, #EDEEE0 46%, #FBEDE2 64%, #FDF6F0 82%, #FFFFFF 100%); }
 html:not([data-theme="dark"]) .aix-glow { display: none; }
 html:not([data-theme="dark"]) .aix-tab { background: rgba(255,255,255,.86); border-color: #C5DDD7; }
 html:not([data-theme="dark"]) .aix-tab.is-active { background: #fff; border-color: #007A71; box-shadow: 0 14px 32px rgba(10,70,65,.14); }
 html:not([data-theme="dark"]) .aix-win { border-color: #C5DDD7; box-shadow: 0 30px 70px rgba(10,70,65,.18); }
 html:not([data-theme="dark"]) :is(.aix-agent, .aix-mcp) { border-color: #E3DACD; box-shadow: 0 12px 30px rgba(60,45,30,.08); }
 html:not([data-theme="dark"]) :is(.aix-head p, .aix-agents-head p) { color: #3B4A58; }
-/* No line between the sectors and the AI section: the sectors end in the same green in which the AI section starts (#D8EEE9). */
-html:not([data-theme="dark"]) .sa { background: linear-gradient(180deg, var(--sa-bg) 0%, var(--sa-bg) 45%, #D8EEE9 100%); }
+/* No line between the sectors and the AI section: the sectors end in the same green in which the AI section starts (#BCE6D1). */
+html:not([data-theme="dark"]) .sa { background: linear-gradient(180deg, var(--sa-bg) 0%, var(--sa-bg) 30%, #BCE6D1 100%); }
