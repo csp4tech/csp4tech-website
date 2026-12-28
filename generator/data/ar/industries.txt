@@ -2109,3 +2109,5 @@ Made for your sector => مصمّم لقطاعك
 Also included in your system => ويتضمن نظامك أيضاً
 See our work in your country => شاهد عملنا في بلدك
 All countries => كل البلدان
+Choose your country => اختر بلدك
+UAE => الإمارات

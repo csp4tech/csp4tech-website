@@ -723,7 +723,7 @@ function businessPage(b, ind, products, solutions) {
 // Points for this sector only. Country rules live on each country's own page,
 // so the sector pages carry links and no country information.
 const ON_COUNTRY_PAGES = /currenc|dollar|^VAT$|^Saudi Arabia$|^Arabic and English$/i;
-const COUNTRIES = [["lb", "Lebanon", "/lebanon"], ["sa", "Saudi Arabia", "/markets/saudi-arabia"], ["ae", "United Arab Emirates", "/markets/uae"], ["kw", "Kuwait", "/markets/kuwait"], ["iq", "Iraq", "/markets/iraq"], ["ma", "Morocco", "/markets/morocco"]];
+const COUNTRIES = [["lb", "Lebanon", "/lebanon"], ["sa", "Saudi Arabia", "/markets/saudi-arabia"], ["ae", "UAE", "/markets/uae"], ["qa", "Qatar", "/markets/qatar"], ["kw", "Kuwait", "/markets/kuwait"], ["bh", "Bahrain", "/markets/bahrain"], ["om", "Oman", "/markets/oman"], ["iq", "Iraq", "/markets/iraq"], ["jo", "Jordan", "/markets/jordan"], ["eg", "Egypt", "/markets/egypt"], ["ma", "Morocco", "/markets/morocco"], ["tn", "Tunisia", "/markets/tunisia"], ["dz", "Algeria", "/markets/algeria"], ["ly", "Libya", "/markets/libya"]];
 function marketsBlock(ind) {
   const own = ind.local.filter((l) => !ON_COUNTRY_PAGES.test(l.t));
   return `<section class="section-alt mk">
@@ -734,8 +734,8 @@ function marketsBlock(ind) {
       </div>
       <ul class="feature-list feature-list-2 mk-own">${own.map((l) => `<li><span class="check">${CHECK}</span><span><b>${l.t}.</b> ${l.d}</span></li>`).join("")}</ul>
       <div class="mk-go">
-        <h3>See our work in your country</h3>
-        <div class="mk-flags">${COUNTRIES.map(([f, n, h]) => `<a href="${h}">${flags[f]}${n}</a>`).join("")}<a href="/locations">All countries</a></div>
+        <h3>Choose your country</h3>
+        <div class="mk-flags">${COUNTRIES.map(([f, n, h]) => `<a href="${h}">${flags[f]}${n}</a>`).join("")}</div>
       </div>
     </div>
   </section>`;

@@ -107,7 +107,7 @@ module.exports = [
       { title: "Riyals and Arabic documents", text: "Accounts in riyals, with quotes, invoices and reports in Arabic and English." }
     ],
     zoho: "Most companies start with Zoho CRM for sales and Zoho Books for invoices and accounts, then add Zoho People for staff and Zoho Desk for customer service. We move your data, train your team and support you after launch, from Riyadh and Beirut.",
-    software: "Where the standard apps stop, we build. That means Zoho Creator apps or custom web and mobile software for sector-specific work, integrations to banks, payment providers, logistics partners and government portals, and AI assistance such as extracting data from Arabic paperwork or drafting bilingual replies. These are designed as Arabic and English from the first screen, not translated at the end.",
+    software: "We build web and mobile apps for your sector, and we connect Zoho to banks, payment providers and delivery companies. AI can read Arabic documents and prepare replies in Arabic and English for your team to approve.",
     zohoApps: ["crm", "books", "people", "desk", "analytics"],
     guides: [
       { href: "/solutions/erp-software-saudi-arabia", t: "ERP software in Saudi Arabia", d: "Sales, stock, accounts and payroll in one system, ready for ZATCA." },
@@ -145,7 +145,7 @@ module.exports = [
       { title: "The UAE working week", text: "Leave and service hours follow the Saturday and Sunday weekend. If you also have staff in other Gulf countries, each team keeps its own calendar." }
     ],
     zoho: "Most groups start with Zoho One or Zoho CRM for sales and renewals, with Zoho Books for each company and Zoho Analytics for the group reports. We move your data and train your team to manage the system.",
-    software: "Alongside the standard apps we build custom web and mobile software, customer and partner portals, and integrations to payment gateways, courier and delivery APIs, e-commerce storefronts and accounting systems you intend to keep. AI work tends to be practical: classifying inbound enquiries, extracting fields from supplier documents, and answering routine customer questions in Arabic or English before a person steps in.",
+    software: "We build customer and partner portals and mobile apps, and we connect Zoho to payment gateways, delivery companies and online shops. AI can sort new requests and read supplier documents for your team.",
     zohoApps: ["one", "crm", "books", "desk", "analytics"],
     guides: [
       { href: "/solutions/erp-software-uae", t: "ERP software in the UAE", d: "Sales, stock, accounts and HR with VAT, corporate tax and WPS payroll." },
@@ -172,17 +172,17 @@ module.exports = [
       "ERP software, CRM and business systems for Qatar companies: Zoho set up remotely by CSP4TECH, a Zoho Authorized Partner working in Arabic and English.",
     facts: { dataCentre: "No in-country region — chosen at sign-up", currency: "QAR", week: "Friday–Saturday weekend", languages: "Arabic, English" },
     intro: [
-      "A Qatar rollout starts with a decision that Saudi and UAE buyers never have to make. Zoho has no data centre in Qatar, so your account is created in whichever region you choose at sign-up, from options including Europe, India, Singapore, the US, Canada, Australia and Japan. That makes data residency a deliberate design choice, and it is far easier to get right at the beginning than to unwind later.",
-      "A large share of Qatari business is project-driven: contracting, engineering, services and supply into large programmes. The hard part there is rarely the sales pipeline on its own, it is keeping bids, delivery milestones, certification and cash collection connected. CSP4TECH implements Zoho for that kind of work remotely from our head office in Beirut Digital District, one hour behind Gulf Standard Time, in Arabic and English."
+      "We set up Zoho for companies in Doha and across Qatar, with a focus on project work. Tenders, contracts, progress invoices and payments stay connected from start to finish.",
+      "We manage projects in Qatar online from Beirut, during your working day, in Arabic and English. Visits can be arranged."
     ],
     local: [
-      { title: "No in-country Zoho data centre", text: "Qatar has no local Zoho region, so hosting location is chosen when the account is created. We set out the options, note any policy or contractual constraint you are under, and get your written sign-off before the account exists." },
-      { title: "Project and milestone revenue", text: "Bids, variations, progress billing and retention do not fit a simple quote-to-invoice flow. We model the stages in CRM, the approval chain in Qntrl and the billing schedule in Books so that one record carries the job from tender to final payment." },
-      { title: "Friday to Saturday weekend", text: "The working week rests on Friday and Saturday, which sets leave calendars, timesheet periods and support business hours. It matters most when you are coordinating with suppliers or head offices on a different week." },
-      { title: "QAR with foreign-currency contracts", text: "QAR as base currency, with multi-currency purchasing and sometimes foreign-currency contracts on the same project. Documents and portals are produced in Arabic and English, with right-to-left layout where needed." }
+      { title: "Project invoices and retention", text: "Invoices follow the approved progress of each project, and the amounts held until the end are tracked." },
+      { title: "Riyals and foreign contracts", text: "Accounts in Qatari riyals, with purchases and contracts in other currencies on the same project." },
+      { title: "The Qatari working week", text: "Leave, timesheets and service hours follow the Friday and Saturday weekend." },
+      { title: "Data location for Qatar", text: "Zoho has no data centre in Qatar. We explain the available regions, and you approve one before we create the account." }
     ],
-    zoho: "The usual build is CRM for tender and bid pipelines with document control, Qntrl for approvals and handovers between estimating, delivery and finance, Books for progress billing, retention and multi-currency purchasing, and Creator for anything project-specific that no standard app covers. Analytics then gives management a single view of pipeline, committed cost and cash. All of it is configured, migrated and trained remotely.",
-    software: "We build custom web and mobile applications where the work happens away from a desk: site records, inspections, handover packs and approvals captured on a phone and synced back. We also integrate Zoho with ERP or accounting systems a client intends to keep, and use AI for practical jobs such as summarising long tender documents, comparing supplier quotations and extracting data from scanned paperwork in either language.",
+    zoho: "Most project companies start with Zoho CRM for tenders and customers and Zoho Books for invoices and purchasing, with Qntrl for approvals. Zoho Analytics shows costs, sales and cash for each project.",
+    software: "We build mobile and web apps for site reports, inspections and approvals, and we connect Zoho to the systems you keep. AI can summarise long tender documents and compare supplier quotes for your team to review.",
     zohoApps: ["crm", "qntrl", "books", "creator", "analytics"],
     faqs: [
       { q: "Do you set up ERP software in Qatar?", a: "Yes. Sales, stock, accounting and HR in one system, set up for the rules and the currency. See <a href=\"/solutions/erp-software-qatar\">ERP software in Qatar</a>." },
@@ -212,7 +212,7 @@ module.exports = [
       { title: "Where your data is kept", text: "Zoho has no data centre in Kuwait. We explain the available regions, and you choose one before we create the account." }
     ],
     zoho: "Most companies start with Zoho Inventory and Zoho Books for purchasing, stock and accounts, with Zoho CRM for quotes and customers. Zoho Analytics shows sales, stock and unpaid invoices for each branch. We move your data and train each team.",
-    software: "We build mobile and web applications for the parts of a distribution business that live outside the office: barcode stock counts, van sales and delivery confirmation, returns and proof of receipt. We integrate Zoho with point-of-sale systems, online stores and delivery platforms so stock is not reconciled by hand, and we apply AI where it earns its place, for example extracting line items from supplier invoices in Arabic or English.",
+    software: "We build mobile apps for stock counts with barcodes, van sales and proof of delivery, and we connect Zoho to your point of sale and online shop. AI can read supplier invoices in Arabic or English.",
     zohoApps: ["books", "inventory", "crm", "commerce", "analytics"],
     faqs: [
       { q: "Do you set up ERP software in Kuwait?", a: "Yes. Sales, stock, accounting and HR in one system, set up for the rules and the currency. See <a href=\"/solutions/erp-software-kuwait\">ERP software in Kuwait</a>." },
@@ -232,17 +232,17 @@ module.exports = [
       "ERP software and CRM systems for Bahrain businesses: Zoho set up and supported remotely by CSP4TECH, a Zoho Authorized Partner, in Arabic and English.",
     facts: { dataCentre: "No in-country region — chosen at sign-up", currency: "BHD (three decimal places)", week: "Friday–Saturday weekend", languages: "Arabic, English" },
     intro: [
-      "Bahraini companies are frequently compact enough that one person ends up owning the sales system, the accounting system and the HR system at once. That changes how a Zoho project should be sequenced: broad rather than deep, several apps configured to work together instead of one app perfected in isolation, and documentation written so a single administrator can actually maintain it.",
-      "Zoho has no data centre in Bahrain, so the hosting region is chosen at sign-up and deserves a deliberate answer, particularly if you are in a regulated sector or report to a parent company abroad. CSP4TECH delivers remotely from our head office in Beirut Digital District, one hour behind Gulf Standard Time, working in Arabic and English with right-to-left layouts available."
+      "We set up Zoho for companies in Manama and across Bahrain. Sales, accounts and staff work in one system that a small team can manage easily.",
+      "We manage projects in Bahrain online from Beirut, during your working day, in Arabic and English. Visits can be arranged."
     ],
     local: [
-      { title: "Hosting region is a decision", text: "There is no in-country Zoho region for Bahrain, so the account is created wherever you choose. We present the options, note any regulatory or group-policy constraint, and record the reasoning before the account exists." },
-      { title: "Wide scope, small admin team", text: "Where one or two people administer everything, the risk is not the build, it is what happens after. We keep naming conventions consistent, avoid unnecessary customisation, write the setup down and train your administrator to change it without us." },
-      { title: "Friday to Saturday weekend", text: "Leave, shifts and support business hours follow a Friday to Saturday weekend. If you also employ people in the UAE, two working-week patterns run side by side in the same Zoho People configuration and both need their own calendars." },
-      { title: "BHD and group reporting", text: "BHD as base currency, quoted to three decimal places, with multi-currency for regional sales. Where a parent company reports in another currency, we set the conversion and reporting layer up at the start rather than bolting it on." }
+      { title: "Bahraini dinars and VAT", text: "Prices and accounts in dinars to three decimals, with 10% VAT." },
+      { title: "Easy to manage", text: "We keep the setup simple and train one person in your company to manage users, templates and reports." },
+      { title: "Reports for a parent company", text: "If your group reports in another currency, we prepare the conversion and the reports from the start." },
+      { title: "The Bahraini working week", text: "Leave, shifts and service hours follow the Friday and Saturday weekend." }
     ],
-    zoho: "A common Bahrain engagement is CRM Plus for sales, marketing and support, Books for invoicing and BHD reporting, and People for leave, attendance and employee records, with Analytics on top for management reporting. We migrate your existing contacts, balances and employee data, configure the local working week, and run training in Arabic or English depending on the team.",
-    software: "For the gaps, we build lightweight custom applications and portals, usually on Zoho Creator, plus integrations to bank files, payment providers and any system you plan to keep. AI work here is aimed at taking routine admin off a small team: reading documents into records, drafting first-pass replies in either language, and flagging the things that need human attention.",
+    zoho: "Most companies start with Zoho CRM Plus for sales and customer service, Zoho Books for invoices and accounts, and Zoho People for staff. Zoho has no data centre in Bahrain, so we choose the region of your account with you at the start.",
+    software: "We build small custom apps and client portals, and we connect Zoho to payment providers and the systems you keep. AI can read documents into your records and prepare first replies for your team to approve.",
     zohoApps: ["crmplus", "books", "people", "analytics"],
     faqs: [
       { q: "Do you set up ERP software in Bahrain?", a: "Yes. Sales, stock, accounting and HR in one system, set up for the rules and the currency. See <a href=\"/solutions/erp-software-bahrain\">ERP software in Bahrain</a>." },
@@ -262,17 +262,17 @@ module.exports = [
       "ERP software for Oman: CRM, finance, HR and field operations on one Zoho system, set up remotely by CSP4TECH, a Zoho Authorized Partner, in Arabic and English.",
     facts: { dataCentre: "No in-country region — chosen at sign-up", currency: "OMR (three decimal places)", week: "Friday–Saturday weekend", languages: "Arabic, English" },
     intro: [
-      "Omani operations are often spread out, with a Muscat head office and sites, crews or branches a long way from it. The valuable part of a Zoho rollout there is usually what happens away from a desk: jobs dispatched, work recorded on a phone, parts and signatures captured where the job is, and the office seeing all of it without making a phone call. Patchy connectivity in the field is a design constraint, not an excuse.",
-      "Zoho has no data centre in Oman, so your account is created in whichever region you select when it is set up, which makes data residency a choice to think about early. CSP4TECH works with Omani businesses remotely from our head office in Beirut Digital District, one hour behind Gulf Standard Time, in Arabic and English with full right-to-left layouts."
+      "We set up Zoho for companies in Muscat and across Oman. Your office, branches and field teams work in the same system, from the customer's request to the paid invoice.",
+      "We manage projects in Oman online from Beirut, during your working day, in Arabic and English. Visits can be arranged."
     ],
     local: [
-      { title: "Field and multi-site work", text: "Dispatch, job sheets, inspections and service history need to be usable on a phone by someone standing on a site. We design mobile forms that tolerate weak connectivity and sync when a signal returns, so nothing is re-keyed in the office." },
-      { title: "No in-country Zoho data centre", text: "With no local region, hosting location is chosen at account creation. We lay out the options and any constraints you are under and record the decision, since changing it later is a migration rather than a setting." },
-      { title: "Friday to Saturday weekend", text: "Crew rosters, leave calendars and support business hours follow a Friday to Saturday weekend. Where shift work crosses it, we model the patterns in Zoho People instead of leaving a standard calendar in place." },
-      { title: "OMR and Arabic-first field use", text: "OMR as base currency, quoted to three decimal places, with multi-currency purchasing where equipment is imported. Field interfaces and printed documents are available in Arabic with right-to-left layout, so crews are not forced into English." }
+      { title: "Work outside the office", text: "Field teams record jobs, photos and signatures on their phones, even where the signal is weak." },
+      { title: "Omani rials to three decimals", text: "Prices and accounts in Omani rials, with purchases in other currencies for imported equipment." },
+      { title: "The Omani working week", text: "Leave, shifts and service hours follow the Friday and Saturday weekend." },
+      { title: "Data location for Oman", text: "Zoho has no data centre in Oman. We explain the available regions, and you choose one before we create the account." }
     ],
-    zoho: "A typical Oman build pairs CRM for enquiries, quotations and contracts with a service layer for scheduling, dispatch and job completion, Zoho Creator for whatever is specific to your trade, People for crews and leave, and Books for invoicing against completed work. The point is a single chain from enquiry to signed job sheet to invoice, configured, migrated and trained remotely.",
-    software: "We build custom mobile and web applications for field work: offline-tolerant data capture, photographs and signatures attached to the job, asset and equipment histories, and route or schedule views for dispatchers. We integrate with accounting, telematics or supplier systems you already use, and apply AI to practical tasks such as reading handwritten or photographed job notes into structured records in Arabic or English.",
+    zoho: "Most service companies start with Zoho CRM for requests, quotes and contracts, then add job scheduling, Zoho People for teams and leave, and Zoho Books for invoices. We move your data and train your office and field teams.",
+    software: "We build mobile apps for field work, with photos, signatures and equipment history for each job. AI can read photos of job notes and turn them into records for your team to check.",
     zohoApps: ["crm", "creator", "serviceplus", "people", "books"],
     faqs: [
       { q: "Do you have a team in Oman?", a: "No. CSP4TECH has three offices, in Beirut Digital District, Riyadh and Noida, and Omani work is delivered remotely from there. Beirut is one hour behind Gulf Standard Time, so our day overlaps almost all of yours. On-site work is standard in Lebanon; travel to Oman is by arrangement." },
@@ -301,7 +301,7 @@ module.exports = [
       { title: "The Iraqi working week", text: "Leave, shifts and service hours follow the Friday and Saturday weekend." }
     ],
     zoho: "Most companies start with Zoho CRM, Zoho Books and Zoho Inventory, then add Zoho Desk for customer service and Zoho People for staff. Zoho has no data centre in Iraq, so we choose the region of your account with you at the start.",
-    software: "Where Zoho stops, we build. For Iraq that usually means tools for people who are not at a desk, such as van sales, delivery confirmation, collections or site surveys, built on Zoho Creator or as a custom mobile application talking to Zoho through its APIs. The AI work tends to target messy input: reading scanned or photographed documents into records, and sorting inbound Arabic messages before a person has to.",
+    software: "We build mobile apps for van sales, deliveries, cash collection and site visits, connected to Zoho. AI can read scanned documents and sort Arabic messages for your team.",
     zohoApps: ["crm", "books", "inventory", "desk", "people"],
     faqs: [
       { q: "Do you set up ERP software in Iraq?", a: "Yes. Sales, stock, accounting and HR in one system, set up for the rules and the currency. See <a href=\"/solutions/erp-software-iraq\">ERP software in Iraq</a>." },
@@ -321,17 +321,17 @@ module.exports = [
       "ERP software and CRM systems for businesses in Jordan: Zoho set up remotely in Arabic and English, with right-to-left layouts and JOD accounting.",
     facts: { dataCentre: "No in-country region — chosen at sign-up", currency: "JOD", week: "Friday–Saturday weekend", languages: "Arabic, English" },
     intro: [
-      "We work with Jordanian businesses remotely from Beirut. Jordan keeps the same clock and shares Arabic and English as working languages, so a cross-border project runs with very little of the usual friction. The one difference worth configuring for is the week: Jordan rests on Friday and Saturday, where Lebanon does not.",
-      "What Jordanian companies ask us for is rarely exotic. It is a sales team that has outgrown spreadsheets, a services firm whose projects, timesheets and invoices do not agree with each other, or an HR function trying to keep recruitment and employee records in one place. Accounting is configured around JOD, and the tax detail is taken from your own advisor at the start of the project."
+      "We set up Zoho for companies in Amman and across Jordan. Sales, projects, invoices and staff work together, in Jordanian dinars and in Arabic or English.",
+      "We manage projects in Jordan online from Beirut. The two cities are close in time and language, so meetings and support happen on the same day. Visits can be arranged."
     ],
     local: [
-      { title: "Same time zone, different weekend", text: "Amman and Beirut keep the same clock, so remote workshops, reviews and support land in normal business hours for both sides. The weekend differs though, so leave calendars, timesheet periods and Zoho Desk business hours are set to a Friday-Saturday week rather than ours." },
-      { title: "JOD as the base currency", text: "Books, price lists and reporting are set up with JOD as the base, with multi-currency added where you invoice regional or international clients in something else." },
-      { title: "Arabic and English side by side", text: "Interfaces, templates and training are delivered in either language, with full right-to-left layout where Arabic is the working language of the team." },
-      { title: "Services and project businesses", text: "A lot of the demand we see from Jordan is consulting, ICT and agency work, where the real requirement is connecting an opportunity to delivery, billable time and an invoice in one unbroken chain." }
+      { title: "Jordanian dinars", text: "Accounts and prices in dinars, with invoices in other currencies for clients abroad." },
+      { title: "Services and project companies", text: "Each sale is connected to its project, the hours worked and the final invoice." },
+      { title: "Tax rules confirmed locally", text: "Your accountant or tax advisor confirms the current rules, and we set up invoices and reports to follow them." },
+      { title: "The Jordanian working week", text: "Leave, timesheets and service hours follow the Friday and Saturday weekend." }
     ],
-    zoho: "Jordanian builds typically start with Zoho CRM and Zoho Books, then add Zoho People and Zoho Recruit where hiring and employee records are the pain point, with Zoho Analytics once leadership wants one view across sales, delivery and finance. We configure the working calendar, JOD reporting and Arabic or English interfaces per user. There is no Zoho data centre in Jordan, so the hosting region is chosen deliberately at sign-up and recorded.",
-    software: "Alongside Zoho we build web and mobile applications, integrations and AI features. In Jordan that often means a client-facing portal, a connection between Zoho and a local payment or banking workflow, or reporting that a board will actually read instead of a dashboard nobody opens. Bilingual interfaces are built once and used in Arabic by one group and English by another, rather than maintained as two products.",
+    zoho: "Most companies start with Zoho CRM and Zoho Books, then add Zoho People and Zoho Recruit for staff and hiring. Zoho has no data centre in Jordan, so we choose the region of your account with you at the start.",
+    software: "We build client portals, mobile apps and connections between Zoho and your bank or payment provider. Each user chooses Arabic or English in the same app.",
     zohoApps: ["crm", "books", "people", "recruit", "analytics"],
     faqs: [
       { q: "Are you based in Jordan?", a: "No. We have three offices, in Beirut Digital District, Riyadh and Noida, and Jordanian clients are served remotely from there. There is no CSP4TECH entity and no local team in Jordan, and any travel to Amman would be by arrangement rather than a standard part of the engagement." },
