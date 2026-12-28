@@ -4,6 +4,9 @@
 // the end of the page. No prices here (owner's rule).
 const { R, calc } = require("../assets/lb-payroll");
 const RATE = 89500;
+// Transport shown first in the calculator: latest month set by the Ministry of
+// Energy and Water (November 2026). Update it with the table further down.
+const DAYS = 22, PER_DAY = 594558;
 const n = (v) => Math.round(v).toLocaleString("en-US");
 const usd = (v) => `$${n(v / RATE)}`;
 const pct = (v) => `${+(v * 100).toFixed(2)}%`;
@@ -22,14 +25,20 @@ const faqs = [
 const row = (label, key, r, cls = "") => `<tr${cls ? ` class="${cls}"` : ""}><th scope="row">${label}</th><td data-usd="${key}">${usd(r[key])}</td><td data-lbp="${key}">${n(r[key])}</td></tr>`;
 
 function calculator() {
-  const r = calc({ usd: 1000, rate: RATE, beforeTax: true });
+  const r = calc({ usd: 1000, rate: RATE, beforeTax: true, days: DAYS, perDay: PER_DAY });
+  const heads = ["Gross salary", "Employee NSSF", "Salary tax", "Net salary", "Transport", "Paid to the employee", "Employer NSSF", "Total cost"];
+  const keys = ["gross", "staff", "tax", "net", "transport", "paid", "employer", "cost"];
   return `
-    <form class="lbc" id="lb-calc" autocomplete="off">
+    <p class="lbc-paper">CSP4TECH · csp4tech.com · <span data-print-date></span></p>
+    <form class="lbc" id="lb-calc" autocomplete="off" novalidate>
       <div class="lbc-in">
         <h2>Salary calculator</h2>
+        <label>Employee name (optional)<input type="text" name="employee" maxlength="60"></label>
         <label>Gross monthly salary in dollars<input type="number" name="usd" value="1000" min="0" step="50" inputmode="decimal"></label>
         <label>Pounds for one dollar<input type="number" name="rate" value="${RATE}" min="1" step="100" inputmode="decimal"></label>
         <label>Children (up to five)<select name="children">${[0, 1, 2, 3, 4, 5].map((c) => `<option>${c}</option>`).join("")}</select></label>
+        <label>Days at work this month<input type="number" name="days" value="${DAYS}" min="0" max="31" step="1" inputmode="numeric"></label>
+        <label>Transport for each day, in pounds<input type="number" name="perday" value="${PER_DAY}" min="0" step="1" inputmode="numeric"></label>
         <label class="lbc-check"><input type="checkbox" name="spouse"> Spouse who does not work</label>
         <label class="lbc-check"><input type="checkbox" name="before" checked> Deduct the employee NSSF share before tax</label>
         <p>This is the usual method. Untick it if your accountant taxes the full salary.</p>
@@ -42,15 +51,34 @@ function calculator() {
             ${row("Employee NSSF, 3%", "staff", r)}
             ${row("Salary tax", "tax", r)}
             ${row("Net salary", "net", r, "lbc-total")}
+            ${row("Transport", "transport", r)}
+            ${row("Paid to the employee", "paid", r, "lbc-total")}
             ${row("Employer: sickness and maternity, 8%", "sick", r)}
             ${row("Employer: family allowances, 6%", "family", r)}
             ${row("Employer: end of service, 8.5%", "end", r)}
             ${row("Total cost for the company", "cost", r, "lbc-total")}
           </tbody>
         </table>
-        <p>An estimate for a full-time employee registered with the NSSF. Transport, school and family allowances are not included.</p>
+        <p>An estimate for a full-time employee registered with the NSSF. Transport is added without NSSF or salary tax. School and family allowances are not included.</p>
+        <div class="lbc-actions"><button type="submit" class="btn btn-primary" data-add>Add to the list</button><button type="button" class="btn btn-ghost" data-print>Print this result</button></div>
+        <p id="lb-full" role="status" hidden>The list is full: 20 employees is the limit.</p>
       </div>
-    </form>`;
+      <span id="lb-remove" hidden>Remove</span><span id="lb-unnamed" hidden>Employee</span>
+    </form>
+    <div class="lbc-list" id="lb-list" hidden>
+      <div class="lbc-list-head"><h2>Your employees</h2><button type="button" class="btn btn-ghost" data-print>Print the list</button></div>
+      <div class="lbc-scroll" tabindex="0">
+        <table>
+          <thead><tr><th>Employee</th>${heads.map((h) => `<th>${h}</th>`).join("")}<td></td></tr></thead>
+          <tbody></tbody>
+          <tfoot>
+            <tr><th scope="row">Total in USD</th>${keys.map((k) => `<td data-sum-usd="${k}"></td>`).join("")}<td></td></tr>
+            <tr><th scope="row">Total in LBP</th>${keys.map((k) => `<td data-sum-lbp="${k}"></td>`).join("")}<td></td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p>The list stays on your screen. We do not receive or save the names or salaries, and closing the page clears it.</p>
+    </div>`;
 }
 
 const table = (head, rows) => `<div class="acc-rules-wrap"><table class="acc-rules pg-table"><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(([a, ...rest]) => `<tr><th scope="row">${a}</th>${rest.map((c, i) => `<td>${rest.length > 1 ? `<span class="pg-l">${head[i + 1]}</span>` : ""}${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;

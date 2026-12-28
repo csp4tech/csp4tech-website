@@ -641,7 +641,7 @@ html[data-theme="dark"] .ns-all { color: #9DB8F5; }
 .lbc-in { padding: 28px; border-right: 1px solid var(--color-border); }
 .lbc-in h2 { font-size: 1.35rem; margin-bottom: 18px; }
 .lbc-in label { display: block; margin-bottom: 14px; font-size: .92rem; font-weight: 600; color: var(--color-ink); }
-.lbc-in :is(input[type="number"], select) { display: block; width: 100%; margin-top: 6px; padding: 11px 12px; border: 1px solid var(--color-border); border-radius: 8px; background: #fff; color: var(--color-ink); font: inherit; font-size: 1rem; font-weight: 400; }
+.lbc-in :is(input[type="number"], input[type="text"], select) { display: block; width: 100%; margin-top: 6px; padding: 11px 12px; border: 1px solid var(--color-border); border-radius: 8px; background: #fff; color: var(--color-ink); font: inherit; font-size: 1rem; font-weight: 400; }
 .lbc-in label.lbc-check { display: flex; align-items: flex-start; gap: 10px; font-weight: 400; }
 .lbc-check input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: var(--color-btn); }
 .lbc :is(.lbc-in, .lbc-out) p { margin: 0; font-size: .86rem; }
@@ -687,3 +687,40 @@ html[data-theme="dark"] .ns-all { color: #9DB8F5; }
 .ct-hero .inv-sum table { min-width: 0; } .ct-hero .inv-sum td:last-child { white-space: nowrap; padding-left: 12px; }
 @media (min-width: 961px) and (max-width: 1240px) { .ct-hero > .container { gap: 32px; } .ct-hero .inv { padding: 22px 20px 16px; } .ct-hero .inv-sum { gap: 14px; } html:not([dir="rtl"]) .ct-hero .inv-sum td span { display: block; margin: 0; text-align: left; } }
 @media (max-width: 400px) { .ct-hero .inv { padding: 20px 16px 16px; } .ct-hero .inv-top { flex-wrap: wrap; } }
+
+/* Payroll calculator: list of employees and printing */
+.lbc-paper { display: none; }
+.lbc-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.lbc-out #lb-full { margin-top: 12px; }
+.lbc-list { margin-top: 24px; padding: 28px; border: 1px solid var(--color-border); border-radius: 16px; background: #fff; box-shadow: var(--shadow-md); }
+.lbc-list-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.lbc-list h2 { margin: 0; font-size: 1.35rem; }
+.lbc-list > p { margin: 16px 0 0; font-size: .86rem; }
+.lbc-scroll { overflow-x: auto; }
+.lbc-list table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.lbc-list :is(th, td) { padding: 11px 12px 11px 0; border-bottom: 1px solid var(--color-border); text-align: left; font-variant-numeric: tabular-nums; }
+.lbc-list tbody th { min-width: 110px; overflow-wrap: anywhere; }
+.lbc-list td { white-space: nowrap; }
+.lbc-list thead th { vertical-align: bottom; font-weight: 600; color: var(--color-ink-soft); }
+.lbc-list tfoot :is(th, td) { font-weight: 700; color: var(--color-btn); white-space: nowrap; }
+.lbc-list td button { border: 0; padding: 6px 4px; background: none; font: inherit; color: var(--color-btn); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (max-width: 520px) { .lbc-list { padding: 20px 16px; } }
+@media print {
+  body[data-print] > :not(main), body[data-print] main > :not(.pg-calc), body[data-print] :is(.lbc-actions, .lbc-list button, .lbc-list > p) { display: none !important; }
+  body[data-print] .pg-calc { padding: 0; background: none; }
+  body[data-print] .lbc-paper { display: block; margin: 0 0 16px; font-size: 10pt; }
+  body[data-print="one"] .lbc-list, body[data-print="list"] .lbc { display: none; }
+  body[data-print] :is(.lbc, .lbc-list) { box-shadow: none; }
+  body[data-print] .lbc-scroll { overflow: visible; }
+  body[data-print] .lbc-list table { font-size: 8pt; }
+  body[data-print] .lbc-list { padding: 12px; }
+  body[data-print] .lbc { grid-template-columns: minmax(0, 1fr); }
+  body[data-print] .lbc-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; padding: 14px; border-right: 0; border-bottom: 1px solid var(--color-border); }
+  body[data-print] .lbc-in :is(h2, p) { grid-column: 1 / -1; }
+  body[data-print] .lbc-in p { display: none; }
+  body[data-print] .lbc-in label { margin-bottom: 8px; font-size: 9pt; }
+  body[data-print] .lbc-in :is(input:not([type="checkbox"]), select) { padding: 5px 8px; font-size: 10pt; }
+  body[data-print] .lbc-out { padding: 14px; }
+  body[data-print] .lbc-out :is(th, td) { padding: 6px 0; font-size: 10pt; }
+}
+.lbc-paper span { unicode-bidi: isolate; }
