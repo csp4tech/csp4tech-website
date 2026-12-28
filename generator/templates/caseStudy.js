@@ -67,7 +67,7 @@ function page(s) {
       <div class="cs-block"><span class="cs-num">01</span><div><h2>The challenge</h2>${s.challenge.map((p) => `<p>${p}</p>`).join("")}</div></div>
       <div class="cs-block"><span class="cs-num">02</span><div><h2>What we built</h2><ul class="cs-list">${s.built.map((b) => `<li>${b}</li>`).join("")}</ul></div></div>
       <div class="cs-block"><span class="cs-num">03</span><div><h2>What changed for the team</h2><ul class="cs-list cs-check">${s.changed.map((b) => `<li>${b}</li>`).join("")}</ul></div></div>
-      ${s.quote ? `<figure class="cs-quote"><blockquote>“${s.quote}”</blockquote><figcaption>${logoBox(s)}<span><b>${s.client}</b>Client feedback</span></figcaption></figure>` : ""}
+      ${s.quote && require("../data/testimonials").show ? `<figure class="cs-quote"><blockquote>“${s.quote}”</blockquote><figcaption>${logoBox(s)}<span><b>${s.client}</b>Client feedback</span></figcaption></figure>` : ""}
     </div>
   </section>
   <section class="section-alt">
