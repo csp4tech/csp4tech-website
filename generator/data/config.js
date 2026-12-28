@@ -185,7 +185,7 @@ module.exports = {
     // token ("phc_..."), never a personal key ("phx_..."). Leave it empty and
     // nothing loads. host: https://us.i.posthog.com or https://eu.i.posthog.com,
     // matching the region the PostHog account was created in.
-    posthog: { token: "", host: "https://us.i.posthog.com" },
+    posthog: { token: "phc_xJSeS5iFvGL4ikSKrLmCZhT4AyKDNrj8km9LBNeedmdv", host: "https://us.i.posthog.com" },
   },
 
   nav: {
