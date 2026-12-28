@@ -81,6 +81,8 @@ function toArabic(html, page) {
     .replace('content="en_US"', 'content="ar_AR"')
     .replace('<link rel="stylesheet" href="/css/style.css">', '<link rel="preload" href="/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/css/rtl.css">')
     .replace('<script src="/js/main.js" defer>', '<script src="/js/ar.js" defer></script>\n  <script src="/js/main.js" defer>')
+    // Blog pictures with an Arabic title (tools/blog-covers.js), where one exists.
+    .replace(/(\/images\/og\/blog\/)([a-z0-9-]+?)(-sm)?\.jpg/g, (m, d, slug, sm = "") => (fs.existsSync(path.join(__dirname, "../assets/og/blog", `${slug}-ar${sm}.jpg`)) ? `${d}${slug}-ar${sm}.jpg` : m))
     // Client quotes are the clients' own English words: not translated, not shown.
     .replace(/\s*<figure class="cs-quote">[\s\S]*?<\/figure>/g, "")
     // Client reviews on the CRM page: left out on the owner's request.

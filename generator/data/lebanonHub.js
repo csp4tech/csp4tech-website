@@ -68,7 +68,7 @@ module.exports = {
   ],
   faqs: [
     { q: "Is CSP4TECH an official Zoho partner in Lebanon?", a: "Yes. CSP4TECH is a Zoho Authorized Partner with its head office in Beirut Digital District, and it was named Zoho Emerging Partner for Lebanon in the 2024 Zoho Partner Awards." },
-    { q: "What does a Zoho partner do that I cannot do myself?", a: "You can buy Zoho online and start alone. A partner chooses the right apps, sets up VAT, currencies, permissions and approvals, moves your old data in, and trains your team. That is where most of the work is, and where most mistakes happen." },
+    { q: "What does a Zoho partner do that I cannot do myself?", a: "You can buy Zoho online and start alone. A partner chooses the right apps, sets up VAT, currencies, permissions and approvals, moves your old data in, and trains your team. That is where most of the work is, and where most mistakes happen. <a href='/blog/how-to-choose-a-zoho-partner'>Read our guide to Zoho partners</a>" },
     { q: "Can I buy Zoho licences through you?", a: "Yes. We supply Zoho licences for new and existing customers, and we help you choose the right edition so you do not pay for users or apps you will not use." },
     { q: "Does Zoho work with Lebanese VAT and two currencies?", a: "Yes, once it is set up for Lebanon. Zoho Books handles 11% VAT and invoices in US dollars and Lebanese pounds. The base currency and the exchange rates must be set correctly before the first invoice, so we do that at the start." },
     { q: "Does Zoho Payroll work in Lebanon?", a: "No, Zoho Payroll does not cover Lebanon. We keep employee data in Zoho People and build the salary and NSSF calculation in Zoho Creator, using the rules your accountant confirms." },

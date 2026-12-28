@@ -82,7 +82,7 @@ module.exports = {
   "/blog/egypt-e-invoicing-e-receipt-zoho-books": "الفاتورة الإلكترونية والإيصال الإلكتروني في مصر: ماذا تطلب مصلحة الضرائب المصرية، وكيف ترتبط فواتيرك في Zoho Books بنظامها.",
   "/blog/zoho-tables-in-zoho-one-guide": "Zoho Tables بين جدول البيانات وقاعدة البيانات، وهو الآن ضمن Zoho One: ماذا يفعل، وأين تستخدمه، ومتى تختار Zoho Creator بدلاً منه.",
   "/blog/best-crm-software-lebanon-middle-east": "أفضل برامج CRM في لبنان والشرق الأوسط: مقارنة Zoho CRM وSalesforce وDynamics 365 وHubSpot وOdoo في العربية وواتساب والكلفة.",
-  "/blog/how-to-choose-a-zoho-partner": "كيف تختار شريك Zoho: ماذا يفعل الشريك، والأسئلة التي تطرحها قبل التوقيع، وماذا يجب أن يشمل عرض السعر، وعلامات التحذير.",
+  "/blog/how-to-choose-a-zoho-partner": "ماذا يفعل شريك Zoho، والفرق بين الشريك والموزّع، وهل تحتاج إليه، وكيف تتحقق منه على موقع Zoho، وماذا يجب أن يشمل عرض السعر.",
   "/blog/top-business-software-lebanon": "أبرز برامج الأعمال التي تستخدمها الشركات اللبنانية لإدارة العملاء والمحاسبة والموارد البشرية والدعم والبريد، وما تتحقق منه.",
   "/blog/zoho-expense-business-travel-middle-east": "ما الجديد في Zoho Expense: حجز السفر والمصاريف وبطاقات الشركة مع الذكاء الاصطناعي، وما المتوفر منها في الشرق الأوسط اليوم.",
   "/blog/whats-new-in-zoho-2026": "جديد Zoho في 2026: وكلاء الذكاء الاصطناعي وZoho Tables وZoho Expense الجديد وCliq ومراكز البيانات في الإمارات، وما يعنيه لشركتك.",
