@@ -44,7 +44,7 @@ const solutions = () => `
       <a class="sol-card" href="${s.href}">
         <img src="/images/home/solutions/${s.shot}.webp" alt="" width="760" height="680" loading="lazy" decoding="async">
         <span class="sol-panel">
-          <h3>${s.title || s.name}</h3>
+          <span class="sol-name"><span class="sol-logo"><img src="/images/${s.icon}" alt="" width="28" height="28" loading="lazy" decoding="async"></span><h3>${s.title || s.name}</h3></span>
           <span class="sol-more"><span><p>${s.text}</p><b class="btn">Read more</b></span></span>
         </span>
       </a>`).join("")}

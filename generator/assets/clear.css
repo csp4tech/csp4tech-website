@@ -359,3 +359,5 @@ html:not([data-theme="dark"]) .ab::before { display: none; }
 html:not([data-theme="dark"]) .ab h2 { color: var(--color-ink); } html:not([data-theme="dark"]) .ab-label { color: #007A71; } html:not([data-theme="dark"]) .ab-in p:not(.ab-label) { color: #33414F; }
 html:not([data-theme="dark"]) .ab-main { background: var(--color-btn); color: #fff; } html:not([data-theme="dark"]) .ab-main:hover { background: var(--color-btn-hover); } html:not([data-theme="dark"]) .ab-link { color: var(--color-btn); text-decoration-color: #007A71; }
 html:not([data-theme="dark"]) .ab-art i { border-color: #007A71; background: rgba(0,122,113,.07); }
+/* Our solutions: the logo of each solution beside its name. */
+.sol-name { display: flex; align-items: center; gap: 14px; } .sol-name h3 { margin: 0; } .sol-logo { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: #fff; } .sol-logo img { display: block; width: 28px; height: 28px; object-fit: contain; }
