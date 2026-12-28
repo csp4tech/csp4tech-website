@@ -18,7 +18,7 @@ module.exports = {
       ],
       local: [
         { t: "Prices in dollars, payments in both currencies", d: "Services priced in US dollars, with cash in dollars or Lebanese pounds recorded at the day's rate." },
-        { t: "WhatsApp reminders", d: "Booking confirmations, reminders and birthday offers go out on WhatsApp, which clients in the region actually read." },
+        { t: "WhatsApp reminders", d: "Booking confirmations, reminders and birthday offers are sent on WhatsApp." },
         { t: "Arabic and English", d: "Booking pages and messages in both languages, chosen per client." },
         { t: "Several branches", d: "One client list across all branches, with each branch keeping its own diary, staff and stock." },
       ],

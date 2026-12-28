@@ -18,7 +18,7 @@ module.exports = {
       ],
       local: [
         { t: "Dollar deals", d: "Prices, installments and rent in US dollars, with payments recorded in the currency received." },
-        { t: "Buyers abroad", d: "Many buyers in Lebanon and the Gulf live abroad. Video viewings, e-signatures and WhatsApp follow-ups make distance less of a problem." },
+        { t: "Buyers abroad", d: "Video viewings, electronic signatures and WhatsApp follow-up for buyers who live in another country." },
         { t: "Saudi Arabia", d: "ZATCA e-invoicing for rent and service charges through Zoho Books, and Arabic for tenants and buyers." },
         { t: "Brokers", d: "Deals brought by outside brokers tracked with their commission." },
       ],

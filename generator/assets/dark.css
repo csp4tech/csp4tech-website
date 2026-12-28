@@ -254,3 +254,7 @@ html[data-theme="dark"] .eco-wires .eco-flow { stroke: #4FD1C1; }
 
 html[data-theme="dark"] .con li span { background: #fff; }
 html[data-theme="dark"] .con li img { background: none; padding: 0; filter: none; }
+
+html[data-theme="dark"] .mk-logos > * { background: #F4F6F8; border-color: #F4F6F8; }
+html[data-theme="dark"] .mk-link { color: #9DB8F5; }
+html[data-theme="dark"] .mk-card { background: #131C26; border-color: #263443; }

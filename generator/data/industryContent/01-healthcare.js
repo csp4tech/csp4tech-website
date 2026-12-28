@@ -22,7 +22,7 @@ module.exports = {
         { t: "Two currencies", d: "Bills and payments in US dollars and Lebanese pounds, with the rate saved on each payment so reports still add up." },
         { t: "Insurance in Lebanon", d: "Claims for NSSF, private insurers and third-party administrators tracked separately, each with its own approval steps." },
         { t: "Saudi Arabia", d: "Invoices through Zoho Books, which supports ZATCA e-invoicing, and the whole screen in Arabic for front-desk teams." },
-        { t: "WhatsApp first", d: "Patients in the region answer WhatsApp faster than email, so reminders, results-ready messages and feedback requests go there." },
+        { t: "WhatsApp first", d: "Appointment reminders, result notices and feedback requests are sent on WhatsApp." },
       ],
       faqs: [
         { q: "Does Zoho CRM replace our medical record system?", a: "No, and we would not suggest it. Zoho CRM is very good at bookings, follow-ups, packages, claims and billing. Clinical records belong in a system built for them. Where both are used, we connect them so staff are not typing the same patient twice." },

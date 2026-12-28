@@ -19,8 +19,8 @@ module.exports = {
       local: [
         { t: "Dollar pricing, two-currency cash", d: "Prices in US dollars, cash in dollars or Lebanese pounds at the day's rate, and reports that still add up." },
         { t: "VAT", d: "Lebanese VAT at 11% and Saudi VAT at 15% handled in Zoho Books, with ZATCA e-invoicing for Saudi sales." },
-        { t: "Cash on delivery", d: "COD orders tracked from dispatch to the courier handing over the cash." },
-        { t: "Imports", d: "Containers and supplier orders with expected dates, so the dashboard knows what stock is on the way." },
+        { t: "Cash on delivery", d: "Each order is followed from dispatch until the courier returns the cash." },
+        { t: "Imports", d: "Containers and supplier orders with their expected dates, so you know what stock will arrive and when." },
       ],
       faqs: [
         { q: "Does this replace our POS?", a: "Not necessarily. If your POS works, we connect it so sales reach the CRM and Zoho Books. If it does not, Zoho has its own options. We decide this together on the discovery call." },

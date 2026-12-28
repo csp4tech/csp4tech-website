@@ -16,6 +16,8 @@ function esc(s) {
 }
 
 // "an agricultural supplier", "a university", "an MEP company"
+const marketCards = require("../data/marketCards");
+const flags = require("../data/flags");
 const an = (t) => (/^([aeio]|u(?!ni|se)|(?:MEP|NGO|HR)\b)/i.test(t) ? "an " : "a ") + t;
 // Lower case, with short names such as HR and AC left in capitals.
 const low = (t) => t.toLowerCase().replace(/\b(ac|hr|pr|mep|cctv|tv)\b/g, (m) => m.toUpperCase()).replace(/\bngos\b/g, "NGOs").replace(/^it /, "IT ").replace("airbnb", "Airbnb");
@@ -503,18 +505,7 @@ function industryPage(ind, industries, products, solutions) {
     </div>
   </section>
 
-  <section class="section-alt">
-    <div class="container">
-      <div class="section-head">
-        <span class="kicker">Local details</span>
-        <h2>Set up for Lebanon, Saudi Arabia and the region</h2>
-        <p>The parts a generic template gets wrong, and that we set up from day one.</p>
-      </div>
-      <ul class="feature-list feature-list-2">
-        ${ind.local.map((l) => `<li><span class="check">${CHECK}</span><span><b>${l.t}.</b> ${l.d}</span></li>`).join("")}
-      </ul>
-    </div>
-  </section>
+  ${marketsBlock(ind)}
 
   ${
     ind.beforeAfter
@@ -728,6 +719,48 @@ function businessPage(b, ind, products, solutions) {
   </section>
 
   ${ctaBlock(`Want this screen for your ${b.single}?`, "Free discovery call: tell us what you track today. We build it inside your Zoho CRM, on your live data, and train your team in Arabic or English.")}`;
+}
+
+// Country cards, then the points that belong to this sector only. Currency,
+// VAT, language and Saudi points are already on the cards.
+const ON_CARDS = /currenc|dollar|^VAT$|^Saudi Arabia$|^Arabic and English$/i;
+function marketsBlock(ind) {
+  const own = ind.local.filter((l) => !ON_CARDS.test(l.t));
+  return `<section class="section-alt mk">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Our markets</span>
+        <h2>Built for the country you work in</h2>
+        <p>Every country has its own tax, currency and payroll rules. We set up your system for them, with the experience of projects delivered in the region since 2018.</p>
+      </div>
+      <div class="mk-grid">
+        ${marketCards
+          .map(
+            (m) => `
+        <div class="card mk-card">
+          <div class="mk-top">${flags[m.flag]}<div><h3>${m.name}</h3><span>${m.presence}</span></div></div>
+          <ul>${m.points.map((x) => `<li>${x}</li>`).join("")}</ul>
+          <div class="mk-proof">${
+            m.clients
+              ? `<small>${m.work}</small><div class="mk-logos">${m.clients
+                  .map(([n, f, href]) => {
+                    const img = `<img src="/images/clients/${f}" alt="${n}" loading="lazy">`;
+                    return href ? `<a href="${href}">${img}</a>` : `<span>${img}</span>`;
+                  })
+                  .join("")}</div>`
+              : `<small>How we work there</small><p>${m.note}</p>`
+          }</div>
+          <a class="mk-link" href="${m.href}">${m.link}</a>
+        </div>`
+          )
+          .join("")}
+      </div>
+      <p class="center-link mk-more">We also serve companies in Kuwait, Qatar, Bahrain, Oman, Jordan and Morocco. <a href="/locations">See all countries</a></p>
+      <div class="mk-own"><h3>Also set up for your sector</h3>
+        <ul class="feature-list feature-list-2">${own.map((l) => `<li><span class="check">${CHECK}</span><span><b>${l.t}.</b> ${l.d}</span></li>`).join("")}</ul>
+      </div>
+    </div>
+  </section>`;
 }
 
 module.exports = { dashboard, hubPage, industryPage, businessPage, esc, BASE, faqBlock, ctaBlock, appsBlock, stepsBlock };

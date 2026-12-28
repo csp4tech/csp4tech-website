@@ -18,7 +18,7 @@ module.exports = {
       ],
       local: [
         { t: "Imported raw materials", d: "Most raw materials are imported, so supplier lead times and shipments on the way are part of planning." },
-        { t: "Power and generators", d: "Downtime from power cuts recorded separately from machine faults, so uptime figures stay honest." },
+        { t: "Power and generators", d: "Time lost to power cuts is recorded separately from machine faults, so your figures are accurate." },
         { t: "Export orders", d: "Export documents and shipments tracked per order." },
         { t: "Saudi Arabia", d: "ZATCA e-invoicing in Zoho Books, and Arabic for the shop floor." },
       ],
