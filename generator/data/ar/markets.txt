@@ -61,7 +61,7 @@ Other markets => بلدان أخرى
 Other countries => بلدان أخرى
 Working in Saudi Arabia? => هل تعمل في السعودية؟
 Tell us how the business runs today and we will tell you what we would set up, what we would leave alone, and what it would take. => أخبرنا كيف يسير العمل اليوم، ونقول لك ما الذي نجهّزه، وما الذي نتركه كما هو، وما الذي يتطلبه ذلك.
-Zoho Partner in the UAE: ERP and CRM Systems => شريك زوهو في الإمارات: أنظمة ERP وإدارة العملاء
+Zoho Partner in Dubai, Abu Dhabi and the UAE: ERP and CRM Systems => شريك زوهو في دبي وأبوظبي والإمارات: أنظمة ERP وإدارة العملاء
 In the UAE the practical questions are usually about entities and calendars. A group holding mainland, free zone and offshore companies needs its books and its CRM to keep them apart while still reporting as one group, and that structure has to be decided before data is loaded. Zoho also runs data centres in the UAE, Dubai primary and Abu Dhabi secondary, so an account can sit on in-country infrastructure where your board or auditors ask for it. => الأسئلة العملية في الإمارات تدور عادةً حول الكيانات والتقاويم. فالمجموعة التي تضم شركات في البر الرئيسي والمناطق الحرة وشركات خارجية تحتاج إلى فصلها في الدفاتر وفي إدارة العملاء، مع تقارير موحّدة للمجموعة، ويجب حسم هذا الهيكل قبل تحميل البيانات. ولدى Zoho أيضاً مراكز بيانات في الإمارات، الأساسي في دبي والثانوي في أبوظبي، فيمكن أن يكون الحساب على بنية محلية إذا طلب ذلك مجلس الإدارة أو المدققون.
 Your Zoho partner in United Arab Emirates: CSP4TECH is a Zoho Authorized Partner. => شريكك لأنظمة Zoho في الإمارات: CSP4TECH شريك معتمد من Zoho.
 Dubai (primary), Abu Dhabi (secondary) — in-country => دبي (أساسي)، أبوظبي (ثانوي) — داخل البلد
@@ -172,7 +172,7 @@ Zoho Payroll does not cover Lebanon and we do not pretend otherwise. We hold emp
 Can we run the system in Arabic? => هل يمكننا تشغيل النظام بالعربية؟
 Yes, including right-to-left layouts, Arabic templates and Arabic-language training. Language is set per user, so an Arabic-speaking sales team and an English-speaking finance team can share one system without a second build. => نعم، مع شاشات من اليمين إلى اليسار وقوالب عربية وتدريب بالعربية. تُحدَّد اللغة لكل مستخدم، فيتشارك فريق مبيعات يعمل بالعربية وفريق مالي يعمل بالإنجليزية نظاماً واحداً.
 Working in Lebanon? => هل تعمل في لبنان؟
-Zoho Partner in Qatar: ERP and CRM Systems => شريك زوهو في قطر: أنظمة ERP وإدارة العملاء
+Zoho Partner in Doha and Qatar: ERP and CRM Systems => شريك زوهو في الدوحة وقطر: أنظمة ERP وإدارة العملاء
 A Qatar rollout starts with a decision that Saudi and UAE buyers never have to make. Zoho has no data centre in Qatar, so your account is created in whichever region you choose at sign-up, from options including Europe, India, Singapore, the US, Canada, Australia and Japan. That makes data residency a deliberate design choice, and it is far easier to get right at the beginning than to unwind later. => يبدأ مشروع Zoho في قطر بقرار لا يواجهه العميل السعودي أو الإماراتي. فلا يوجد مركز بيانات لـ Zoho في قطر، ويُنشأ حسابك في المنطقة التي تختارها عند التسجيل، من خيارات تشمل أوروبا والهند وسنغافورة والولايات المتحدة وكندا وأستراليا واليابان. فيصبح مكان البيانات قراراً مقصوداً، واتخاذه بشكل صحيح في البداية أسهل بكثير من تصحيحه لاحقاً.
 Your Zoho partner in Qatar: CSP4TECH is a Zoho Authorized Partner. => شريكك لأنظمة Zoho في قطر: CSP4TECH شريك معتمد من Zoho.
 QAR => QAR

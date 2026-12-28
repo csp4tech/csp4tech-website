@@ -874,6 +874,11 @@ document.addEventListener("DOMContentLoaded", function () {
     Array.prototype.forEach.call(forms, function (f) { io.observe(f); });
   })();
 
+  // ---------- Footer page lists: open on a computer, folded on a phone ----------
+  if (window.matchMedia("(max-width: 860px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-foot-more] details"), function (d) { d.open = false; });
+  }
+
   // ---------- Shorter pages on phones ----------
   // Usability review (Dec 2026): the footer was ~9 screens on a phone and some
   // card grids ran for several screens. On small screens only, footer

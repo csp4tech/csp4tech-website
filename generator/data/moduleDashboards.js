@@ -542,4 +542,20 @@ const SPECS = {
   },
 };
 
+// Country pages: the ERP screen of the country where there is one, otherwise a
+// sample in the local currency from data/countryPages.js.
+["saudi-arabia", "uae", "qatar", "kuwait", "bahrain", "iraq"].forEach((c) => { SPECS[`/markets/${c}`] = SPECS[`/solutions/erp-software-${c}`]; });
+Object.entries(require("./countryPages")).forEach(([slug, c]) => {
+  if (!c.dash) return;
+  const [company, cur, sub, buyers, k, vat] = c.dash;
+  const n = (v) => Math.round(v * k).toLocaleString("en-US");
+  SPECS[`/markets/${slug}`] = {
+    ...SPECS["/lebanon"], company, sub, accent: "#0F766E",
+    groups: [["SALES", [["Leads", "38"], ["Quotes", "14"], ["Orders", "27"]]], ["FINANCE", [["Invoices", "112"], ["Payments", "64"], ["Reports"]]], ["OPERATIONS", [["Stock"], ["Employees", "46"]]]],
+    kpis: [["Sales this month", `${cur} ${n(684)}K`, "3 branches"], ["Collected", `${cur} ${n(553)}K`, "This month"], vat ? [slug === "jordan" ? "Tax to declare" : "VAT to declare", `${cur} ${n(684 * parseInt(vat) / 100)}K`, vat] : ["Stock value", `${cur} ${n(910)}K`, "3 warehouses"], ["Overdue", `${cur} ${n(48)}K`, "9 invoices"]],
+    chart: { title: `Monthly sales (${cur} K)`, x: M, main: ["This year", "#0F766E", [476, 505, 553, 587, 635, 684].map((v) => Math.round(v * k))], comp: ["Last year", [416, 438, 449, 498, 520, 565].map((v) => Math.round(v * k))] },
+    list: { title: "Payments received today", count: "4", rows: buyers.map((b, i) => [b[0], b, `INV-10${48 - i * 3} · ${i === 2 ? "part payment" : "paid"}`, `${cur} ${n([4100, 2800, 1500, 5200][i])}`, ["green", "blue", "amber", "green"][i]]) },
+  };
+});
+
 module.exports = Object.fromEntries(Object.entries(SPECS).map(([path, s]) => [path, build(s)]));

@@ -16,7 +16,7 @@ module.exports = [
     slug: "erp-solutions-lebanon",
     kicker: "ERP in Lebanon",
     title: "ERP Software in Lebanon: One System for Sales, Accounting, Stock and HR",
-    metaTitle: "ERP Software in Lebanon | USD & LBP, VAT, HR in One System",
+    metaTitle: "ERP Software & Solutions in Lebanon | Zoho, Odoo & Microsoft",
     metaDescription: "ERP software in Lebanon for sales, stock, accounting and HR, in USD and LBP with 11% VAT. Set up by CSP4TECH in Beirut since 2018. Book a free demo.",
     intro: [
       "An ERP (enterprise resource planning) system puts sales, purchasing, stock, accounting, HR and reporting in one connected system, so each number is entered once and everyone works from the same figures. For a Lebanese company that usually means replacing a mix of Excel sheets, an old desktop accounting program and WhatsApp messages.",

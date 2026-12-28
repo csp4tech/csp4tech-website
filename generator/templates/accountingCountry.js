@@ -20,6 +20,17 @@ function switcher(current) {
       </nav>`;
 }
 
+function invoice(v) {
+  return `<figure class="inv">
+        <div class="inv-top"><div><b>${v.seller}</b><span>${v.idLabel} ${v.id}</span></div><div class="inv-t"><b>${v.plain ? "Invoice" : "Tax Invoice"}</b><b lang="ar" dir="rtl">${v.plain ? "فاتورة" : "فاتورة ضريبية"}</b></div></div>
+        <div class="inv-meta"><span>${v.no}</span><span>Customer: ${v.buyer}</span><em>${v.badge}</em></div>
+        <table>${v.lines.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</table>
+        <div class="inv-sum">${v.qr ? QR : ""}<table>${v.totals.map(([a, ar, b]) => `<tr><td>${a} <span lang="ar" dir="rtl">${ar}</span></td><td>${b}</td></tr>`).join("")}</table></div>
+        <dl>${v.extra.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
+        <figcaption>Sample invoice. The companies, numbers and amounts are invented.</figcaption>
+      </figure>`;
+}
+
 function blocks(slug) {
   const c = DATA[slug];
   if (!c) return [];
@@ -38,14 +49,7 @@ function blocks(slug) {
         <h2>${c.invoiceTitle}</h2>
         <ol>${c.points.map((p) => `<li>${p}</li>`).join("")}</ol>
       </div>
-      <figure class="inv">
-        <div class="inv-top"><div><b>${v.seller}</b><span>${v.idLabel} ${v.id}</span></div><div class="inv-t"><b>Tax Invoice</b><b lang="ar" dir="rtl">فاتورة ضريبية</b></div></div>
-        <div class="inv-meta"><span>${v.no}</span><span>Customer: ${v.buyer}</span><em>${v.badge}</em></div>
-        <table>${v.lines.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</table>
-        <div class="inv-sum">${v.qr ? QR : ""}<table>${v.totals.map(([a, ar, b]) => `<tr><td>${a} <span lang="ar" dir="rtl">${ar}</span></td><td>${b}</td></tr>`).join("")}</table></div>
-        <dl>${v.extra.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
-        <figcaption>Sample invoice. The companies, numbers and amounts are invented.</figcaption>
-      </figure>
+      ${invoice(v)}
     </div>`];
 }
-module.exports = { switcher, blocks, SLUGS };
+module.exports = { switcher, blocks, invoice, SLUGS };

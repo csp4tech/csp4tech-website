@@ -3,7 +3,7 @@ const { DESCS } = require("../data/seoUpdate");
 const { arabicOf, alternates } = require("../lib/arabic");
 const config = require("../data/config");
 const { organizationSchema } = require("./schema");
-const { NAV, FOOTER } = require("../data/mainNav");
+const { NAV, FOOTER, FOOTER_MORE } = require("../data/mainNav");
 const ODOO = require("../data/odooApps");
 const { cleanPath, cleanHtml } = require("../lib/urls");
 const { sizeAttrs } = require("../lib/imageSize");
@@ -163,6 +163,9 @@ function footer(path) {
             </a>
           </div>
         </div>
+      </div>
+      <div class="foot-more" data-foot-more>
+        ${FOOTER_MORE.map(([title, links]) => `<details open><summary>${title}</summary><p>${links.map(([t, h]) => `<a href="${h}">${t}</a>`).join("")}</p></details>`).join("")}
       </div>
       <ul class="foot-creds" aria-label="Experience, partnerships and certifications">
         <li><img src="/images/zoho-partner-badge.png" alt="Zoho Authorized Partner" width="150" height="42" loading="lazy"></li>

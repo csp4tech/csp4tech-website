@@ -1,0 +1,157 @@
+// One full page for each Arab country (28 Dec 2026): hero with a sample
+// invoice in the local currency, then sample screen, clients, local rules,
+// what we set up, how we work, cities and questions. Content: data/markets.js,
+// marketsAfrica.js, countryPages.js, accountingCountries.js, marketCards.js.
+// Other countries and the Lebanon city pages keep templates/marketPage.js.
+const config = require("../data/config");
+const EXTRA = require("../data/countryPages");
+const ACC = require("../data/accountingCountries");
+const H = require("../data/lebanonHub");
+const FLAGS = require("../data/flags");
+const creds = require("./credentials");
+const { invoice } = require("./accountingCountry");
+const { ourWork, ARAB, NAME } = require("./marketPage");
+
+const CHECK = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
+
+// The sample invoice, added up here so the totals are always right.
+function sample(c) {
+  if (c.acc) return invoice(ACC[c.acc].invoice);
+  if (!c.inv) return "";
+  const [seller, buyer, cur, dec, vat] = c.inv, k = { IQD: 1300000, DZD: 130000, EGP: 50000, MAD: 10000 }[cur] || 1000;
+  const f = (v) => `${cur} ${v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec })}`;
+  const net = k + k / 4, tax = (net * vat) / 100;
+  return invoice({
+    seller, buyer, no: "INV-1048", idLabel: "Branch", id: c.cities[0], plain: !vat,
+    lines: [["Office desks, 4 units", f(k)], ["Delivery", f(k / 4)]],
+    totals: [...(vat ? [["Net", "", f(net)], [`${cur === "JOD" ? "Sales tax" : "VAT"} ${vat}%`, "", f(tax)]] : []), ["Total", "", f(net + tax)]],
+    extra: [["Language", "Arabic and English"], ["Currency", cur], ["Stock", "Updated"], ["Customer balance", "Updated"]],
+    badge: "Sent to the customer",
+  });
+}
+
+function example(x) {
+  if (!x) return "";
+  const row = (r, t = "td") => `<tr>${r.map((v) => `<${t}>${v}</${t}>`).join("")}</tr>`;
+  return `
+    <div class="container acc-inv">
+      <div>
+        <h2>${x.title}</h2>
+        ${x.text.map((t) => `<p>${t}</p>`).join("")}
+        <p class="lb-links">${x.links.map(([t, h]) => `<a href="${h}">${t} &rarr;</a>`).join("")}</p>
+      </div>
+      <figure class="inv ct-ex">
+        <div class="inv-top"><div><b>${x.head}</b><span>${x.sub}</span></div><em>${x.badge}</em></div>
+        <table><thead>${row(x.cols, "th")}</thead><tbody>${x.rows.map((r) => row(r)).join("")}</tbody>${x.total ? `<tfoot>${row(x.total)}</tfoot>` : ""}</table>
+        <figcaption>${x.note}</figcaption>
+      </figure>
+    </div>`;
+}
+
+module.exports = function countryPage(e, siblings, products, section) {
+  const c = EXTRA[e.slug], name = NAME[e.slug] || e.country, saudi = e.slug === "saudi-arabia";
+  const acc = c.acc && ACC[c.acc], w = c.work || {};
+  const rules = acc ? [...acc.rules, ...c.rules] : [...(c.tax ? [c.tax] : []), ...e.local.map((l, i) => [l.title, c.mid[i], l.text])];
+  const card = ([logo, title, text, href]) => `<a class="card card-link-block" href="${href}"><img src="/images/logos/${logo}" alt="" width="36" height="36" loading="lazy" decoding="async"><h3>${title}</h3><p>${text}</p><span class="card-more">Read more &rarr;</span></a>`;
+  const pick = (k, text, href) => w[k] || [text, href];
+  const work = [
+    ["crm.svg", "CRM and sales", ...pick("crm", "Leads, quotes, calls and WhatsApp messages in one place, so every salesperson knows the next step.", "/zoho-products/crm")],
+    ["books.svg", "Accounting", ...pick("books", "Invoices, bills, expenses and bank accounts in Zoho Books, in your currency and with your local tax rules.", "/zoho-products/books")],
+    ["one.png", "ERP on Zoho One", ...pick("one", "Sales, purchasing, stock, accounting and HR working together as one system.", c.erp || "/zoho-products/one")],
+    ["people.svg", "HR and payroll", ...pick("people", c.payroll ? "Employee files, leave and attendance in Zoho People, with salaries in the Zoho Payroll edition for your country." : "Employee files, leave and attendance in Zoho People. We build the salary sheet for your local rules in Zoho Creator.", "/zoho-products/people")],
+    w.invoicing || ["inventory.svg", "Stock and warehouses", "Know what is in each warehouse and branch, what is running low and what is on the way.", "/zoho-products/inventory"],
+    ["zia.svg", "AI, apps and integrations", e.software, "/ai-apps/"],
+  ];
+  const others = siblings.filter((s) => s.slug !== e.slug && (EXTRA[s.slug] || s.slug === "lebanon"));
+  const how = saudi
+    ? "Our Riyadh and Beirut teams work together on your project. Meetings in Riyadh are by appointment, and visits to other cities can be arranged."
+    : c.isNew ? `We offer our services online in all of ${name}, in Arabic and English. Visits can be arranged.` : `We work online with companies in all of ${name}, in Arabic and English.${e.slug === "syria" ? "" : " Visits can be arranged."}`;
+  const blocks = [
+    `
+    <div class="container split-head">
+      <div><h2>Your Zoho partner in ${name}</h2></div>
+      <p class="split-head-aside">${e.intro[1]}</p>
+    </div>
+    <div class="container">
+      <dl class="ind-glance lb-glance">${[["Partner level", "Zoho Authorized Partner, and Zoho Emerging Partner for Lebanon in the 2024 Zoho Partner Awards"], ["Zoho data centre", e.facts.dataCentre], ["Currency", e.facts.currency], ["Working week", e.facts.week], ["Languages", e.facts.languages], ["Certified", "ISO 9001:2015 and ISO 27001:2022"]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+    </div>`,
+    ourWork(e.slug, name),
+    `
+    <div class="container">
+      <div class="section-head"><h2>${e.notice ? "What we prepare" : "What we set up"} for companies in ${name}</h2><p>${e.zoho}</p></div>
+      <div class="grid grid-3 grid-3-fixed lb-work">${work.map(card).join("")}</div>
+    </div>`,
+    `
+    <div class="container">
+      <div class="section-head"><h2>Set up for how business works in ${name}</h2><p>A new Zoho account is not prepared for your country. These are the points we set up first.</p></div>
+      <div class="acc-rules-wrap"><table class="acc-rules">
+        <thead><tr><th>Topic</th><th>The rule</th><th>How we set it up</th></tr></thead>
+        <tbody>${rules.map(([a, b, d]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${d}</td></tr>`).join("")}</tbody>
+      </table></div>
+      <p class="acc-checked">${acc ? `Checked on ${ACC.CHECKED}. Rules can change, so confirm your own case with your accountant or on the website of the <a href="${acc.source[1]}" target="_blank" rel="noopener">${acc.source[0]}</a>.` : "Checked in December 2026. Rules can change, so confirm your own case with your accountant."}</p>
+    </div>`,
+    example(c.example),
+    `
+    <div class="container">
+      <div class="section-head"><h2>How we work with you</h2><p>${e.notice ? "We can finish the first two steps today. The setup starts when Zoho opens new accounts." : "Most projects take 6 to 12 weeks. You get a plan with dates before you commit."}</p></div>
+      <ol class="ind-steps">${H.steps.map(([t, d], n) => `<li><span>${n + 1}</span><h3>${t}</h3><p>${n === 0 ? "A free first meeting, online or in person. You show us how the work runs today." : n === 3 ? "Your team learns on your real data, in Arabic or English." : d}</p></li>`).join("")}</ol>
+    </div>`,
+    `
+    <div class="container">
+      <div class="section-head"><h2>Our partnership and certifications</h2></div>
+      ${creds}
+    </div>`,
+    `
+    <div class="container">
+      <div class="section-head"><h2>Where we work in ${name}</h2><p>${how}</p></div>
+      <div class="loc-list">${c.cities.map((x) => `<span>${x}</span>`).join("")}</div>
+      ${saudi ? `<p class="acc-checked"><b>Riyadh office</b><br>${config.riyadh.line}<br><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(config.riyadh.line)}" target="_blank" rel="noopener">Directions</a></p>` : ""}
+    </div>`,
+    `
+    <div class="container faq lb-faq">
+      <div class="section-head"><h2>Questions about Zoho in ${name}</h2></div>
+      ${e.faqs.map((f) => `<details><summary>${f.q}</summary><p>${f.a}</p></details>`).join("")}
+    </div>`,
+    `
+    <div class="container">
+      <div class="section-head"><h2>Zoho partner in other countries</h2></div>
+      <div class="loc-list">${others.map((s) => `<a href="${s.slug === "lebanon" ? "/lebanon" : section.base + s.slug}">${s.country}</a>`).join("")}</div>
+    </div>`,
+  ].filter(Boolean);
+  const flag = FLAGS[{ "saudi-arabia": "sa", uae: "ae", qatar: "qa", kuwait: "kw", bahrain: "bh", oman: "om", iraq: "iq", syria: "sy", jordan: "jo", egypt: "eg", morocco: "ma", tunisia: "tn", algeria: "dz", libya: "ly" }[e.slug]] || "";
+  const pic = sample(c);
+  return `
+  <section class="product-hero ct-hero${pic ? "" : " ct-solo"}">
+    <div class="container">
+      <div>
+        <p class="breadcrumb"><a href="/">Home</a><span>/</span><a href="${section.base}">${section.label}</a><span>/</span>${e.country}</p>
+        <p class="ct-flag">${flag}<span>${e.country}</span></p>
+        <h1>${ARAB[e.slug] ? (saudi ? "Zoho Partner in Saudi Arabia for CRM, ERP and ZATCA" : `Zoho Partner in ${ARAB[e.slug]}: ERP and CRM Systems`) : e.title}</h1>
+        <p class="tagline lead">${e.intro[0]}</p>
+        <ul class="ct-points">${c.points.map((p) => `<li>${CHECK}<span>${p}</span></li>`).join("")}</ul>
+        <div class="hero-actions">
+          <a href="/contact-us" class="btn btn-primary" data-open-contact>Get a Free Consultation</a>
+          <a href="https://wa.me/${config.whatsapp}" class="btn btn-ghost" target="_blank" rel="noopener">Message us on WhatsApp</a>
+        </div>
+      </div>
+      ${pic}
+    </div>
+  </section>
+${e.notice ? `
+  <section>
+    <div class="container"><div class="mw-notice"><h2>${e.notice.title}</h2><p>${e.notice.text}</p></div></div>
+  </section>` : ""}
+${blocks.map((b, i) => `
+  <section${i % 2 === 0 ? ' class="section-alt"' : ""}>${b}
+  </section>`).join("\n")}
+
+  <section>
+    <div class="container">
+      <div class="cta-band">
+        <h2>${e.notice ? `Planning a system in ${name}?` : `Looking for a Zoho partner in ${name}?`}</h2>
+        <p>Tell us how your business works today. We reply within one business day, in Arabic or English.</p>
+        <a href="/contact-us" class="btn btn-accent" data-open-contact>Book a Free Consultation</a>
+      </div>
+    </div>
+  </section>`;
+};

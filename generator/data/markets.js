@@ -97,7 +97,7 @@ module.exports = [
       "ERP software and CRM systems in Saudi Arabia from a Zoho Authorized Partner with a Riyadh office: Zoho in Arabic and English, ZATCA e-invoicing, local data.",
     facts: { dataCentre: "Riyadh (primary), Jeddah (secondary) — in-country", currency: "SAR", week: "Friday–Saturday weekend", languages: "Arabic, English" },
     intro: [
-      "We set up Zoho for companies in Saudi Arabia from our office in Riyadh. Your system is ready for ZATCA e-invoicing, works fully in Arabic and English, and your data can stay in the Kingdom.",
+      "CSP4TECH is a Zoho Authorized Partner with an office in Riyadh. We set up Zoho for companies across Saudi Arabia (KSA). Your system is ready for ZATCA e-invoicing, works fully in Arabic and English, and your data can stay in the Kingdom.",
       "Our Riyadh office is in Al Olaya, and we can meet you there by appointment. The Riyadh and Beirut teams work together on each project. We have implemented Zoho since 2018."
     ],
     local: [
@@ -125,7 +125,9 @@ module.exports = [
       { q: "Can Zoho manage GOSI, Mudad and iqama dates?", a: "Yes. The Saudi edition of Zoho Payroll calculates GOSI and prepares the Mudad wage file. Zoho People keeps iqama dates and sends reminders before they expire." },
       { q: "Can our customers pay with mada?", a: "Yes, if your payment gateway supports it. We check the gateways that work with your invoices and connect the one you choose." },
       { q: "Can we buy Zoho licences from you in Saudi Arabia?", a: "Yes. As a Zoho Authorized Partner, we handle new licences and renewals together with the setup." },
-      { q: "Is Zoho a good ERP for companies in Saudi Arabia?", a: "For many small and medium companies, yes. It covers sales, stock, accounts and staff, with Arabic screens, 15% VAT and ZATCA invoices. Read more about <a href=\"/solutions/erp-software-saudi-arabia\">ERP software in Saudi Arabia</a>." }
+      { q: "Is Zoho a good ERP for companies in Saudi Arabia?", a: "For many small and medium companies, yes. It covers sales, stock, accounts and staff, with Arabic screens, 15% VAT and ZATCA invoices. Read more about <a href=\"/solutions/erp-software-saudi-arabia\">ERP software in Saudi Arabia</a>." },
+      { q: "How long does a Zoho project take in Saudi Arabia?", a: "Most projects take 6 to 12 weeks, depending on the number of apps and the state of your data. You get a plan with dates before you commit." },
+      { q: "How much does a Zoho project cost in Saudi Arabia?", a: "It depends on the apps, the number of users, your data and the connections. After a free consultation, you receive a written scope and price. Zoho licences are billed separately." }
     ]
   },
   {

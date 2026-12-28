@@ -98,10 +98,8 @@ function ourWork(slug, country) {
   const list = CLIENTS[slug];
   if (!list) return "";
   return `
-  <section>
     <div class="container">
       <div class="section-head">
-        <span class="kicker">Our work</span>
         <h2>Our clients in ${country}</h2>
       </div>
       <div class="mw-grid">
@@ -112,14 +110,13 @@ function ourWork(slug, country) {
           })
           .join("")}
       </div>
-    </div>
-  </section>`;
+    </div>`;
 }
 
 // Arab country pages share one clear heading that matches their title tag.
 // Lebanon keeps its own: /lebanon/ already targets "Zoho Partner in Lebanon".
 const ARAB = {
-  "saudi-arabia": "Riyadh, Saudi Arabia", uae: "the UAE", qatar: "Qatar", kuwait: "Kuwait", bahrain: "Bahrain", oman: "Oman", iraq: "Iraq",
+  "saudi-arabia": "Riyadh, Saudi Arabia", uae: "Dubai, Abu Dhabi and the UAE", qatar: "Doha and Qatar", kuwait: "Kuwait", bahrain: "Bahrain", oman: "Oman", iraq: "Iraq",
   jordan: "Jordan", egypt: "Egypt", morocco: "Morocco", tunisia: "Tunisia", algeria: "Algeria", libya: "Libya",
 };
 
@@ -153,8 +150,6 @@ module.exports = function marketPage(entry, siblings, products, section) {
       <p style="max-width:760px;margin-top:26px;">${entry.intro[1]}</p>
     </div>
   </section>
-
-  ${ourWork(entry.slug, NAME[entry.slug] || entry.country)}
 
   ${atAGlance(entry.atAGlance, entry.country)}
 
@@ -285,3 +280,7 @@ module.exports = function marketPage(entry, siblings, products, section) {
     </div>
   </section>`;
 };
+
+module.exports.ourWork = ourWork;
+module.exports.ARAB = ARAB;
+module.exports.NAME = NAME;

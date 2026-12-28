@@ -52,6 +52,8 @@ const solutionsIndexTpl = require("./templates/solutionsIndex");
 const lebanonHubTpl = require("./templates/lebanonHub");
 const solutionPageTpl = require("./templates/solutionPage");
 const marketPageTpl = require("./templates/marketPage");
+const countryPageTpl = require("./templates/countryPage");
+const COUNTRY_PAGES = require("./data/countryPages");
 const servicePageTpl = require("./templates/servicePage");
 const clientsTpl = require("./templates/clients");
 const partnershipsTpl = require("./templates/partnerships");
@@ -272,8 +274,8 @@ function build() {
 
   // Home
   emit("index.html", {
-    title: "ERP, CRM & Zoho Partner in Lebanon, KSA, UAE & MENA",
-    description: "ERP, CRM, accounting, HR and AI solutions for companies in Lebanon, Saudi Arabia, the UAE and across the MENA region, on Zoho, Odoo and Microsoft.",
+    title: "Zoho Partner in Lebanon, KSA, UAE & MENA | ERP & CRM",
+    description: "Zoho Authorized Partner since 2018 for companies in Lebanon, Saudi Arabia, the UAE and the MENA region: ERP, CRM, accounting, HR and AI, in Arabic and English.",
     path: "/",
     bodyHtml: homeTpl(products, blogPosts),
     extraHead: websiteSchema(),
@@ -545,7 +547,7 @@ function build() {
       // at-a-glance block and the "where we work" section.
       const placeSection = section.key === "markets" || section.key === "lebanon";
       const detailTpl =
-        section.key === "services" ? servicePageTpl : placeSection ? marketPageTpl : solutionPageTpl;
+        section.key === "services" ? servicePageTpl : section.key === "markets" && COUNTRY_PAGES[e.slug] ? countryPageTpl : placeSection ? marketPageTpl : solutionPageTpl;
       emit(`${section.base.slice(1)}${e.slug}.html`, {
         title: placeSection ? `${e.metaTitle} | CSP4TECH` : `${e.metaTitle}`,
         description: e.metaDescription,
@@ -555,7 +557,7 @@ function build() {
           crumbs +
           (section.key === "services"
             ? offeredServiceSchema(e)
-            : serviceSchema({ name: e.title, slug: e.slug, description: e.metaDescription }, section.base)) +
+            : serviceSchema({ name: e.title, slug: e.slug, description: e.metaDescription }, section.base, section.key === "markets" ? [e.country] : undefined)) +
           faqSchema(e.faqs),
       });
     });
