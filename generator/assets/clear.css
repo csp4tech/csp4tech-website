@@ -52,12 +52,13 @@ main > .section-alt:not(.about-hero) { background: rgba(15,94,87,.045); }
 .ab-label { margin: 0 0 14px; color: #5EEAD4; font-size: 1.15rem; font-weight: 600; }
 .ab h2 { margin: 0 0 36px; max-width: 17em; color: #fff; font-size: clamp(2.1rem, 4.2vw, 3.4rem); line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
 .ab { overflow: hidden; }
-.ab-bg { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
-@media (min-width: 1101px) {
-  /* The ring sits beside the text: its centre is at 76% of the page width. */
-  .ab-bg { --w: min(88vw, 1640px); inset: 50% auto auto calc(76% - var(--w) / 2); width: var(--w); max-width: none; height: auto; aspect-ratio: 16 / 9; transform: translateY(-50%);
-    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%); }
-}
+/* The circle picture (transparent outside) with waves that start at its edge.
+   The circle is 45% of the picture's width, in its centre. */
+.ab-art { --w: min(88vw, 1640px); position: absolute; z-index: -3; left: calc(76% - var(--w) / 2); top: 50%; width: var(--w); aspect-ratio: 16 / 9; transform: translateY(-50%); pointer-events: none; }
+.ab-bg { position: relative; display: block; width: 100%; height: 100%; }
+.ab-art i { position: absolute; left: 27.5%; top: 50%; width: 45%; aspect-ratio: 1; margin-top: -22.5%; border: 2px solid #5EEAD4; border-radius: 50%; background: rgba(94,234,212,.1); opacity: 0; animation: ab-wave 6s linear infinite; } .ab-art i:nth-child(2) { animation-delay: -2s; } .ab-art i:nth-child(3) { animation-delay: -4s; }
+@keyframes ab-wave { 0% { transform: scale(.98); opacity: 0; } 12% { opacity: .85; } 100% { transform: scale(1.24); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ab-art i { animation: none; } .ab-art i:first-child { transform: scale(1.13); opacity: .5; } }
 .ab::before { content: ""; position: absolute; inset: 0; z-index: -2; }
 .ab-in { max-width: 600px; } .ab-in h2 { margin-bottom: 28px; }
 .ab-in p:not(.ab-label) { margin: 0 0 16px; color: #E6EDF5; font-size: 1.06rem; line-height: 1.65; }
@@ -170,11 +171,11 @@ main > .section-alt:not(.about-hero) { background: rgba(15,94,87,.045); }
 /* Tablets and phones: the picture on top, fading into the text below. */
 @media (max-width: 1100px) {
   .ab { padding: 460px 0 60px; } .ab-in { max-width: 760px; } .ab h2 { margin-bottom: 22px; }
-  .ab-bg { height: 440px; object-position: 50% 50%; }
+  .ab-art { --w: 782px; left: 50%; top: 0; transform: translateX(-50%); }
   .ab::before { background: linear-gradient(180deg, rgba(11,31,58,0) 0, rgba(11,31,58,0) 350px, #0B1F3A 438px); }
 }
 @media (max-width: 560px) {
-  .ab { padding: 335px 0 56px; } .ab-in { max-width: none; } .ab-bg { height: 330px; }
+  .ab { padding: 335px 0 56px; } .ab-in { max-width: none; } .ab-art { --w: 587px; }
   .ab::before { background: linear-gradient(180deg, rgba(11,31,58,0) 0, rgba(11,31,58,0) 275px, #0B1F3A 328px); }
 }
 
@@ -351,3 +352,10 @@ html:not([data-theme="dark"]) .sa { background: linear-gradient(180deg, #FFFFFF 
 html:not([data-theme="dark"]) main > .section-alt:not(.about-hero) { --l: 201,234,226; --r: 251,220,200; background: linear-gradient(180deg, #FFFFFF 0%, rgba(255,255,255,0) 26%, rgba(255,255,255,0) 74%, #FFFFFF 100%),
   radial-gradient(46% 62% at 0% 46%, rgba(var(--l),.95) 0%, rgba(var(--l),0) 100%), radial-gradient(44% 62% at 100% 56%, rgba(var(--r),.9) 0%, rgba(var(--r),0) 100%), #FFFFFF; }
 html:not([data-theme="dark"]) main > .section-alt:nth-of-type(4n):not(.about-hero) { --l: 251,220,200; --r: 201,234,226; }
+/* About us in the light theme: the same soft mix as the rest of the site. */
+html:not([data-theme="dark"]) .ab { color: #33414F; background: linear-gradient(180deg, #FFFFFF 0%, rgba(255,255,255,0) 22%, rgba(255,255,255,0) 78%, #FFFFFF 100%),
+  radial-gradient(52% 70% at 0% 40%, #C9EAE2 0%, rgba(201,234,226,0) 100%), radial-gradient(46% 70% at 100% 70%, #FBDCC8 0%, rgba(251,220,200,0) 100%), #FFFFFF; }
+html:not([data-theme="dark"]) .ab::before { display: none; }
+html:not([data-theme="dark"]) .ab h2 { color: var(--color-ink); } html:not([data-theme="dark"]) .ab-label { color: #007A71; } html:not([data-theme="dark"]) .ab-in p:not(.ab-label) { color: #33414F; }
+html:not([data-theme="dark"]) .ab-main { background: var(--color-btn); color: #fff; } html:not([data-theme="dark"]) .ab-main:hover { background: var(--color-btn-hover); } html:not([data-theme="dark"]) .ab-link { color: var(--color-btn); text-decoration-color: #007A71; }
+html:not([data-theme="dark"]) .ab-art i { border-color: #007A71; background: rgba(0,122,113,.07); }
