@@ -346,3 +346,8 @@ html:not([data-theme="dark"]) :is(.aix-head p, .aix-agents-head p) { color: #3B4
 /* The sectors: green and peach from the sides, mixed with white. They end in white and the AI section starts in white, so there is no line. */
 html:not([data-theme="dark"]) .sa { background: linear-gradient(180deg, #FFFFFF 0%, rgba(255,255,255,0) 18%, rgba(255,255,255,0) 76%, #FFFFFF 98%),
   radial-gradient(58% 62% at 0% 26%, #C9EAE2 0%, rgba(201,234,226,0) 100%), radial-gradient(50% 58% at 100% 62%, #FBDCC8 0%, rgba(251,220,200,0) 100%), #FFFFFF; }
+/* All pages: the tinted sections use the same mix as the homepage, green and peach
+   from the sides with white, and white at the top and bottom so there is no line. */
+html:not([data-theme="dark"]) main > .section-alt:not(.about-hero) { --l: 201,234,226; --r: 251,220,200; background: linear-gradient(180deg, #FFFFFF 0%, rgba(255,255,255,0) 26%, rgba(255,255,255,0) 74%, #FFFFFF 100%),
+  radial-gradient(46% 62% at 0% 46%, rgba(var(--l),.95) 0%, rgba(var(--l),0) 100%), radial-gradient(44% 62% at 100% 56%, rgba(var(--r),.9) 0%, rgba(var(--r),0) 100%), #FFFFFF; }
+html:not([data-theme="dark"]) main > .section-alt:nth-of-type(4n):not(.about-hero) { --l: 251,220,200; --r: 201,234,226; }
