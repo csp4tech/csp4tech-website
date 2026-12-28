@@ -56,7 +56,7 @@ module.exports = [
       { q: "Which ERP software is best for a company in Qatar?", a: "It depends on how you work. Zoho One suits small and mid-sized trading, contracting and service companies that want one cloud system. Odoo suits manufacturing with many production steps or very custom processes. Business Central suits companies already standardised on Microsoft. We compare them with your requirements before you pay for anything." },
       { q: "Does Qatar have VAT or e-invoicing?", a: "Not at the time of writing (December 2026). Qatar has not introduced VAT. The Cabinet approved a draft e-invoicing law in May 2026, but no start date has been announced. We keep customer and item data complete now, so the change is smaller when it comes." },
       { q: "Can the ERP prepare the WPS salary file for Qatar?", a: "Yes. Zoho Payroll's Qatar edition creates wage files for the Wage Protection System. Since 8 September 2026, wages are due on the first day of the month and must be transferred within seven days, so payroll has to be ready on time." },
-      { q: "Do you have an office in Doha?", a: "No. We work with companies in Doha and across Qatar remotely, from our offices in Beirut and Riyadh. Travel to Qatar is by arrangement." },
+      { q: "Do you have an office in Doha?", a: "No. We offer our services in Doha and across Qatar remotely, from our offices in Beirut and Riyadh. Travel to Qatar is by arrangement." },
     ],
     answerQ: "What should ERP software in Qatar include?",
     answer: "Projects, purchasing, stock, accounting in riyals and HR in one system, with progress billing and retention, the WPS wage file, end-of-service benefits, and full Arabic and English. CSP4TECH sets this up for companies in Doha and across Qatar, mainly on Zoho, and also works with Odoo and Microsoft Dynamics 365 Business Central.",
@@ -95,7 +95,7 @@ module.exports = [
     metaDescription: "ERP software in Bahrain for sales, stock, accounting and HR, with 10% VAT, dinars to three decimals and WPS payroll, in Arabic and English. Free demo.",
     intro: [
       "In many companies in Bahrain, one or two people look after sales, accounts and HR together. When each of these lives in a different program, those people spend their day copying numbers from one to another. The VAT return is where the mistakes show.",
-      "CSP4TECH sets up one system that a small team can run by itself. We are a Zoho Authorized Partner, implementing business systems since 2018, and we work with companies in Manama and across Bahrain remotely, in Arabic and English. We also have implementation experience with Odoo and Microsoft Dynamics 365 Business Central (we are not an official partner of either).",
+      "CSP4TECH sets up one system that a small team can run by itself. We are a Zoho Authorized Partner, implementing business systems since 2018, and we offer our services in Manama and across Bahrain remotely, in Arabic and English. We also have implementation experience with Odoo and Microsoft Dynamics 365 Business Central (we are not an official partner of either).",
     ],
     problems: [
       "Sales, stock and accounts are in different programs, and the same invoice is typed twice.",
