@@ -117,10 +117,14 @@ function toArabic(html, page) {
 
   const at = html.indexOf("<body>");
   const head = html.slice(0, at);
-  let inHd = false;
+  let inHd = false, keep = false;
   const tokens = html.slice(at).split(/(<!--[\s\S]*?-->|<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>)/);
   for (let i = 0; i < tokens.length; i++) {
     const k = tokens[i];
+    // Text between these two marks already has its own language.
+    if (k === "<!--keep-->") keep = true;
+    if (k === "<!--/keep-->") keep = false;
+    if (keep) continue;
     if (i % 2) {
       if (/^<(!--|script|style|\/)/.test(k)) continue;
       if (/\sdata-hd[\s>]/.test(k)) inHd = true;

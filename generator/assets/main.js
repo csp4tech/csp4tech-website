@@ -1256,6 +1256,13 @@ document.addEventListener("DOMContentLoaded", function () {
     if (p && p.catch) p.catch(function () { if (sound === a) hush(); });
   }
   Array.prototype.forEach.call(box.querySelectorAll("[data-voice]"), function (b) { b.addEventListener("click", function () { picked = true; if (playing === b) hush(); else speak(b); }); });
+  // The PDF in the chat opens the example quotation.
+  Array.prototype.forEach.call(box.querySelectorAll("[data-quote]"), function (b) {
+    var d = box.querySelector('[data-quote-doc="' + b.getAttribute("data-quote") + '"]');
+    if (!d || !d.showModal) return;
+    b.addEventListener("click", function () { picked = true; hush(); d.showModal(); d.scrollTop = 0; });
+    d.addEventListener("click", function (e) { if (e.target === d || e.target.closest("[data-quote-close]")) d.close(); });
+  });
   var langs = box.querySelectorAll("[data-wa-lang]");
   function tongue(l) {
     hush();

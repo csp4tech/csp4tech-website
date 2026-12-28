@@ -24,10 +24,33 @@ const SAY = {
   en: ["Hello. I need a quotation for 10 printers. How much is one printer?", "Hello, and thank you for your message. One printer is $240, so 10 printers are $2,400. Would you like me to send you the quotation here?", "Yes, please.", "Quotation.pdf", "10 printers, $2,400"],
   ar: ["السلام عليكم. أبغى تسعيرة لعشر طابعات. بكم الطابعة؟", "وعليكم السلام، حياك الله. الطابعة بتسعمية ريال، يعني العشر بتسعة آلاف ريال. تبغاني أرسل لك عرض السعر هنا؟", "إيه، الله يسعدك.", "عرض السعر.pdf", "10 طابعات، 9,000 ريال"],
 };
+// The quotation that opens from the PDF in the chat. Invented company and prices.
+const QUOTE = {
+  en: { open: "Open the quotation", close: "Close", co: "Cedar Trading", what: "Office equipment", title: "Quotation", facts: [["Number", "Q-1048"], ["Date", "28 December 2026"], ["Valid until", "12 January 2027"]], to: "Prepared for", client: "Sami Haddad", firm: "Haddad Office Services",
+    head: ["Item", "Quantity", "Price", "Total"], item: "Laser printer, black and white", sub: "Prints on both sides, Wi-Fi", row: ["10", "$240", "$2,400"], total: "Total without VAT", sum: "$2,400",
+    terms: [["Delivery", "Within 5 working days"], ["Payment", "50% with the order, 50% on delivery"], ["Warranty", "One year"]], made: "The AI agent prepared this quotation in Zoho Books, from the price list of the company.", sample: "Example with sample data" },
+  ar: { open: "افتح عرض السعر", close: "إغلاق", co: "سيدار للتجارة", what: "معدات مكتبية", title: "عرض سعر", facts: [["الرقم", "Q-1048"], ["التاريخ", "28 ديسمبر 2026"], ["صالح حتى", "12 يناير 2027"]], to: "مقدّم إلى", client: "سامي الحربي", firm: "الحربي للخدمات المكتبية",
+    head: ["الصنف", "الكمية", "السعر", "المجموع"], item: "طابعة ليزر، أبيض وأسود", sub: "طباعة على الوجهين، واي فاي", row: ["10", "900 ريال", "9,000 ريال"], total: "المجموع من دون ضريبة القيمة المضافة", sum: "9,000 ريال",
+    terms: [["التسليم", "خلال 5 أيام عمل"], ["الدفع", "50% مع الطلب و50% عند التسليم"], ["الضمان", "سنة واحدة"]], made: "أعدّ وكيل الذكاء الاصطناعي عرض السعر هذا في Zoho Books، من قائمة أسعار الشركة.", sample: "مثال ببيانات تجريبية" },
+};
+const quoteDoc = (l) => {
+  const q = QUOTE[l];
+  return `<!--keep--><dialog class="qt" data-quote-doc="${l}" lang="${l}" dir="${l === "ar" ? "rtl" : "ltr"}" aria-labelledby="qt-${l}">
+              <div class="qt-bar"><span>${q.sample}</span><button type="button" data-quote-close>${q.close}</button></div>
+              <div class="qt-page">
+                <div class="qt-top"><div class="qt-co"><b aria-hidden="true">CT</b><div><strong>${q.co}</strong><small>${q.what}</small></div></div><h3 id="qt-${l}">${q.title}</h3></div>
+                <div class="qt-info"><div><small>${q.to}</small><strong>${q.client}</strong><span>${q.firm}</span></div><dl>${q.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></div>
+                <table><thead><tr>${q.head.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody><tr><td><strong>${q.item}</strong><small>${q.sub}</small></td>${q.row.map((c) => `<td>${c}</td>`).join("")}</tr></tbody></table>
+                <p class="qt-sum"><span>${q.total}</span><strong>${q.sum}</strong></p>
+                <dl class="qt-terms">${q.terms.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+                <p class="qt-made">${q.made}</p>
+              </div>
+            </dialog><!--/keep-->`;
+};
 const voice = (key, who, lang, text, time, n) => `<p class="wa-${who} wa-v" style="--n:${n}"><button type="button" data-voice="/audio/${key}-${lang}.mp3" aria-pressed="false" aria-label="${who === "c" ? "Play the voice message of the client" : "Play the voice reply of the AI agent"}"><svg class="v-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="v-stop" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4.2v14H6zM13.8 5H18v14h-4.2z"/></svg></button><span class="wa-bars" aria-hidden="true">${VOICES[`${key}-${lang}`][1].map((h) => `<i style="height:${h}%"></i>`).join("")}</span><small>0:${String(VOICES[`${key}-${lang}`][0]).padStart(2, "0")}</small><span class="wa-say" lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}">${text}</span><time>${time}</time></p>`;
 const voiceChat = () => `<div class="wa-chat" data-wa-chat="0">
                 <div class="wa-lang" role="group" aria-label="Language of the voices"><button type="button" class="on" aria-pressed="true" data-wa-lang="en" lang="en">English</button><button type="button" aria-pressed="false" data-wa-lang="ar" lang="ar">العربية</button></div>
-                ${["en", "ar"].map((l) => `<div class="wa-tongue" data-wa-tongue="${l}"${l === "en" ? "" : " hidden"}>${voice("client", "c", l, SAY[l][0], "19:40", 0)}${voice("agent", "a", l, SAY[l][1], "19:40", 1)}<p class="wa-c" style="--n:2"><span lang="${l}" dir="${l === "ar" ? "rtl" : "ltr"}">${SAY[l][2]}</span><time>19:41</time></p><p class="wa-a wa-file" style="--n:3"><i aria-hidden="true">PDF</i><span lang="${l}" dir="${l === "ar" ? "rtl" : "ltr"}"><b>${SAY[l][3]}</b><small>${SAY[l][4]}</small></span><time>19:41</time></p><p class="wa-s" style="--n:4">${vi(VI.check, 12)}<span>Quotation saved in Zoho Books and Zoho CRM</span></p></div>`).join("")}
+                ${["en", "ar"].map((l) => `<div class="wa-tongue" data-wa-tongue="${l}"${l === "en" ? "" : " hidden"}>${voice("client", "c", l, SAY[l][0], "19:40", 0)}${voice("agent", "a", l, SAY[l][1], "19:40", 1)}<p class="wa-c" style="--n:2"><span lang="${l}" dir="${l === "ar" ? "rtl" : "ltr"}">${SAY[l][2]}</span><time>19:41</time></p><p class="wa-a wa-file" style="--n:3"><button type="button" data-quote="${l}" aria-haspopup="dialog"><i aria-hidden="true">PDF</i><!--keep--><span lang="${l}" dir="${l === "ar" ? "rtl" : "ltr"}"><b>${SAY[l][3]}</b><small>${SAY[l][4]}</small><u>${QUOTE[l].open}</u></span><!--/keep--></button><time>19:41</time></p><p class="wa-s" style="--n:4">${vi(VI.check, 12)}<span>Quotation saved in Zoho Books and Zoho CRM</span></p></div>`).join("")}
               </div>`;
 
 const waDemo = (count) => {
@@ -40,6 +63,7 @@ const waDemo = (count) => {
               ${list.map(([, m], i) => `<div class="wa-chat" data-wa-chat="${i + 1}" hidden>${m.map(([k, t, h], n) => `<p class="wa-${k}" style="--n:${n}">${k === "s" ? vi(VI.check, 12) : ""}<span>${t}</span>${h ? `<time>${h}</time>` : ""}</p>`).join("")}</div>`).join("")}
             </div>
             <small class="wa-note">Example with sample data. AI made both voices.</small>
+            ${quoteDoc("en")}${quoteDoc("ar")}
           </div>`;
 };
 
