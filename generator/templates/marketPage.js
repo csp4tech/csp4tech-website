@@ -50,16 +50,16 @@ function atAGlance(rows, country) {
 
 // The sourced numbers. Dated and attributed on purpose: an undated tax figure
 // on a consulting site is a liability, and the date is what makes it credible.
-function complianceTable(c, country) {
+function complianceTable(c, country, rules) {
   if (!c || !c.rows || !c.rows.length) return "";
   return `
   <section class="section-alt">
     <div class="container" style="max-width:860px;">
       <div class="section-head" style="text-align:left;margin:0 0 10px;max-width:none;">
-        <span class="kicker">The numbers</span>
-        <h2>What ${country} actually requires</h2>
+        <span class="kicker">${rules ? "The rules" : "The numbers"}</span>
+        <h2>${rules ? `Tax and payroll rules in ${country}` : `What ${country} actually requires`}</h2>
       </div>
-      <p class="compliance-meta">Checked ${c.asOf} against <a href="${c.sourceUrl}" target="_blank" rel="noopener">${c.sourceLabel}</a>. We re-check when the budget law moves.</p>
+      <p class="compliance-meta">Checked ${c.asOf} against ${rules ? "the " : ""}<a href="${c.sourceUrl}" target="_blank" rel="noopener">${c.sourceLabel}</a>.${rules ? "" : " We re-check when the budget law moves."}</p>
       <table class="compliance-table">
         <tbody>
           ${c.rows.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join("")}
@@ -195,7 +195,7 @@ module.exports = function marketPage(entry, siblings, products, section) {
     </div>
   </section>
 
-  ${complianceTable(entry.compliance, entry.country)}
+  ${complianceTable(entry.compliance, NAME[entry.slug] || entry.country, section.key === "markets")}
 
   ${entry.guides ? `
   <section>

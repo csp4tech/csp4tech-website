@@ -697,7 +697,7 @@ module.exports = [
       },
       {
         title: "The contribution rates, dated and sourced",
-        text: "As of November 2026, NSSF employer contributions are 8% for sickness and maternity, 6% for family benefits and 5% for end-of-service indemnity, with 3% from the employee for the medical scheme (source: PwC Lebanon tax summaries). Rates and ceilings change, so they are configured as editable values, not hard-coded — and your accountant confirms the position that applies to you before anything runs live.",
+        text: "As of November 2026, NSSF employer contributions are 8% for sickness and maternity, 6% for family benefits and 8.5% for end-of-service indemnity, with 3% from the employee for the medical scheme. See the ceilings and tax brackets in our <a href=\"/lebanon/payroll-guide\">Lebanon payroll guide and salary calculator</a>. Rates and ceilings change, so they are configured as editable values, not hard-coded — and your accountant confirms the position that applies to you before anything runs live.",
       },
       {
         title: "Payroll that reaches the accounts",

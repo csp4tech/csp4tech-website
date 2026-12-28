@@ -22,13 +22,13 @@ function trialBalance() {
 }
 function payslip() {
   const { salary, rate } = H.pay, base = salary * rate, cap = (m) => Math.min(base, m);
-  const staff = cap(120e6) * 0.03, sick = cap(120e6) * 0.08, family = cap(18e6) * 0.06, end = base * 0.05;
+  const staff = cap(120e6) * 0.03, sick = cap(120e6) * 0.08, family = cap(28e6) * 0.06, end = base * 0.085;
   const row = (t, v) => `<tr><td>${t}</td><td>${n(v)}</td></tr>`;
   return `<figure class="inv lb-pay">
         <div class="inv-top"><div><b>NSSF on one salary</b><span>Salary $${n(salary)} · 1 USD = LBP ${n(rate)}</span></div><em>LBP</em></div>
-        <table><tbody>${row("Salary in Lebanese pounds", base)}${row("Employee: medical 3%", staff)}${row("Employer: sickness and maternity 8%", sick)}${row("Employer: family benefits 6%, on the first LBP 18 million", family)}${row("Employer: end of service 5%", end)}</tbody>
+        <table><tbody>${row("Salary in Lebanese pounds", base)}${row("Employee: medical 3%", staff)}${row("Employer: sickness and maternity 8%", sick)}${row("Employer: family benefits 6%, on the first LBP 28 million", family)}${row("Employer: end of service 8.5%", end)}</tbody>
         <tfoot>${row("Total employer share", sick + family + end)}</tfoot></table>
-        <figcaption>Example before income tax and allowances, with the rates and limits reviewed by PwC in July 2026. Your accountant confirms your own case.</figcaption>
+        <figcaption>Example before income tax and allowances, with the rates and limits checked in December 2026. Your accountant confirms your own case.</figcaption>
       </figure>`;
 }
 
@@ -55,7 +55,7 @@ module.exports = function lebanonHub(entries, section) {
         <thead><tr><th>Topic</th><th>In Lebanon</th><th>How we set it up</th></tr></thead>
         <tbody>${H.rules.map(([a, b, d]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${d}</td></tr>`).join("")}</tbody>
       </table></div>
-      <p class="acc-checked">VAT rules checked on ${ACC.CHECKED}, NSSF rates against the <a href="https://taxsummaries.pwc.com/lebanon/individual/other-taxes" target="_blank" rel="noopener">PwC tax summary</a> of July 2026. Rules can change, so confirm your own case with your accountant or on the website of the <a href="https://www.finance.gov.lb" target="_blank" rel="noopener">Lebanese Ministry of Finance</a>.</p>
+      <p class="acc-checked">VAT rules checked on ${ACC.CHECKED}, NSSF rates in December 2026: see the sources in our <a href="/lebanon/payroll-guide">Lebanon payroll guide</a>. Rules can change, so confirm your own case with your accountant or on the website of the <a href="https://www.finance.gov.lb" target="_blank" rel="noopener">Lebanese Ministry of Finance</a>.</p>
     </div>`, `
     <div class="container" id="accounting-payroll">
       <div class="section-head"><h2>${H.money.title}</h2><p>${H.money.text}</p></div>

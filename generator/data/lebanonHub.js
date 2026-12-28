@@ -26,7 +26,7 @@ module.exports = {
     ["VAT", "11%, returns every quarter", "Registration starts above LBP 5 billion of turnover, and each return is due within one month. Invoices, credit notes and the VAT return use one tax setting, so a change in the rate takes effect on the right date."],
     ["Two currencies", "US dollars and Lebanese pounds", "One invoice can be paid partly in each. Every payment keeps its own rate, and the exchange difference is recorded."],
     ["Chart of accounts", "Ministry of Finance chart", "Loaded with the official account numbers, or the chart your accountant already uses."],
-    ["NSSF", "Employer 8% + 6% + 5%, employee 3%", "Sickness and maternity, family benefits and end of service, with monthly limits on the first two. Zoho Payroll does not cover Lebanon. We build the calculation in Zoho Creator, using the rules your accountant confirms."],
+    ["NSSF", "Employer 8% + 6% + 8.5%, employee 3%", "Sickness and maternity, family benefits and end of service, with monthly limits on the first two. Zoho Payroll does not cover Lebanon. We build the calculation in Zoho Creator, using the rules your accountant confirms."],
     ["Language", "Arabic and English", "Each user picks a language. Invoices and quotes can carry both."],
   ],
   money: {
@@ -40,7 +40,7 @@ module.exports = {
       ["Payroll", "Salaries in dollars, pounds or both, calculated in an app we build in Zoho Creator, then posted to your accounts."],
       ["NSSF", "Employer and employee shares calculated each month with their limits, together with the end-of-service amount."],
     ],
-    links: [["Zoho Books in Lebanon", "/solutions/zoho-books-lebanon"], ["Payroll software in Lebanon", "/solutions/payroll-software-lebanon"]],
+    links: [["Zoho Books in Lebanon", "/solutions/zoho-books-lebanon"], ["Payroll software in Lebanon", "/solutions/payroll-software-lebanon"], ["Payroll guide and salary calculator", "/lebanon/payroll-guide"]],
   },
   // Sample figures. Debits and credits both total 430,900.
   trial: {
@@ -51,7 +51,8 @@ module.exports = {
     ],
   },
   // Sample payslip: salary of $1,000 at LBP 89,500. Rates and limits from PwC
-  // (reviewed July 2026): 8% and 3% up to LBP 120m, 6% up to LBP 18m, 5% with no limit.
+  // (July 2026): 8% and 3% up to LBP 120m. 6% up to LBP 28m since 1 May 2026 (Decree 2923).
+  // End of service 8.5% with no limit (PwC Doing Business in Lebanon 2025; one PwC page prints 5%).
   pay: { salary: 1000, rate: 89500 },
   steps: [
     ["We listen", "A free first meeting, at your office or online. You show us how the work runs today."],

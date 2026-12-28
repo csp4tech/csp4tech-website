@@ -57,7 +57,7 @@ module.exports = [
         ["VAT registration threshold", "LL 5 billion of turnover, measured over one to four consecutive quarters (raised from LL 100 million by the 2024 Budget Law)"],
         ["VAT return deadline", "Within one month of the end of the reporting period, under the 2026 Budget Law — it used to be 20 days"],
         ["Corporate income tax", "17% on adjusted accounting profit"],
-        ["NSSF — employer", "8% sickness and maternity, 6% family benefits, 5% end-of-service indemnity"],
+        ["NSSF — employer", "8% sickness and maternity, 6% family benefits, 8.5% end-of-service indemnity"],
         ["NSSF — employee", "3% medical scheme"]
       ]
     },
@@ -696,4 +696,11 @@ module.exports.forEach((m) => {
   if (!CARD_NAME[m.slug]) return;
   m.cardTitle = `ERP and CRM Systems in ${CARD_NAME[m.slug]}`;
   m.cardText = m.slug === "lebanon" ? "We set up ERP and CRM systems for companies in Beirut and across Lebanon, with VAT, salaries, and Lebanese pounds and dollars in one system." : [].concat(m.intro)[0];
+});
+
+// Short answers, tax and payroll tables and their questions (data/marketRules.js).
+const RULES = require("./marketRules");
+module.exports.forEach((e) => {
+  const r = RULES[e.slug];
+  if (r) Object.assign(e, { atAGlance: r.atAGlance, compliance: r.compliance, faqs: [...e.faqs, ...r.faqs] });
 });
