@@ -238,7 +238,7 @@ const SECTIONS = [
       "Every market below has its own page, because every market genuinely differs: which Zoho data centre is available, which currency and which working week the system has to be built around. Our offices are in Beirut, Riyadh and Noida, and every page says plainly where its market is served from. Together they make CSP4TECH a Zoho partner for the GCC, the wider Middle East and worldwide.",
     problemsHeading: "The things that usually bring people to us",
     relatedKicker: "Other markets",
-    relatedHeading: "Everywhere else we work",
+    relatedHeading: "Other countries",
     groups: [
       {
         heading: "Middle East",

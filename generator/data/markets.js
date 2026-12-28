@@ -179,7 +179,7 @@ module.exports = [
     facts: { dataCentre: "No in-country region — chosen at sign-up", currency: "QAR", week: "Friday–Saturday weekend", languages: "Arabic, English" },
     intro: [
       "We set up Zoho for companies in Doha and across Qatar, with a focus on project work. Tenders, contracts, progress invoices and payments stay connected from start to finish.",
-      "We manage projects in Qatar online from Beirut, during your working day, in Arabic and English. Visits can be arranged."
+      "We manage your project in Qatar online from Beirut, during your working day, in Arabic and English. Visits can be arranged."
     ],
     local: [
       { title: "Project invoices and retention", text: "Invoices follow the approved progress of each project, and the amounts held until the end are tracked." },
@@ -187,12 +187,12 @@ module.exports = [
       { title: "The Qatari working week", text: "Leave, timesheets and service hours follow the Friday and Saturday weekend." },
       { title: "Data location for Qatar", text: "Zoho has no data centre in Qatar. We explain the available regions, and you approve one before we create the account." }
     ],
-    zoho: "Most project companies start with Zoho CRM for tenders and customers and Zoho Books for invoices and purchasing, with Qntrl for approvals. Zoho Analytics shows costs, sales and cash for each project.",
+    zoho: "For project companies, we recommend starting with Zoho CRM for tenders and customers and Zoho Books for invoices and purchasing, with Qntrl for approvals. Zoho Analytics shows costs, sales and cash for each project.",
     software: "We build mobile and web apps for site reports, inspections and approvals, and we connect Zoho to the systems you keep. AI can summarise long tender documents and compare supplier quotes for your team to review.",
     zohoApps: ["crm", "qntrl", "books", "creator", "analytics"],
     faqs: [
       { q: "Do you set up ERP software in Qatar?", a: "Yes. Sales, projects, stock, accounts and staff work in one system. Read more about <a href=\"/solutions/erp-software-qatar\">ERP software in Qatar</a>." },
-      { q: "Do you have a team in Doha?", a: "No. Our offices are in Beirut, Riyadh and Noida. We work with companies in Qatar online, and visits can be arranged." },
+      { q: "Do you have a team in Doha?", a: "No. Our offices are in Beirut, Riyadh and Noida. We offer our services in Qatar online, and visits can be arranged." },
       { q: "Can we send invoices by project progress?", a: "Yes. Each invoice follows the approved progress, and the amount held until the end is recorded separately." },
       { q: "Does Qatar have VAT?", a: "Not today (checked December 2026). Your system can be ready for it, so the change is simple if VAT starts." },
       { q: "Does Zoho prepare the WPS salary file for Qatar?", a: "Yes. The Qatar edition of Zoho Payroll prepares the wage file and calculates end-of-service benefits." },
@@ -242,7 +242,7 @@ module.exports = [
     facts: { dataCentre: "No in-country region — chosen at sign-up", currency: "BHD (three decimal places)", week: "Friday–Saturday weekend", languages: "Arabic, English" },
     intro: [
       "We set up Zoho for companies in Manama and across Bahrain. Sales, accounts and staff work in one system that a small team can manage easily.",
-      "We manage projects in Bahrain online from Beirut, during your working day, in Arabic and English. Visits can be arranged."
+      "We manage your project in Bahrain online from Beirut, during your working day, in Arabic and English. Visits can be arranged."
     ],
     local: [
       { title: "Bahraini dinars and VAT", text: "Prices and accounts in dinars to three decimals, with 10% VAT." },
@@ -250,12 +250,12 @@ module.exports = [
       { title: "Reports for a parent company", text: "If your group reports in another currency, we prepare the conversion and the reports from the start." },
       { title: "The Bahraini working week", text: "Leave, shifts and service hours follow the Friday and Saturday weekend." }
     ],
-    zoho: "Most companies start with Zoho CRM Plus for sales and customer service, Zoho Books for invoices and accounts, and Zoho People for staff. Zoho has no data centre in Bahrain, so we choose the region of your account with you at the start.",
+    zoho: "We recommend starting with Zoho CRM Plus for sales and customer service, Zoho Books for invoices and accounts, and Zoho People for staff. Zoho has no data centre in Bahrain, so we choose the region of your account with you at the start.",
     software: "We build small custom apps and client portals, and we connect Zoho to payment providers and the systems you keep. AI can read documents into your records and prepare first replies for your team to approve.",
     zohoApps: ["crmplus", "books", "people", "analytics"],
     faqs: [
       { q: "Do you set up ERP software in Bahrain?", a: "Yes. Sales, stock, accounts and staff work in one system. Read more about <a href=\"/solutions/erp-software-bahrain\">ERP software in Bahrain</a>." },
-      { q: "Do you have an office in Bahrain?", a: "No. Our offices are in Beirut, Riyadh and Noida. We work with companies in Bahrain online, and visits can be arranged." },
+      { q: "Do you have an office in Bahrain?", a: "No. Our offices are in Beirut, Riyadh and Noida. We offer our services in Bahrain online, and visits can be arranged." },
       { q: "Does Zoho Books support VAT in Bahrain?", a: "Yes. The Bahrain edition covers 10% VAT and prepares the figures for your VAT return." },
       { q: "Can one person manage the system?", a: "Yes. We keep the setup simple and train that person on users, templates, approvals and reports." },
       { q: "Does Zoho cover salaries and SIO in Bahrain?", a: "Yes. The Bahrain edition of Zoho Payroll covers the wage file, SIO contributions and end-of-service amounts." },
@@ -273,7 +273,7 @@ module.exports = [
     facts: { dataCentre: "No in-country region — chosen at sign-up", currency: "OMR (three decimal places)", week: "Friday–Saturday weekend", languages: "Arabic, English" },
     intro: [
       "We set up Zoho for companies in Muscat and across Oman. Your office, branches and field teams work in the same system, from the customer's request to the paid invoice.",
-      "We manage projects in Oman online from Beirut, during your working day, in Arabic and English. Visits can be arranged."
+      "We manage your project in Oman online from Beirut, during your working day, in Arabic and English. Visits can be arranged."
     ],
     local: [
       { title: "Work outside the office", text: "Field teams record jobs, photos and signatures on their phones, even where the signal is weak." },
@@ -281,11 +281,11 @@ module.exports = [
       { title: "The Omani working week", text: "Leave, shifts and service hours follow the Friday and Saturday weekend." },
       { title: "Data location for Oman", text: "Zoho has no data centre in Oman. We explain the available regions, and you choose one before we create the account." }
     ],
-    zoho: "Most service companies start with Zoho CRM for requests, quotes and contracts, then add job scheduling, Zoho People for teams and leave, and Zoho Books for invoices. We move your data and train your office and field teams.",
+    zoho: "For service companies, we recommend starting with Zoho CRM for requests, quotes and contracts, then adding job scheduling, Zoho People for teams and leave, and Zoho Books for invoices. We move your data and train your office and field teams.",
     software: "We build mobile apps for field work, with photos, signatures and equipment history for each job. AI can read photos of job notes and turn them into records for your team to check.",
     zohoApps: ["crm", "creator", "serviceplus", "people", "books"],
     faqs: [
-      { q: "Do you have an office in Oman?", a: "No. Our offices are in Beirut, Riyadh and Noida. We work with companies in Oman online, and visits can be arranged." },
+      { q: "Do you have an office in Oman?", a: "No. Our offices are in Beirut, Riyadh and Noida. We offer our services in Oman online, and visits can be arranged." },
       { q: "When does electronic invoicing start in Oman?", a: "It starts on 1 April 2027 for companies with yearly supplies above OMR 5 million, and on 1 October 2027 for other VAT-registered companies (checked December 2026)." },
       { q: "How do we prepare for Fawtara?", a: "We complete your customer, item and VAT details now, and plan the connection with an approved service provider before your date." },
       { q: "Can field teams work without a signal?", a: "Yes. They can record the job, photos and signatures on the phone, and the information is sent when the signal returns." },
@@ -370,7 +370,7 @@ module.exports = [
     facts: { dataCentre: "No in-country region — chosen at sign-up", currency: "JOD", week: "Friday–Saturday weekend", languages: "Arabic, English" },
     intro: [
       "We set up Zoho for companies in Amman and across Jordan. Sales, projects, invoices and staff work together, in Jordanian dinars and in Arabic or English.",
-      "We manage projects in Jordan online from Beirut. The two cities are close in time and language, so meetings and support happen on the same day. Visits can be arranged."
+      "We manage your project in Jordan online from Beirut. The two cities are close in time and language, so meetings and support happen on the same day. Visits can be arranged."
     ],
     local: [
       { title: "Jordanian dinars", text: "Accounts and prices in dinars, with invoices in other currencies for clients abroad." },
@@ -378,11 +378,11 @@ module.exports = [
       { title: "Tax rules confirmed locally", text: "Your accountant or tax advisor confirms the current rules, and we set up invoices and reports to follow them." },
       { title: "The Jordanian working week", text: "Leave, timesheets and service hours follow the Friday and Saturday weekend." }
     ],
-    zoho: "Most companies start with Zoho CRM and Zoho Books, then add Zoho People and Zoho Recruit for staff and hiring. Zoho has no data centre in Jordan, so we choose the region of your account with you at the start.",
+    zoho: "We recommend starting with Zoho CRM and Zoho Books, then adding Zoho People and Zoho Recruit for staff and hiring. Zoho has no data centre in Jordan, so we choose the region of your account with you at the start.",
     software: "We build client portals, mobile apps and connections between Zoho and your bank or payment provider. Each user chooses Arabic or English in the same app.",
     zohoApps: ["crm", "books", "people", "recruit", "analytics"],
     faqs: [
-      { q: "Do you have an office in Jordan?", a: "No. Our offices are in Beirut, Riyadh and Noida. We work with companies in Jordan online, and visits to Amman can be arranged." },
+      { q: "Do you have an office in Jordan?", a: "No. Our offices are in Beirut, Riyadh and Noida. We offer our services in Jordan online, and visits to Amman can be arranged." },
       { q: "Is electronic invoicing required in Jordan?", a: "Yes. The national system, JoFotara, has been mandatory since 1 April 2025. We check how your invoices will connect to it before the project starts." },
       { q: "Can Zoho Books work with Jordanian sales tax?", a: "Yes. The standard rate is 16%, and other rates can be added. Your accountant confirms the rates for your products." },
       { q: "Can we follow projects, working hours and invoices together?", a: "Yes. Working hours are recorded on each project and can be added to the client's invoice." },

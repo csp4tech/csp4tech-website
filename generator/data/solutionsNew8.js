@@ -35,7 +35,7 @@ module.exports = [
     metaDescription: "ERP software in Qatar for contracting, trading, retail and services: projects, stock, accounts in riyals and WPS payroll, in Arabic and English. Free demo.",
     intro: [
       "Many companies in Doha grew faster than their systems. Estimating works in Excel, the store has its own list, and accounts find out what a project cost after it is finished. An ERP puts the quote, the purchase order, the stock, the invoice and the salary in one place, so the cost is visible while you can still act on it.",
-      "CSP4TECH is a Zoho Authorized Partner that has implemented business systems since 2018. We work with companies in Qatar remotely, in Arabic and English, from our offices in Beirut and Riyadh. We also have implementation experience with Odoo and Microsoft Dynamics 365 Business Central (we are not an official partner of either), so we can recommend the platform that fits and explain why.",
+      "CSP4TECH is a Zoho Authorized Partner that has implemented business systems since 2018. We offer our services in Qatar remotely, in Arabic and English, from our offices in Beirut and Riyadh. We also have implementation experience with Odoo and Microsoft Dynamics 365 Business Central (we are not an official partner of either), so we can recommend the platform that fits and explain why.",
     ],
     problems: [
       "The real cost of a project is known only after the final invoice.",
@@ -116,7 +116,7 @@ module.exports = [
       { q: "Which ERP software is right for a company in Bahrain?", a: "For most small and mid-sized companies, a cloud system such as Zoho One is enough, and one person can manage it. Odoo suits manufacturing with many production steps or very custom processes, and Business Central suits companies already on Microsoft. Check VAT, three-decimal pricing and payroll first." },
       { q: "Is the ERP ready for VAT in Bahrain?", a: "Yes. The standard rate is 10%. Companies with taxable turnover above BHD 3 million a year file monthly, and most others file quarterly. The return figures come from your invoices and bills, and your accountant reviews them before filing." },
       { q: "Does Bahrain have corporate income tax?", a: "Not for most local companies at the time of writing (December 2026). A draft law with a 10% rate is going through parliament, with 2027 as the target year. Clean accounts make the change easier if it passes. Confirm the position with your tax adviser." },
-      { q: "Do you have an office in Bahrain?", a: "No. We work with companies in Bahrain remotely, from our offices in Beirut and Riyadh. Travel to Bahrain is by arrangement." },
+      { q: "Do you have an office in Bahrain?", a: "No. We offer our services in Bahrain remotely, from our offices in Beirut and Riyadh. Travel to Bahrain is by arrangement." },
     ],
     answerQ: "What should an ERP system in Bahrain include?",
     answer: "Sales, purchasing, stock, accounting and HR in one system, with 10% VAT, prices in dinars to three decimals, the WPS wage file, SIO contributions, and Arabic and English. CSP4TECH sets this up for companies in Manama and across Bahrain, mainly on Zoho, and also works with Odoo and Microsoft Dynamics 365 Business Central.",
