@@ -1,7 +1,7 @@
 // "Our markets" block on the sector pages (28 Dec 2026): one card per country,
 // with our presence, the local rules we set up and clients there.
-// Only clients whose country is confirmed belong here. No client is shown for
-// the UAE until the owner names one. No office in the UAE.
+// Only clients whose country is confirmed belong here (UAE and Kuwait clients
+// named by the owner, 28 Dec 2026). No office in the UAE or Kuwait.
 module.exports = [
   {
     flag: "lb", name: "Lebanon", presence: "Head office in Beirut", href: "/lebanon", link: "CSP4TECH in Lebanon",
@@ -18,12 +18,25 @@ module.exports = [
   {
     flag: "ae", name: "United Arab Emirates", presence: "Active in the UAE", href: "/markets/uae", link: "CSP4TECH in the UAE",
     points: ["5% VAT and corporate tax records", "WPS salary file and end-of-service pay", "Mainland and free zone companies in one group view"],
-    note: "Our Beirut and Riyadh teams serve companies in the UAE.",
+    work: "Clients in the UAE",
+    clients: [["Avais Real Estate Group", "avais-real-estate.png", "/case-studies/avais-real-estate"], ["Ohana Development", "ohana-development.png"]],
+  },
+  {
+    flag: "kw", name: "Kuwait", presence: "Projects in Kuwait", href: "/markets/kuwait", link: "CSP4TECH in Kuwait",
+    points: ["Accounts in dinars, to three decimals", "Stock across branches and warehouses", "Import costs included in the price of each item"],
+    work: "Client in Kuwait",
+    clients: [["Atelier Trente Trois", "atelier-trente-trois.png", "/case-studies/atelier33"]],
   },
   {
     flag: "iq", name: "Iraq", presence: "Projects in Iraq", href: "/markets/iraq", link: "CSP4TECH in Iraq",
     points: ["Dinars and dollars on each transaction", "Several branches and cities in one system", "Arabic screens and documents"],
     work: "Client in Iraq",
     clients: [["areeba Commerce Iraq", "areeba.png", "/case-studies/areeba"]],
+  },
+  {
+    flag: "ma", name: "Morocco", presence: "Projects in Morocco", href: "/markets/morocco", link: "CSP4TECH in Morocco",
+    points: ["Accounts and invoices in dirhams", "Customers, documents and invoices in one system", "Work with foreign currencies"],
+    work: "Client in Morocco",
+    clients: [["Morocco Welcome", "morocco-welcome.png", "/case-studies/morocco-welcome"]],
   },
 ];

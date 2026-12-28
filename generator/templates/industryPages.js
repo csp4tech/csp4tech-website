@@ -755,7 +755,7 @@ function marketsBlock(ind) {
           )
           .join("")}
       </div>
-      <p class="center-link mk-more">We also serve companies in Kuwait, Qatar, Bahrain, Oman, Jordan and Morocco. <a href="/locations">See all countries</a></p>
+      <p class="center-link mk-more">We also serve companies in Qatar, Bahrain, Oman, Jordan and North Africa. <a href="/locations">See all countries</a></p>
       <div class="mk-own"><h3>Also set up for your sector</h3>
         <ul class="feature-list feature-list-2">${own.map((l) => `<li><span class="check">${CHECK}</span><span><b>${l.t}.</b> ${l.d}</span></li>`).join("")}</ul>
       </div>
