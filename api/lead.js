@@ -17,6 +17,9 @@
 // Missing either and the function refuses rather than silently dropping
 // genuine enquiries.
 
+const { randomUUID } = require("crypto");
+const { getPostHog } = require("./_posthog");
+
 const ZOHO_ENDPOINT = "https://crm.zoho.com/crm/WebToLeadForm";
 const SITE = "https://www.csp4tech.com";
 const ALLOWED_ORIGINS = [SITE, "https://csp4tech.com"];
@@ -48,6 +51,35 @@ function rateLimited(ip) {
   seen.set(ip, hits);
   if (seen.size > 5000) seen.clear();          // never grow without bound
   return hits.length > MAX_PER_WINDOW;
+}
+
+// Visitors are anonymous (no accounts), so events are personless: a random
+// distinct id per event and no person profile. No lead PII goes in properties.
+async function track(event, properties) {
+  try {
+    const posthog = getPostHog();
+    if (!posthog) return;
+    posthog.capture({
+      distinctId: randomUUID(),
+      event,
+      properties: Object.assign({ $process_person_profile: false }, properties),
+    });
+    await posthog.flush().catch(() => {});
+  } catch (e) {
+    // analytics must never break the lead flow
+  }
+}
+
+// Purpose-written PostHog Logs lines (queued here, sent by the flush in
+// track()). Only these lines are exported - the console output is not. No
+// lead details (name, email, phone, message, IP) are ever attached.
+function logLine(level, message, attributes) {
+  try {
+    const posthog = getPostHog();
+    if (posthog) posthog.logger[level](message, attributes);
+  } catch (e) {
+    // logging must never break the lead flow
+  }
 }
 
 function parseBody(req) {
@@ -133,6 +165,8 @@ module.exports = async function handler(req, res) {
   const loadedAt = parseInt(data.t, 10);
   if (loadedAt && Date.now() - loadedAt < 2500) {
     console.warn("lead rejected: submitted too fast");
+    logLine("warn", "lead rejected", { reason: "submitted too fast" });
+    await track("lead_rejected", { reason: "submitted too fast" });
     return done(true);                          // look successful to the bot
   }
 
@@ -147,6 +181,8 @@ module.exports = async function handler(req, res) {
       "| email:", String(data.Email || "").replace(/[\r\n]/g, " ").slice(0, 120),
       "| ip:", ip
     );
+    logLine("warn", "lead rejected", { reason });
+    await track("lead_rejected", { reason });
     return done(true);                          // never tell a bot why
   }
 
@@ -154,6 +190,8 @@ module.exports = async function handler(req, res) {
   const token = process.env.ZOHO_FORM_TOKEN;
   if (!id || !token) {
     console.error("ZOHO_FORM_ID / ZOHO_FORM_TOKEN are not set");
+    logLine("error", "lead submission failed", { failure_reason: "zoho env not configured" });
+    await track("lead_submission_failed", { failure_reason: "zoho env not configured" });
     return done(false, "We could not send that just now. Please email info@csp4tech.com.");
   }
 
@@ -187,12 +225,25 @@ module.exports = async function handler(req, res) {
     // 2xx or the redirect to returnURL both mean Zoho took it.
     if (zoho.status >= 400) {
       console.error("zoho rejected the lead:", zoho.status);
+      logLine("error", "lead submission failed", { failure_reason: "zoho rejected", zoho_status: zoho.status });
+      await track("lead_submission_failed", { failure_reason: "zoho rejected", zoho_status: zoho.status });
       return done(false, "We could not send that just now. Please email info@csp4tech.com.");
     }
   } catch (err) {
     console.error("zoho request failed:", err && err.message);
+    logLine("error", "lead submission failed", { failure_reason: "zoho request failed" });
+    await track("lead_submission_failed", { failure_reason: "zoho request failed" });
+    // Natural exception boundary: report the failed Zoho forward to PostHog.
+    // Anonymous distinctId - the lead's details are never attached.
+    const posthog = getPostHog();
+    if (posthog) {
+      posthog.captureException(err, { distinctId: randomUUID(), properties: { source: "api/lead" } });
+      await posthog.flush().catch(() => {});
+    }
     return done(false, "We could not send that just now. Please email info@csp4tech.com.");
   }
 
+  logLine("info", "lead forwarded to zoho", { request_type: reqType || "General enquiry" });
+  await track("lead_submitted", { request_type: reqType || "General enquiry" });
   return done(true);
 };

@@ -4,3 +4,4 @@ node_modules/
 
 # Scratch folder the Claude session drops transfer files and screenshots in.
 Claude outputs/
+.env
