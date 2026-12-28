@@ -669,3 +669,18 @@ html[data-theme="dark"] .ns-all { color: #9DB8F5; }
   .lbc-out :is(td, thead th:not(:first-child)) { padding-left: 10px; }
 }
 .compliance-table { background: #fff; }
+
+/* Payroll guide tables: column names inside the cells once the header row is hidden on phones */
+.pg-l { display: none; }
+@media (max-width: 760px) {
+  .pg-table td:has(.pg-l) { display: flex; justify-content: space-between; gap: 16px; }
+  .pg-table .pg-l { display: inline; color: var(--color-ink-soft); white-space: normal; }
+  .pg-table td:has(.pg-l) { white-space: nowrap; }
+  .pg-table thead, .pg-table thead tr, .pg-table thead th:first-child { display: block; }
+  .pg-table thead th:not(:first-child) { display: none; }
+  .pg-table thead tr { padding: 14px 18px; }
+  .pg-table thead th:first-child { padding: 0; }
+  .pg-table tbody tr:first-child { border-top: 1px solid var(--color-border); }
+}
+.acc-checked + .acc-rules-wrap { margin-top: 40px; }
+@media (min-width: 1000px) { .grid.pg-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
