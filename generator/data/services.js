@@ -31,7 +31,7 @@ module.exports = [
     ],
     glance: [
       ["What does a Zoho implementation include?", "A written requirements document, configuration of modules, fields, pipelines, automation and permissions, data migration, testing with your own scenarios, training for users and admins, go-live, and support afterwards."],
-      ["How long does it take?", "Most of our implementations go live in two to eight weeks. One app for a small team sits at the short end. Several apps with data migration and integrations sit at the long end."],
+      ["How long does it take?", "Most projects take 6 to 12 weeks. The time depends on the number of apps, the data to move and the integrations."],
       ["Who does the work?", "Our own team in Beirut, in Arabic or English. We work on site in Lebanon and remotely everywhere else."],
       ["Do we need to buy Zoho before we start?", "No. It is better to choose the edition after the requirements are clear than before. We can supply the licenses as a Zoho Authorized Partner when you are ready."]
     ],
@@ -80,7 +80,7 @@ module.exports = [
       { label: "Zoho One or a smaller suite?", href: "/zoho-suites" }
     ],
     faqs: [
-      { q: "How long does a Zoho implementation take?", a: "Most of our implementations go live in two to eight weeks. The range depends on how many apps are involved, how much data has to be migrated, how many integrations there are, and how quickly decisions are made on your side. We give a timeline after the discovery stage, when we have seen the real process." },
+      { q: "How long does a Zoho implementation take?", a: "Most projects take 6 to 12 weeks. The time depends on how many apps are involved, how much data has to be migrated, how many integrations there are, and how quickly decisions are made on your side. We give a timeline after the discovery stage, when we have seen the real process." },
       { q: "Can you implement Zoho remotely?", a: "Yes. In Lebanon we work on site as a matter of routine. In Saudi Arabia we have an office in Riyadh, and in India one in Noida. For clients elsewhere in the Gulf, in Iraq, North Africa and beyond we work remotely, by video call and screen share, during overlapping business hours." },
       { q: "Is the system built in our own Zoho account?", a: "Yes. The system is built in a Zoho account registered to your company, with someone on your side as the owner. We work as users you add to that account, so the system and the data stay yours." },
       { q: "What do you need from us during the project?", a: "One person who knows how the work is really done and can answer questions quickly, a decision-maker for the two sign-offs, access to your existing data, and time from the team for testing and training. Projects slow down when decisions wait, far more often than when configuration does." },

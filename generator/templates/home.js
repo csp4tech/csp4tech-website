@@ -116,7 +116,7 @@ const HOME_FAQ = [
   ["Which countries do you work in?", 'We serve companies in Lebanon, Saudi Arabia, the UAE and across the MENA region. We run projects online, and visits can be arranged. <a href="/markets">See the countries we serve</a>'],
   ["Which system is right for us: Zoho, Odoo or Business Central?", "It depends on how your company works, how many people will use the system and what you need it to do. We learn about your business first, then recommend the platform that fits and explain why."],
   ["How much does a project cost?", "The cost depends on the apps, the number of users, the data to move and the connections to other systems. After a free consultation, we send a written scope with a fixed fee, so you know the cost before you start."],
-  ["How long does it take?", "One app for a small team usually takes two to four weeks. Several connected apps usually take six to twelve weeks. The time depends on your data and on how quickly decisions are made."],
+  ["How long does it take?", "Most projects take 6 to 12 weeks. The time depends on the number of apps, your data and how quickly decisions are made."],
   ["Does the system work in Arabic?", "Yes. Zoho works in Arabic and English, and each user chooses the language. Invoices can be in Arabic too. We also train your team in Arabic or English."],
   ["Can you move our data from Excel or another system?", "Yes. We prepare and import your customers, items, open invoices and balances. You check the data with us before your team starts to use the new system."],
 ];

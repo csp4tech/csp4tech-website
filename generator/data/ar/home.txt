@@ -604,7 +604,7 @@ It depends on how your company works, how many people will use the system and wh
 How much does a project cost? => كم يكلّف المشروع؟
 The cost depends on the apps, the number of users, the data to move and the connections to other systems. After a free consultation, we send a written scope with a fixed fee, so you know the cost before you start. => تعتمد الكلفة على التطبيقات وعدد المستخدمين والبيانات المطلوب نقلها والربط مع الأنظمة الأخرى. بعد استشارة مجانية نرسل لك نطاق عمل مكتوباً بأتعاب ثابتة، فتعرف الكلفة قبل أن تبدأ.
 How long does it take? => كم يستغرق المشروع؟
-One app for a small team usually takes two to four weeks. Several connected apps usually take six to twelve weeks. The time depends on your data and on how quickly decisions are made. => يستغرق تطبيق واحد لفريق صغير عادةً من أسبوعين إلى أربعة أسابيع، وتستغرق عدة تطبيقات مترابطة عادةً من ستة أسابيع إلى اثني عشر أسبوعاً. وتعتمد المدة على بياناتك وعلى سرعة اتخاذ القرارات.
+Most projects take 6 to 12 weeks. The time depends on the number of apps, your data and how quickly decisions are made. => يستغرق معظم المشاريع من 6 إلى 12 أسبوعاً. تعتمد المدة على عدد التطبيقات وعلى بياناتك وسرعة اتخاذ القرارات.
 Does the system work in Arabic? => هل يعمل النظام بالعربية؟
 Yes. Zoho works in Arabic and English, and each user chooses the language. Invoices can be in Arabic too. We also train your team in Arabic or English. => نعم. يعمل Zoho بالعربية والإنجليزية، ويختار كل مستخدم لغته. ويمكن أن تكون الفواتير بالعربية أيضاً. وندرّب فريقك بالعربية أو الإنجليزية.
 Can you move our data from Excel or another system? => هل تنقلون بياناتنا من Excel أو من نظام آخر؟

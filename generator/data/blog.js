@@ -29,7 +29,7 @@ module.exports = [
         "Pricing that holds up under currency volatility better than USD-only enterprise tools",
         "A local implementation partner instead of a support ticket queue in another timezone",
         "WhatsApp as a first-class channel, not an awkward workaround",
-        "Fast time-to-value — most of our CRM rollouts go live in 2–8 weeks",
+        "A clear timeline: most of our projects take 6 to 12 weeks",
         "It scales into the wider Zoho suite (Books, Desk, Analytics) without a re-platform",
         "No long procurement cycle — month-to-month plans instead of multi-year lock-in",
       ] },

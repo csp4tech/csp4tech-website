@@ -3,7 +3,7 @@
 module.exports = [
   {
     q: "How long does a typical Zoho implementation take?",
-    a: "Most implementations go live in 2–8 weeks, depending on the number of apps and the volume of data to migrate. A single app such as Zoho CRM or Zoho Books sits at the shorter end; a multi-app Zoho One rollout takes longer.",
+    a: "Most projects take 6 to 12 weeks, depending on the number of apps and the volume of data to migrate.",
   },
   {
     q: "Do you support Arabic and RTL layouts?",
