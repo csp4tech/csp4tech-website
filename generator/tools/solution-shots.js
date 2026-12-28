@@ -69,11 +69,17 @@ const CSS = `*{box-sizing:border-box}body{margin:0;width:760px;height:680px;over
   const b = await chromium.launch({ executablePath: process.env.CHROME || undefined });
   const p = await b.newPage({ viewport: { width: 760, height: 680 } });
   fs.mkdirSync(OUT, { recursive: true });
+  const only = process.argv.slice(2);
   for (const [name, [bg, html]] of Object.entries(S)) {
-    await p.setContent(`<!doctype html><meta charset="utf-8"><style>${CSS}</style><body style="background:${bg}"><div class="logo">${LOGO[name]}</div>${html}</body>`);
+    if (only.length && !only.includes(name)) continue;
+    // The eight homepage cards have no background of their own (28 Dec): the soft
+    // colour comes from the page (.rs in clear.css). The country pictures keep theirs.
+    const card = !name.includes("-");
+    await p.setViewportSize({ width: 760, height: card ? 600 : 680 });
+    await p.setContent(`<!doctype html><meta charset="utf-8"><style>${CSS}${card ? "html,body{background:none!important}.w{top:44px!important;box-shadow:0 0 0 1px rgba(20,41,77,.1),0 10px 26px rgba(20,41,77,.16)!important}" : ""}</style><body style="background:${bg}">${card ? "" : `<div class="logo">${LOGO[name]}</div>`}${html}</body>`);
     await p.waitForTimeout(250);
     const png = path.join(OUT, name + ".png");
-    await p.screenshot({ path: png });
+    await p.screenshot({ path: png, omitBackground: card });
     execFileSync("convert", [png, "-strip", "-quality", "84", path.join(OUT, name + ".webp")]); fs.unlinkSync(png);
   }
   await b.close();

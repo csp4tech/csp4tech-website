@@ -39,7 +39,7 @@ const solutions = () => `
     <div class="rg rs" data-ring="front">
       <div class="rg-view" role="group" aria-label="Our solutions"><ul class="rg-track">
         ${SOLUTIONS.map((s) => `<li class="rg-item"><a class="sol-card" href="${s.href}" draggable="false">
-          <img src="/images/home/solutions/${s.shot}.webp" alt="" width="760" height="680" loading="lazy" decoding="async" draggable="false">
+          <img src="/images/home/solutions/${s.shot}.webp" alt="" width="760" height="600" loading="lazy" decoding="async" draggable="false">
           <span class="sol-panel">
             <span class="sol-name"><span class="sol-logo"><img src="/images/${s.icon}" alt="" width="28" height="28" loading="lazy" decoding="async" draggable="false"></span><h3>${s.title || s.name}</h3></span>
             <span class="sol-more"><span><p>${s.text}</p><b class="btn">Read more</b></span></span>
