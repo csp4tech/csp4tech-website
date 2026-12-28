@@ -133,7 +133,7 @@ function footer(path) {
       </ul>
       <div class="foot-bottom">
         <a class="foot-brand" href="/"><img src="/images/logo-mark.png" alt="" width="28" height="31" loading="lazy">CSP4TECH</a>
-        <span>&copy; ${new Date().getFullYear()} CSP4TECH. All rights reserved. <a href="/privacy-policy">Privacy Policy</a> <a href="/terms">Terms of Use</a></span>
+        <span>&copy; ${config.stats.founded} CSP4TECH. All rights reserved. <a href="/privacy-policy">Privacy Policy</a> <a href="/terms">Terms of Use</a></span>
       </div>
     </div>
   </footer>
