@@ -183,7 +183,7 @@ const APPS = {
   payroll: "Zoho Payroll Setup | UAE, Saudi Arabia & Lebanon Options",
   people: "Zoho People in Lebanon | HR, Leave & Attendance",
   peopleplus: "Zoho People Plus in Lebanon | Complete HR Platform",
-  pos: "Zoho POS Setup | Point of Sale with Stock & Accounting",
+  pos: "Zoho POS in Lebanon & the Gulf | Availability & Setup",
   practice: "Zoho Practice | Software for Accounting Firms",
   projects: "Zoho Projects in Lebanon | Project Management Software",
   qntrl: "Qntrl in Lebanon | Workflow Management Software",

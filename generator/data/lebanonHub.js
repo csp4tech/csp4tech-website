@@ -76,7 +76,7 @@ module.exports = {
     { q: "Can I get a trial balance on the Lebanese chart of accounts?", a: "Yes. We load the Ministry of Finance chart of accounts into Zoho Books, or the chart your accountant uses, and the trial balance follows it. You can open it for any date and export it for your accountant." },
     { q: "Do you visit companies outside Beirut?", a: "Yes. Our Lebanon office is in Beirut, and we work on site in Tripoli, Sidon, Tyre, Zahle, Jounieh, Byblos and Baabda too. We plan full working days there and do the rest online." },
     { q: "How long does it take to set up Zoho?", a: "One app, such as Zoho CRM or Zoho Books, usually takes weeks, not months. A full system takes longer, depending on the number of apps and the state of your data. You get a plan with dates before you commit." },
-    { q: "How much does it cost?", a: "The first meeting is free, and we quote once we agree on what you need. Zoho licences are billed separately." },
+    { q: "How much does Zoho cost in Lebanon?", a: "It has two parts: the Zoho licences, billed per user or per employee each month or year, and the setup. The setup depends on the apps, the data to move and the training. The first meeting is free, and we quote once we agree on what you need. <a href='/solutions/zoho-pricing-lebanon'>See how Zoho pricing works in Lebanon</a>" },
     { q: "We already use Zoho, but it is not working well. Can you help?", a: "Yes. We review what was set up, tell you what to keep and what to fix, and then repair it, even if another company set it up." },
   ],
 };
