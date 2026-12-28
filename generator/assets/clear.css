@@ -333,12 +333,16 @@ main > .section-alt:not(.about-hero) { background: rgba(15,94,87,.045); }
 
 /* AI section: the original design on the owner's colours (28 Dec 2026):
    light green, cream, soft peach, white. Light theme only. */
-html:not([data-theme="dark"]) main > .aix { border: 0; background: linear-gradient(180deg, #EBF7F6 0%, #E8F4F0 16%, #E8EFEB 32%, #EDEEE6 47%, #F4F1EB 62%, #FBF4F0 74%, #FEF8F4 85%, #FFFFFF 100%); }
+html:not([data-theme="dark"]) main > .aix { border: 0; background:
+  linear-gradient(180deg, #FFFFFF 0, rgba(255,255,255,0) 280px),
+  radial-gradient(52% 24% at 0% 17%, #C9EAE2 0%, rgba(201,234,226,0) 100%), radial-gradient(48% 24% at 100% 31%, #FBDCC8 0%, rgba(251,220,200,0) 100%),
+  radial-gradient(52% 24% at 0% 55%, #FCE3D3 0%, rgba(252,227,211,0) 100%), radial-gradient(52% 26% at 100% 70%, #C9EAE2 0%, rgba(201,234,226,0) 100%), #FFFFFF; }
 html:not([data-theme="dark"]) .aix-glow { display: none; }
 html:not([data-theme="dark"]) .aix-tab { background: rgba(255,255,255,.86); border-color: #C5DDD7; }
 html:not([data-theme="dark"]) .aix-tab.is-active { background: #fff; border-color: #007A71; box-shadow: 0 14px 32px rgba(10,70,65,.14); }
 html:not([data-theme="dark"]) .aix-win { border-color: #C5DDD7; box-shadow: 0 30px 70px rgba(10,70,65,.18); }
 html:not([data-theme="dark"]) :is(.aix-agent, .aix-mcp) { border-color: #E3DACD; box-shadow: 0 12px 30px rgba(60,45,30,.08); }
 html:not([data-theme="dark"]) :is(.aix-head p, .aix-agents-head p) { color: #3B4A58; }
-/* No line between the sectors and the AI section: the sectors end in the same green in which the AI section starts (#EBF7F6). */
-html:not([data-theme="dark"]) .sa { background: linear-gradient(180deg, var(--sa-bg) 0%, var(--sa-bg) 45%, #EBF7F6 100%); }
+/* The sectors: green and peach from the sides, mixed with white. They end in white and the AI section starts in white, so there is no line. */
+html:not([data-theme="dark"]) .sa { background: linear-gradient(180deg, #FFFFFF 0%, rgba(255,255,255,0) 18%, rgba(255,255,255,0) 76%, #FFFFFF 98%),
+  radial-gradient(58% 62% at 0% 26%, #C9EAE2 0%, rgba(201,234,226,0) 100%), radial-gradient(50% 58% at 100% 62%, #FBDCC8 0%, rgba(251,220,200,0) 100%), #FFFFFF; }
