@@ -962,6 +962,19 @@ document.addEventListener("DOMContentLoaded", function () {
     var MODELS = ["Zia", "Claude", "ChatGPT"];
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var timers = [], current = 0, visible = false;
+    // Until the visitor chooses something, the window tours the Zia examples
+    // and one example each from Claude and ChatGPT.
+    var touched = false, over = false, done = -1;
+    var groupOf = function (k) { return tabs[k].getAttribute("data-aix-group"); };
+    var firstOf = function (g) { for (var k = 0; k < tabs.length; k++) if (groupOf(k) === g) return k; return 0; };
+    var TOUR = [];
+    each(tabs, function (t, k) { if (groupOf(k) === "Zia" || k === firstOf(groupOf(k))) TOUR.push(k); });
+    function next(i) {
+      done = i;
+      if (touched || !visible) return;
+      if (over) { later(function () { next(i); }, 1500); return; }
+      play(TOUR[(TOUR.indexOf(i) + 1) % TOUR.length]);
+    }
 
     function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
     function stop() { timers.forEach(clearTimeout); timers = []; }
@@ -976,7 +989,8 @@ document.addEventListener("DOMContentLoaded", function () {
         if (bar) { bar.style.transition = "none"; bar.style.width = "0"; }
       });
       var mname = convs[i].getAttribute("data-aix-model-name") || MODELS[i];
-      each(models, function (m) { m.classList.toggle("is-on", m.getAttribute("data-aix-model") === mname); });
+      each(models, function (m) { var on = m.getAttribute("data-aix-model") === mname; m.classList.toggle("is-on", on); m.setAttribute("aria-pressed", on ? "true" : "false"); });
+      each(tabs, function (t) { t.hidden = t.getAttribute("data-aix-group") !== mname; });
       each(convs, function (c, k) { c.hidden = k !== i; });
     }
     function parts(c) {
@@ -988,6 +1002,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     function finished(i) {
       select(i);
+      stage.classList.toggle("is-chat", convs[i].classList.contains("aix-chat"));
+      if (convs[i].classList.contains("aix-chat")) { stage.classList.remove("is-vibe"); stage.classList.add("is-chatting"); chatReset(convs[i]); chatStep(convs[i], 6); return; }
+      stage.classList.toggle("is-vibe", convs[i].classList.contains("aix-vibe"));
       if (convs[i].classList.contains("aix-vibe")) {
         stage.classList.add("is-chatting", "is-vibe");
         var vt = convs[i].querySelector("[data-vb-typed]");
@@ -1023,14 +1040,60 @@ document.addEventListener("DOMContentLoaded", function () {
       });
       stage.closest("section").addEventListener("mouseleave", function () { eyes.style.transform = ""; });
     }
+    // Claude and ChatGPT chats: the question is typed and sent, the Zoho app is
+    // read, then the answer is written word by word.
+    var CH = ["ch-sent", "ch-read", "ch-write", "ch-show", "ch-more", "ch-end"];
+    function chatStep(c, n) { CH.forEach(function (k, x) { c.classList.toggle(k, x < n); }); }
+    function chatReset(c) {
+      each(c.querySelectorAll("[data-ch-text]"), function (p) { if (!p._full) p._full = p.textContent; p.textContent = p._full; });
+      var t = c.querySelector("[data-ch-typed]"); if (t) t.textContent = "";
+      var ok = c.querySelector(".ch-ok"); if (ok) ok.classList.remove("is-done");
+      c.classList.remove("has-text");
+    }
+    function playChat(i, c) {
+      chatReset(c); chatStep(c, 0);
+      stage.classList.add("is-chatting");
+      var box = c.querySelector(".ch-scroll"), field = c.querySelector("[data-ch-typed]");
+      var texts = c.querySelectorAll("[data-ch-text]");
+      each(texts, function (p) { p.textContent = ""; });
+      var follow = function () { box.scrollTop = box.scrollHeight; };
+      box.scrollTop = 0;
+      var q = c.querySelector(".ch-user p").textContent.trim(), T = 34, t = 700, at = {};
+      later(function () { c.classList.add("has-text"); }, t);
+      for (var k = 1; k <= q.length; k++) (function (n) { later(function () { field.textContent = q.slice(0, n); }, t + n * T); })(k);
+      t += q.length * T + 400;
+      later(function () { field.textContent = ""; c.classList.remove("has-text"); chatStep(c, 1); }, t);
+      t += 1900;
+      later(function () { chatStep(c, 2); }, t);
+      t += 500;
+      function write(p) {
+        var words = p._full.split(" ");
+        words.forEach(function (w, n) { later(function () { p.textContent = words.slice(0, n + 1).join(" "); follow(); }, t + n * 55); });
+        t += words.length * 55 + 250;
+      }
+      later(function () { chatStep(c, 3); }, t);
+      write(texts[0]);
+      later(function () { chatStep(c, 4); follow(); }, t);
+      t += 900;
+      later(function () { chatStep(c, 5); }, t);
+      write(texts[1]);
+      later(function () { chatStep(c, 6); follow(); }, t);
+      var total = t + 5200;
+      var bar = tabs[i].querySelector(".aix-tab-bar i");
+      if (bar) { void bar.offsetWidth; bar.style.transition = "width " + total + "ms linear"; bar.style.width = "100%"; }
+      later(function () { next(i); }, total);
+    }
     function play(i) {
       stop();
+      done = -1;
       current = i;
       speak(i);
       select(i);
       stage.classList.remove("is-chatting");
       var c = convs[i];
       stage.classList.toggle("is-vibe", c.classList.contains("aix-vibe"));
+      stage.classList.toggle("is-chat", c.classList.contains("aix-chat"));
+      if (c.classList.contains("aix-chat")) { playChat(i, c); return; }
       if (c.classList.contains("aix-vibe")) { playVibe(i, c); return; }
       var p = parts(c);
       [p.user, p.ai, p.act].forEach(function (el) { el.classList.remove("is-in"); });
@@ -1053,7 +1116,7 @@ document.addEventListener("DOMContentLoaded", function () {
       each(p.rows, function (r, n) { later(function () { r.classList.add("is-in"); }, t + 250 + n * 230); });
       t += 250 + p.rows.length * 230 + 200;
       later(function () { p.act.classList.add("is-in"); }, t);
-      later(function () { if (visible) play((i + 1) % convs.length); }, total);
+      later(function () { next(i); }, total);
     }
 
     // Vibe builder: type on the Vibe page, build in a split view, show the
@@ -1079,18 +1142,32 @@ document.addEventListener("DOMContentLoaded", function () {
       var total = t + 4200;
       var bar = tabs[i].querySelector(".aix-tab-bar i");
       if (bar) { void bar.offsetWidth; bar.style.transition = "width " + total + "ms linear"; bar.style.width = "100%"; }
-      later(function () { if (visible) play((i + 1) % convs.length); }, total);
+      later(function () { next(i); }, total);
     }
 
     each(tabs, function (t, k) {
-      t.addEventListener("click", function () { if (reduce) finished(k); else play(k); });
+      t.addEventListener("click", function () { touched = true; if (reduce) finished(k); else play(k); });
+    });
+    each(models, function (m) {
+      m.addEventListener("click", function () { touched = true; var k = firstOf(m.getAttribute("data-aix-model")); if (reduce) finished(k); else play(k); });
+    });
+    stage.addEventListener("mouseenter", function () { over = true; });
+    stage.addEventListener("mouseleave", function () { over = false; });
+    stage.addEventListener("click", function (e) {
+      var seg = e.target.closest("[data-vb-seg]"), ok = e.target.closest("[data-ch-ok]");
+      if (seg) {
+        touched = true;
+        seg.closest("[data-vb-perf]").classList.toggle("is-deals", seg.getAttribute("data-vb-seg") === "deals");
+        each(seg.parentNode.children, function (b) { b.classList.toggle("on", b === seg); });
+      }
+      if (ok) { touched = true; ok.parentNode.classList.add("is-done"); }
     });
 
     if (reduce || !("IntersectionObserver" in window)) { finished(0); return; }
     new IntersectionObserver(function (entries) {
       var was = visible;
       visible = entries[0].isIntersecting;
-      if (visible && !was) play(current);
+      if (visible && !was && !(touched && done === current)) play(current);
       if (!visible && was) stop();
     }, { threshold: 0.25 }).observe(stage);
   })();

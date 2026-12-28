@@ -1,8 +1,9 @@
 // Homepage AI section (Dec 2026): "AI built into your system".
 // A live demo window plays like a short video: a question is typed, the AI
 // thinks, then answers from (sample) business data and an agent prepares the
-// next step for a person to approve. Three scenarios rotate (Zia, Claude via
-// Zoho MCP, ChatGPT via Zoho MCP). All conversations are in the HTML, so
+// next step for a person to approve. Zia has six examples; the Claude and
+// ChatGPT buttons open three sales and revenue questions each, asked through
+// Zoho MCP. The figures agree with each other across all examples. All conversations are in the HTML, so
 // search engines and screen readers get the full content; assets/main.js
 // plays them in turn and shows the final state for reduced-motion visitors.
 
@@ -12,48 +13,121 @@ const L = (n) => `/images/logos/${n}`;
 const MODEL_LOGO = { Zia: "/images/logos/zia.svg", Claude: "/images/integration-logos/claude.svg", ChatGPT: "/images/integration-logos/openai.svg" };
 const mlogo = (m, s = 16, cls = "aix-mlogo") => `<img class="${cls}" src="${MODEL_LOGO[m]}" alt="" width="${s}" height="${s}" loading="lazy" decoding="async">`;
 const SPARK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2z"/></svg>';
+// Two-tone icons: soft fill (class "f") under a clear outline.
 const ICON = {
-  chart: '<path d="M3 20h18M6 16V10M11 16V6M16 16v-4M21 16V8"/>',
-  dash: '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/>',
-  invoice: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
-  support: '<path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19a4 4 0 0 1-4 3h-2"/>',
+  dash: '<rect class="f" x="3" y="4" width="18" height="16" rx="3"/><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 16.5v-3M12 16.5v-4.5M16 16.5v-2"/>',
+  follow: '<path class="f" d="M3 6h18v12H3z"/><path d="M12 18H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3"/><path d="m3.5 7.5 8.5 6 8.5-6M14 18h7M18.5 15.5 21 18l-2.5 2.5"/>',
+  late: '<path class="f" d="M5 3h10l4 4v14H5z"/><path d="M19 11V7l-4-4H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h5M9 9h5M9 13h3"/><circle cx="17" cy="17" r="4.5"/><path d="M17 15v2.2l1.5 1"/>',
+  support: '<path class="f" d="M4 5h16v11h-8l-4 4v-4H4z"/><path d="M6 4h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6l-4 4v-4H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m9 10 2.2 2.2L15.5 8"/>',
+  compare: '<rect class="f" x="13" y="5" width="6" height="15" rx="1.5"/><rect x="5" y="11" width="6" height="9" rx="1.5"/><rect x="13" y="5" width="6" height="15" rx="1.5"/><path d="M4 7l3-3 3 3M7 4v4"/>',
+  trend: '<path class="f" d="M4 20V14l5-4 4 3 7-7v14z"/><path d="M3 20h18M4 14l5-4 4 3 7-7M15.5 6H20v4.5"/>',
+  top: '<path class="f" d="M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 15v5M8.5 20h7"/>',
+  target: '<circle class="f" cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="3.5"/><path d="M11 13l8-8M16 5l3-2v3h3l-2 2.5h-3z"/>',
+  soon: '<rect class="f" x="4" y="5" width="16" height="15" rx="2.5"/><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/>',
+  best: '<path class="f" d="M4 20a7 7 0 0 1 14 0z"/><circle cx="10" cy="8.5" r="3.5"/><path d="M3.5 20a6.5 6.5 0 0 1 11-4.7M18 13l1.3 2.6 2.9.4-2.100 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.100-2 2.9-.4z"/>',
 };
-const ico = (k, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+const ico = (k, s = 24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 
 const SCENARIOS = [
   {
     say: "AI Support", tab: "Dashboards and apps", tabText: "Describe what you need, and Zoho CRM Vibe builds it", icon: "dash", model: "Zia", vibe: true,
     q: "Create a sales performance dashboard for December, by salesperson.",
-    a: "Sales Performance · December",
-    dash: {
-      kpis: [["Revenue", "$412K", "+12%"], ["Deals won", "38", "+6"], ["Win rate", "32%", "+4 pts"], ["Avg deal", "$10.8K", "+3%"]],
-      weeks: [["W1", 74], ["W2", 92], ["W3", 118], ["W4", 128]],
-      reps: [["Karim S.", "$128K", 100], ["Lara H.", "$96K", 75], ["Omar F.", "$84K", 66], ["Nour A.", "$62K", 48]],
-    },
-    action: ["Published", "as a new tab in Zoho CRM for the Sales team", "Open tab"],
-  },
-  {
-    say: "AI Support", tab: "Sales follow-up", tabText: "See the deals with no activity and prepare follow-up emails", icon: "chart", model: "Zia",
-    q: "Which deals have had no activity for 14 days?",
-    a: "<b>4 deals</b> worth <b>$182,400</b> have had no activity. The longest wait is 23 days.",
-    rows: [["Cedar Logistics", "$64,000", "23 days"], ["Harbor Clinics", "$48,500", "17 days"], ["Northline Foods", "$41,900", "15 days"], ["Byblos Foods", "$28,000", "14 days"]],
-    action: ["Follow-up agent", "drafted 4 emails", "Review &amp; send"],
-  },
-  {
-    say: "AI Support", tab: "Overdue invoices", tabText: "See which customers are late and prepare reminders", icon: "invoice", model: "Claude",
-    q: "Which customers have overdue invoices over $5,000?",
-    a: "<b>3 customers</b> owe <b>$41,750</b> in total. The reminders are ready for your approval.",
-    rows: [["Byblos Foods", "$18,200", "34 days"], ["Olaya Office Supply", "$14,300", "21 days"], ["Marina Clinics", "$9,250", "12 days"]],
-    action: ["Payment agent", "prepared 3 reminders", "Approve &amp; send"],
-  },
-  {
-    say: "AI Support", tab: "Customer support", tabText: "Summarise support requests and prepare the replies", icon: "support", model: "ChatGPT",
-    q: "Summarise today's urgent support tickets.",
-    a: "<b>5 urgent tickets.</b> 3 are delivery delays from one warehouse. 2 are common questions, and the replies are ready for your approval.",
-    rows: [["Delivery delay #5521", "Warehouse", "Assigned"], ["Delivery delay #5524", "Warehouse", "Assigned"], ["Password reset #5530", "Account", "Reply ready"]],
-    action: ["Support agent", "prepared 2 replies", "Review &amp; send"],
   },
 ];
+
+// Question and answer examples. Our own simple chat design, not a copy of either
+// product's screen. "part" pieces appear one after the other.
+const tbl = (head, rows, cls = "") => `<table class="ch-table ${cls}"><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((x) => `<tr>${x.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+const up = (t) => `<em class="up${/pts/.test(t) ? "" : " num"}">${t}</em>`;
+const down = (t) => `<em class="down${/pts/.test(t) ? "" : " num"}">${t}</em>`;
+const MONTHS = [["Jul", 268, 25], ["Aug", 291, 27], ["Sep", 283, 26], ["Oct", 334, 30], ["Nov", 367, 32], ["Dec", 412, 38]];
+const ASSISTANTS = [
+  {
+    model: "Zia", tab: "Sales follow-up", tabText: "See the deals with no activity and prepare follow-up emails", icon: "follow", app: ["crm.svg", "Zoho CRM", "Read the open deals and their last activity"],
+    q: "Which deals have had no activity for 14 days?",
+    a: "4 deals have had no activity for 14 days or more. Together they are worth $182,400.",
+    part: tbl(["Deal", "Amount", "Days waiting"], [["Cedar Logistics", "$64,000", "23"], ["Beirut Print House", "$48,500", "17"], ["Gulf Hospitality", "$41,900", "15"], ["Byblos Foods", "$28,000", "14"]]),
+    end: "Cedar Logistics is the largest deal and has waited the longest, so I suggest starting there.",
+    ok: ["Prepare 4 follow-up emails for your review?", "Approve", "4 drafts are ready. Nothing was sent."],
+  },
+  {
+    model: "Zia", tab: "Overdue invoices", tabText: "See which customers are late and prepare reminders", icon: "late", app: ["books.svg", "Zoho Books", "Read the overdue invoices"],
+    q: "Which customers have overdue invoices over $5,000?",
+    a: "3 customers are late. Together they owe $41,750.",
+    part: tbl(["Customer", "Amount", "Days late"], [["Byblos Foods", "$18,200", "34"], ["Olaya Office Supply", "$14,300", "21"], ["Marina Clinics", "$9,250", "12"]]),
+    end: "Byblos Foods is the most urgent. It has the largest amount and the longest delay.",
+    ok: ["Prepare 3 reminder emails for your review?", "Approve", "3 drafts are ready. Nothing was sent."],
+  },
+  {
+    model: "Zia", tab: "Inventory", tabText: "See what is running out and prepare purchase orders", icon: "dash", app: ["inventory.svg", "Zoho Inventory", "Read the stock and the reorder levels"],
+    q: "Which items are running out?",
+    a: "4 items are below their reorder level, and 2 of them can run out this week.",
+    part: tbl(["Item", "In stock", "Reorder level", "Days left"], [["Office chair", "6", "20", "2"], ["Desk lamp", "14", "40", "5"], ["Filing cabinet", "9", "15", "11"], ["Meeting table", "3", "5", "14"]]),
+    end: "Order the office chairs first. The stock is enough for only 2 days.",
+    ok: ["Prepare 2 purchase orders for your review?", "Approve", "2 draft purchase orders are ready. Nothing was sent."],
+  },
+  {
+    model: "Zia", tab: "Projects", tabText: "See which tasks are late and who works on them", icon: "dash", app: ["projects.svg", "Zoho Projects", "Read the open tasks and their due dates"],
+    q: "Which project tasks are overdue?",
+    a: "3 tasks are overdue, in 2 projects.",
+    part: tbl(["Task", "Project", "Owner", "Days late"], [["Approve the floor plan", "Harbor Clinics", "Maya Khoury", "6"], ["Install the lighting", "Harbor Clinics", "Ali Mansour", "4"], ["Deliver the furniture", "Olaya Office Supply", "Rami Daher", "3"]]),
+    end: "Start with the floor plan. The lighting cannot be installed before it is approved.",
+    ok: ["Send a reminder to the 3 task owners?", "Approve", "3 reminders sent from Zoho Projects"],
+  },
+  {
+    model: "Zia", tab: "Customer support", tabText: "Summarise support requests and prepare the replies", icon: "support", app: ["desk.svg", "Zoho Desk", "Read the urgent tickets from today"],
+    q: "Summarise today's urgent support tickets.",
+    a: "There are 5 urgent tickets. 3 are delivery delays from the same warehouse, and 2 are password questions.",
+    part: tbl(["Ticket", "Subject", "Status"], [["#5521", "Delivery delay", "Assigned"], ["#5524", "Delivery delay", "Assigned"], ["#5527", "Delivery delay", "Assigned"], ["#5530", "Password reset", "Reply ready"], ["#5533", "Password reset", "Reply ready"]]),
+    end: "The warehouse team is already working on the 3 delays.",
+    ok: ["Send the 2 prepared replies?", "Approve", "2 replies sent from Zoho Desk"],
+  },
+  {
+    model: "Claude", tab: "Compare two months", tabText: "How sales changed from November to December", icon: "compare", app: ["crm.svg", "Zoho CRM", "Read the deals won in November and December"],
+    q: "How were our sales in December compared with November?",
+    a: "December was stronger than November. Revenue went up by 12.4%, and the team won 6 more deals.",
+    part: tbl(["Sales", "November", "December", "Change"], [["Revenue", "$366,500", "$412,000", up("+12.4%")], ["Deals won", "32", "38", up("+18.8%")], ["Win rate", "28%", "32%", up("+4 pts")], ["Average deal", "$11,453", "$10,842", down("-5.3%")]]),
+    end: "The growth came from more deals, not from bigger ones. The average deal was 5.3% smaller, so I suggest checking the discounts given in December.",
+  },
+  {
+    model: "Claude", tab: "Revenue by month", tabText: "A chart of the last six months", icon: "trend", app: ["crm.svg", "Zoho CRM", "Read the deals won from July to December"],
+    q: "Show our revenue for the last six months as a chart.",
+    a: "Here is your revenue from July to December, in thousands of dollars.",
+    part: `<div class="ch-chart">${MONTHS.map(([m, v]) => `<span style="--h:${Math.round((v / 412) * 100)}%"><b>$${v}K</b><i></i><small>${m}</small></span>`).join("")}</div>`,
+    end: "The total is about $1.95 million. December was the best month, and September was the only month lower than the one before it.",
+  },
+  {
+    model: "Claude", tab: "Top salespeople", tabText: "Who brought the most revenue this month", icon: "top", app: ["crm.svg", "Zoho CRM", "Read the deals won in December by owner"],
+    q: "Which salesperson brought the most revenue in December?",
+    a: "Karim Saad, with $142,000 from 14 deals. That is 34% of the revenue for the month.",
+    part: tbl(["Salesperson", "Deals", "Revenue", "Average deal"], [["Karim Saad", "14", "$142,000", "$10,143"], ["Lara Haddad", "11", "$108,000", "$9,818"], ["Omar Fares", "8", "$94,000", "$11,750"], ["Nour Aoun", "5", "$68,000", "$13,600"]]),
+    end: "Nour Aoun won only 5 deals, but her average deal is the highest on the team.",
+  },
+  {
+    model: "ChatGPT", tab: "Revenue and target", tabText: "Where the month stands today", icon: "target", app: ["crm.svg", "Zoho CRM", "Read the December deals and the monthly target"],
+    q: "What is our revenue this month, and did we reach the target?",
+    a: "Yes. Revenue is $412,000, which is 103% of the $400,000 target.",
+    part: `<div class="ch-goal"><u><i></i></u><small><span>$0</span><span>Target $400,000</span></small></div>` + tbl(["Product line", "Revenue", "Share"], [["Office furniture", "$186,000", "45%"], ["Lighting", "$124,000", "30%"], ["Accessories", "$102,000", "25%"]]),
+    end: "Office furniture brought almost half of the revenue. You are $12,000 above the target.",
+  },
+  {
+    model: "ChatGPT", tab: "Deals closing soon", tabText: "Which open deals to follow this week", icon: "soon", app: ["crm.svg", "Zoho CRM", "Read the open deals with a closing date this week"],
+    q: "Which open deals can close this week?",
+    a: "4 deals can close this week. Together they are worth $146,500.",
+    part: tbl(["Deal", "Amount", "Stage", "Chance"], [["Harbor Clinics", "$52,000", "Negotiation", "80%"], ["Northline Foods", "$41,500", "Proposal", "60%"], ["Olaya Office Supply", "$33,000", "Negotiation", "75%"], ["Marina Clinics", "$20,000", "Proposal", "50%"]]),
+    end: "Start with Harbor Clinics. It is the largest deal and the closest to signing.",
+    ok: ["Create 4 follow-up tasks in Zoho CRM?", "Approve", "4 tasks created in Zoho CRM"],
+  },
+  {
+    model: "ChatGPT", tab: "Best customers", tabText: "Who bought the most this year", icon: "best", app: ["books.svg", "Zoho Books", "Read the paid invoices for this year"],
+    q: "Who are our five best customers this year?",
+    a: "These five customers paid the most this year.",
+    part: tbl(["Customer", "Paid this year", "Invoices"], [["Cedar Logistics", "$214,000", "18"], ["Harbor Clinics", "$188,000", "12"], ["Olaya Office Supply", "$156,000", "21"], ["Marina Clinics", "$131,000", "9"], ["Byblos Foods", "$97,000", "14"]]),
+    end: "Byblos Foods is on the list, but it also has an overdue invoice of $18,200. A call this week would help.",
+  },
+];
+const TAB_LOGO = { "Dashboards and apps": "zia.svg", "Sales follow-up": "crm.svg", "Overdue invoices": "books.svg", "Inventory": "inventory.svg", "Projects": "projects.svg", "Customer support": "desk.svg" };
+const ALL = SCENARIOS.concat(ASSISTANTS);
 
 const AGENTS = [
   ["inventory.svg", "ERP Agent", "Checks stock and orders, alerts you to shortages and prepares purchase orders for approval."],
@@ -123,21 +197,6 @@ const BOT = `
           </svg>
         </div>`;
 
-// A small dashboard the AI "builds" inside its answer. Each piece is an <li>
-// so the player reveals them one by one, like the rows in other examples.
-function dashAnswer(d) {
-  const max = Math.max(...d.weeks.map((w) => w[1]));
-  return `<ul class="aix-rows aix-dash">
-                  ${d.kpis.map(([l, v, c]) => `<li class="aix-kpi"><small>${l}</small><b>${v}</b><i>${c}</i></li>`).join("")}
-                  <li class="aix-dchart"><small>Revenue by week ($K)</small>
-                    <div class="aix-bars">${d.weeks.map(([w, v]) => `<span style="--h:${Math.round((v / max) * 100)}%"><em>${v}</em><i></i><small>${w}</small></span>`).join("")}</div>
-                  </li>
-                  <li class="aix-dreps"><small>Top salespeople</small>
-                    ${d.reps.map(([n, v, pct]) => `<div><span>${n}</span><b>${v}</b><u><i style="--w:${pct}%"></i></u></div>`).join("")}
-                  </li>
-                </ul>`;
-}
-
 // Vibe-style builder (inspired by Zoho CRM Vibe, our own design). A realistic
 // CRM app frame: the request is typed on the Vibe page, the app is built in a
 // split view, then published as a new tab. Played by its own timeline in
@@ -158,10 +217,7 @@ const VI = {
 };
 const spark = (n) => `<svg viewBox="0 0 40 16" preserveAspectRatio="none" aria-hidden="true"><polyline points="${n}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
 function vibeConversation(s, i) {
-  const d = s.dash;
-  const max = 140;
-  const bar = (v) => Math.round((v / max) * 100);
-  const reps = [["KS", "Karim Saad", 14, "$128K", 100, "#2563EB"], ["LH", "Lara Haddad", 11, "$96K", 75, "#059669"], ["OF", "Omar Fares", 8, "$84K", 66, "#D97706"], ["NA", "Nour Aoun", 5, "$62K", 48, "#7C3AED"]];
+  const reps = [["KS", "Karim Saad", 14, "$142K", 100, "#14294D"], ["LH", "Lara Haddad", 11, "$108K", 76, "#007A71"], ["OF", "Omar Fares", 8, "$94K", 66, "#B4602E"], ["NA", "Nour Aoun", 5, "$68K", 48, "#4B6B8A"]];
   return `
           <div class="aix-conv aix-vibe" data-aix-conv="${i}" data-aix-say-text="${s.say.replace(/"/g, "&quot;")}" data-aix-model-name="${s.model}" data-vb-q="${s.q.replace(/"/g, "&quot;")}"${i ? " hidden" : ""}>
             <div class="vb-app">
@@ -229,33 +285,33 @@ function vibeConversation(s, i) {
                             <h5 class="vb-hl"><span class="h1a">December is our strongest month this year.</span><span class="h1b">Best December on record.</span></h5>
                             <p>Revenue, pipeline and the deals worth acting on this week.</p>
                           </div>
-                          <span class="vb-status"><i></i>Month-end target <b>On track</b></span>
+                          <span class="vb-status"><i></i>Monthly target <b>103%</b></span>
                         </div>
                         <div class="vb-kpis">
                           ${[
-                            ['<path d="M12 3v18M17 7H9.5a2.5 2.5 0 0 0 0 5h5a2.5 2.5 0 0 1 0 5H7"/>', "Revenue", "$412K", "12.4%", "up", "vs. November", "#7C3AED"],
-                            ['<path d="M20 6 9 17l-5-5"/>', "Deals won", "38", "18.8%", "up", "6 more than Nov", "#059669"],
-                            ['<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>', "Win rate", "32%", "4 pts", "up", "of closed deals", "#2563EB"],
-                            ['<path d="M3 7h18l-2 12H5z"/><path d="M8 7V5h8v2"/>', "Open pipeline", "$1.24M", "3.1%", "down", "64 open deals", "#D97706"],
+                            ['<path d="M12 3v18M17 7H9.5a2.5 2.5 0 0 0 0 5h5a2.5 2.5 0 0 1 0 5H7"/>', "Revenue", "$412K", "12.4%", "up", "vs. November", "#14294D"],
+                            ['<path d="M20 6 9 17l-5-5"/>', "Deals won", "38", "18.8%", "up", "6 more than Nov", "#007A71"],
+                            ['<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>', "Win rate", "32%", "4 pts", "up", "of closed deals", "#4B6B8A"],
+                            ['<path d="M3 7h18l-2 12H5z"/><path d="M8 7V5h8v2"/>', "Open pipeline", "$1.24M", "3.1%", "down", "64 open deals", "#B4602E"],
                           ].map(([ic, l, v, c, dir, note, col]) => `<div class="vb-kpi"><div class="vb-kt"><span class="vb-ki" style="--c:${col}">${vi(ic, 13)}</span><em class="${dir}">${dir === "up" ? "&#8599;" : "&#8600;"} ${c}</em></div><small>${l}</small><b>${v}</b><span class="vb-kn">${note}</span></div>`).join("")}
                         </div>
                         <div class="vb-row">
-                          <div class="vb-card vb-perf">
-                            <div class="vb-ch"><div><small class="vb-kick">PERFORMANCE</small><b>Revenue trajectory</b></div><span class="vb-seg"><i class="on">Revenue</i><i>Deals</i></span></div>
-                            <div class="vb-fig"><div><small>Revenue in December</small><b>$412,000</b></div><em>&#8599; 12.4% above November</em></div>
-                            <svg class="vb-line" viewBox="0 0 300 92" preserveAspectRatio="none" aria-label="Revenue July to December">
-                              <defs><linearGradient id="vbArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C3AED" stop-opacity=".22"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></linearGradient></defs>
-                              <g stroke="#E2E8F0" stroke-dasharray="3 4"><line x1="0" y1="10" x2="300" y2="10"/><line x1="0" y1="46" x2="300" y2="46"/><line x1="0" y1="82" x2="300" y2="82"/></g>
-                              <path class="vb-area-f" d="M8,64 L64,58 L120,61 L176,46 L232,36 L292,14 L292,86 L8,86 Z" fill="url(#vbArea)"/>
-                              <polyline class="vb-path" points="8,64 64,58 120,61 176,46 232,36 292,14" fill="none" stroke="#6D28D9" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-                              <g fill="#fff" stroke="#6D28D9" stroke-width="2" vector-effect="non-scaling-stroke"><circle cx="8" cy="64" r="3"/><circle cx="64" cy="58" r="3"/><circle cx="120" cy="61" r="3"/><circle cx="176" cy="46" r="3"/><circle cx="232" cy="36" r="3"/><circle cx="292" cy="14" r="3.5" fill="#6D28D9"/></g>
-                            </svg>
-                            <div class="vb-xl"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+                          <div class="vb-card vb-perf" data-vb-perf>
+                            <div class="vb-ch"><b>Monthly results</b><span class="vb-seg"><button type="button" class="on" data-vb-seg="rev">Revenue</button><button type="button" data-vb-seg="deals">Deals</button></span></div>
+                            <div class="vbx-plot">
+                              <div class="vbx-y rev"><span>$450K</span><span>$300K</span><span>$150K</span><span>$0</span></div>
+                              <div class="vbx-y deals"><span>45</span><span>30</span><span>15</span><span>0</span></div>
+                              <div class="vbx-bars">${MONTHS.map(([m, v, n]) => `<span style="--r:${(v / 450).toFixed(3)};--d:${(n / 45).toFixed(3)}"><i><b class="rev">$${v}K</b><b class="deals">${n}</b></i><small>${m}</small></span>`).join("")}</div>
+                            </div>
                           </div>
                           <div class="vb-card vb-lead">
-                            <div class="vb-ch"><div><small class="vb-kick">TEAM</small><b>Top salespeople</b></div><span class="vb-chip">December</span></div>
+                            <div class="vb-ch"><b>Top salespeople</b><span class="vb-chip">December</span></div>
                             ${reps.map(([ini, n, deals, rev, pct, col]) => `<div class="vb-rep"><span class="vb-av" style="background:${col}">${ini}</span><div><b>${n}</b><u><i style="--w:${pct}%"></i></u></div><small>${deals} deals</small><strong>${rev}</strong></div>`).join("")}
                           </div>
+                        </div>
+                        <div class="vb-card vbx-deals">
+                          <div class="vb-ch"><b>Deals closing this week</b><span class="vb-chip">4 deals · $146,500</span></div>
+                          ${tbl(["Deal", "Stage", "Owner", "Amount"], [["Harbor Clinics", '<em class="st a">Negotiation</em>', "Karim Saad", "$52,000"], ["Northline Foods", '<em class="st b">Proposal</em>', "Lara Haddad", "$41,500"], ["Olaya Office Supply", '<em class="st a">Negotiation</em>', "Omar Fares", "$33,000"], ["Marina Clinics", '<em class="st b">Proposal</em>', "Nour Aoun", "$20,000"]])}
                         </div>
                       </div>
                     </div>
@@ -267,19 +323,35 @@ function vibeConversation(s, i) {
           </div>`;
 }
 
-function conversation(s, i) {
-  if (s.vibe) return vibeConversation(s, i);
+// A chat window with Zia, Claude or ChatGPT connected to Zoho (sample data).
+function chatConversation(s, i) {
+  const mates = ASSISTANTS.filter((x) => x.model === s.model);
   return `
-          <div class="aix-conv" data-aix-conv="${i}" data-aix-say-text="${s.say.replace(/"/g, "&quot;")}" data-aix-model-name="${s.model}"${i ? " hidden" : ""}>
-            <div class="aix-msg aix-user"><p>${s.q}</p></div>
-            <div class="aix-typing" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div class="aix-msg aix-ai">
-              <span class="aix-ava" aria-hidden="true">${mlogo(s.model, 18, "aix-ava-logo")}</span>
-              <div class="aix-ans">
-                <p>${s.a}</p>
-                ${s.dash ? dashAnswer(s.dash) : `<ul class="aix-rows">${s.rows.map((r) => `<li><span>${r[0]}</span><span>${r[1]}</span><em>${r[2]}</em></li>`).join("")}</ul>`}
-                <div class="aix-act"><span class="aix-act-dot" aria-hidden="true"></span><span><b>${s.action[0]}</b> ${s.action[1]}</span><span class="aix-act-btn">${s.action[2]}</span></div>
+          <div class="aix-conv aix-chat ch-${s.model.toLowerCase()}" data-aix-conv="${i}" data-aix-say-text="AI Support" data-aix-model-name="${s.model}" hidden>
+            <aside class="ch-side" aria-hidden="true">
+              <b class="ch-brand">${mlogo(s.model, 20)}${s.model}</b>
+              <span class="ch-new">${vi('<path d="M12 5v14M5 12h14"/>', 14)}New chat</span>
+              <small>Recent chats</small>
+              ${mates.map((x) => `<span class="ch-rec${x === s ? " is-on" : ""}">${x.tab}</span>`).join("")}
+              <small class="ch-conn">${s.model === "Zia" ? "Works inside your Zoho apps" : "Connected through Zoho MCP"}</small>
+              ${[["crm.svg", "Zoho CRM"], ["books.svg", "Zoho Books"], ...(s.model === "Zia" ? [["inventory.svg", "Zoho Inventory"], ["projects.svg", "Zoho Projects"], ["desk.svg", "Zoho Desk"]] : [])].map(([f, n]) => `<span class="ch-app"><img src="${L(f)}" alt="" width="18" height="18" loading="lazy" decoding="async">${n}<i></i></span>`).join("")}
+            </aside>
+            <div class="ch-main">
+              <div class="ch-scroll">
+                <div class="ch-hello" aria-hidden="true">${mlogo(s.model, 40, "ch-big")}<b>Ask about your business</b></div>
+                <div class="ch-user"><p>${s.q}</p></div>
+                <div class="ch-tool"><img src="${L(s.app[0])}" alt="" width="18" height="18" loading="lazy" decoding="async"><b>${s.app[1]}</b><span>${s.app[2]}</span><i class="ch-spin" aria-hidden="true">${vi(VI.check, 11)}</i></div>
+                <div class="ch-ans">
+                  <span class="ch-ava" aria-hidden="true">${mlogo(s.model, 20)}</span>
+                  <div>
+                    <p data-ch-text>${s.a}</p>
+                    <div class="ch-part">${s.part}</div>
+                    <p data-ch-text>${s.end}</p>
+                    ${s.ok ? `<div class="ch-ok"><span class="q">${s.ok[0]}</span><button type="button" data-ch-ok>${s.ok[1]}</button><span class="done">${vi(VI.check, 13)}${s.ok[2]}</span></div>` : ""}
+                  </div>
+                </div>
               </div>
+              <div class="ch-input" aria-hidden="true"><span class="ch-field"><span class="ch-ph">Ask a question</span><span data-ch-typed></span></span><span class="ch-send">${vi('<path d="M12 19V5M5 12l7-7 7 7"/>', 16)}</span></div>
             </div>
           </div>`;
 }
@@ -298,9 +370,9 @@ module.exports = function aiSection() {
 
       <div class="aix-stage" data-aix>
         <div class="aix-tabs" role="tablist" aria-label="AI examples">
-          ${SCENARIOS.map(
-            (s, i) => `<button type="button" class="aix-tab${i ? "" : " is-active"}" role="tab" aria-selected="${i ? "false" : "true"}" data-aix-tab="${i}">
-            <span class="aix-tab-ico">${ico(s.icon)}</span>
+          ${ALL.map(
+            (s, i) => `<button type="button" class="aix-tab${i ? "" : " is-active"}" role="tab" aria-selected="${i ? "false" : "true"}" data-aix-tab="${i}" data-aix-group="${s.model}"${s.model === "Zia" ? "" : " hidden"}>
+            <span class="aix-tab-ico${s.model === "Zia" ? " is-logo" : ""}">${s.model === "Zia" ? `<img src="${L(TAB_LOGO[s.tab])}" alt="" width="26" height="26" loading="lazy" decoding="async">` : ico(s.icon)}</span>
             <span class="aix-tab-txt"><b>${s.tab}</b><small>${s.tabText}</small></span>
             <span class="aix-tab-bar" aria-hidden="true"><i></i></span>
           </button>`
@@ -312,8 +384,8 @@ module.exports = function aiSection() {
           <div class="aix-bar">
             <span class="aix-dots" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="aix-title">${SPARK} Ask AI</span>
-            <span class="aix-models" aria-label="AI assistant">
-              ${["Zia", "Claude", "ChatGPT"].map((m, i) => `<span class="aix-model${i ? "" : " is-on"}" data-aix-model="${m}">${mlogo(m, 15)}${m}</span>`).join("")}
+            <span class="aix-models" role="group" aria-label="Choose an AI assistant">
+              ${["Zia", "Claude", "ChatGPT"].map((m, i) => `<button type="button" class="aix-model${i ? "" : " is-on"}" aria-pressed="${i ? "false" : "true"}" data-aix-model="${m}">${mlogo(m, 18)}${m}</button>`).join("")}
             </span>
           </div>
           <div class="aix-body">
@@ -321,7 +393,7 @@ module.exports = function aiSection() {
               <span class="aix-orb"><i></i><i></i></span>
               <b>Ask our AI anything</b>
             </div>
-            ${SCENARIOS.map(conversation).join("")}
+            ${ALL.map((s, i) => (s.app ? chatConversation(s, i) : vibeConversation(s, i))).join("")}
           </div>
           <div class="aix-input" aria-hidden="true">
             <span class="aix-field"><span data-aix-typed></span><i class="aix-caret"></i></span>
