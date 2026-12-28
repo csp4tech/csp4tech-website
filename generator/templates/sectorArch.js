@@ -40,7 +40,7 @@ module.exports = (icon) => {
           const has = fs.existsSync(path.join(__dirname, "../assets/home/sectors", `${id}.webp`));
           return `
           <li style="--x:${pct(x, W)};--y:${pct(y, H)};--dx:${Math.round(550 - x)}px;--dy:${Math.round(BASE - y)}px;--n:${n};--c:${col}">
-            <a href="${s.href}" aria-label="${s.name}" data-text="${s.text}"><span class="sa-disc"></span>${has ? `<span class="sa-person"><img src="/images/home/sectors/${id}.webp" alt="" width="640" height="800" loading="lazy" decoding="async"></span>` : `<span class="sa-icon">${icon(s.icon)}</span>`}<strong>${label}</strong></a>
+            <a href="${s.href}" aria-label="${s.name}" data-text="${s.text}"><span class="sa-disc"></span>${has ? `<span class="sa-person"><img src="/images/home/sectors/${id}.webp" alt="" width="640" height="800" loading="lazy" decoding="sync"></span>` : `<span class="sa-icon">${icon(s.icon)}</span>`}<strong>${label}</strong></a>
           </li>`;
         }).join("")}</ul>
       </div>

@@ -102,7 +102,7 @@ const clients = () => {
   const logo = (c, dup) => `<div class="trusted-logo${dup ? " trusted-dup" : ""}"${dup ? ' aria-hidden="true"' : ""}><img src="/images/clients/${c.file}" alt="${dup ? "" : c.name}"${sizeAttrs(`clients/${c.file}`)} loading="lazy"></div>`;
   const row = (list, second) => `<div class="trusted-marquee${second ? " trusted-marquee-2" : ""}"><div class="trusted-track">${list.map((c) => logo(c)).join("")}${list.map((c) => logo(c, true)).join("")}</div></div>`;
   return `
-  <section class="section-alt">
+  <section>
     <div class="container">
       <div class="section-head"><h2>Our clients</h2><p>Companies across the Middle East and North Africa use systems we delivered.</p></div>
       ${row(all.slice(0, half), false)}${row(all.slice(half), true)}
@@ -122,4 +122,4 @@ const contact = () => `
     </div>
   </section>`;
 
-module.exports = () => homeHero(config) + aiSection() + about() + solutions() + connects() + why() + sectorTiles() + clients() + contact() + '\n  <script src="/js/home.js" defer></script>';
+module.exports = () => homeHero(config) + sectorTiles() + aiSection() + about() + solutions() + connects() + why() + clients() + contact() + '\n  <script src="/js/home.js" defer></script>';
