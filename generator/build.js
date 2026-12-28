@@ -17,12 +17,17 @@ const industryHub = require("./data/industryHub");
 const { cleanHtml } = require("./lib/urls");
 
 // Extra questions from the 28 December keyword check (data/seoUpdate.js).
-require("./data/seoUpdate").addFaqs((p) => {
+const findEntry = (p) => {
   const [, folder, slug] = p.split("/");
   const lists = { solutions, markets, services, integrations: require("./data/integrationPages"), industries: industryHub, "zoho-products": products, "ai-apps": aiApps };
-  const e = lists[folder].find((x) => x.slug === slug);
+  return lists[folder].find((x) => x.slug === slug);
+};
+require("./data/seoUpdate").addFaqs((p) => {
+  const e = findEntry(p);
   return e && (e.faqs || (e.deep && e.deep.faqs));
 });
+// Pages close to page 1 in Google (data/nearPageOne.js).
+require("./data/nearPageOne").apply(findEntry);
 
 const { page } = require("./templates/layout");
 const homeTpl = require("./templates/home");

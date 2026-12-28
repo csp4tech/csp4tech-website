@@ -631,6 +631,8 @@ html[data-theme="dark"] .ns-all { color: #9DB8F5; }
 .ct-hero .hero-actions { justify-content: flex-start; margin: 0; }
 .ct-ex .inv-top em { align-self: start; padding: 4px 12px; border-radius: 99px; background: #DCFCE7; color: #166534; font-style: normal; font-weight: 700; font-size: .85rem; }
 .ct-ex th { padding: 12px 0 8px; font-size: .84rem; color: var(--color-ink-soft); text-align: left; } .ct-ex :is(th, td):nth-child(n+2) { text-align: right; padding-left: 16px; font-variant-numeric: tabular-nums; } .ct-ex tfoot td { border-bottom: 0; border-top: 2px solid var(--color-btn); font-weight: 700; }
+.ct-ex em { white-space: nowrap; }
+@media (max-width: 600px) { .ct-ex4 table { font-size: .84rem; } .ct-ex4 :is(th, td) { vertical-align: top; } .ct-ex4 :is(th, td):nth-child(n+2) { padding-left: 8px; } .ct-ex4 td:last-child { width: 27%; white-space: normal; } .ct-ex4 td:first-child { width: 38%; } }
 @media (max-width: 960px) { .ct-hero > .container { grid-template-columns: minmax(0, 1fr); } }
 .ct-short { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ct-short > div:first-child { grid-column: auto; } .ct-short > div:last-child:nth-child(odd) { grid-column: 1 / -1; } @media (max-width: 700px) { .ct-short { grid-template-columns: minmax(0, 1fr); } }
 .ct-tax .acc-rules td:nth-child(2) { width: auto; font-weight: 400; color: var(--color-ink); }

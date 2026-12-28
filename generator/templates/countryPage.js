@@ -11,6 +11,7 @@ const FLAGS = require("../data/flags");
 const creds = require("./credentials");
 const { invoice } = require("./accountingCountry");
 const { ourWork, ARAB, NAME } = require("./marketPage");
+const example = require("./samplePanel");
 
 const CHECK = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
 
@@ -28,24 +29,6 @@ function sample(c) {
     extra: [["Language", "Arabic and English"], ["Currency", cur], ["Stock", "Updated"], ["Customer balance", "Updated"]],
     badge: "Sent to the customer",
   });
-}
-
-function example(x) {
-  if (!x) return "";
-  const row = (r, t = "td") => `<tr>${r.map((v) => `<${t}>${v}</${t}>`).join("")}</tr>`;
-  return `
-    <div class="container acc-inv">
-      <div>
-        <h2>${x.title}</h2>
-        ${x.text.map((t) => `<p>${t}</p>`).join("")}
-        <p class="lb-links">${x.links.map(([t, h]) => `<a href="${h}">${t} &rarr;</a>`).join("")}</p>
-      </div>
-      <figure class="inv ct-ex">
-        <div class="inv-top"><div><b>${x.head}</b><span>${x.sub}</span></div><em>${x.badge}</em></div>
-        <table><thead>${row(x.cols, "th")}</thead><tbody>${x.rows.map((r) => row(r)).join("")}</tbody>${x.total ? `<tfoot>${row(x.total)}</tfoot>` : ""}</table>
-        <figcaption>${x.note}</figcaption>
-      </figure>
-    </div>`;
 }
 
 module.exports = function countryPage(e, siblings, products, section) {
@@ -89,6 +72,11 @@ module.exports = function countryPage(e, siblings, products, section) {
       <div class="section-head"><h2>${e.notice ? "What we prepare" : "What we set up"} for companies in ${name}</h2><p>${e.zoho}</p></div>
       <div class="grid grid-3 grid-3-fixed lb-work">${work.map(card).join("")}</div>
     </div>`,
+    e.services && `
+    <div class="container">
+      <div class="section-head"><h2>${e.services.title}</h2><p>${e.services.lead}</p></div>
+      <div class="grid grid-3 grid-3-fixed">${e.services.items.map(([t, d, href]) => `<a class="card card-link-block" href="${href}"><h3>${t}</h3><p>${d}</p><span class="card-more">Read more &rarr;</span></a>`).join("")}</div>
+    </div>`,
     `
     <div class="container">
       <div class="section-head"><h2>Set up for how business works in ${name}</h2><p>A new Zoho account is not prepared for your country. These are the points we set up first.</p></div>
@@ -104,7 +92,7 @@ module.exports = function countryPage(e, siblings, products, section) {
       <div class="acc-rules-wrap ct-tax"><table class="acc-rules"><tbody>${tax.rows.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join("")}</tbody></table></div>
       <p class="acc-checked">Checked ${tax.asOf} against the <a href="${tax.sourceUrl}" target="_blank" rel="noopener">${tax.sourceLabel}</a>.${tax.note ? ` <span>${tax.note}</span>` : ""}</p>
     </div>`,
-    example(c.example),
+    example(c.example || e.example),
     e.sectorCards && `
     <div class="container">
       <div class="section-head"><h2>${c.isNew ? `Zoho by type of company in ${name}` : `What companies in ${name} ask us for`}</h2></div>

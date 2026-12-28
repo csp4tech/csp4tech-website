@@ -7,6 +7,7 @@ const INTEGRATIONS = require("../data/integrationPages");
 const accounting = require("./accountingCountry");
 const whatsapp = require("./whatsappAgent");
 const voiceCall = require("./voiceCall");
+const panel = require("./samplePanel");
 
 const WARN = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="17" x2="12" y2="17"/></svg>`;
 const CHECK = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
@@ -77,6 +78,7 @@ module.exports = function solutionPage(entry, siblings, products, section) {
   // Each block is plain inner HTML; backgrounds alternate automatically so
   // adding or removing a block never leaves two grey sections touching.
   const blocks = [];
+  const h = entry.h || {}; // page-specific section headings
 
   if (entry.answer) {
     blocks.push(`
@@ -114,9 +116,9 @@ module.exports = function solutionPage(entry, siblings, products, section) {
     blocks.push(`
     <div class="container">
       <div class="section-head">
-        <span class="kicker">A real example</span>
-        <h2>Watch the ${x.agent} at work</h2>
-        <p>One run of the agent from start to finish, exactly as it happens inside ${x.app}.</p>
+        <span class="kicker">${h.example ? "Example" : "A real example"}</span>
+        <h2>${h.example || `Watch the ${x.agent} at work`}</h2>
+        <p>${h.exampleLead || `One run of the agent from start to finish, exactly as it happens inside ${x.app}.`}</p>
       </div>
       <div class="agx" style="--ac:${x.ac}">
         <div class="agx-bar">
@@ -131,7 +133,7 @@ module.exports = function solutionPage(entry, siblings, products, section) {
             </div>
           </div>
           <div class="agx-col">
-            <span class="agx-step-no">2</span><h3>What the agent did</h3>
+            <span class="agx-step-no">2</span><h3>What the ${x.agent === "AI assistant" ? "AI" : "agent"} did</h3>
             <ol class="agx-steps">${x.steps.map((st) => `<li><span>${TICK}</span>${st}</li>`).join("")}</ol>
           </div>
           <div class="agx-col">
@@ -145,9 +147,11 @@ module.exports = function solutionPage(entry, siblings, products, section) {
         </div>
         <div class="agx-result"><span>${TICK}</span><p><b>Result.</b> ${x.result}</p></div>
       </div>
-      <p class="agx-note">Example with sample data: ${x.company} and every name and figure shown are invented for illustration. On your system the agent works on your own records.</p>
+      <p class="agx-note">Example with sample data: ${x.company} and every name and figure shown are invented for illustration. On your system the ${x.agent === "AI assistant" ? "AI" : "agent"} works on your own records.</p>
     </div>`);
   }
+
+  if (entry.panel) blocks.push(panel(entry.panel));
 
   if (entry.arabic) {
     blocks.push(`
@@ -163,7 +167,7 @@ module.exports = function solutionPage(entry, siblings, products, section) {
     <div class="container split-head">
       <div>
         <span class="kicker">Where it usually hurts</span>
-        <h2>${section.problemsHeading}</h2>
+        <h2>${h.problems || section.problemsHeading}</h2>
       </div>
       <p style="margin-bottom:0;">${entry.intro[1]}</p>
     </div>
@@ -177,7 +181,7 @@ module.exports = function solutionPage(entry, siblings, products, section) {
     <div class="container">
       <div class="section-head">
         <span class="kicker">What we set up</span>
-        <h2>What's included</h2>
+        <h2>${h.included || "What's included"}</h2>
       </div>
       <div class="grid grid-3 grid-3-fixed">
         ${entry.included
@@ -199,7 +203,7 @@ module.exports = function solutionPage(entry, siblings, products, section) {
     <div class="container">
       <div class="section-head">
         <span class="kicker">What you can measure</span>
-        <h2>The numbers you get once it runs</h2>
+        <h2>${h.measures || "The numbers you get once it runs"}</h2>
         <p>Each one comes straight from the records your team keeps, so it is right without anyone building a report.</p>
       </div>
       <div class="sol-measures">
@@ -213,7 +217,7 @@ module.exports = function solutionPage(entry, siblings, products, section) {
     <div class="container">
       <div class="section-head">
         <span class="kicker">Built on</span>
-        <h2>The Zoho apps this usually involves</h2>
+        <h2>${h.apps || "The Zoho apps this usually involves"}</h2>
       </div>
       <div class="related-products">
         ${apps
@@ -232,7 +236,7 @@ module.exports = function solutionPage(entry, siblings, products, section) {
     <div class="container">
       <div class="section-head">
         <span class="kicker">How we set it up</span>
-        <h2>The steps, in the order we take them</h2>
+        <h2>${h.steps || "The steps, in the order we take them"}</h2>
       </div>
       <ol class="ind-steps">
         ${entry.steps.map((st, n) => `<li><span>${n + 1}</span><h3>${st.t}</h3><p>${st.d}</p></li>`).join("")}
@@ -268,7 +272,7 @@ module.exports = function solutionPage(entry, siblings, products, section) {
     <div class="container">
       <div class="section-head">
         <span class="kicker">${entry.marketsKicker || "By market"}</span>
-        <h2>${entry.marketsHeading || "Lebanon, Saudi Arabia and the region"}</h2>
+        <h2>${h.markets || entry.marketsHeading || "Lebanon, Saudi Arabia and the region"}</h2>
         <p>${entry.marketsLead || "The same setup is adjusted for currency, tax and language in each market we work in."}</p>
       </div>
       <div class="grid grid-3 grid-3-fixed">
@@ -282,7 +286,7 @@ module.exports = function solutionPage(entry, siblings, products, section) {
     <div class="container">
       <div class="section-head">
         <span class="kicker">Straight talk</span>
-        <h2>When this is not the right fit</h2>
+        <h2>${h.notFit || "When this is not the right fit"}</h2>
         <p>We would rather say it now than halfway through a project.</p>
       </div>
       <ul class="feature-list" style="max-width:820px;margin:0 auto;">
@@ -298,7 +302,7 @@ module.exports = function solutionPage(entry, siblings, products, section) {
     <div class="container faq" style="max-width:760px;">
       <div class="section-head" style="text-align:left;margin:0 0 24px;max-width:none;">
         <span class="kicker">FAQ</span>
-        <h2>Common questions</h2>
+        <h2>${h.faq || "Common questions"}</h2>
       </div>
       ${entry.faqs
         .map(
