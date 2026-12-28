@@ -1,6 +1,7 @@
 // Homepage, December 2026: nine clear sections, one job each. Everything that
 // used to repeat here (app grids, Odoo and CRM showcases, services, reviews,
-// blog, FAQ) lives on its own page and is reached from the menu.
+// blog) lives on its own page and is reached from the menu. The owner asked for
+// a short FAQ here on 28 Dec; the full list stays on /faq.
 const homeHero = require("./homeHero");
 const aiSection = require("./aiSection");
 const config = require("../data/config");
@@ -111,6 +112,26 @@ const clients = () => {
   </section>`;
 };
 
+const HOME_FAQ = [
+  ["Which countries do you work in?", 'We serve companies in Lebanon, Saudi Arabia, the UAE and across the MENA region. We run projects online, and visits can be arranged. <a href="/markets">See the countries we serve</a>'],
+  ["Which system is right for us: Zoho, Odoo or Business Central?", "It depends on how your company works, how many people will use the system and what you need it to do. We learn about your business first, then recommend the platform that fits and explain why."],
+  ["How much does a project cost?", "The cost depends on the apps, the number of users, the data to move and the connections to other systems. After a free consultation, we send a written scope with a fixed fee, so you know the cost before you start."],
+  ["How long does it take?", "One app for a small team usually takes two to four weeks. Several connected apps usually take six to twelve weeks. The time depends on your data and on how quickly decisions are made."],
+  ["Does the system work in Arabic?", "Yes. Zoho works in Arabic and English, and each user chooses the language. Invoices can be in Arabic too. We also train your team in Arabic or English."],
+  ["Can you move our data from Excel or another system?", "Yes. We prepare and import your customers, items, open invoices and balances. You check the data with us before your team starts to use the new system."],
+];
+const faq = () => `
+  <section class="hq section-alt">
+    <div class="container hq-in">
+      <div class="hq-head">
+        <h2>Frequently asked questions</h2>
+        <p>Short answers to the questions companies ask us most.</p>
+        <a href="/faq" class="btn btn-primary">See all questions</a>
+      </div>
+      <div class="faq">${HOME_FAQ.map(([q, a], i) => `<details${i ? "" : " open"}><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>
+    </div>
+  </section>`;
+
 const contact = () => `
   <section>
     <div class="container">
@@ -122,4 +143,4 @@ const contact = () => `
     </div>
   </section>`;
 
-module.exports = () => homeHero(config) + sectorTiles() + aiSection() + about() + solutions() + connects() + why() + clients() + contact() + '\n  <script src="/js/home.js" defer></script>';
+module.exports = () => homeHero(config) + sectorTiles() + aiSection() + about() + solutions() + connects() + why() + clients() + faq() + contact() + '\n  <script src="/js/home.js" defer></script>';
