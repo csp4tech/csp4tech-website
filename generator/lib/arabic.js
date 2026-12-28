@@ -68,7 +68,7 @@ const attr = (s) => encode(s).replace(/"/g, "&quot;");
 
 function toArabic(html, page) {
   const missing = new Set();
-  const t = translator(["common", ...[].concat(page.texts)], missing, fixesFor(page.path));
+  const t = translator(["common", "seo", ...[].concat(page.texts)], missing, fixesFor(page.path));
   const links = Object.fromEntries(Object.entries(PAGES).map(([en, p]) => [en, p.path]));
 
   html = html
@@ -91,7 +91,7 @@ function toArabic(html, page) {
     .replace("</b> &amp; <b>ISO 27001</b> certified", "</b> و<b>ISO 27001</b> certified");
 
   // Questions and the page path, as Google reads them: only what is translated.
-  const quiet = translator(["common", ...[].concat(page.texts)], new Set(), fixesFor(page.path));
+  const quiet = translator(["common", "seo", ...[].concat(page.texts)], new Set(), fixesFor(page.path));
   html = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>\n?/g, (m, src) => {
     const j = JSON.parse(src);
     if (j["@type"] === "FAQPage") {

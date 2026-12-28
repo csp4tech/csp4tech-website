@@ -7,7 +7,7 @@ const page = (en, texts, title, description) => {
   return [en, { path: `/ar${p}`, file: `ar${p}${end}`, from: `${p}${end}`.slice(1), texts, title, description }];
 };
 
-module.exports = Object.fromEntries([
+const PAGES = Object.fromEntries([
   page("/", ["home"], "نظام ERP وإدارة العملاء | شريك زوهو في لبنان والسعودية والإمارات والشرق الأوسط", "حلول ERP وإدارة العملاء (CRM) والمحاسبة والموارد البشرية والذكاء الاصطناعي للشركات في لبنان والسعودية والإمارات وكل الشرق الأوسط وشمال أفريقيا، على Zoho وOdoo وMicrosoft."),
   page("/contact-us", ["home", "business"], "اتصل بنا | استشارة مجانية لأنظمة ERP وإدارة العملاء", "تواصل مع CSP4TECH في بيروت والرياض ونويدا. استشارة أولى مجانية لأنظمة ERP وإدارة العملاء (CRM) والمحاسبة والذكاء الاصطناعي، ونرد عادةً خلال يوم عمل واحد."),
   page("/thank-you", ["home", "business"], "شكراً لك، وصلتنا رسالتك | CSP4TECH", "وصلتنا رسالتك وسنرد عليك خلال يوم عمل واحد."),
@@ -261,6 +261,7 @@ module.exports = Object.fromEntries([
   page("/blog/custom-zoho-creator-app-vs-off-the-shelf", ["home", "business", "markets", "company", "services", "solutions", "ai", "integrations", "info", "solutions2", "solutions3", "solutions4", "industries", "tech", "lebanon", "places", "products", "blog", "erp2"], "تطبيق Zoho Creator خاص أم برنامج جاهز؟", "متى تبني تطبيقاً خاصاً ومتى تشتري جاهزاً، مع اختبار بسيط للقرار."),
   page("/blog/egypt-e-invoicing-e-receipt-zoho-books", ["home", "business", "markets", "company", "services", "solutions", "ai", "integrations", "info", "solutions2", "solutions3", "solutions4", "industries", "tech", "lebanon", "places", "products", "blog", "erp2"], "الفاتورة الإلكترونية في مصر مع Zoho Books | دليل", "الفاتورة والإيصال الإلكتروني لدى مصلحة الضرائب المصرية وربطهما مع Zoho Books."),
   page("/blog/email-marketing-lebanon-zoho-campaigns", ["home", "business", "markets", "company", "services", "solutions", "ai", "integrations", "info", "solutions2", "solutions3", "solutions4", "industries", "tech", "lebanon", "places", "products", "blog", "erp2"], "التسويق بالبريد الإلكتروني في لبنان | Zoho Campaigns", "كيف تصل رسائلك إلى صندوق الوارد وتحقق نتائج في لبنان."),
+  page("/blog/how-to-choose-a-crm", ["home", "business", "markets", "company", "services", "solutions", "ai", "integrations", "info", "solutions2", "solutions3", "solutions4", "industries", "tech", "lebanon", "places", "products", "blog", "erp2"], "كيف تختار نظام CRM لشركتك | الأسئلة والأخطاء وعدد المستخدمين", "كيف تختار نظام إدارة العملاء (CRM) المناسب: ماذا تقارن، وكم مستخدماً تحتاج، والأسئلة التي تطرحها على المورّد، والأخطاء التي تتجنبها عند التنفيذ."),
   page("/blog/how-to-choose-a-zoho-partner", ["home", "business", "markets", "company", "services", "solutions", "ai", "integrations", "info", "solutions2", "solutions3", "solutions4", "industries", "tech", "lebanon", "places", "products", "blog", "erp2"], "كيف تختار شريك زوهو Zoho | أسئلة وعرض السعر", "ماذا يفعل شريك Zoho، والأسئلة التي تطرحها، وماذا يجب أن يشمل عرض السعر."),
   page("/blog", ["home", "business", "markets", "company", "services", "solutions", "ai", "integrations", "info", "solutions2", "solutions3", "solutions4", "industries", "tech", "lebanon", "places", "products", "blog", "erp2"], "مدونة CSP4TECH | أدلة Zoho عملية بالعربية", "أدلة عن اختيار تطبيقات Zoho والفوترة الإلكترونية والضريبة والمحاسبة بعملتين."),
   page("/blog/iraq-dinar-dollar-accounting-zoho-books", ["home", "business", "markets", "company", "services", "solutions", "ai", "integrations", "info", "solutions2", "solutions3", "solutions4", "industries", "tech", "lebanon", "places", "products", "blog", "erp2"], "محاسبة الدينار العراقي والدولار في Zoho Books", "كيف تُبقي حسابات الدينار والدولار متوافقة بعد تغيّر سعر الصرف في العراق 2026."),
@@ -465,3 +466,11 @@ module.exports = Object.fromEntries([
   page("/industries/travel/travel-agencies", ["ai", "business", "company", "home", "industries", "info", "integrations", "lebanon", "markets", "services", "solutions", "solutions2", "solutions3", "solutions4", "industries", "tech", "lebanon", "places", "products", "blog", "erp2", "types"], "نظام إدارة العملاء CRM لوكالات السفر | Zoho", "الاستفسارات والحجوزات والمسافرون والباقات وعروض الأسعار وبرامج الرحلات والطيران والفنادق والتأشيرات والدفعات والموردون لوكالة سفر، في Zoho CRM."),
   page("/industries/travel/visa-services", ["ai", "business", "company", "home", "industries", "info", "integrations", "lebanon", "markets", "services", "solutions", "solutions2", "solutions3", "solutions4", "industries", "tech", "lebanon", "places", "products", "blog", "erp2", "types"], "نظام إدارة العملاء CRM لشركات خدمات التأشيرات | Zoho", "الطلبات ومقدموها والمستندات والمواعيد والدول ومتطلبات السفارات والرسوم والدفعات لشركة خدمات تأشيرات، على Zoho."),
 ]);
+
+// Search descriptions written longer on 28 December 2026 (descriptions.js).
+for (const [en, d] of Object.entries(require("./descriptions"))) {
+  if (!PAGES[en]) throw new Error(`ar/descriptions: no Arabic page for ${en}`);
+  PAGES[en].description = d;
+}
+
+module.exports = PAGES;

@@ -1,4 +1,5 @@
 const TITLES = require("../data/titles");
+const { DESCS } = require("../data/seoUpdate");
 const { arabicOf, alternates } = require("../lib/arabic");
 const config = require("../data/config");
 const { organizationSchema } = require("./schema");
@@ -261,6 +262,7 @@ function contactModal(path) {
 function page({ title, description, path, bodyHtml, products, extraHead = "", robots = "index, follow", ogImage = "/images/og-banner.jpg", ogAlt = "" }) {
   path = cleanPath(path);
   title = TITLES[path.replace(/(.)\/$/, "$1")] || title;
+  description = DESCS[path.replace(/(.)\/$/, "$1")] || description;
   // Google shows the site name above every result, so a long title drops the
   // trailing brand rather than getting cut off mid-keyword.
   if (title.length > 54 && / \| CSP4TECH$/.test(title)) title = title.replace(/ \| CSP4TECH$/, "");

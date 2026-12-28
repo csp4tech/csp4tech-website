@@ -23,6 +23,7 @@ const RULES = [
   [/zoho-tables/, "Zoho One", [L("one.png"), L("creator.svg")]],
   [/expense/, "Zoho Expense", [L("expense.png"), L("books.svg")]],
   [/zoho-one|what-is-zoho-one|service-companies/, "Zoho One", [L("one.png"), L("crm.svg"), L("projects.svg")]],
+  [/how-to-choose-a-crm/, "Choosing a CRM", [L("crm.svg"), L("bigin.png")]],
   [/automation-lead/, "CRM automation", [L("crm.svg"), L("bigin.png"), L("salesiq.svg")]],
   [/whatsapp/, "WhatsApp + Zoho CRM", [L("crm.svg"), L("salesiq.svg")]],
   [/inventory|distribution|retail/, "Inventory & distribution", [L("inventory.svg"), L("books.svg")]],

@@ -16,6 +16,14 @@ const services = require("./data/services");
 const industryHub = require("./data/industryHub");
 const { cleanHtml } = require("./lib/urls");
 
+// Extra questions from the 28 December keyword check (data/seoUpdate.js).
+require("./data/seoUpdate").addFaqs((p) => {
+  const [, folder, slug] = p.split("/");
+  const lists = { solutions, markets, services, integrations: require("./data/integrationPages"), industries: industryHub, "zoho-products": products, "ai-apps": aiApps };
+  const e = lists[folder].find((x) => x.slug === slug);
+  return e && (e.faqs || (e.deep && e.deep.faqs));
+});
+
 const { page } = require("./templates/layout");
 const homeTpl = require("./templates/home");
 const aboutTpl = require("./templates/about");

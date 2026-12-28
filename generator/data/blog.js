@@ -378,6 +378,7 @@ module.exports.push(...compare.posts);
 // Fuller head-to-head rewrites of older posts, kept at the same addresses.
 module.exports.forEach((p) => { if (compare.overrides[p.slug]) Object.assign(p, compare.overrides[p.slug]); });
 module.exports.push(...require("./blogGuides"));
+module.exports.push(...require("./blogCrmGuide"));
 
 // Extra section on the existing "best CRM" post: lead management, automation
 // and the other CRM brands people compare. No prices, which change often.
