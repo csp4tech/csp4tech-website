@@ -723,7 +723,7 @@ function businessPage(b, ind, products, solutions) {
 // Points for this sector only. Country rules live on each country's own page,
 // so the sector pages carry links and no country information.
 const ON_COUNTRY_PAGES = /currenc|dollar|^VAT$|^Saudi Arabia$|^Arabic and English$/i;
-const COUNTRIES = [["lb", "Lebanon", "/lebanon"], ["sa", "Saudi Arabia", "/markets/saudi-arabia"], ["ae", "UAE", "/markets/uae"], ["qa", "Qatar", "/markets/qatar"], ["kw", "Kuwait", "/markets/kuwait"], ["bh", "Bahrain", "/markets/bahrain"], ["om", "Oman", "/markets/oman"], ["iq", "Iraq", "/markets/iraq"], ["jo", "Jordan", "/markets/jordan"], ["eg", "Egypt", "/markets/egypt"], ["ma", "Morocco", "/markets/morocco"], ["tn", "Tunisia", "/markets/tunisia"], ["dz", "Algeria", "/markets/algeria"], ["ly", "Libya", "/markets/libya"]];
+const COUNTRIES = [["lb", "Lebanon", "/lebanon"], ["sa", "Saudi Arabia", "/markets/saudi-arabia"], ["ae", "UAE", "/markets/uae"], ["qa", "Qatar", "/markets/qatar"], ["kw", "Kuwait", "/markets/kuwait"], ["bh", "Bahrain", "/markets/bahrain"], ["om", "Oman", "/markets/oman"], ["iq", "Iraq", "/markets/iraq"], ["sy", "Syria", "/markets/syria"], ["jo", "Jordan", "/markets/jordan"], ["eg", "Egypt", "/markets/egypt"], ["ma", "Morocco", "/markets/morocco"], ["tn", "Tunisia", "/markets/tunisia"], ["dz", "Algeria", "/markets/algeria"], ["ly", "Libya", "/markets/libya"]];
 function marketsBlock(ind) {
   const own = ind.local.filter((l) => !ON_COUNTRY_PAGES.test(l.t));
   return `<section class="section-alt mk">

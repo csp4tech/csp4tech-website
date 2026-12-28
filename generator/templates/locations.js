@@ -13,7 +13,7 @@ const OFFICES = [
   { flag: "in", place: "Noida, India", tag: "India office", line: config.noida.line, map: encodeURIComponent(config.noida.line) },
   { flag: "ae", place: "United Arab Emirates", tag: "We work here", line: "Setup, training and support for companies across the UAE.", href: "/markets/uae" },
 ];
-const FLAG_OF = { lebanon: "lb", "saudi-arabia": "sa", uae: "ae", qatar: "qa", kuwait: "kw", bahrain: "bh", oman: "om", iraq: "iq", jordan: "jo", egypt: "eg", morocco: "ma", tunisia: "tn", algeria: "dz", libya: "ly", india: "in" };
+const FLAG_OF = { lebanon: "lb", "saudi-arabia": "sa", uae: "ae", qatar: "qa", kuwait: "kw", bahrain: "bh", oman: "om", iraq: "iq", syria: "sy", jordan: "jo", egypt: "eg", morocco: "ma", tunisia: "tn", algeria: "dz", libya: "ly", india: "in" };
 const region = markets.filter((m) => FLAG_OF[m.slug]);
 const other = markets.filter((m) => !FLAG_OF[m.slug]);
 
@@ -50,7 +50,7 @@ module.exports = function locations() {
       <div class="section-head"><h2>Countries we serve</h2><p>Each page explains the currency, tax rules, working week and data centre for that country.</p></div>
       <div class="loc-list">
         ${region.map((m) => `<a href="/markets/${m.slug}">${FLAGS[FLAG_OF[m.slug]]}${m.country}</a>`).join("")}
-        <span>${FLAGS.ng}Nigeria</span><span>${FLAGS.sy}Syria</span>
+        <span>${FLAGS.ng}Nigeria</span>
       </div>
       <p class="loc-more">We also work with companies in ${other.map((m) => `<a href="/markets/${m.slug}">${m.country}</a>`).join(", ")}. <a href="/markets/">See all countries</a></p>
     </div>

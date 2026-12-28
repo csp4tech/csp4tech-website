@@ -16,6 +16,9 @@ module.exports = {
   iraq: [
     { name: "areeba Commerce Iraq", logo: "areeba.png", sector: "Payments", text: "Its own sales stages and merchant approval in Zoho CRM, with customers shared with the Lebanon team.", href: "/case-studies/areeba" },
   ],
+  syria: [
+    { name: "Kapitano", logo: "kapitano.png", sector: "Online shop", text: "Customers and orders from the website arrive in Zoho CRM for the sales team.", href: "/case-studies/kapitano" },
+  ],
   morocco: [
     { name: "Morocco Welcome", logo: "morocco-welcome.png", sector: "Services", text: "Customers, documents and invoices connected in one system.", href: "/case-studies/morocco-welcome" },
   ],

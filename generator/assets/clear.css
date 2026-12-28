@@ -324,3 +324,4 @@ main > .section-alt:not(.about-hero) { background: rgba(15,94,87,.045); }
 .mw-logo { flex: none; display: grid; place-items: center; width: 168px; height: 112px; padding: 16px; border: 1px solid var(--color-border); border-radius: 12px; background: #fff; } .mw-logo img { max-width: 100%; max-height: 78px; width: auto; height: auto; object-fit: contain; }
 .mw-local { grid-template-columns: 1fr 1fr; }
 @media (max-width: 700px) { .mw-local { grid-template-columns: 1fr; } .mw-card.card { flex-direction: column; align-items: flex-start; flex-basis: 100%; } .mw-logo { width: 100%; } }
+.mw-notice { margin-bottom: 22px; padding: 22px 26px; border: 1px solid #E8CDB4; border-radius: 12px; background: #FFF8F1; } .mw-notice h2 { margin: 0 0 6px; font-size: 1.12rem; } .mw-notice p { margin: 0; max-width: 820px; }

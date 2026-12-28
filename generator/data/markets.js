@@ -312,6 +312,39 @@ module.exports = [
     ]
   },
   {
+    // Zoho's help centre lists Syria as restricted: no new accounts (checked
+    // 28 Dec 2026). The page says so. When Zoho opens Syria: delete "notice",
+    // change the first FAQ answer and the data-centre fact.
+    slug: "syria",
+    country: "Syria",
+    kicker: "Syria",
+    title: "ERP and CRM Systems in Syria",
+    metaTitle: "ERP and CRM Systems in Syria",
+    metaDescription:
+      "ERP and CRM systems for companies in Syria: sales, stock and accounts in Arabic, in Syrian pounds and dollars. Prepare now for when Zoho opens new accounts.",
+    notice: { title: "New Zoho accounts in Syria", text: "Zoho does not open new accounts from Syria yet. You can prepare your project with us now, and we start the setup when Zoho opens the country." },
+    facts: { dataCentre: "New accounts not open yet", currency: "SYP and USD", week: "Friday–Saturday weekend", languages: "Arabic, English" },
+    intro: [
+      "We help companies in Damascus, Aleppo and across Syria plan their ERP and CRM system. Sales, stock and accounts are designed to work together, in Arabic and in Syrian pounds and dollars.",
+      "We work with companies in Syria online from Beirut, during your working day, in Arabic or English."
+    ],
+    local: [
+      { title: "Syrian pounds and dollars", text: "Prices, invoices and payments planned in both currencies, with the exchange rate saved on each transaction." },
+      { title: "Your data ready to move", text: "We clean your lists of customers, items and balances now, so they are ready when the system starts." },
+      { title: "Arabic for the whole team", text: "Screens, invoices and training planned in Arabic, with English for the users who prefer it." },
+      { title: "The Syrian working week", text: "Leave, shifts and service hours follow the Friday and Saturday weekend." }
+    ],
+    zoho: "The plan for most companies is Zoho CRM for sales and Zoho Books for invoices and accounts, then Zoho Inventory for stock. We prepare the plan with you now and start the setup when Zoho opens new accounts from Syria.",
+    software: "We design online shops, client portals and mobile apps that can be connected to your business system.",
+    zohoApps: ["crm", "books", "inventory", "analytics"],
+    faqs: [
+      { q: "Can a company in Syria open a Zoho account today?", a: "Not yet. Zoho lists Syria among the countries where new accounts are restricted. We follow this and tell you when it changes." },
+      { q: "What can we do before Zoho opens?", a: "We can study how your company works, choose the apps, write the plan and prepare your data. This saves time when the setup starts." },
+      { q: "Do you have an office in Syria?", a: "No. Our offices are in Beirut, Riyadh and Noida, and we work with companies in Syria online from Beirut." },
+      { q: "Have you worked with a company in Syria?", a: "Yes. Kapitano, an online shop, has its website connected to Zoho CRM. You can read its story on this website." }
+    ]
+  },
+  {
     slug: "jordan",
     country: "Jordan",
     kicker: "Jordan",

@@ -138,7 +138,7 @@ module.exports = function marketPage(entry, siblings, products, section) {
       </div>
       <h1>${ARAB[entry.slug] ? `Zoho Partner in ${ARAB[entry.slug]}: ERP and CRM Systems` : entry.title}</h1>
       <p class="tagline lead" style="margin-bottom:24px;max-width:760px;">${entry.intro[0]}</p>
-      <p style="margin:-8px 0 22px;font-weight:600;color:var(--color-primary-dark);">Your Zoho partner in ${NAME[entry.slug] || entry.country}: CSP4TECH is a Zoho Authorized Partner.${section.key === "lebanon" ? ` See all our work as a <a href="/lebanon/" style="text-decoration:underline;">Zoho partner in Lebanon</a>.` : ""}</p>
+      <p style="margin:-8px 0 22px;font-weight:600;color:var(--color-primary-dark);">${entry.notice ? `CSP4TECH is a Zoho Authorized Partner with a client in ${entry.country}.` : `Your Zoho partner in ${NAME[entry.slug] || entry.country}: CSP4TECH is a Zoho Authorized Partner.`}${section.key === "lebanon" ? ` See all our work as a <a href="/lebanon/" style="text-decoration:underline;">Zoho partner in Lebanon</a>.` : ""}</p>
       <div class="hero-actions" style="justify-content:flex-start;margin-bottom:0;">
         <a href="/contact-us" class="btn btn-primary">Get a Free Consultation</a>
         <a href="https://wa.me/${config.whatsapp}" class="btn btn-ghost" target="_blank" rel="noopener">Message us on WhatsApp</a>
@@ -148,6 +148,7 @@ module.exports = function marketPage(entry, siblings, products, section) {
 
   <section class="section-alt">
     <div class="container">
+      ${entry.notice ? `<div class="mw-notice"><h2>${entry.notice.title}</h2><p>${entry.notice.text}</p></div>` : ""}
       ${factsStrip(entry.facts)}
       <p style="max-width:760px;margin-top:26px;">${entry.intro[1]}</p>
     </div>
@@ -161,7 +162,7 @@ module.exports = function marketPage(entry, siblings, products, section) {
     <div class="container">
       <div class="section-head">
         <span class="kicker">Local setup</span>
-        <h2>What we set up for ${NAME[entry.slug] || entry.country}</h2>
+        <h2>${entry.notice ? "What we prepare" : "What we set up"} for ${NAME[entry.slug] || entry.country}</h2>
       </div>
       <div class="grid mw-local">
         ${entry.local
@@ -198,7 +199,7 @@ module.exports = function marketPage(entry, siblings, products, section) {
     <div class="container split-head">
       <div>
         <span class="kicker">Zoho</span>
-        <h2>Zoho implementation for ${NAME[entry.slug] || entry.country}</h2>
+        <h2>${entry.notice ? "Zoho plan" : "Zoho implementation"} for ${NAME[entry.slug] || entry.country}</h2>
       </div>
       <p style="margin-bottom:0;">${entry.zoho}</p>
     </div>
