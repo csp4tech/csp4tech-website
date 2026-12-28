@@ -13,6 +13,8 @@ const faqs = [
   { q: "What is the NSSF ceiling in Lebanon?", a: "LBP 120,000,000 a month for sickness and maternity, and LBP 28,000,000 a month for family allowances since 1 May 2026. End of service is calculated on the full salary." },
   { q: "What are the salary tax rates in Lebanon?", a: "They rise from 2% to 25% of the yearly taxable salary. Each employee first deducts LBP 450,000,000 a year, with more for a spouse who does not work and for up to five children." },
   { q: "When is the R10 form due?", a: "Every quarter: by 15 January, 15 April, 15 July and 15 October. The yearly salary declarations are due by the end of February." },
+  { q: "How much is the transport allowance in Lebanon?", a: "It equals the price of five litres of petrol for each day at work, with a minimum of LBP 500,000 and a maximum of LBP 800,000. For November 2026 that is LBP 594,558 a day." },
+  { q: "How long is maternity leave in Lebanon?", a: "14 weeks on full pay under Law 93, published on 17 December 2026. At least 10 of them are after the birth. Fathers have 10 paid days." },
   { q: "Does Zoho Payroll work in Lebanon?", a: "No. We keep employee files, leave and attendance in Zoho People, and build the salary calculation in Zoho Creator with the rates on this page as settings you can change." },
   { q: "Can the system pay salaries in dollars and Lebanese pounds?", a: "Yes. Each salary can be split between the two currencies, and the exchange rate used is saved with each month." },
 ];
@@ -20,7 +22,7 @@ const faqs = [
 const row = (label, key, r, cls = "") => `<tr${cls ? ` class="${cls}"` : ""}><th scope="row">${label}</th><td data-usd="${key}">${usd(r[key])}</td><td data-lbp="${key}">${n(r[key])}</td></tr>`;
 
 function calculator() {
-  const r = calc({ usd: 1000, rate: RATE });
+  const r = calc({ usd: 1000, rate: RATE, beforeTax: true });
   return `
     <form class="lbc" id="lb-calc" autocomplete="off">
       <div class="lbc-in">
@@ -29,8 +31,8 @@ function calculator() {
         <label>Pounds for one dollar<input type="number" name="rate" value="${RATE}" min="1" step="100" inputmode="decimal"></label>
         <label>Children (up to five)<select name="children">${[0, 1, 2, 3, 4, 5].map((c) => `<option>${c}</option>`).join("")}</select></label>
         <label class="lbc-check"><input type="checkbox" name="spouse"> Spouse who does not work</label>
-        <label class="lbc-check"><input type="checkbox" name="before"> Deduct the employee NSSF share before tax</label>
-        <p>Practice differs on the last point, so ask your accountant which one applies.</p>
+        <label class="lbc-check"><input type="checkbox" name="before" checked> Deduct the employee NSSF share before tax</label>
+        <p>This is the usual method. Untick it if your accountant taxes the full salary.</p>
       </div>
       <div class="lbc-out" aria-live="polite">
         <table>
@@ -51,7 +53,7 @@ function calculator() {
     </form>`;
 }
 
-const table = (head, rows) => `<div class="acc-rules-wrap"><table class="acc-rules pg-table"><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(([a, ...rest]) => `<tr><th scope="row">${a}</th>${rest.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+const table = (head, rows) => `<div class="acc-rules-wrap"><table class="acc-rules pg-table"><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(([a, ...rest]) => `<tr><th scope="row">${a}</th>${rest.map((c, i) => `<td>${rest.length > 1 ? `<span class="pg-l">${head[i + 1]}</span>` : ""}${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 
 module.exports = function payrollGuide() {
   const bands = R.bands.map(([to, rate], i) => {
@@ -59,10 +61,20 @@ module.exports = function payrollGuide() {
     return [i === 0 ? `Up to ${n(to)}` : to === Infinity ? `Above ${n(from)}` : `${n(from)} to ${n(to)}`, pct(rate)];
   });
   const examples = [500, 1000, 2000, 3500].map((s) => {
-    const r = calc({ usd: s, rate: RATE });
+    const r = calc({ usd: s, rate: RATE, beforeTax: true });
     return [`$${n(s)}`, usd(r.staff), usd(r.tax), usd(r.net), usd(r.employer), usd(r.cost)];
   });
+  const transport = (tin) => `LBP ${n(Math.min(800000, Math.max(500000, tin / 20 * 5)))}`;
   const blocks = [`
+    <div class="container">
+      <div class="section-head"><h2>What changed for January 2027</h2><p>Three new texts affect the payroll of every company in Lebanon.</p></div>
+      <div class="grid grid-3 pg-cards">
+        <div class="card"><h3>Family allowances go up</h3><p>From 1 January 2027 the NSSF allowance is LBP 3,000,000 a month for a spouse and LBP 1,600,000 for each child, up to five children (Decree 4506).</p></div>
+        <div class="card"><h3>Longer family leave</h3><p>Law 93, published on 17 December 2026, gives mothers 14 weeks on full pay instead of 10, and fathers 10 paid days. A nursing mother also has one paid hour a day for a year.</p></div>
+        <div class="card"><h3>Transport follows the petrol price</h3><p>Since 22 October 2026 the daily transport allowance equals the price of five litres of petrol, so the amount changes every month (Decree 4021).</p></div>
+      </div>
+      <p class="acc-checked">The NSSF rates, their ceilings and the salary tax ranges below stay the same.</p>
+    </div>`, `
     <div class="container">
       <div class="section-head"><h2>NSSF rates and ceilings</h2><p>What the employer and the employee pay to the National Social Security Fund each month.</p></div>
       ${table(["Branch", "Employer", "Employee", "Monthly ceiling"], [
@@ -85,13 +97,39 @@ module.exports = function payrollGuide() {
       ${table(["Gross a month", "Employee NSSF", "Salary tax", "Net salary", "Employer NSSF", "Total cost"], examples)}
     </div>`, `
     <div class="container">
+      <div class="section-head"><h2>Allowances paid on top of the salary</h2></div>
+      <div class="pg-two">
+        ${table(["NSSF family allowance a month", "Until 31 December 2026", "From 1 January 2027"], [
+          ["Spouse", "LBP 2,100,000", "LBP 3,000,000"],
+          ["Each child, up to five", "LBP 1,155,000", "LBP 1,600,000"],
+          ["Highest total", "LBP 7,875,000", "LBP 11,000,000"],
+        ])}
+        ${table(["Transport for each day at work", "Amount"], [
+          ["22 to 31 October 2026", transport(2757677)],
+          ["November 2026", transport(2378233)],
+          ["December 2026", "Set after the month ends"],
+          ["Lowest and highest amount", "LBP 500,000 to LBP 800,000"],
+        ])}
+      </div>
+      <p class="acc-checked">To calculate transport, take the average price of a 20-litre tin of 95-octane petrol published by the Ministry of Energy and Water for the month, and divide it by four. The two monthly amounts above are our calculation from the ministry's averages.</p>
+      ${table(["School grant for 2025-2026", "Each student", "Highest total for an employee"], [
+        ["Public school or Lebanese University", "LBP 12,000,000", "LBP 36,000,000"],
+        ["Private school or university", "LBP 36,000,000", "LBP 108,000,000"],
+      ])}
+      <p class="acc-checked">Decree 3402 of July 2026 covers one school year only. Check for a new decree before you pay the grant for 2026-2027.</p>
+    </div>`, `
+    <div class="container">
       <div class="section-head"><h2>Payroll dates to remember</h2></div>
       ${table(["When", "What"], [
         ["Each month", "Calculate salaries, NSSF and tax, pay the employees and give each one a payslip"],
         ["15 January, 15 April, 15 July and 15 October", "Declare and pay the salary tax of the last quarter with form R10"],
         ["End of February", "Send the yearly salary declarations to the Ministry of Finance"],
-        ["Start of the year", "Send the yearly NSSF declaration, signed by the employees"],
+        ["Before 31 March", "Send the yearly NSSF declaration, signed by the employees"],
+        ["End of the next month", "Pay NSSF if you have 10 employees or more"],
+        ["End of the next quarter", "Pay NSSF if you have fewer than 10 employees"],
+        ["Within 15 days of hiring", "Register the new employee with the NSSF"],
       ])}
+      <p class="acc-checked">Late NSSF payments cost 0.05% of the contributions for each day of delay.</p>
     </div>`, `
     <div class="container">
       <div class="section-head"><h2>Where payroll goes wrong</h2><p>The six points we check first when a company asks us to replace its salary spreadsheet.</p></div>
@@ -99,7 +137,7 @@ module.exports = function payrollGuide() {
         ${[
           ["Old ceilings", "The spreadsheet still uses last year's limits, so contributions are wrong for every salary above them."],
           ["The exchange rate", "Dollar salaries are declared at one rate and paid at another, and nobody can show which rate was used in which month."],
-          ["End of service", "The amount owed to long-serving employees is unknown until someone leaves, and then it is a surprise."],
+          ["End of service", "The amount owed to long-serving employees is unknown until someone leaves. Record it every month."],
           ["Family status", "A marriage or a new child is not recorded, so the employee pays too much tax."],
           ["Two sets of numbers", "The payroll file and the accounts show different salary costs, because entries are typed twice."],
           ["The pension law", "Law 319 replaces the end-of-service payment with a monthly pension and is being applied in stages. Keep each employee's age and service dates complete."],
@@ -124,6 +162,12 @@ module.exports = function payrollGuide() {
         <li><a href="https://taxsummaries.pwc.com/lebanon/corporate/other-taxes" target="_blank" rel="noopener">PwC tax summary for Lebanon: NSSF rates and the sickness ceiling</a></li>
         <li><a href="https://www.pwc.com/m1/en/tax/documents/doing-business-guides/dbilb.pdf" target="_blank" rel="noopener">PwC, Doing Business in Lebanon 2025: end of service at 8.5%</a></li>
         <li><a href="https://lebaneselegislation.com/en/topic/income-tax-brackets/" target="_blank" rel="noopener">Lebanese income tax law: salary tax ranges and family deductions</a></li>
+        <li><a href="https://almarsadonline.com/274657/" target="_blank" rel="noopener">Decree 4506: family allowances from 1 January 2027</a></li>
+        <li><a href="https://hounawatani.com/80033-2/" target="_blank" rel="noopener">Law 93: maternity and paternity leave</a></li>
+        <li><a href="https://almarsadonline.com/264496" target="_blank" rel="noopener">Decree 4021: transport allowance</a></li>
+        <li><a href="https://www.energyandwater.gov.lb/ar/details/101241/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-255-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AF-%D9%85%D8%AA%D9%88%D8%B3%D8%B7-%D8%B3%D8%B9%D8%B1-%D8%B5%D8%AD%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%A8%D9%86%D8%B2%D9%8A%D9%86" target="_blank" rel="noopener">Ministry of Energy and Water: average petrol price for November 2026</a></li>
+        <li><a href="https://www.aldic.net/ministry-of-labor-decree-3402-dated-13-july-2026-temporary-schooling-allowances/" target="_blank" rel="noopener">Decree 3402: school grants</a></li>
+        <li><a href="http://www.investinlebanon.gov.lb/en/business_support_unit/faqs/taxes_and_deadlines" target="_blank" rel="noopener">IDAL: NSSF payment periods and late payment</a></li>
         <li><a href="https://www.finance.gov.lb" target="_blank" rel="noopener">Lebanese Ministry of Finance</a></li>
       </ul>
       <p>Checked on 28 December 2026. This guide is general information and not tax advice. Your accountant confirms what applies to your company.</p>
@@ -132,7 +176,7 @@ module.exports = function payrollGuide() {
   <section class="product-hero">
     <div class="container">
       <p class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/lebanon/">Lebanon</a><span>/</span>Payroll guide</p>
-      <h1>Lebanon Payroll Guide 2026: NSSF, Salary Tax and Calculator</h1>
+      <h1>Lebanon Payroll Guide 2026 and 2027: NSSF, Salary Tax and Calculator</h1>
       <p class="tagline lead" style="margin-bottom:0;max-width:760px;">The rates, ceilings and dates an employer in Lebanon needs, and a calculator that shows the net salary and the full cost to the company.</p>
     </div>
   </section>

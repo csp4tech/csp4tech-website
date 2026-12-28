@@ -565,10 +565,10 @@ function build() {
 
   // Lebanon payroll guide with salary calculator
   {
-    const url = "/lebanon/payroll-guide", title = "Lebanon Payroll Guide 2026: NSSF, Salary Tax and Calculator";
-    const description = "NSSF rates and ceilings, salary tax brackets, family deductions and R10 dates in Lebanon for 2026, with a free calculator for net salary and employer cost.";
+    const url = "/lebanon/payroll-guide", title = "Lebanon Payroll Guide 2026 and 2027: NSSF, Tax, Calculator";
+    const description = "NSSF rates and ceilings, salary tax brackets, deductions, allowances and dates in Lebanon for 2026 and 2027, with a free salary calculator.";
     emit("lebanon/payroll-guide.html", {
-      title: "Lebanon Payroll Guide 2026 | NSSF, Tax & Salary Calculator",
+      title: "Lebanon Payroll Guide 2026-2027 | NSSF, Tax & Calculator",
       description,
       path: url,
       bodyHtml: payrollGuideTpl(),

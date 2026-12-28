@@ -232,7 +232,7 @@ module.exports = {
         "ul": [
           "<strong>Annual leave:</strong> 15 paid days after one full year with the company.",
           "<strong>Sick leave:</strong> it grows with length of service, part on full pay and part on half pay.",
-          "<strong>Maternity leave:</strong> 10 weeks, covering the time before and after the birth.",
+          "<strong>Maternity leave:</strong> 14 weeks on full pay since December 2026 (Law 93), at least 10 of them after the birth. Fathers have 10 paid days.",
           "<strong>Working week:</strong> a maximum of 48 hours, with overtime paid at a higher rate."
         ]
       },
