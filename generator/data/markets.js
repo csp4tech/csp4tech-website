@@ -118,11 +118,14 @@ module.exports = [
       { href: "/blog/zatca-e-invoicing-zoho-books-saudi-arabia", t: "ZATCA guide", d: "A plain guide to Phase 1, Phase 2 and the latest waves." },
     ],
     faqs: [
-      { q: "Do you have an office in Saudi Arabia?", a: "Yes. CSP4TECH has an office in Riyadh, at 7235, Asma Bint Malik, 2492, Al Olaya, 12244, Riyadh, alongside our head office in Beirut Digital District, Lebanon. Saudi projects are run between our Riyadh and Beirut offices, and meetings in Riyadh can be arranged." },
-      { q: "Do you offer Zoho implementation, consulting and support in Riyadh?", a: "Yes. Our Riyadh office covers Zoho implementation, consulting, training and support for companies in Riyadh, together with our team in Beirut. Meetings in Riyadh are by arrangement, and day-to-day support is remote." },
-      { q: "Can our Zoho data stay in Saudi Arabia?", a: "Yes. Zoho has in-country data centres in Riyadh and Jeddah, and the hosting region is selected when the account is created. We confirm the requirement with you in writing first, because changing region later means a migration rather than a setting." },
-      { q: "Will Zoho Books handle ZATCA e-invoicing?", a: "Zoho Books includes Saudi e-invoicing functionality. Which parts you need depends on your obligations, so we ask your tax advisor to confirm them at project start, then configure, test with your own documents and train your finance team." },
-      { q: "Do you work in Arabic?", a: "Yes, in Arabic and English, including right-to-left layouts, bilingual print templates and training materials in either language. You can choose which language each team uses." }
+      { q: "Do you have an office in Saudi Arabia?", a: "Yes. Our office is in Al Olaya, Riyadh. You can meet us there by appointment, and our Riyadh and Beirut teams work together on your project." },
+      { q: "Do you work with companies in Jeddah, Dammam and other cities?", a: "Yes. We work with companies in all of Saudi Arabia, including Jeddah, Dammam, Al Khobar, Makkah and Madinah. Most of the work is online, and visits can be arranged." },
+      { q: "Does Zoho Books support ZATCA e-invoicing?", a: "Yes. Zoho Books supports ZATCA e-invoicing. We set it up for the phase that applies to your company and test it with your own invoices." },
+      { q: "Can our data stay in Saudi Arabia?", a: "Yes. Zoho has data centres in Riyadh and Jeddah. We choose the Saudi region when we create your account." },
+      { q: "Can Zoho manage GOSI, Mudad and iqama dates?", a: "Yes. The Saudi edition of Zoho Payroll calculates GOSI and prepares the Mudad wage file. Zoho People keeps iqama dates and sends reminders before they expire." },
+      { q: "Can our customers pay with mada?", a: "Yes, if your payment gateway supports it. We check the gateways that work with your invoices and connect the one you choose." },
+      { q: "Can we buy Zoho licences from you in Saudi Arabia?", a: "Yes. As a Zoho Authorized Partner, we handle new licences and renewals together with the setup." },
+      { q: "Is Zoho a good ERP for companies in Saudi Arabia?", a: "For many small and medium companies, yes. It covers sales, stock, accounts and staff, with Arabic screens, 15% VAT and ZATCA invoices. Read more about <a href=\"/solutions/erp-software-saudi-arabia\">ERP software in Saudi Arabia</a>." }
     ]
   },
   {
@@ -156,10 +159,13 @@ module.exports = [
       { href: "/solutions/payroll-software-uae", t: "UAE payroll", d: "WPS salary files, gratuity and pensions for nationals." },
     ],
     faqs: [
-      { q: "Do you have a UAE office?", a: "No. Our offices are in Beirut Digital District, Riyadh and Noida, and we work with UAE businesses remotely. Beirut is one hour behind Gulf Standard Time, so meetings and testing fit comfortably inside your working day. On-site attendance is standard in Lebanon; travel to the UAE is by arrangement." },
-      { q: "Can our data be hosted in the UAE?", a: "Yes. Zoho has UAE data centres in Dubai and Abu Dhabi, and the region is chosen when the account is created. We confirm the requirement before sign-up, since changing region afterwards means migrating rather than reconfiguring." },
-      { q: "How do you handle a group with several licences?", a: "We map the entities first, then decide which need their own Books organisation and which can be branches, how intercompany transactions are recorded, and how group reporting is assembled. CRM is usually shared with visibility rules rather than split." },
-      { q: "Our staff are split across the UAE and other Gulf countries. Is that a problem?", a: "No, but it has to be configured. The UAE weekend differs from its neighbours, so we set up separate holiday and shift calendars in Zoho People and separate business-hours profiles in Desk, so SLAs and leave balances behave correctly for each group." }
+      { q: "Do you have an office in the UAE?", a: "No. Our offices are in Beirut, Riyadh and Noida. We are active in the UAE and manage projects online, and visits can be arranged." },
+      { q: "When does e-invoicing start in the UAE?", a: "It starts in 2027, and the date depends on the size of your company. We complete your customer and tax details now, so your system is ready on time." },
+      { q: "Can each company in our group have its own accounts?", a: "Yes. Each mainland or free zone company has its own accounts, and management sees one report for the group." },
+      { q: "Does Zoho prepare the WPS salary file?", a: "Yes. The UAE edition of Zoho Payroll prepares the WPS file and calculates end-of-service pay." },
+      { q: "Can our data stay in the UAE?", a: "Yes. Zoho has data centres in Dubai and Abu Dhabi. We choose the UAE region when we create your account." },
+      { q: "Do you work with companies in Dubai, Abu Dhabi and Sharjah?", a: "Yes. We work with companies in all the Emirates, from real estate and trading to services." },
+      { q: "Do you set up ERP software and Zoho Books in the UAE?", a: "Yes. Sales, stock, accounts and staff work in one system, with 5% VAT and corporate tax figures ready for your accountant. Read more about <a href=\"/solutions/erp-software-uae\">ERP software in the UAE</a>." }
     ]
   },
   {
@@ -185,11 +191,13 @@ module.exports = [
     software: "We build mobile and web apps for site reports, inspections and approvals, and we connect Zoho to the systems you keep. AI can summarise long tender documents and compare supplier quotes for your team to review.",
     zohoApps: ["crm", "qntrl", "books", "creator", "analytics"],
     faqs: [
-      { q: "Do you set up ERP software in Qatar?", a: "Yes. Sales, stock, accounting and HR in one system, set up for the rules and the currency. See <a href=\"/solutions/erp-software-qatar\">ERP software in Qatar</a>." },
-      { q: "Are you a Qatari company with staff in Doha?", a: "No. CSP4TECH is Lebanese, with offices in Beirut Digital District, Riyadh and Noida, and we work with Qatari businesses remotely. Beirut is one hour behind Gulf Standard Time, so most of your working day overlaps ours. On-site work is standard in Lebanon; travel to Qatar is by arrangement." },
-      { q: "Which data region should we choose?", a: "There is no Qatar region, so it becomes a judgement call. We go through the available regions with you, weigh latency, any contractual or sector requirement you have, and where your parent company or auditors expect data to sit, then record the decision before the account is created." },
-      { q: "Can Zoho handle progress billing and retention?", a: "Yes, with configuration. We set up the project structure, billing milestones, retention handling and the approval route between delivery and finance, so an invoice reflects certified progress rather than being keyed in by hand." },
-      { q: "How do you deal with tax and statutory requirements?", a: "We describe how Zoho can be configured, and we take the specifics from your own tax advisor or auditor at project start. We do not invent compliance positions, and anything tax-related is confirmed with your advisor before go-live." }
+      { q: "Do you set up ERP software in Qatar?", a: "Yes. Sales, projects, stock, accounts and staff work in one system. Read more about <a href=\"/solutions/erp-software-qatar\">ERP software in Qatar</a>." },
+      { q: "Do you have a team in Doha?", a: "No. Our offices are in Beirut, Riyadh and Noida. We work with companies in Qatar online, and visits can be arranged." },
+      { q: "Can we send invoices by project progress?", a: "Yes. Each invoice follows the approved progress, and the amount held until the end is recorded separately." },
+      { q: "Does Qatar have VAT?", a: "Not today (checked December 2026). Your system can be ready for it, so the change is simple if VAT starts." },
+      { q: "Does Zoho prepare the WPS salary file for Qatar?", a: "Yes. The Qatar edition of Zoho Payroll prepares the wage file and calculates end-of-service benefits." },
+      { q: "Can our data stay inside Qatar?", a: "No, because Zoho has no data centre in Qatar. If your contracts require it, tell us first, and we will advise you on another platform." },
+      { q: "How is the cost of a project in Qatar decided?", a: "It depends on the apps, the number of users, your data and the connections. After a free consultation, you receive a written scope and price." }
     ]
   },
   {
@@ -215,11 +223,12 @@ module.exports = [
     software: "We build mobile apps for stock counts with barcodes, van sales and proof of delivery, and we connect Zoho to your point of sale and online shop. AI can read supplier invoices in Arabic or English.",
     zohoApps: ["books", "inventory", "crm", "commerce", "analytics"],
     faqs: [
-      { q: "Do you set up ERP software in Kuwait?", a: "Yes. Sales, stock, accounting and HR in one system, set up for the rules and the currency. See <a href=\"/solutions/erp-software-kuwait\">ERP software in Kuwait</a>." },
-      { q: "Do you have consultants in Kuwait?", a: "No. CSP4TECH has three offices, in Beirut Digital District, Riyadh and Noida, and we work with Kuwaiti businesses remotely from there. Beirut is one hour behind Gulf Standard Time, so our working day covers almost all of yours. On-site work is standard only in Lebanon; travel to Kuwait is by arrangement." },
-      { q: "Does Zoho handle the Kuwaiti dinar correctly?", a: "Yes. The base currency is set to KWD with the right decimal precision, and we test rounding on invoices, credit notes and price lists using your own examples before go-live, including imports priced in another currency." },
-      { q: "Where will our data be stored?", a: "In whichever Zoho region you choose when the account is created, since there is no in-country data centre in Kuwait. We go through the available regions with you first and record the decision, because moving region afterwards means a migration." },
-      { q: "Can we run several branches and warehouses in one system?", a: "Yes. We design the locations, transfer rules and user visibility up front, so each branch sees what it should, transfers are tracked, and management gets stock and margin reporting by location without manual consolidation." }
+      { q: "Do you set up ERP software in Kuwait?", a: "Yes. Sales, stock, accounts and staff work in one system. Read more about <a href=\"/solutions/erp-software-kuwait\">ERP software in Kuwait</a>." },
+      { q: "Do you have an office in Kuwait?", a: "No. Our offices are in Beirut, Riyadh and Noida. We work with companies in Kuwait online, and visits can be arranged." },
+      { q: "Are prices in Kuwaiti dinars calculated correctly?", a: "Yes. The system uses three decimals. We test your prices, discounts and invoices with you before you start." },
+      { q: "Can we manage several branches and warehouses?", a: "Yes. You see the stock, transfers and sales of each branch, and each team sees only its own branch." },
+      { q: "Does Kuwait have VAT or electronic invoicing?", a: "Not today (checked December 2026). If this changes, tax can be added to your system without starting again." },
+      { q: "Can Zoho calculate end-of-service pay in Kuwait?", a: "Yes. The Kuwait edition of Zoho Payroll covers the wage file, PIFSS for Kuwaiti staff and end-of-service pay." }
     ]
   },
   {
@@ -245,11 +254,12 @@ module.exports = [
     software: "We build small custom apps and client portals, and we connect Zoho to payment providers and the systems you keep. AI can read documents into your records and prepare first replies for your team to approve.",
     zohoApps: ["crmplus", "books", "people", "analytics"],
     faqs: [
-      { q: "Do you set up ERP software in Bahrain?", a: "Yes. Sales, stock, accounting and HR in one system, set up for the rules and the currency. See <a href=\"/solutions/erp-software-bahrain\">ERP software in Bahrain</a>." },
-      { q: "Is there a CSP4TECH office in Bahrain?", a: "No. We have three offices, in Beirut Digital District, Riyadh and Noida, and we work with Bahraini businesses remotely. Beirut is one hour behind Gulf Standard Time, so we overlap nearly your whole day for calls and training. On-site work is standard in Lebanon only; travel to Bahrain is by arrangement." },
-      { q: "Which Zoho region should a Bahraini company use?", a: "Zoho has no Bahrain data centre, so the region is a choice made at sign-up. We discuss the realistic options with you, factor in any sector regulation or parent-company policy, and document the decision before the account is created." },
-      { q: "Can one person realistically administer this?", a: "Yes, if it is built for that. We keep configuration conventional, document every non-obvious setting, and train your administrator on the changes they will need regularly, such as users, templates, approval steps and reports." },
-      { q: "What support is there after go-live?", a: "We stay available remotely for changes, user questions and periodic reviews, with the scope and response expectations agreed in writing at the start. The aim is that you need us for improvements, not for day-to-day operation." }
+      { q: "Do you set up ERP software in Bahrain?", a: "Yes. Sales, stock, accounts and staff work in one system. Read more about <a href=\"/solutions/erp-software-bahrain\">ERP software in Bahrain</a>." },
+      { q: "Do you have an office in Bahrain?", a: "No. Our offices are in Beirut, Riyadh and Noida. We work with companies in Bahrain online, and visits can be arranged." },
+      { q: "Does Zoho Books support VAT in Bahrain?", a: "Yes. The Bahrain edition covers 10% VAT and prepares the figures for your VAT return." },
+      { q: "Can one person manage the system?", a: "Yes. We keep the setup simple and train that person on users, templates, approvals and reports." },
+      { q: "Does Zoho cover salaries and SIO in Bahrain?", a: "Yes. The Bahrain edition of Zoho Payroll covers the wage file, SIO contributions and end-of-service amounts." },
+      { q: "What support do we get after the launch?", a: "We answer your team's questions and make changes online. We agree on the scope and the response times with you in writing." }
     ]
   },
   {
@@ -275,10 +285,12 @@ module.exports = [
     software: "We build mobile apps for field work, with photos, signatures and equipment history for each job. AI can read photos of job notes and turn them into records for your team to check.",
     zohoApps: ["crm", "creator", "serviceplus", "people", "books"],
     faqs: [
-      { q: "Do you have a team in Oman?", a: "No. CSP4TECH has three offices, in Beirut Digital District, Riyadh and Noida, and Omani work is delivered remotely from there. Beirut is one hour behind Gulf Standard Time, so our day overlaps almost all of yours. On-site work is standard in Lebanon; travel to Oman is by arrangement." },
-      { q: "Will field staff be able to work where there is no signal?", a: "That is designed for. Mobile forms are built to capture work, photographs and signatures without a live connection and sync once one is available, with clear handling for conflicts so two people editing the same job does not lose data." },
-      { q: "Where will our data be hosted?", a: "In the Zoho region you choose at sign-up, since there is no Oman data centre. We go through the options with you, consider any sector or customer requirement, and record the choice before the account is created." },
-      { q: "Can the system work in Arabic for crews and English for management?", a: "Yes. Users can work in either language, with right-to-left layouts where Arabic is used, and printed documents can be produced bilingually or in one language depending on who receives them." }
+      { q: "Do you have an office in Oman?", a: "No. Our offices are in Beirut, Riyadh and Noida. We work with companies in Oman online, and visits can be arranged." },
+      { q: "When does electronic invoicing start in Oman?", a: "It starts on 1 April 2027 for companies with yearly supplies above OMR 5 million, and on 1 October 2027 for other VAT-registered companies (checked December 2026)." },
+      { q: "How do we prepare for Fawtara?", a: "We complete your customer, item and VAT details now, and plan the connection with an approved service provider before your date." },
+      { q: "Can field teams work without a signal?", a: "Yes. They can record the job, photos and signatures on the phone, and the information is sent when the signal returns." },
+      { q: "Can the team use Arabic and management use English?", a: "Yes. Each user chooses a language, and documents can be printed in Arabic, English or both." },
+      { q: "Are prices in Omani rials calculated to three decimals?", a: "Yes. We test prices, VAT and discounts on your own invoices before you start." }
     ]
   },
   {
@@ -304,11 +316,12 @@ module.exports = [
     software: "We build mobile apps for van sales, deliveries, cash collection and site visits, connected to Zoho. AI can read scanned documents and sort Arabic messages for your team.",
     zohoApps: ["crm", "books", "inventory", "desk", "people"],
     faqs: [
-      { q: "Do you set up ERP software in Iraq?", a: "Yes. Sales, stock, accounting and HR in one system, set up for the rules and the currency. See <a href=\"/solutions/erp-software-iraq\">ERP software in Iraq</a>." },
-      { q: "Do you have an office or team in Iraq?", a: "No. Our offices are in Beirut Digital District, Riyadh and Noida, and we work with Iraqi businesses remotely from there. We have no local staff and no local entity in Iraq, and on-site attendance is not part of a standard project; travel would be by arrangement only." },
-      { q: "How does remote delivery actually work?", a: "Workshops and training run as scheduled video sessions inside your working day, configuration happens in your own Zoho account so you can see it change, and each decision is documented as we go. Baghdad is within an hour of Beirut time, so nothing has to be scheduled awkwardly." },
-      { q: "Can the system follow a Friday-Saturday week?", a: "Yes, and it should. Working days, public holidays, leave accrual, shift rosters and Desk response targets are all set to your real week rather than a default imported from elsewhere." },
-      { q: "Does Zoho work properly in Arabic?", a: "Yes, with right-to-left layouts, Arabic templates and Arabic-language training. Interface language is set per user, so mixed teams are normal rather than a problem." }
+      { q: "Do you set up ERP software in Iraq?", a: "Yes. Sales, stock, accounts and staff work in one system. Read more about <a href=\"/solutions/erp-software-iraq\">ERP software in Iraq</a>." },
+      { q: "Do you have an office in Iraq?", a: "No. Our offices are in Beirut, Riyadh and Noida. We work with companies in Iraq online, in Arabic or English." },
+      { q: "Can we use dinars and dollars together?", a: "Yes. You can price in one currency and collect in the other. The exchange rate is saved on each transaction." },
+      { q: "Can branches in Baghdad, Erbil and Basra share one system?", a: "Yes. Each branch sees its own sales, stock and cash, and management sees all of them together." },
+      { q: "Does Zoho calculate salaries in Iraq?", a: "Zoho Payroll has no edition for Iraq. We build the salary sheet, tax and social security for you in Zoho Creator." },
+      { q: "How do you train our team from Beirut?", a: "We train online in short sessions, on your own system and your own data, in Arabic or English." }
     ]
   },
   {
@@ -341,7 +354,9 @@ module.exports = [
       { q: "Can a company in Syria open a Zoho account today?", a: "Not yet. Zoho lists Syria among the countries where new accounts are restricted. We follow this and tell you when it changes." },
       { q: "What can we do before Zoho opens?", a: "We can study how your company works, choose the apps, write the plan and prepare your data. This saves time when the setup starts." },
       { q: "Do you have an office in Syria?", a: "No. Our offices are in Beirut, Riyadh and Noida, and we work with companies in Syria online from Beirut." },
-      { q: "Have you worked with a company in Syria?", a: "Yes. Kapitano, an online shop, has its website connected to Zoho CRM. You can read its story on this website." }
+      { q: "Have you worked with a company in Syria?", a: "Yes. Kapitano, an online shop, has its website connected to Zoho CRM. You can read its story on this website." },
+      { q: "Can we plan for Syrian pounds and dollars?", a: "Yes. We plan prices, invoices and payments in both currencies, with the exchange rate saved on each transaction." },
+      { q: "Which data should we prepare first?", a: "Start with your customers, items, prices, stock and open balances. We send you a simple list to complete." }
     ]
   },
   {
@@ -367,10 +382,12 @@ module.exports = [
     software: "We build client portals, mobile apps and connections between Zoho and your bank or payment provider. Each user chooses Arabic or English in the same app.",
     zohoApps: ["crm", "books", "people", "recruit", "analytics"],
     faqs: [
-      { q: "Are you based in Jordan?", a: "No. We have three offices, in Beirut Digital District, Riyadh and Noida, and Jordanian clients are served remotely from there. There is no CSP4TECH entity and no local team in Jordan, and any travel to Amman would be by arrangement rather than a standard part of the engagement." },
-      { q: "Will working across borders slow the project down?", a: "In practice, no. Amman and Beirut share the same clock, so workshops, testing and support happen the same day instead of across a gap. We do configure the Jordanian Friday-Saturday weekend explicitly, since leaving a default calendar in place is what causes SLA and leave-balance problems later." },
-      { q: "Can you handle Jordanian tax configuration in Zoho Books?", a: "We configure the tax treatment, invoice formats and reporting your business needs, and we deliberately take the current rules from your own tax advisor or accountant at project start rather than guessing on your behalf." },
-      { q: "Can you work with our existing accountant and systems?", a: "Yes. Most projects involve moving off spreadsheets or an older system, and we plan the migration, the period of running both in parallel, and the handover together with whoever keeps your books." }
+      { q: "Do you have an office in Jordan?", a: "No. Our offices are in Beirut, Riyadh and Noida. We work with companies in Jordan online, and visits to Amman can be arranged." },
+      { q: "Is electronic invoicing required in Jordan?", a: "Yes. The national system, JoFotara, has been mandatory since 1 April 2025. We check how your invoices will connect to it before the project starts." },
+      { q: "Can Zoho Books work with Jordanian sales tax?", a: "Yes. The standard rate is 16%, and other rates can be added. Your accountant confirms the rates for your products." },
+      { q: "Can we follow projects, working hours and invoices together?", a: "Yes. Working hours are recorded on each project and can be added to the client's invoice." },
+      { q: "Can you work with our accountant in Jordan?", a: "Yes. Your accountant confirms the tax rules and checks the opening balances with us." },
+      { q: "Which weekend does the system follow in Jordan?", a: "Friday and Saturday. Leave, timesheets and service hours are set to your working week." }
     ]
   },
   {
@@ -645,31 +662,14 @@ const KW = {
   uae: {
     metaTitle: "Zoho Partner in UAE & Dubai | ERP Software & CRM System",
     title: "Zoho Partner for Dubai, Abu Dhabi and the UAE, Remote From Beirut",
-    faqs: [
-      { q: "Do you work with businesses in Dubai, Abu Dhabi and Sharjah?", a: "Yes. We deliver Zoho implementation, consulting and support for companies in Dubai, Abu Dhabi, Sharjah and the rest of the UAE, remotely from Beirut and Riyadh. Zoho services in Abu Dhabi and Dubai are handled by the same certified Zoho consultant team that works in Lebanon." },
-      { q: "Do you set up Zoho Books in the UAE?", a: "Yes. Zoho Books for UAE companies with 5% VAT, multi-currency and separate organisations per entity. Corporate tax figures are prepared with your accountant from the same books. For Zoho Books pricing in the UAE, see Zoho's UAE pricing page or our pricing guide." },
-      { q: "Which Zoho solutions do UAE companies ask for most?", a: "Zoho CRM for real estate in the UAE, ERP solutions on Zoho One for trading companies, warehouse software on Zoho Inventory, and WhatsApp connected to the CRM." },
-    ],
   },
   "saudi-arabia": {
     metaTitle: "Zoho Partner in Saudi Arabia | ERP Software & CRM System",
     title: "Zoho Partner in Saudi Arabia, From Our Riyadh Office",
-    faqs: [
-      { q: "Do you serve Jeddah, Dammam, Al Khobar, Makkah and Madinah?", a: "Yes. Our Riyadh office covers the whole Kingdom: Riyadh, Jeddah, Dammam, Al Khobar, the Eastern Province, Makkah and Madinah, with remote delivery and visits when needed. Zoho implementation, consultation and support in Riyadh are handled by the same team, so you work with a Zoho consultant in Riyadh and a Zoho service provider for all of Saudi Arabia." },
-      { q: "Can Zoho track iqama expiry, GOSI and Saudization?", a: "Zoho People can hold iqama numbers and expiry dates with reminders, and report staff by nationality for Saudization tracking. GOSI integration belongs to payroll; we check whether Zoho Payroll supports your setup or connect the payroll you use." },
-      { q: "Is Zoho a good cloud ERP for Saudi Arabia?", a: "For many small and mid-sized Saudi companies, yes: Zoho One or Finance Plus with ZATCA e-invoicing, Arabic screens and 15% VAT. As one of the ERP companies in Saudi Arabia working on Zoho, we support Vision 2030 digital transformation with practical, step-by-step projects, including sales playbooks for KSA teams built as CRM blueprints." },
-      { q: "Can customers pay with mada?", a: "Card payments, including mada where the gateway supports it, can be connected to Zoho invoices through a Saudi payment gateway. We check which gateways fit your setup." },
-      { q: "Do you sell Zoho licences in Saudi Arabia?", a: "Yes. As a Zoho reseller and Zoho Authorized Partner in Saudi Arabia we handle licences and renewals for Saudi companies alongside implementation. For pricing, see our Zoho pricing guide." },
-    ],
   },
   qatar: {
     metaTitle: "Zoho Partner in Qatar | ERP Software & CRM System",
     title: "Zoho Partner for Qatar and Doha, Delivered Remotely",
-    faqs: [
-      { q: "Do you work with companies in Doha?", a: "Yes. We provide Zoho implementation, consulting, integrations and Zoho Books support to companies in Doha and across Qatar, delivered remotely." },
-      { q: "Does Qatar have VAT?", a: "Qatar had not introduced VAT at the time of writing. Zoho Books can be set up so tax codes are ready to switch on if that changes. Check current rules with your accountant." },
-      { q: "How much does a Zoho implementation cost in Qatar?", a: "It depends on the apps, users, data and integrations. We do not publish fees; see our Zoho pricing guide, then ask for a written scope after a free consultation." },
-    ],
   },
 };
 module.exports.forEach((m) => {

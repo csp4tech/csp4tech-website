@@ -28,10 +28,12 @@ module.exports = [
     software: "We build distributor portals, mobile apps and connections to payment gateways. WhatsApp can be connected to your CRM, so each conversation stays with the customer's record.",
     zohoApps: ["books", "crm", "inventory", "people", "analytics"],
     faqs: [
-      { q: "Are you based in Egypt?", a: "No. CSP4TECH has offices in Beirut Digital District, Riyadh and Noida. Egyptian clients are served remotely from there, in Arabic or English. There is no CSP4TECH entity or local team in Egypt, and any travel to Cairo would be by arrangement." },
-      { q: "Can Zoho Books issue Egyptian e-invoices?", a: "Yes, through a certified connector between Zoho Books and the Egyptian Tax Authority platform, which signs and submits invoices and writes back the validation reference. We test it with your real invoice types on the ETA pre-production portal before going live." },
-      { q: "Do you handle the e-receipt system for shops?", a: "We design the sales and point-of-sale flow so receipts can be reported to the ETA where your business is required to. Whether and when your company falls under the e-receipt system is confirmed with your tax advisor, since the ETA adds taxpayers in groups." },
-      { q: "Will the time difference be a problem?", a: "Very little. Cairo and Beirut keep the same clock for most of the year, so workshops and support happen in the same working day. We configure the Egyptian Friday-Saturday weekend in calendars, timesheets and service hours." }
+      { q: "Do you have an office in Egypt?", a: "No. Our offices are in Beirut, Riyadh and Noida. We work with companies in Egypt online, and visits to Cairo can be arranged." },
+      { q: "Can Zoho Books send Egyptian electronic invoices?", a: "Yes, through a certified connector to the Egyptian Tax Authority. We test it with your own invoice types before you start." },
+      { q: "What do we need for electronic invoicing in Egypt?", a: "You need your registration with the Tax Authority, an electronic signature and a code for each item. We help you prepare the item codes." },
+      { q: "Do you prepare electronic receipts for shops?", a: "Yes. We prepare the point of sale to send receipts if your company is included. Your tax advisor confirms this." },
+      { q: "Can the system work fully in Arabic?", a: "Yes. Screens, invoices and training are in Arabic, and any user can choose English." },
+      { q: "Can WhatsApp be connected to the CRM?", a: "Yes. Messages are saved with the customer's record, so any salesperson can continue the conversation." }
     ]
   },
   {
@@ -57,10 +59,12 @@ module.exports = [
     software: "We build web portals and mobile apps, and we connect Zoho to payment providers in Morocco. AI can summarise new requests for your team to approve.",
     zohoApps: ["crm", "books", "desk", "inventory", "analytics"],
     faqs: [
-      { q: "Are you based in Morocco?", a: "No. CSP4TECH has offices in Beirut Digital District, Riyadh and Noida, and Moroccan clients are served remotely. There is no CSP4TECH entity or local team in Morocco." },
-      { q: "Can you deliver the system in French?", a: "Our working languages are Arabic and English. We do not write French or train in French. French field labels, templates and user guides are produced with your team or a translator you appoint, and we plan that step into the project." },
-      { q: "What about the time difference?", a: "Morocco is one to two hours behind Beirut depending on the season. Most of the day overlaps, so live workshops, reviews and support fit comfortably in both working days." },
-      { q: "Is Zoho Books ready for Moroccan electronic invoicing?", a: "We configure Zoho Books for your current invoicing and tax rules as your accountant confirms them, and we review the setup when new electronic invoicing requirements apply to you. Where a direct connection to a government platform is needed, we plan the integration as part of the project." }
+      { q: "Do you have an office in Morocco?", a: "No. Our offices are in Beirut, Riyadh and Noida. We work with companies in Morocco online." },
+      { q: "Can our team use the system in French?", a: "Yes, Zoho has French screens. Our setup and training are in Arabic or English, and your team or a translator prepares the French texts for your documents." },
+      { q: "Is electronic invoicing required in Morocco?", a: "Morocco is introducing it in stages. Your accountant confirms the date for your company, and we keep your customer and invoice details complete and ready." },
+      { q: "Can we invoice in dirhams and euros?", a: "Yes. Your accounts are in dirhams, and you can invoice in euros or dollars with the exchange rate saved." },
+      { q: "Is the time difference a problem?", a: "No. Morocco and Beirut share most of the working day, so meetings and support are easy to plan." },
+      { q: "Have you worked with a company in Morocco?", a: "Yes. Morocco Welcome manages its customers, documents and invoices in one system. You can read its story on this website." }
     ]
   },
   {
@@ -86,10 +90,12 @@ module.exports = [
     software: "We build client portals for export companies, mobile apps, and connections between Zoho and your bank or payment provider.",
     zohoApps: ["crm", "books", "projects", "people", "analytics"],
     faqs: [
-      { q: "Are you based in Tunisia?", a: "No. CSP4TECH has offices in Beirut Digital District, Riyadh and Noida. Tunisian clients are served remotely, and there is no CSP4TECH entity or local team in Tunisia." },
-      { q: "Can Zoho connect to Tunisia's e-invoicing platform?", a: "Where your business must use the national platform, we plan the connection between Zoho Books and the platform as part of the project and test it with your real invoices. Your accountant confirms whether and how it applies to you." },
-      { q: "Can you work in French?", a: "We work in Arabic and English. French content is produced with your team or a translator, and we build that step into the plan." },
-      { q: "How do remote projects work in practice?", a: "Workshops and training run over video calls during the shared working day, with a test environment you can use between sessions. With one or two hours between Tunis and Beirut, most of the day is shared." }
+      { q: "Do you have an office in Tunisia?", a: "No. Our offices are in Beirut, Riyadh and Noida. We work with companies in Tunisia online." },
+      { q: "Is electronic invoicing required in Tunisia?", a: "It is required for more companies each year, and the 2026 finance law added services. Your accountant confirms if your company is included." },
+      { q: "Can Zoho connect to El Fatoora?", a: "We study the connection for your company before the project starts, and we test it with your own invoices." },
+      { q: "Can we invoice clients in Europe in euros?", a: "Yes. Your accounts stay in Tunisian dinars, and the exchange difference is calculated when you are paid." },
+      { q: "Do you work in French?", a: "We work in Arabic and English. French texts for your documents are prepared with your team or a translator." },
+      { q: "How do online projects work?", a: "We meet by video, set up the system step by step, and you test each part before we continue." }
     ]
   },
   {
@@ -115,10 +121,12 @@ module.exports = [
     software: "We build mobile apps for sales and delivery teams, client portals, and connections between Zoho and the systems you already use.",
     zohoApps: ["crm", "books", "inventory", "analytics", "creator"],
     faqs: [
-      { q: "Are you based in Algeria?", a: "No. CSP4TECH has offices in Beirut Digital District, Riyadh and Noida. Algerian clients are served remotely, and there is no CSP4TECH entity or local team in Algeria." },
-      { q: "Can you move our data from our current system?", a: "Yes. We export, clean and import customers, items, open invoices and balances, then run both systems side by side for an agreed period before switching over." },
-      { q: "Do you work in French?", a: "We work in Arabic and English. French content is produced with your team or a translator, and we plan that step in advance." },
-      { q: "Which weekend do you configure?", a: "The Algerian Friday-Saturday weekend, in leave calendars, timesheets and service hours, so balances and response times are calculated correctly." }
+      { q: "Do you have an office in Algeria?", a: "No. Our offices are in Beirut, Riyadh and Noida. We work with companies in Algeria online." },
+      { q: "Can you move our data from Excel or an old program?", a: "Yes. We move your customers, items, open invoices and balances, and you compare the figures before you change to the new system." },
+      { q: "Will our work stop during the change?", a: "No. The old and new systems work together for an agreed period, until your figures match." },
+      { q: "Can we buy in euros and sell in Algerian dinars?", a: "Yes. Import costs are added to each item, so you see the real cost in dinars." },
+      { q: "Which languages do you use for training in Algeria?", a: "Arabic or English. French labels and documents can be added with your team or a translator." },
+      { q: "Can sales teams use the system on their phones?", a: "Yes. They can see customers, prices and stock, and enter orders during the visit." }
     ]
   },
   {
@@ -144,10 +152,12 @@ module.exports = [
     software: "We build dealer portals, mobile apps for field sales, and connections between Zoho and your suppliers' systems.",
     zohoApps: ["crm", "books", "inventory", "analytics", "people"],
     faqs: [
-      { q: "Are you based in Libya?", a: "No. CSP4TECH has offices in Beirut Digital District, Riyadh and Noida, and Libyan clients are served remotely. There is no CSP4TECH entity or local team in Libya." },
-      { q: "Can Zoho Books handle LYD and USD together?", a: "Yes. LYD is set as the base currency, USD is added as a foreign currency, and each transaction records the rate used, so profit, receivables and stock values stay consistent." },
-      { q: "What if our internet connection is unreliable?", a: "Zoho's mobile apps keep working with weak connections for many tasks and sync when the connection returns. We plan the setup around how and where your teams actually work." },
-      { q: "Can teams in different Libyan cities use the same system?", a: "Yes. Zoho runs in the cloud, so branches in Tripoli, Benghazi or elsewhere work in one system with their own roles and permissions, and management sees all branches together." }
+      { q: "Do you have an office in Libya?", a: "No. Our offices are in Beirut, Riyadh and Noida. We work with companies in Libya online, in Arabic or English." },
+      { q: "Can Zoho Books use Libyan dinars and dollars together?", a: "Yes. Your accounts are in dinars, dollars are added as a second currency, and you choose the exchange rate for each transaction." },
+      { q: "What happens if the internet is weak?", a: "Some Zoho mobile apps can save work and send it when the connection returns. We check your main daily tasks before we choose the apps." },
+      { q: "Can teams in Tripoli, Benghazi and Misrata share one system?", a: "Yes. Each branch has its own users and stock, and management sees all branches together." },
+      { q: "Can we follow goods that are still on the way?", a: "Yes. Supplier orders show the expected date, and import costs are added to each item when the goods arrive." },
+      { q: "Do we need our own server?", a: "No. Zoho works online, so there is no server to buy or maintain in your office." }
     ]
   }
 ];
