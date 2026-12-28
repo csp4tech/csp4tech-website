@@ -8,7 +8,7 @@
 // Output: generator/assets/og/blog/<slug>.jpg, copied by build.js to
 // /images/og/blog/. build.js uses a cover only if its file exists.
 // Name posts to make only those: node generator/tools/blog-covers.js <slug> <slug>
-// Arabic covers (<slug>-ar.jpg) are made for the posts listed in AR below; the
+// Arabic covers (<slug>-ar.jpg) are made with the title of the built Arabic page (npm build first); the
 // Arabic pages use them when the file exists.
 // After running it, make the small card versions (<slug>-sm.jpg, 640x336)
 // with Pillow: resize each cover to 640x336 at quality 80.
@@ -19,7 +19,7 @@ const posts = require("../data/blog");
 const { coverFor } = require("../data/blogCovers");
 
 const A = path.join(__dirname, "..", "assets");
-const OUT = path.join(A, "og", "blog");
+const OUT = process.env.OUT || path.join(A, "og", "blog");
 const LOGO = "data:image/png;base64," + fs.readFileSync(path.join(A, "logo-mark.png")).toString("base64");
 const uri = (rel) => {
   const f = path.join(A, rel);
@@ -30,10 +30,29 @@ const uri = (rel) => {
 const PLEX = fs.readFileSync(path.join(A, "fonts/plex-arabic-700.woff2")).toString("base64");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
-const AR = {
-  "how-to-choose-a-zoho-partner": ["اختيار شريك Zoho", "ماذا يفعل شريك Zoho، وكيف تختاره؟"],
-  "how-to-choose-a-crm": ["اختيار نظام CRM", "كيف تختار نظام إدارة العملاء (CRM) المناسب لشركتك"],
+// Orange label in Arabic. The title is read from the built Arabic page, so run
+// the build first.
+const TAGS = {
+  "Inventory & distribution": "المخزون والتوزيع", "Zoho CRM": "Zoho CRM", "Zoho Books": "Zoho Books",
+  "Zoho CRM vs Salesforce": "Zoho CRM مقابل Salesforce", "Zoho One": "Zoho One", "HR & payroll": "الموارد البشرية والرواتب",
+  "Zoho Creator": "Zoho Creator", "Zoho CRM vs HubSpot": "Zoho CRM مقابل HubSpot", "WhatsApp + Zoho CRM": "واتساب مع Zoho CRM",
+  "E-invoicing & VAT": "الفوترة الإلكترونية والضريبة", "Customer support": "خدمة العملاء", "Zoho Analytics": "Zoho Analytics",
+  "Email marketing": "التسويق بالبريد", "Zoho Projects": "Zoho Projects", "Zoho Sign": "Zoho Sign", "Zoho Recruit": "Zoho Recruit",
+  "Zoho Mail": "Zoho Mail", "Customer feedback": "آراء العملاء", "Recurring billing": "الفوترة الدورية",
+  "Choosing a Zoho partner": "اختيار شريك Zoho", "Zoho vs Odoo": "Zoho مقابل Odoo", "Zoho One vs NetSuite": "Zoho One مقابل NetSuite",
+  "AI in Zoho": "الذكاء الاصطناعي في Zoho", "ERP for food businesses": "نظام ERP للمطاعم", "Zoho Expense": "Zoho Expense",
+  "What's new in Zoho": "جديد Zoho", "Software in Lebanon": "البرامج في لبنان", "CRM automation": "أتمتة إدارة العملاء",
+  "ERP in the UAE": "نظام ERP في الإمارات", "Zoho vs Microsoft": "Zoho مقابل Microsoft", "Multi-currency accounting": "المحاسبة بعدة عملات",
+  "Choosing a CRM": "اختيار نظام CRM",
 };
+function arabicOf(post) {
+  const f = path.join(__dirname, "../../dist/ar/blog", `${post.slug}.html`);
+  const tag = TAGS[coverFor(post).tag];
+  if (!tag) throw new Error(`No Arabic label for "${coverFor(post).tag}"`);
+  const h1 = fs.readFileSync(f, "utf8").match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+  // Names like "Zoho Books" stay on one line.
+  return [tag, h1.replace(/\b(Zoho|Zia|Google|Nucleus|Dynamics) (?=[A-Z0-9])/g, "$1\u00a0").replace("وكيف تختاره", "وكيف\u00a0تختاره")];
+}
 
 function html(post, ar) {
   const c = ar ? { ...coverFor(post), tag: ar[0] } : coverFor(post);
@@ -59,7 +78,7 @@ function html(post, ar) {
   .t0{width:230px;height:230px;left:${c.logos.length === 1 ? 75 : 0}px;top:${c.logos.length === 1 ? 95 : 20}px}
   .t1{width:170px;height:170px;left:210px;top:190px;transform:rotate(6deg)}
   .t2{width:130px;height:130px;left:40px;top:275px;transform:rotate(-7deg)}
-  ${ar ? `@font-face{font-family:Plex;src:url(data:font/woff2;base64,${PLEX});unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}.c{font-family:Plex,Inter,sans-serif}.txt{left:auto;right:60px}.brand{direction:ltr;justify-content:flex-end}h1{letter-spacing:0;line-height:1.35}.foot{left:auto;right:60px}.tiles{right:auto;left:70px}.glow{right:auto;left:-140px}` : ""}
+  ${ar ? `@font-face{font-family:Plex;src:url(data:font/woff2;base64,${PLEX});unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}.c{font-family:Plex,Inter,sans-serif}.txt{left:auto;right:60px}.brand{direction:ltr;justify-content:flex-end}h1{letter-spacing:0;line-height:1.35;text-wrap:balance}.foot{left:auto;right:60px}.tiles{right:auto;left:70px}.glow{right:auto;left:-140px}` : ""}
   </style></head><body><div class="c"><div class="glow"></div>
     <div class="txt">
       <div class="brand"><img src="${LOGO}" alt="">CSP4TECH</div>
@@ -79,11 +98,9 @@ function html(post, ar) {
   for (const p of posts.filter((x) => !only.length || only.includes(x.slug))) {
     await page.setContent(html(p), { waitUntil: "load" });
     await page.screenshot({ path: path.join(OUT, `${p.slug}.jpg`), type: "jpeg", quality: 82 });
-    if (AR[p.slug]) {
-      await page.setContent(html(p, AR[p.slug]), { waitUntil: "load" });
-      await page.evaluate(() => document.fonts.ready);
-      await page.screenshot({ path: path.join(OUT, `${p.slug}-ar.jpg`), type: "jpeg", quality: 82 });
-    }
+    await page.setContent(html(p, arabicOf(p)), { waitUntil: "load" });
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: path.join(OUT, `${p.slug}-ar.jpg`), type: "jpeg", quality: 82 });
   }
   await browser.close();
   console.log(`Wrote ${posts.length} blog covers to ${OUT}`);
