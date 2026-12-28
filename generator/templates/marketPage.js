@@ -4,6 +4,7 @@
 // country-specific and verifiable — which is what separates a market page
 // worth publishing from a doorway page with the country name swapped in.
 const config = require("../data/config");
+const CLIENTS = require("../data/marketCards");
 
 function factsStrip(f) {
   const items = [
@@ -92,12 +93,37 @@ function onTheGround(g, country) {
   </section>`;
 }
 
+// Clients in this country, from data/marketCards.js.
+function ourWork(slug, country) {
+  const list = CLIENTS[slug];
+  if (!list) return "";
+  return `
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Our work</span>
+        <h2>Our clients in ${country}</h2>
+      </div>
+      <div class="mw-grid">
+        ${list
+          .map((c) => {
+            const body = `<span class="mw-logo"><img src="/images/clients/${c.logo}" alt="${c.name}" loading="lazy"></span><div><h3>${c.name}</h3><small>${c.sector}</small>${c.text ? `<p>${c.text}</p>` : ""}${c.href ? `<span class="card-more">Read the story &rarr;</span>` : ""}</div>`;
+            return c.href ? `<a class="card mw-card" href="${c.href}">${body}</a>` : `<div class="card mw-card">${body}</div>`;
+          })
+          .join("")}
+      </div>
+    </div>
+  </section>`;
+}
+
 // Arab country pages share one clear heading that matches their title tag.
 // Lebanon keeps its own: /lebanon/ already targets "Zoho Partner in Lebanon".
 const ARAB = {
   "saudi-arabia": "Riyadh, Saudi Arabia", uae: "the UAE", qatar: "Qatar", kuwait: "Kuwait", bahrain: "Bahrain", oman: "Oman", iraq: "Iraq",
   jordan: "Jordan", egypt: "Egypt", morocco: "Morocco", tunisia: "Tunisia", algeria: "Algeria", libya: "Libya",
 };
+
+const NAME = { uae: "the UAE" };
 
 module.exports = function marketPage(entry, siblings, products, section) {
   const others = siblings.filter((e) => e.slug !== entry.slug);
@@ -112,7 +138,7 @@ module.exports = function marketPage(entry, siblings, products, section) {
       </div>
       <h1>${ARAB[entry.slug] ? `Zoho Partner in ${ARAB[entry.slug]}: ERP and CRM Systems` : entry.title}</h1>
       <p class="tagline lead" style="margin-bottom:24px;max-width:760px;">${entry.intro[0]}</p>
-      <p style="margin:-8px 0 22px;font-weight:600;color:var(--color-primary-dark);">Your Zoho partner in ${entry.country}: CSP4TECH is a Zoho Authorized Partner.${section.key === "lebanon" ? ` See all our work as a <a href="/lebanon/" style="text-decoration:underline;">Zoho partner in Lebanon</a>.` : ""}</p>
+      <p style="margin:-8px 0 22px;font-weight:600;color:var(--color-primary-dark);">Your Zoho partner in ${NAME[entry.slug] || entry.country}: CSP4TECH is a Zoho Authorized Partner.${section.key === "lebanon" ? ` See all our work as a <a href="/lebanon/" style="text-decoration:underline;">Zoho partner in Lebanon</a>.` : ""}</p>
       <div class="hero-actions" style="justify-content:flex-start;margin-bottom:0;">
         <a href="/contact-us" class="btn btn-primary">Get a Free Consultation</a>
         <a href="https://wa.me/${config.whatsapp}" class="btn btn-ghost" target="_blank" rel="noopener">Message us on WhatsApp</a>
@@ -127,15 +153,17 @@ module.exports = function marketPage(entry, siblings, products, section) {
     </div>
   </section>
 
+  ${ourWork(entry.slug, NAME[entry.slug] || entry.country)}
+
   ${atAGlance(entry.atAGlance, entry.country)}
 
   <section>
     <div class="container">
       <div class="section-head">
-        <span class="kicker">What is different here</span>
-        <h2>${entry.country}: the parts that change the build</h2>
+        <span class="kicker">Local setup</span>
+        <h2>What we set up for ${NAME[entry.slug] || entry.country}</h2>
       </div>
-      <div class="grid grid-2">
+      <div class="grid mw-local">
         ${entry.local
           .map(
             (item) => `
@@ -170,7 +198,7 @@ module.exports = function marketPage(entry, siblings, products, section) {
     <div class="container split-head">
       <div>
         <span class="kicker">Zoho</span>
-        <h2>Zoho implementation for ${entry.country}</h2>
+        <h2>Zoho implementation for ${NAME[entry.slug] || entry.country}</h2>
       </div>
       <p style="margin-bottom:0;">${entry.zoho}</p>
     </div>
@@ -195,9 +223,9 @@ module.exports = function marketPage(entry, siblings, products, section) {
     <div class="container split-head">
       <div>
         <span class="kicker">Software &amp; AI</span>
-        <h2>Custom software development and AI in ${entry.country}</h2>
+        <h2>Custom software development and AI in ${NAME[entry.slug] || entry.country}</h2>
       </div>
-      <p style="margin-bottom:0;">${entry.software} CSP4TECH works as a custom software development and AI development company for businesses in ${entry.country}, alongside our Zoho work.</p>
+      <p style="margin-bottom:0;">${entry.software} CSP4TECH works as a custom software development and AI development company for businesses in ${NAME[entry.slug] || entry.country}, alongside our Zoho work.</p>
     </div>
     <div class="container">
       <div class="related-products">
@@ -249,8 +277,8 @@ module.exports = function marketPage(entry, siblings, products, section) {
   <section${others.length ? ` class="section-alt"` : ""}>
     <div class="container">
       <div class="cta-band">
-        <h2>Working in ${entry.country}?</h2>
-        <p>Tell us how the business runs today and we will tell you what we would set up, what we would leave alone, and what it would take.</p>
+        <h2>Working in ${NAME[entry.slug] || entry.country}?</h2>
+        <p>Tell us how your company works today. We reply within one business day, in Arabic or English, and suggest the next step.</p>
         <a href="/contact-us" class="btn btn-accent">Book a Free Consultation</a>
       </div>
     </div>

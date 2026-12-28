@@ -44,16 +44,16 @@ module.exports = [
       "ERP software and CRM systems for companies in Morocco: Zoho set up remotely in Arabic and English, with MAD accounting and a clear plan for French content.",
     facts: { dataCentre: "No in-country region — chosen at sign-up", currency: "MAD", week: "Saturday–Sunday weekend", languages: "Arabic, English (French handled with your team)" },
     intro: [
-      "We work with Moroccan businesses remotely from Beirut. CSP4TECH has no office, staff or entity in Morocco, and we say that first so nobody is surprised later. Morocco works a Saturday-Sunday week like Europe, and its clock runs one to two hours behind Beirut depending on the season, so most of the working day is shared.",
-      "The real question in Morocco is language. Business there runs in Arabic and French, and we deliver in Arabic and English, not French. That works well when your team is comfortable in Arabic or English, and it needs planning when French is the working language. We build the system so French labels and templates can be added with your team, and we agree that step before the project starts."
+      "We set up Zoho for companies in Morocco. Customers, documents, invoices and accounts work together in one system, in Moroccan dirhams and foreign currencies.",
+      "We manage projects in Morocco online from Beirut. Setup and training are in Arabic or English. If your team works in French, we prepare the system so French labels and templates can be added with you."
     ],
     local: [
-      { title: "Language, planned honestly", text: "We configure and train in Arabic or English. If your documents, invoice templates or users work in French, we prepare the structure and your team or a translator fills the French text, with time for it in the plan." },
-      { title: "Tax and invoicing taken from your advisor", text: "Morocco is moving its invoicing and tax reporting towards electronic systems. We configure Zoho Books around the rules your accountant confirms at project start, and we keep the setup ready to adapt as electronic invoicing requirements are introduced." },
-      { title: "MAD as the base currency", text: "Books are set up with the dirham as the base currency, with EUR and USD added for export, import and European clients, which are common for Moroccan companies." },
-      { title: "A European-style week", text: "The Saturday-Sunday weekend matches Europe, so calendars, leave rules and service hours follow that week rather than the Gulf one." }
+      { title: "Dirhams and foreign currencies", text: "Accounts in dirhams, with euros and dollars for exports, imports and clients abroad." },
+      { title: "Tax and invoicing", text: "We set up Zoho Books with the rules your accountant confirms, and we keep it ready for electronic invoicing." },
+      { title: "Languages", text: "Arabic and English from us, and French texts added together with your team." },
+      { title: "The Moroccan working week", text: "Leave and service hours follow the Saturday and Sunday weekend, the same as your European clients." }
     ],
-    zoho: "Moroccan projects usually start with Zoho CRM for sales and Zoho Books for invoicing and accounting, then add Zoho Desk for customer service teams and Zoho Inventory for distribution. Zoho Analytics gives management one view of sales and cash. The hosting region is chosen deliberately at sign-up, since there is no Zoho data centre in Morocco.",
+    zoho: "Most companies start with Zoho CRM for sales and Zoho Books for invoices and accounts, then add Zoho Desk for customer service and Zoho Inventory for stock. Zoho has no data centre in Morocco, so we choose the region of your account with you at the start.",
     software: "We also build web portals, mobile apps and integrations, for example connecting Zoho to a Moroccan payment provider, building a dealer or partner portal, or adding AI that summarises incoming requests for a team to approve.",
     zohoApps: ["crm", "books", "desk", "inventory", "analytics"],
     faqs: [

@@ -97,16 +97,16 @@ module.exports = [
       "ERP software and CRM systems in Saudi Arabia from a Zoho Authorized Partner with a Riyadh office: Zoho in Arabic and English, ZATCA e-invoicing, local data.",
     facts: { dataCentre: "Riyadh (primary), Jeddah (secondary) — in-country", currency: "SAR", week: "Friday–Saturday weekend", languages: "Arabic, English" },
     intro: [
-      "Two things shape the start of a Saudi Zoho rollout: where the data sits, and how invoices are issued. Zoho operates data centres inside the Kingdom, with Riyadh as the primary site and Jeddah as secondary, so a Saudi account can be created on in-country infrastructure from day one. That region is chosen when the account is set up, and moving it afterwards is disruptive, which is why we settle it before anything is purchased.",
-      "CSP4TECH has been implementing Zoho since 2018. Our head office is in Beirut Digital District, and our Riyadh office is in Al Olaya, so Saudi clients work with a Zoho partner that has an address in the Kingdom. Saudi projects are run between our Riyadh and Beirut offices, with meetings in Riyadh by arrangement. We work in Arabic and English, including full right-to-left layouts where your teams want them."
+      "We set up Zoho for companies in Saudi Arabia from our office in Riyadh. Your system is ready for ZATCA e-invoicing, works fully in Arabic and English, and your data can stay in the Kingdom.",
+      "Our Riyadh office is in Al Olaya, and we can meet you there by appointment. The Riyadh and Beirut teams work together on each project. We have implemented Zoho since 2018."
     ],
     local: [
-      { title: "Data residency inside the Kingdom", text: "Zoho runs Saudi data centres, Riyadh primary and Jeddah secondary. If your own policy, your auditors or your customers require data to stay in-country, that is a decision made at sign-up rather than a setting changed later." },
-      { title: "ZATCA e-invoicing", text: "Saudi Arabia operates a phased e-invoicing mandate under ZATCA (Fatoora), and what applies to you depends on your entity and turnover. We configure Zoho Books around the requirements your own tax advisor confirms at project start, rather than assuming them." },
-      { title: "Friday to Saturday weekend", text: "The Saudi week rests on Friday and Saturday. That drives leave calendars and shift patterns in Zoho People, and the business-hours rules behind Zoho Desk SLAs, which quietly misbehave if a default calendar is left in place." },
-      { title: "SAR and Arabic-first documents", text: "SAR as base currency, with bilingual quote and invoice templates and Arabic numerals and layout where needed. Dashboards and reports are built to stay readable in both languages." }
+      { title: "Data kept in the Kingdom", text: "Zoho has data centres in Riyadh and Jeddah. We create your account in the Saudi region from the start, because it is difficult to move later." },
+      { title: "ZATCA e-invoicing", text: "We set up Zoho Books for the ZATCA phase that applies to your company, and we test your invoices before you start. Your tax advisor confirms the requirements." },
+      { title: "The Saudi working week", text: "Leave, shifts and customer service hours follow the Friday and Saturday weekend." },
+      { title: "Riyals and Arabic documents", text: "Accounts in riyals, with quotes, invoices and reports in Arabic and English." }
     ],
-    zoho: "We scope, configure and migrate across the Zoho suite, with the Saudi account created in the right region from the start. The usual core is CRM for pipelines and approvals, Zoho Books set up for Saudi invoicing and SAR reporting, Zoho People aligned to the local working week, and Desk queues with matching business hours. Data migration, user training and a proper admin handover are part of the engagement, delivered from our Riyadh and Beirut offices.",
+    zoho: "Most companies start with Zoho CRM for sales and Zoho Books for invoices and accounts, then add Zoho People for staff and Zoho Desk for customer service. We move your data, train your team and support you after launch, from Riyadh and Beirut.",
     software: "Where the standard apps stop, we build. That means Zoho Creator apps or custom web and mobile software for sector-specific work, integrations to banks, payment providers, logistics partners and government portals, and AI assistance such as extracting data from Arabic paperwork or drafting bilingual replies. These are designed as Arabic and English from the first screen, not translated at the end.",
     zohoApps: ["crm", "books", "people", "desk", "analytics"],
     guides: [
@@ -135,16 +135,16 @@ module.exports = [
       "ERP software and CRM systems for UAE businesses from a Zoho Authorized Partner: multi-entity Zoho setup in Arabic and English, with VAT and e-invoicing covered.",
     facts: { dataCentre: "Dubai (primary), Abu Dhabi (secondary) — in-country", currency: "AED", week: "Saturday–Sunday weekend", languages: "Arabic, English" },
     intro: [
-      "In the UAE the practical questions are usually about entities and calendars. A group holding mainland, free zone and offshore companies needs its books and its CRM to keep them apart while still reporting as one group, and that structure has to be decided before data is loaded. Zoho also runs data centres in the UAE, Dubai primary and Abu Dhabi secondary, so an account can sit on in-country infrastructure where your board or auditors ask for it.",
-      "CSP4TECH is a Zoho Authorized Partner working from our head office in Beirut Digital District, and UAE engagements are delivered remotely. The UAE is the one market in the Gulf on a Saturday to Sunday weekend, which sounds like a detail until it touches leave accrual, shift rosters and support response times. We work in Arabic and English with right-to-left layouts available throughout."
+      "We set up Zoho for companies in Dubai, Abu Dhabi and the other Emirates. Each company in your group keeps its own accounts, and management sees the whole group in one place.",
+      "We are active in the UAE and manage your project online with our Beirut and Riyadh teams, during your working day. Visits can be arranged. We work in Arabic and English."
     ],
     local: [
-      { title: "In-country Zoho data centres", text: "Zoho operates UAE data centres, with Dubai as the primary site and Abu Dhabi as secondary. Where hosting location is part of your policy or a customer requirement, that is settled at account creation." },
-      { title: "Saturday to Sunday weekend", text: "The UAE weekend differs from its neighbours. If you employ staff across several Gulf countries, two working-week patterns coexist in the same Zoho People and Zoho Desk configuration, and both have to be modelled explicitly." },
-      { title: "Mainland, free zone and group reporting", text: "Multi-entity groups usually need separate Books organisations for statutory reporting plus a consolidated view on top. We design the entity map, the intercompany handling and the reporting layer before building anything." },
-      { title: "AED, VAT and e-invoicing direction", text: "AED as base currency with multi-currency for regional sales, under a VAT regime and a move toward mandatory e-invoicing. We configure tax treatment against what your own tax advisor confirms at project start." }
+      { title: "Data kept in the UAE", text: "Zoho has data centres in Dubai and Abu Dhabi. If your policy or your clients require it, we create your account there from the start." },
+      { title: "Mainland and free zone companies", text: "Separate accounts for each licence, transactions between your companies, and one report for the group." },
+      { title: "VAT and corporate tax", text: "Accounts in dirhams with 5% VAT and records ready for corporate tax. We follow the e-invoicing dates and prepare your system for them." },
+      { title: "The UAE working week", text: "Leave and service hours follow the Saturday and Sunday weekend. If you also have staff in other Gulf countries, each team keeps its own calendar." }
     ],
-    zoho: "Typical UAE work is a Zoho One or CRM Plus rollout across a group: CRM for sales and renewals, a Books organisation per entity with consolidated reporting in Analytics, Desk with business hours matched to each country, and People for leave and attendance across mixed working weeks. We handle migration from spreadsheets or an existing system, then train admins so the setup is yours to run.",
+    zoho: "Most groups start with Zoho One or Zoho CRM for sales and renewals, with Zoho Books for each company and Zoho Analytics for the group reports. We move your data and train your team to manage the system.",
     software: "Alongside the standard apps we build custom web and mobile software, customer and partner portals, and integrations to payment gateways, courier and delivery APIs, e-commerce storefronts and accounting systems you intend to keep. AI work tends to be practical: classifying inbound enquiries, extracting fields from supplier documents, and answering routine customer questions in Arabic or English before a person steps in.",
     zohoApps: ["one", "crm", "books", "desk", "analytics"],
     guides: [
@@ -202,16 +202,16 @@ module.exports = [
       "ERP software and CRM systems for Kuwait trading, retail and service businesses: Zoho set up remotely by CSP4TECH in Arabic and English, since 2018.",
     facts: { dataCentre: "No in-country region — chosen at sign-up", currency: "KWD (three decimal places)", week: "Friday–Saturday weekend", languages: "Arabic, English" },
     intro: [
-      "A great deal of Kuwaiti business sits in trading, distribution and retail: several branches, a long product list, and a currency quoted to three decimal places that has to round correctly on every price list, invoice and report. Those are configuration decisions, and they are much cheaper to make before stock and customer data are loaded than afterwards.",
-      "Zoho has no data centre in Kuwait, so your account is created in whichever region you select at sign-up, which makes data residency something to decide rather than inherit. We work with Kuwaiti businesses remotely from our head office in Beirut Digital District, one hour behind Gulf Standard Time, in Arabic and English with right-to-left layouts where they help."
+      "We set up Zoho for trading, retail and distribution companies in Kuwait. Your branches, warehouses, prices and accounts work together, in Kuwaiti dinars to three decimals.",
+      "We manage projects in Kuwait online from Beirut, during your working day, in Arabic and English."
     ],
     local: [
-      { title: "KWD and three-decimal pricing", text: "The dinar is quoted to three decimal places, which affects unit pricing, discount rounding, tax calculation and currency conversion on imports. We set precision rules and test them against your own documents before go-live." },
-      { title: "Hosting region is chosen, not given", text: "With no in-country Zoho data centre, the account is created in a region you pick. We walk through the options and the implications, and record the choice, because changing it later is a migration." },
-      { title: "Branches, warehouses and transfers", text: "Multi-location stock, branch transfers and per-branch margin reporting need to be designed into Inventory and Books at the start. Retrofitting locations onto a single-warehouse setup is painful." },
-      { title: "Friday to Saturday weekend", text: "Leave calendars, shift rosters and support business hours follow a Friday to Saturday weekend. Where you buy from suppliers on a different week, we build that lag into SLAs rather than ignoring it." }
+      { title: "Dinars to three decimals", text: "Prices, discounts and currency conversion are calculated to three decimals. We test them on your own invoices before you start." },
+      { title: "Branches and warehouses", text: "Stock, transfers and profit for each branch, planned from the first day." },
+      { title: "Real cost of imports", text: "Shipping, customs and other costs are added to each item, so you know your real margin." },
+      { title: "Where your data is kept", text: "Zoho has no data centre in Kuwait. We explain the available regions, and you choose one before we create the account." }
     ],
-    zoho: "A typical Kuwait build runs Zoho Inventory and Books together for purchasing, multi-warehouse stock, branch transfers and KWD reporting, with CRM for wholesale accounts and quotations and Commerce where there is an online channel. Analytics ties branch performance, stock cover and receivables into one set of reports. We migrate item masters, opening balances and customer history, then train the branch and finance teams.",
+    zoho: "Most companies start with Zoho Inventory and Zoho Books for purchasing, stock and accounts, with Zoho CRM for quotes and customers. Zoho Analytics shows sales, stock and unpaid invoices for each branch. We move your data and train each team.",
     software: "We build mobile and web applications for the parts of a distribution business that live outside the office: barcode stock counts, van sales and delivery confirmation, returns and proof of receipt. We integrate Zoho with point-of-sale systems, online stores and delivery platforms so stock is not reconciled by hand, and we apply AI where it earns its place, for example extracting line items from supplier invoices in Arabic or English.",
     zohoApps: ["books", "inventory", "crm", "commerce", "analytics"],
     faqs: [
@@ -291,16 +291,16 @@ module.exports = [
       "ERP software and CRM systems for companies in Iraq: Zoho CRM, Books and Desk set up remotely from Beirut, with IQD and USD accounting, in Arabic and English.",
     facts: { dataCentre: "No in-country region — chosen at sign-up", currency: "IQD, often alongside hard currency", week: "Friday–Saturday weekend", languages: "Arabic, Kurdish, English" },
     intro: [
-      "We work with Iraqi businesses remotely from our office in Beirut. The shared language helps, and so does the clock: Baghdad is within an hour of Beirut, so sessions land inside your working day and documents, templates and training come in Arabic as readily as in English.",
-      "Iraq brings configuration decisions that other markets do not. The working week runs with a Friday-Saturday weekend, pricing and collection commonly mix IQD with hard currency, and many businesses operate several branches with uneven connectivity between them. We settle those questions before building, because retrofitting them later is expensive."
+      "We set up Zoho for companies in Baghdad, Erbil and across Iraq. Your team works in Arabic, with dinars and dollars in the same system and every branch connected.",
+      "We manage projects in Iraq online from Beirut, during your working day. Meetings, documents and training are in Arabic or English."
     ],
     local: [
-      { title: "Friday-Saturday weekend", text: "Leave calendars, shift patterns, Zoho Desk response targets and scheduled automations are built around a Friday-Saturday weekend, so escalation clocks do not tick on days nobody is working." },
-      { title: "IQD alongside hard currency", text: "Price lists, invoices and reporting are configured for IQD, with multi-currency where the business also quotes or settles in another currency." },
-      { title: "Arabic, Kurdish and English users", text: "Zoho interfaces and your own templates are delivered in Arabic with right-to-left layout and in English. Where Kurdish is used day to day, it lives in the content you control: field labels, picklists and customer-facing documents." },
-      { title: "Branch and distribution reality", text: "Multi-branch stock, cash collection and field sales come up constantly, so we pair CRM with Zoho Inventory and mobile access rather than designing for head-office users only." }
+      { title: "Dinars and dollars", text: "Prices, invoices and payments in both currencies, with the exchange rate saved on each transaction." },
+      { title: "Branches in several cities", text: "Sales, stock and cash for each branch, with one view for management. Field teams work from their phones." },
+      { title: "Arabic, Kurdish and English", text: "Screens and documents in Arabic and English. Kurdish can be added to field names, lists and customer documents." },
+      { title: "The Iraqi working week", text: "Leave, shifts and service hours follow the Friday and Saturday weekend." }
     ],
-    zoho: "The common starting point for Iraq is Zoho CRM with Zoho Books and Zoho Inventory, extended with Zoho Desk for after-sales and Zoho People for HR records on a Friday-Saturday calendar. There is no Zoho data centre in Iraq, so which region your account sits in is decided at sign-up, and we make that a deliberate choice with you rather than an accident of whoever clicked first. Configuration, testing, migration and handover are all done remotely, with training run in Arabic or English.",
+    zoho: "Most companies start with Zoho CRM, Zoho Books and Zoho Inventory, then add Zoho Desk for customer service and Zoho People for staff. Zoho has no data centre in Iraq, so we choose the region of your account with you at the start.",
     software: "Where Zoho stops, we build. For Iraq that usually means tools for people who are not at a desk, such as van sales, delivery confirmation, collections or site surveys, built on Zoho Creator or as a custom mobile application talking to Zoho through its APIs. The AI work tends to target messy input: reading scanned or photographed documents into records, and sorting inbound Arabic messages before a person has to.",
     zohoApps: ["crm", "books", "inventory", "desk", "people"],
     faqs: [
