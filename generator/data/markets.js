@@ -680,6 +680,15 @@ module.exports.forEach((m) => {
   if (k.faqs) m.faqs = [...m.faqs, ...k.faqs];
 });
 
+// Extra sections for Qatar, the UAE and Saudi Arabia (data/marketsMore.js).
+const MORE = require("./marketsMore");
+module.exports.forEach((m) => {
+  const x = MORE[m.slug];
+  if (!x) return;
+  Object.assign(m, x, { faqs: [...m.faqs, ...(x.faqs || [])] });
+  if (m.slug === "qatar") m.guidesHeading = "Guides for companies in Qatar";
+});
+
 // Cards on the "Where we work" page (Middle East and North Africa): one simple
 // title for each country, and the introduction of its page.
 const CARD_NAME = {"lebanon": "Lebanon", "saudi-arabia": "Saudi Arabia", "uae": "the UAE", "qatar": "Qatar", "kuwait": "Kuwait", "bahrain": "Bahrain", "oman": "Oman", "iraq": "Iraq", "syria": "Syria", "jordan": "Jordan", "egypt": "Egypt", "morocco": "Morocco", "tunisia": "Tunisia", "algeria": "Algeria", "libya": "Libya"};

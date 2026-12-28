@@ -93,6 +93,23 @@ function onTheGround(g, country) {
   </section>`;
 }
 
+// What each type of company there usually needs, from data/marketsMore.js.
+function sectorCards(cards, country) {
+  if (!cards || !cards.length) return "";
+  return `
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">By type of business</span>
+        <h2>What companies in ${country} ask us for</h2>
+      </div>
+      <div class="grid mw-local">
+        ${cards.map((c) => `<div class="card"><h3>${c.t}</h3><p>${c.d}</p></div>`).join("")}
+      </div>
+    </div>
+  </section>`;
+}
+
 // Clients in this country, from data/marketCards.js.
 function ourWork(slug, country) {
   const list = CLIENTS[slug];
@@ -156,7 +173,7 @@ module.exports = function marketPage(entry, siblings, products, section) {
 
   ${ourWork(entry.slug, NAME[entry.slug] || entry.country)}
 
-  ${atAGlance(entry.atAGlance, entry.country)}
+  ${atAGlance(entry.atAGlance, NAME[entry.slug] || entry.country)}
 
   <section>
     <div class="container">
@@ -184,14 +201,16 @@ module.exports = function marketPage(entry, siblings, products, section) {
   <section>
     <div class="container">
       <div class="section-head">
-        <span class="kicker">From VAT to payroll</span>
-        <h2>Everything for ${entry.slug === "uae" ? "the UAE" : entry.country}: tax, e-invoicing and payroll</h2>
+        <span class="kicker">${entry.guidesHeading ? "Read next" : "From VAT to payroll"}</span>
+        <h2>${entry.guidesHeading || `Everything for ${entry.slug === "uae" ? "the UAE" : entry.country}: tax, e-invoicing and payroll`}</h2>
       </div>
       <div class="grid grid-4 mkt-guides">
         ${entry.guides.map((g) => `<a class="card card-link-block" href="${g.href}"><h3>${g.t}</h3><p>${g.d}</p><span class="card-more">Read more &rarr;</span></a>`).join("")}
       </div>
     </div>
   </section>` : ""}
+
+  ${sectorCards(entry.sectorCards, NAME[entry.slug] || entry.country)}
 
   ${onTheGround(entry.onTheGround, entry.country)}
 

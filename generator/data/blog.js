@@ -379,6 +379,16 @@ module.exports.push(...compare.posts);
 module.exports.forEach((p) => { if (compare.overrides[p.slug]) Object.assign(p, compare.overrides[p.slug]); });
 module.exports.push(...require("./blogGuides"));
 module.exports.push(...require("./blogCrmGuide"));
+module.exports.push(...require("./blogLebanonGuides"));
+
+// Longer versions of the short posts that search engines were told to skip.
+const expanded = require("./blogExpanded");
+module.exports.forEach((p) => {
+  const x = expanded[p.slug];
+  if (!x) return;
+  const { body, replace = {}, ...fields } = x;
+  Object.assign(p, fields, { body: p.body.map((b, i) => replace[i] || b).concat(body) });
+});
 
 // Extra section on the existing "best CRM" post: lead management, automation
 // and the other CRM brands people compare. No prices, which change often.

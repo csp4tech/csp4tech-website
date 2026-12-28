@@ -417,6 +417,7 @@ function build() {
         { name: "Home", url: "/" },
         { name: "Odoo", url: "/odoo/" },
       ]) +
+      faqSchema(require("./data/marketsMore").odoo.faqs) +
       itemListSchema(
         odooApps.map((a) => ({ name: a.name, url: `/odoo/${a.slug}` })),
         { name: "Odoo apps CSP4TECH implements" }

@@ -2,6 +2,8 @@
 // Visual identity is deliberately different from the teal Zoho section:
 // deep navy/indigo with warm amber accents. App logos are Odoo's originals.
 
+const more = require("../data/marketsMore").odoo;
+
 const GLYPH = {
   crm: '<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',
   acc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/><path d="M15 15h.01"/>',
@@ -98,6 +100,28 @@ function indexPage(apps) {
         <div class="card"><h3>3. Migration</h3><p style="font-size:.88rem;">Customers, suppliers, products and balances moved and checked.</p></div>
         <div class="card"><h3>4. Training &amp; support</h3><p style="font-size:.88rem;">Hands-on training per department, then support after go-live.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker od-kicker">Is Odoo right for you?</span>
+        <h2>Where Odoo fits, and where it does not</h2>
+      </div>
+      <div class="grid grid-4">
+        ${more.sectorCards.map((c) => `<div class="card"><h3>${c.t}</h3><p style="font-size:.88rem;">${c.d}</p></div>`).join("")}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="container faq" style="max-width:760px;">
+      <div class="section-head" style="text-align:left;margin:0 0 24px;max-width:none;">
+        <span class="kicker od-kicker">FAQ</span>
+        <h2>Questions about Odoo</h2>
+      </div>
+      ${more.faqs.map((f) => `<details><summary>${f.q}</summary><p>${f.a}</p></details>`).join("")}
     </div>
   </section>
 
