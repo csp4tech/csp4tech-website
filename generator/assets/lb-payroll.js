@@ -16,19 +16,23 @@
     }
     return tax;
   }
-  // o: usd, rate, spouse, children, beforeTax, days, perDay (transport in LBP).
-  // Returns monthly amounts in LBP. Transport carries no NSSF or salary tax.
+  // o: usd, rate, spouse, children, beforeTax, days, perDay (transport in LBP),
+  // legal (this month's legal transport for a day).
+  // Returns monthly amounts in LBP. Transport up to the legal amount
+  // carries no NSSF or salary tax; anything above it is treated as salary.
   function calc(o) {
     var gross = o.usd * o.rate;
-    var staff = Math.min(gross, R.sicknessCap) * R.employee;
+    var days = Math.max(0, o.days || 0), perDay = Math.max(0, o.perDay || 0);
+    var base = gross + days * (o.legal ? Math.max(0, perDay - o.legal) : 0);
+    var staff = Math.min(base, R.sicknessCap) * R.employee;
     var children = Math.min(Math.max(o.children || 0, 0), R.maxChildren);
     var off = R.self + (o.spouse ? R.spouse : 0) + children * R.child;
-    var taxable = Math.max(0, (gross - (o.beforeTax ? staff : 0)) * 12 - off);
+    var taxable = Math.max(0, (base - (o.beforeTax ? staff : 0)) * 12 - off);
     var tax = yearlyTax(taxable) / 12;
-    var sick = Math.min(gross, R.sicknessCap) * R.sickness;
-    var family = Math.min(gross, R.familyCap) * R.family;
-    var end = gross * R.endOfService;
-    var net = gross - staff - tax, transport = Math.max(0, o.days || 0) * Math.max(0, o.perDay || 0);
+    var sick = Math.min(base, R.sicknessCap) * R.sickness;
+    var family = Math.min(base, R.familyCap) * R.family;
+    var end = base * R.endOfService;
+    var net = gross - staff - tax, transport = days * perDay;
     return { gross: gross, staff: staff, tax: tax, net: net, transport: transport, paid: net + transport, sick: sick, family: family, end: end, employer: sick + family + end, cost: gross + sick + family + end + transport };
   }
   if (typeof module !== "undefined") { module.exports = { R: R, calc: calc }; return; }
@@ -42,7 +46,7 @@
   var num = function (el) { return Math.max(0, +el.value || 0); };
   function read() {
     var rate = Math.max(1, num(form.rate));
-    var r = calc({ usd: num(form.usd), rate: rate, spouse: form.spouse.checked, children: +form.children.value, beforeTax: form.before.checked, days: Math.min(31, num(form.days)), perDay: num(form.perday) });
+    var r = calc({ usd: num(form.usd), rate: rate, spouse: form.spouse.checked, children: +form.children.value, beforeTax: form.before.checked, days: Math.min(31, num(form.days)), perDay: num(form.perday), legal: num(form.legal) });
     r.rate = rate;
     return r;
   }

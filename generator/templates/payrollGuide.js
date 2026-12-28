@@ -25,7 +25,7 @@ const faqs = [
 const row = (label, key, r, cls = "") => `<tr${cls ? ` class="${cls}"` : ""}><th scope="row">${label}</th><td data-usd="${key}">${usd(r[key])}</td><td data-lbp="${key}">${n(r[key])}</td></tr>`;
 
 function calculator() {
-  const r = calc({ usd: 1000, rate: RATE, beforeTax: true, days: DAYS, perDay: PER_DAY });
+  const r = calc({ usd: 1000, rate: RATE, days: DAYS, perDay: PER_DAY, legal: PER_DAY });
   const heads = ["Gross salary", "Employee NSSF", "Salary tax", "Net salary", "Transport", "Paid to the employee", "Employer NSSF", "Total cost"];
   const keys = ["gross", "staff", "tax", "net", "transport", "paid", "employer", "cost"];
   return `
@@ -39,9 +39,10 @@ function calculator() {
         <label>Children (up to five)<select name="children">${[0, 1, 2, 3, 4, 5].map((c) => `<option>${c}</option>`).join("")}</select></label>
         <label>Days at work this month<input type="number" name="days" value="${DAYS}" min="0" max="31" step="1" inputmode="numeric"></label>
         <label>Transport for each day, in pounds<input type="number" name="perday" value="${PER_DAY}" min="0" step="1" inputmode="numeric"></label>
+        <label>Legal transport for each day this month<input type="number" name="legal" value="${PER_DAY}" min="0" step="1" inputmode="numeric"></label>
         <label class="lbc-check"><input type="checkbox" name="spouse"> Spouse who does not work</label>
-        <label class="lbc-check"><input type="checkbox" name="before" checked> Deduct the employee NSSF share before tax</label>
-        <p>This is the usual method. Untick it if your accountant taxes the full salary.</p>
+        <label class="lbc-check"><input type="checkbox" name="before"> Deduct the employee NSSF share before tax</label>
+        <p>The Ministry of Finance guide calculates tax on the full salary. Tick the last box only if your accountant deducts NSSF first.</p>
       </div>
       <div class="lbc-out" aria-live="polite">
         <table>
@@ -59,7 +60,7 @@ function calculator() {
             ${row("Total cost for the company", "cost", r, "lbc-total")}
           </tbody>
         </table>
-        <p>An estimate for a full-time employee registered with the NSSF. Transport is added without NSSF or salary tax. School and family allowances are not included.</p>
+        <p>An estimate for a full-time employee registered with the NSSF. Transport has no NSSF or salary tax up to the legal amount. Anything above it is counted as salary. School and family allowances are not included.</p>
         <div class="lbc-actions"><button type="submit" class="btn btn-primary" data-add>Add to the list</button><button type="button" class="btn btn-ghost" data-print>Print this result</button></div>
         <p id="lb-full" role="status" hidden>The list is full: 20 employees is the limit.</p>
       </div>
@@ -89,7 +90,7 @@ module.exports = function payrollGuide() {
     return [i === 0 ? `Up to ${n(to)}` : to === Infinity ? `Above ${n(from)}` : `${n(from)} to ${n(to)}`, pct(rate)];
   });
   const examples = [500, 1000, 2000, 3500].map((s) => {
-    const r = calc({ usd: s, rate: RATE, beforeTax: true });
+    const r = calc({ usd: s, rate: RATE });
     return [`$${n(s)}`, usd(r.staff), usd(r.tax), usd(r.net), usd(r.employer), usd(r.cost)];
   });
   const transport = (tin) => `LBP ${n(Math.min(800000, Math.max(500000, tin / 20 * 5)))}`;
@@ -114,7 +115,7 @@ module.exports = function payrollGuide() {
       <p class="acc-checked">The family allowances ceiling rose from LBP 18,000,000 to LBP 28,000,000 on 1 May 2026, under Decree 2923. Some published guides still show older figures, and a few print 5% for end of service. Confirm the current rate with the NSSF before you change your payroll.</p>
     </div>`, `
     <div class="container">
-      <div class="section-head"><h2>Salary tax rates</h2><p>The tax is progressive: each rate applies only to the part of the salary inside its range.</p></div>
+      <div class="section-head"><h2>Salary tax rates</h2><p>The tax is progressive: each rate applies only to the part of the salary inside its range. Tax is calculated on the salary before the employee NSSF is taken off.</p></div>
       <div class="pg-two">
         ${table(["Yearly taxable salary in LBP", "Rate"], bands)}
         ${table(["Yearly deduction", "LBP"], [["Employee", n(R.self)], ["Spouse who does not work", n(R.spouse)], ["Each child, up to five", n(R.child)]])}
@@ -196,6 +197,7 @@ module.exports = function payrollGuide() {
         <li><a href="https://www.energyandwater.gov.lb/ar/details/101241/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-255-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AF-%D9%85%D8%AA%D9%88%D8%B3%D8%B7-%D8%B3%D8%B9%D8%B1-%D8%B5%D8%AD%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%A8%D9%86%D8%B2%D9%8A%D9%86" target="_blank" rel="noopener">Ministry of Energy and Water: average petrol price for November 2026</a></li>
         <li><a href="https://www.aldic.net/ministry-of-labor-decree-3402-dated-13-july-2026-temporary-schooling-allowances/" target="_blank" rel="noopener">Decree 3402: school grants</a></li>
         <li><a href="http://www.investinlebanon.gov.lb/en/business_support_unit/faqs/taxes_and_deadlines" target="_blank" rel="noopener">IDAL: NSSF payment periods and late payment</a></li>
+        <li><a href="https://www.institutdesfinances.gov.lb/sites/default/files/2024-06/Guide%20to%20Salaries-taxes-2019.pdf" target="_blank" rel="noopener">Ministry of Finance institute: salary tax guide for employers (transport and NSSF)</a></li>
         <li><a href="https://www.finance.gov.lb" target="_blank" rel="noopener">Lebanese Ministry of Finance</a></li>
       </ul>
       <p>Checked on 28 December 2026. This guide is general information and not tax advice. Your accountant confirms what applies to your company.</p>
