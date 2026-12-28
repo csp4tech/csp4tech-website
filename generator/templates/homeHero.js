@@ -254,9 +254,9 @@ function dashboard() {
 // along each line into the centre. Colours come from the CSP4TECH logo rays.
 // All motion is CSS and stops for visitors who ask for reduced motion.
 const NODES = [
-  ["crm.svg", "CRM", 50, 8, "#2F6390"], ["books.svg", "Accounting", 86, 26, "#00A896"], ["inventory.svg", "Inventory", 92, 64, "#F26522"],
-  ["desk.svg", "Support", 64, 92, "#00A896"], ["people.svg", "HR", 30, 92, "#6A3580"], ["projects.svg", "Projects", 8, 64, "#C8203A"],
-  ["analytics.svg", "Analytics", 14, 26, "#F26522"],
+  ["crm.svg", "CRM", 50, 8, "#2F6390", "/zoho-products/crm"], ["books.svg", "Accounting", 86, 26, "#00A896", "/zoho-products/books"], ["inventory.svg", "Inventory", 92, 64, "#F26522", "/zoho-products/inventory"],
+  ["desk.svg", "Support", 64, 92, "#00A896", "/zoho-products/desk"], ["people.svg", "HR", 30, 92, "#6A3580", "/zoho-products/people"], ["projects.svg", "Projects", 8, 64, "#C8203A", "/zoho-products/projects"],
+  ["analytics.svg", "Analytics", 14, 26, "#F26522", "/zoho-products/analytics"],
 ];
 
 module.exports = function homeHero(config) {
@@ -271,10 +271,11 @@ module.exports = function homeHero(config) {
           <a href="/contact-us" class="hx-second" data-open-contact data-contact-mode="demo">Request a demo</a>
         </div>
       </div>
-      <div class="hx-art" aria-hidden="true">
+      <div class="hx-art">
+        <svg class="hx-rings" viewBox="-220 -220 440 440" aria-hidden="true">${[69, 92, 115, 138, 161, 184, 207].map((r, i) => `<circle r="${r}" opacity="${(0.34 - i * 0.045).toFixed(2)}"/>`).join("")}</svg>
         <span class="hx-orbit hx-orbit-1"></span>
         <span class="hx-orbit hx-orbit-2"></span>
-        <svg class="hx-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <svg class="hx-lines" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
           ${NODES.map(([, , x, y]) => `<line class="hx-l" x1="${x}" y1="${y}" x2="50" y2="50"/>`).join("")}
           ${NODES.map(([, , x, y, c], i) => `<line class="hx-flow" x1="${x}" y1="${y}" x2="50" y2="50" style="stroke:${c};animation-delay:-${(i * 0.45).toFixed(2)}s"/>`).join("")}
         </svg>
@@ -284,7 +285,7 @@ module.exports = function homeHero(config) {
           <img src="/images/logo-mark.png" alt="" width="56" height="62">
           <b>Your business<br>operating system</b>
         </div>
-        ${NODES.map(([f, n, x, y, c], i) => `<span class="hx-node" style="left:${x}%;top:${y}%;--c:${c};--d:-${(i * 0.8).toFixed(1)}s"><img src="${L(f)}" alt="" width="30" height="30"><small>${n}</small></span>`).join("")}
+        ${NODES.map(([f, n, x, y, c, href], i) => `<a class="hx-node" href="${href}" style="left:${x}%;top:${y}%;--c:${c};--d:-${(i * 0.8).toFixed(1)}s"><img src="${L(f)}" alt="" width="30" height="30"><small>${n}</small></a>`).join("")}
       </div>
     </div>
     <div class="hx-band">
