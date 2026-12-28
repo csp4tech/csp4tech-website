@@ -31,24 +31,22 @@ const about = () => `
     </div>
   </section>`;
 
+// The cards stand on the outside of a circle and turn slowly: the middle one
+// is in front and the others turn to the back (owner's photo, 28 Dec). The ring script is in main.js.
 const solutions = () => `
-  <section class="sol" data-slider>
-    <div class="container sol-head">
-      <h2>Our solutions</h2>
-      <div class="sol-nav" hidden>
-        <button type="button" data-prev aria-label="Previous solutions">${svg('<path d="M15 5l-7 7 7 7"/>')}</button>
-        <button type="button" data-next aria-label="More solutions">${svg('<path d="M9 5l7 7-7 7"/>')}</button>
-      </div>
-    </div>
-    <div class="sol-track" tabindex="0" role="group" aria-label="Our solutions, scroll sideways">
-      ${SOLUTIONS.map((s) => `
-      <a class="sol-card" href="${s.href}">
-        <img src="/images/home/solutions/${s.shot}.webp" alt="" width="760" height="680" loading="lazy" decoding="async">
-        <span class="sol-panel">
-          <span class="sol-name"><span class="sol-logo"><img src="/images/${s.icon}" alt="" width="28" height="28" loading="lazy" decoding="async"></span><h3>${s.title || s.name}</h3></span>
-          <span class="sol-more"><span><p>${s.text}</p><b class="btn">Read more</b></span></span>
-        </span>
-      </a>`).join("")}
+  <section class="sol">
+    <div class="container sol-head"><h2>Our solutions</h2></div>
+    <div class="rg rs" data-ring="front">
+      <div class="rg-view" role="group" aria-label="Our solutions"><ul class="rg-track">
+        ${SOLUTIONS.map((s) => `<li class="rg-item"><a class="sol-card" href="${s.href}" draggable="false">
+          <img src="/images/home/solutions/${s.shot}.webp" alt="" width="760" height="680" loading="lazy" decoding="async" draggable="false">
+          <span class="sol-panel">
+            <span class="sol-name"><span class="sol-logo"><img src="/images/${s.icon}" alt="" width="28" height="28" loading="lazy" decoding="async" draggable="false"></span><h3>${s.title || s.name}</h3></span>
+            <span class="sol-more"><span><p>${s.text}</p><b class="btn">Read more</b></span></span>
+          </span>
+        </a></li>`).join("")}
+      </ul></div>
+      <div class="rg-nav" hidden><button type="button" data-ring-go="-1" aria-label="Previous solutions">${svg('<path d="M15 5l-7 7 7 7"/>', 20)}</button><button type="button" data-ring-stop aria-label="Stop the movement"><i></i></button><button type="button" data-ring-go="1" aria-label="More solutions">${svg('<path d="M9 5l7 7-7 7"/>', 20)}</button></div>
     </div>
     <p class="container sol-note">Example screens with sample data.</p>
   </section>`;

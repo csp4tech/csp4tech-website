@@ -9,7 +9,7 @@ body, button, input, textarea, select, h1, h2, h3, h4, h5, h6 { font-family: var
 /* Arabic letters join: spacing between them breaks the words. */
 *, *::before, *::after { letter-spacing: 0 !important; }
 .ab-bg { transform: scaleX(-1); } @media (min-width: 1101px) { .ab-art { left: calc(24% - var(--w) / 2); } }
-.sol-nav svg, .ind-biz-go svg { transform: scaleX(-1); }
+.rg-nav svg, .ind-biz-go svg { transform: scaleX(-1); }
 a[href^="tel:"], a[href^="mailto:"] { direction: ltr; unicode-bidi: isolate; text-align: right; }
 .con-line, .con-track, .trusted-marquee, .trusted-track { direction: ltr; }
 .con-track a, .con-track li { direction: rtl; }

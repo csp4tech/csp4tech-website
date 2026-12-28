@@ -1173,18 +1173,35 @@ document.addEventListener("DOMContentLoaded", function () {
   })();
 })();
 
-// Ring of AI agents on the homepage: the cards stand on the inside of a circle
+// Rings on the homepage (AI agents, our solutions): the cards stand on the inside of a circle
 // and turn slowly. It waits while the visitor points at it, and can be dragged.
 // Without this script the cards are a normal row that scrolls sideways.
-(function () {
-  var box = document.querySelector("[data-ring]");
-  if (!box || !("IntersectionObserver" in window)) return;
+Array.prototype.forEach.call(document.querySelectorAll("[data-ring]"), function (box) {
+  if (!("IntersectionObserver" in window)) return;
   var view = box.querySelector(".rg-view"), nav = box.querySelector(".rg-nav"), stopBtn = box.querySelector("[data-ring-stop]");
   var items = Array.prototype.slice.call(box.querySelectorAll(".rg-item")), n = items.length;
   var sign = document.documentElement.dir === "rtl" ? -1 : 1;
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var pos = 0, target = null, over = false, seen = false, stopped = still, drag = null, last = 0, raf = 0, moved = false;
+  // "front": seen from outside, as in the owner's photo (six cards, 28 degrees apart).
+  var front = box.getAttribute("data-ring") === "front";
+  var wide = 0, edge = 1.4;
+  function drawFront() {
+    var w = items[0].offsetWidth, step = 0.49, R = w * 1.11 / (2 * Math.tan(step / 2));
+    // Past this angle a card would show its back: it fades out just before.
+    if (w !== wide) { wide = w; edge = Math.acos(R / (R + (parseFloat(getComputedStyle(view).perspective) || 2500))) - 0.03; }
+    for (var i = 0; i < n; i++) {
+      var o = ((i - pos) % n + n) % n; if (o > n / 2) o -= n;
+      var a = o * step, el = items[i], shown = Math.abs(a) < edge;
+      el.style.visibility = shown ? "visible" : "hidden";
+      if (!shown) continue;
+      el.style.opacity = Math.min(1, (edge - Math.abs(a)) * 9).toFixed(2);
+      el.style.transform = "translate3d(calc(-50% + " + (sign * R * Math.sin(a)).toFixed(1) + "px),0," + (-R * (1 - Math.cos(a))).toFixed(1) + "px) rotateY(" + (sign * a * 57.2958).toFixed(2) + "deg)";
+      el.style.zIndex = Math.round(20 - Math.abs(o) * 2);
+    }
+  }
   function draw() {
+    if (front) return drawFront();
     var w = items[0].offsetWidth, step = w < 280 ? 0.46 : 0.51, R = (w + (w < 280 ? 14 : 24)) / (2 * Math.tan(step / 2));
     for (var i = 0; i < n; i++) {
       var o = ((i - pos) % n + n) % n; if (o > n / 2) o -= n;
@@ -1223,7 +1240,7 @@ document.addEventListener("DOMContentLoaded", function () {
   window.addEventListener("resize", draw);
   draw();
   new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen && !raf) { last = 0; raf = requestAnimationFrame(tick); } }).observe(box);
-})();
+});
 
 // WhatsApp AI example on the homepage: the messages appear one by one when the
 // chat comes into view, and the buttons change the example.
