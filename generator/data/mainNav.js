@@ -16,7 +16,10 @@ const SOLUTIONS = [
 const NAV = [
   {
     name: "Solutions", href: "/solutions/", wide: true,
-    items: SOLUTIONS.filter((s) => !["Odoo", "Business Central"].includes(s.name)),
+    // The payroll calculator has its own line here (asked by the owner, 28 Dec
+    // 2026). It is a free tool, so it is not in SOLUTIONS, which the home page uses.
+    items: SOLUTIONS.filter((s) => !["Odoo", "Business Central"].includes(s.name))
+      .flatMap((s) => (s.name === "HR and Payroll" ? [s, { name: "Payroll Calculator", href: "/lebanon/payroll-guide", icon: "logos/payroll-calculator.svg" }] : [s])),
     // The systems we implement: every Zoho app by group, the Odoo apps and
     // Microsoft, as on the site before 26 Dec (asked by the owner, 28 Dec 2026).
     // Never call this "partners": CSP4TECH is an official partner of Zoho only.

@@ -25,7 +25,17 @@ module.exports = function solutionsIndex(entries, section, products) {
       </div>
     </div>
   </section>
-
+${section.key === "solutions" ? `
+  <section class="section-alt">
+    <div class="container split-head">
+      <div><h2>Payroll Calculator for Lebanon</h2></div>
+      <div class="split-head-aside">
+        <p>Enter a salary and see the NSSF, the salary tax, the transport, what the employee receives and what the company pays. It is free, in dollars and pounds, for up to 20 employees.</p>
+        <p><a href="/lebanon/payroll-guide" class="btn btn-primary">Open the calculator</a></p>
+      </div>
+    </div>
+  </section>
+` : ""}
   ${groups
     .map(
       (g, i) => `

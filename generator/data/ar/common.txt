@@ -163,3 +163,7 @@ Do you set up ERP software in Bahrain? => هل تجهّزون نظام ERP في 
 ERP software in Bahrain => نظام ERP في البحرين
 Do you set up ERP software in Iraq? => هل تجهّزون نظام ERP في العراق؟
 ERP software in Iraq => نظام ERP في العراق
+Payroll Calculator => حاسبة الرواتب
+Payroll Calculator for Lebanon => حاسبة الرواتب في لبنان
+Enter a salary and see the NSSF, the salary tax, the transport, what the employee receives and what the company pays. It is free, in dollars and pounds, for up to 20 employees. => أدخل الراتب لترى الضمان وضريبة الرواتب وبدل النقل وما يحصل عليه الموظف وما تدفعه الشركة. الحاسبة مجانية، بالدولار والليرة، حتى 20 موظفاً.
+Open the calculator => افتح الحاسبة
