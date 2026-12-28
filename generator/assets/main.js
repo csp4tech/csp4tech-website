@@ -632,11 +632,11 @@ document.addEventListener("DOMContentLoaded", function () {
     var day = get("weekday"), mins = parseInt(get("hour"), 10) * 60 + parseInt(get("minute"), 10);
     var workday = day !== "Sun";
     if (workday && mins >= 540 && mins < 1080) {
-      el.textContent = "Open now in Beirut · we reply today";
+      el.textContent = CSPL("Open now in Beirut · we reply today");
       el.classList.add("is-open");
     } else {
       var next = (!workday || (day === "Sat" && mins >= 1080)) ? "Monday" : (mins < 540 ? "today" : "tomorrow");
-      el.textContent = "Closed now · opens " + next + " at 9:00 AM (Beirut) · WhatsApp anytime";
+      el.textContent = CSPL("Closed now · opens " + next + " at 9:00 AM (Beirut) · WhatsApp anytime");
     }
   } catch (e) {}
 })();
@@ -906,12 +906,12 @@ document.addEventListener("DOMContentLoaded", function () {
         var more = document.createElement("button");
         more.type = "button";
         more.className = "btn btn-outline-brand m-more";
-        var label = "Show all " + items.length;
+        var label = CSPL("Show all") + " " + items.length;
         more.textContent = label;
         more.setAttribute("aria-expanded", "false");
         more.addEventListener("click", function () {
           var open = g.classList.toggle("is-expanded");
-          more.textContent = open ? "Show less" : label;
+          more.textContent = open ? CSPL("Show less") : label;
           more.setAttribute("aria-expanded", open ? "true" : "false");
           if (!open) g.scrollIntoView({ block: "start" });
         });
@@ -1126,7 +1126,7 @@ document.addEventListener("DOMContentLoaded", function () {
     name.textContent = t.getAttribute("data-name");
     text.textContent = t.getAttribute("data-text");
     link.href = t.getAttribute("data-href");
-    link.setAttribute("aria-label", "Learn more about " + t.getAttribute("data-name"));
+    link.setAttribute("aria-label", CSPL("Learn more about") + " " + t.getAttribute("data-name"));
     info.classList.remove("is-swap"); void info.offsetWidth; info.classList.add("is-swap");
   }
   function stop() { if (timer) { clearInterval(timer); timer = null; } }
