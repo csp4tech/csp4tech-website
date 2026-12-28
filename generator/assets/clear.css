@@ -684,3 +684,6 @@ html[data-theme="dark"] .ns-all { color: #9DB8F5; }
 }
 .acc-checked + .acc-rules-wrap { margin-top: 40px; }
 @media (min-width: 1000px) { .grid.pg-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ct-hero .inv-sum table { min-width: 0; } .ct-hero .inv-sum td:last-child { white-space: nowrap; padding-left: 12px; }
+@media (min-width: 961px) and (max-width: 1240px) { .ct-hero > .container { gap: 32px; } .ct-hero .inv { padding: 22px 20px 16px; } .ct-hero .inv-sum { gap: 14px; } html:not([dir="rtl"]) .ct-hero .inv-sum td span { display: block; margin: 0; text-align: left; } }
+@media (max-width: 400px) { .ct-hero .inv { padding: 20px 16px 16px; } .ct-hero .inv-top { flex-wrap: wrap; } }
