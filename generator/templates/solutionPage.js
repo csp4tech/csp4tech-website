@@ -116,7 +116,7 @@ module.exports = function solutionPage(entry, siblings, products, section) {
     blocks.push(`
     <div class="container">
       <div class="section-head">
-        <span class="kicker">${h.example ? "Example" : "A real example"}</span>
+        <span class="kicker">Example</span>
         <h2>${h.example || `Watch the ${x.agent} at work`}</h2>
         <p>${h.exampleLead || `One run of the agent from start to finish, exactly as it happens inside ${x.app}.`}</p>
       </div>
