@@ -123,8 +123,10 @@ function footer(path) {
           </div>
         </div>
       </div>
-      <ul class="foot-creds" aria-label="Partnerships and certifications">
+      <ul class="foot-creds" aria-label="Experience, partnerships and certifications">
         <li><img src="/images/zoho-partner-badge.png" alt="Zoho Authorized Partner" width="150" height="42" loading="lazy"></li>
+        <li><b>${config.stats.projectsDelivered}</b><span>Projects delivered</span></li>
+        <li><b>Since ${config.stats.founded}</b><span>Implementing systems</span></li>
         <li><b>Zoho Emerging Partner, Lebanon</b><a href="https://www.zoho.com/partners/awards.html" target="_blank" rel="noopener">Zoho Partner Awards 2024</a></li>
         <li><b>ISO 27001:2022</b><span>Information security</span></li>
         <li><b>ISO 9001:2015</b><span>Quality management</span></li>

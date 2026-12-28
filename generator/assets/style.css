@@ -2490,10 +2490,6 @@ i.busy { background: #E9A27A; } i.free { background: #7FC4A5; } i.clean { backgr
 .hx-partners > img { height: 38px; width: auto; }
 .hx-p { display: inline-flex; align-items: center; gap: 8px; color: #5B6673; }
 .hx-p small { font-size: .74rem; line-height: 1.2; }
-.hx-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; color: #5B6673; font-size: .9rem; }
-.hx-facts li { display: flex; align-items: center; gap: 7px; }
-.hx-facts li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--color-primary); }
-.hx-facts b { color: var(--color-ink); }
 /* Connected-systems diagram */
 .hx-art { position: relative; width: 420px; height: 420px; justify-self: center; }
 .hx-lines { position: absolute; inset: 0; width: 100%; height: 100%; }

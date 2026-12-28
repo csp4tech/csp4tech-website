@@ -260,11 +260,6 @@ const NODES = [
 ];
 
 module.exports = function homeHero(config) {
-  const trust = [
-    `<b>${config.stats.projectsDelivered}</b> projects delivered`,
-    `Implementing since <b>${config.stats.founded}</b>`,
-    `<b>ISO 9001</b> &amp; <b>ISO 27001</b> certified`,
-  ];
   return `
   <section class="hx">
     <div class="container hx-top">
@@ -275,7 +270,6 @@ module.exports = function homeHero(config) {
           <a href="/get-started" class="btn hx-btn-main">Start free trial</a>
           <a href="/contact-us" class="hx-second" data-open-contact data-contact-mode="demo">Request a demo</a>
         </div>
-        <ul class="hx-facts">${trust.map((t) => `<li>${t}</li>`).join("")}</ul>
       </div>
       <div class="hx-art" aria-hidden="true">
         <span class="hx-orbit hx-orbit-1"></span>
