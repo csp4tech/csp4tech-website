@@ -468,6 +468,24 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   })();
 
+  // Solutions menu: pointing at Zoho, Odoo or Microsoft shows its apps. On a
+  // touch screen the first tap shows them and the second opens the page.
+  (function () {
+    var box = document.querySelector("[data-systems]");
+    if (!box) return;
+    var tabs = Array.prototype.slice.call(box.querySelectorAll("[data-system]")), t;
+    function show(tab) {
+      tabs.forEach(function (x) { x.classList.toggle("is-on", x === tab); });
+      box.querySelectorAll("[data-pane]").forEach(function (p) { p.hidden = p.getAttribute("data-pane") !== tab.getAttribute("data-system"); });
+    }
+    tabs.forEach(function (tab) {
+      tab.addEventListener("pointerenter", function (e) { if (e.pointerType !== "mouse") return; clearTimeout(t); t = setTimeout(function () { show(tab); }, 110); });
+      tab.addEventListener("pointerleave", function () { clearTimeout(t); });
+      tab.addEventListener("focus", function () { if (tab.matches(":focus-visible")) show(tab); });
+      tab.addEventListener("click", function (e) { if (!tab.classList.contains("is-on")) { e.preventDefault(); show(tab); } });
+    });
+  })();
+
   // ---------- Desktop menus: click to open, forgiving hover ----------
   // Before: menus opened only on hover and closed the instant the pointer
   // crossed the gap; clicking the name left the page. Now:

@@ -31,3 +31,5 @@ a[href^="tel:"], a[href^="mailto:"] { direction: ltr; unicode-bidi: isolate; tex
 .about-hero .hero-bg img { object-position: 0 50%; }
 @media (min-width: 861px) { .about-hero .hero-bg::after { background: linear-gradient(270deg, rgba(3,42,39,.75) 0%, rgba(3,42,39,.35) 38%, rgba(3,42,39,0) 55%); } }
 main { --rx: 12%; --gx: 100%; --px: 0%; } @media (max-width: 760px) { main { --rx: 0%; } } html:not([data-theme="dark"]) .hx::before { transform: scaleX(-1); }
+
+.ns-tabs a svg { transform: rotate(90deg) !important; }

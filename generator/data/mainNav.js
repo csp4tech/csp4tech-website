@@ -16,8 +16,25 @@ const SOLUTIONS = [
 const NAV = [
   {
     name: "Solutions", href: "/solutions/", wide: true,
-    items: SOLUTIONS,
-    foot: [["All Zoho apps", "/zoho-products/"], ["All solutions", "/solutions/"]],
+    items: SOLUTIONS.filter((s) => !["Odoo", "Business Central"].includes(s.name)),
+    // The systems we implement: every Zoho app by group, the Odoo apps and
+    // Microsoft, as on the site before 26 Dec (asked by the owner, 28 Dec 2026).
+    // Never call this "partners": CSP4TECH is an official partner of Zoho only.
+    // layout.js fills in the Zoho and Odoo lists from their data files.
+    systems: {
+      title: "Systems we implement",
+      items: [
+        { id: "zoho", name: "Zoho", href: "/zoho-products/", icon: "logos/one.png", all: "All Zoho apps" },
+        { id: "odoo", name: "Odoo", href: "/odoo/", icon: "platform-logos/odoo-mark.svg", all: "More about Odoo", text: "Odoo CRM, sales, stock, manufacturing and accounting, set up from start to finish." },
+        { id: "microsoft", name: "Microsoft", href: "/platforms/microsoft", icon: "platform-logos/microsoft.svg", all: "More about Microsoft", text: "Microsoft Dynamics 365 Business Central for finance, supply chain and operations.", links: [
+          { name: "Business Central", href: "/solutions/microsoft-dynamics-365-services", icon: "platform-logos/microsoft.svg" },
+          { name: "Dynamics 365 and Power Platform", href: "/platforms/microsoft", icon: "platform-logos/microsoft.svg" },
+          { name: "Microsoft 365 with Zoho", href: "/integrations/google-workspace-microsoft-365-zoho", icon: "platform-logos/microsoft.svg" },
+          { name: "Zoho or Dynamics 365? A comparison", href: "/blog/zoho-vs-microsoft-dynamics-365", icon: "platform-logos/microsoft.svg" },
+        ] },
+      ],
+    },
+    foot: [["All solutions", "/solutions/"]],
   },
   {
     name: "Ecosystem", href: "/ecosystem", wide: true,

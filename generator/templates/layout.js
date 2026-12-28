@@ -4,6 +4,7 @@ const { arabicOf, alternates } = require("../lib/arabic");
 const config = require("../data/config");
 const { organizationSchema } = require("./schema");
 const { NAV, FOOTER } = require("../data/mainNav");
+const ODOO = require("../data/odooApps");
 const { cleanPath, cleanHtml } = require("../lib/urls");
 const { sizeAttrs } = require("../lib/imageSize");
 
@@ -33,8 +34,47 @@ function groupByCategory(products) {
 const CHEV = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 const navIcon = (i) => (i.icon ? `<img src="/images/${i.icon}" alt="" width="22" height="22" loading="lazy" decoding="async">` : "");
 
+// The apps of each system in the Solutions menu, in groups.
+function systemGroups(x, products) {
+  if (x.id === "zoho") {
+    return config.nav.productCategories
+      .map((c) => [c, products.filter((p) => p.category === c).map((p) => ({ name: p.name, href: `/zoho-products/${p.slug}`, icon: `logos/${p.logo}` }))])
+      .filter(([, items]) => items.length);
+  }
+  if (x.id === "odoo") return [["", ODOO.map((a) => ({ name: a.name, href: `/odoo/${a.slug}`, icon: `platform-logos/${a.logo}` }))]];
+  return [["", x.links]];
+}
+const appLinks = (items) => items.map((i) => `<a href="${i.href}">${navIcon(i)}<span>${i.name}</span></a>`).join("");
+
+// The Solutions menu: solutions and systems on one side, the apps of the chosen
+// system on the other. Without JavaScript the Zoho list shows.
+function systemsMenu(n, products) {
+  const S = n.systems;
+  return `
+          <li class="nav-full"><div class="nav-item has-mega">
+            <a href="${n.href}" class="nav-link" aria-haspopup="true">${n.name} ${CHEV}</a>
+            <div class="mega-menu ns" data-systems>
+              <div class="ns-rail">
+                <div class="nav-drop-list">${n.items.map((i) => `<a href="${i.href}">${navIcon(i)}${i.name}</a>`).join("")}</div>
+                <p>${S.title}</p>
+                <div class="nav-drop-list ns-tabs">${S.items.map((x, k) => `<a href="${x.href}" data-system="${x.id}"${k ? "" : ' class="is-on"'}>${navIcon(x)}<b>${x.name}</b>${CHEV}</a>`).join("")}</div>
+                <div class="nav-drop-foot">${n.foot.map(([t, h]) => `<a href="${h}">${t}</a>`).join("")}</div>
+              </div>
+              ${S.items.map((x, k) => `<div class="ns-pane ns-${x.id}" data-pane="${x.id}"${k ? " hidden" : ""}>
+                ${x.text ? `<p class="ns-lead"><b>${x.name}</b>${x.text}</p>` : ""}<div class="ns-cols">${systemGroups(x, products).map(([t, items]) => `<div class="ns-group">${t ? `<p>${t}</p>` : ""}${appLinks(items)}</div>`).join("")}</div>
+                <a href="${x.href}" class="ns-all">${x.all}</a>
+              </div>`).join("")}
+            </div>
+          </div></li>`;
+}
+
+function mobileSystems(S, products) {
+  return `<p class="mn-group">${S.title}</p>${S.items.map((x) => `<details class="mn-sys"><summary><span>${navIcon(x)}${x.name}</span></summary><div>${systemGroups(x, products).map(([t, items]) => `${t ? `<p>${t}</p>` : ""}${appLinks(items)}`).join("")}<a href="${x.href}" class="mn-all">${x.all}</a></div></details>`).join("")}`;
+}
+
 // One short dropdown per menu item (see data/mainNav.js).
-function navMenu(n) {
+function navMenu(n, products) {
+  if (n.systems) return systemsMenu(n, products);
   return `
           <li><div class="nav-item has-mega">
             <a href="${n.href}" class="nav-link" aria-haspopup="true">${n.name} ${CHEV}</a>
@@ -45,11 +85,11 @@ function navMenu(n) {
           </div></li>`;
 }
 
-function mobileMenu(n) {
+function mobileMenu(n, products) {
   return `
     <details>
       <summary>${n.name}</summary>
-      <div>${n.items.map((i) => `<a href="${i.href}">${i.name}</a>`).join("")}${(n.foot || []).map(([t, h]) => `<a href="${h}" class="mn-all">${t}</a>`).join("")}</div>
+      <div>${n.items.map((i) => `<a href="${i.href}">${i.name}</a>`).join("")}${n.systems ? mobileSystems(n.systems, products) : ""}${(n.foot || []).map(([t, h]) => `<a href="${h}" class="mn-all">${t}</a>`).join("")}</div>
     </details>`;
 }
 
@@ -60,7 +100,7 @@ function header(products, activePath) {
       <a href="/" class="brand"><img src="/images/logo-mark.png" alt="" class="brand-mark" width="31" height="34"> CSP4TECH</a>
       <nav class="primary-nav" aria-label="Primary">
         <ul>
-          ${NAV.map(navMenu).join("")}
+          ${NAV.map((n) => navMenu(n, products)).join("")}
         </ul>
       </nav>
       <div class="header-actions">
@@ -79,7 +119,7 @@ function header(products, activePath) {
   </header>
   <div class="mobile-nav">
     <a class="mn-lang lang-switch" href="${arabicOf(activePath)}" lang="ar" hreflang="ar">عربي</a>
-    ${NAV.map(mobileMenu).join("")}
+    ${NAV.map((n) => mobileMenu(n, products)).join("")}
     <button type="button" class="mn-theme" data-theme-toggle aria-label="Switch to dark mode">
       <span class="mn-theme-label"><span class="tt-moon-label">Dark mode</span><span class="tt-sun-label">Light mode</span></span>
       <svg class="tt-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
