@@ -171,7 +171,7 @@ const waCard = () => `
             <span class="wa-logo"><img src="/images/integration-logos/whatsapp.svg" alt="" width="34" height="34" loading="lazy" decoding="async"></span>
             <h4>WhatsApp AI agent with auto reply</h4>
             <p>Your customers can write at any hour. The agent replies in Arabic or English, using your own data.</p>
-            <ul>${["Replies automatically, also after working hours", "Answers questions about products, orders and appointments", "Saves the chat and creates the lead in Zoho CRM", "Passes the chat to your team when a person is needed"].map((t) => `<li>${vi(VI.check, 13)}${t}</li>`).join("")}</ul>
+            <ul>${["Replies automatically, also after working hours", "Understands voice messages and can reply with a voice", "Answers questions about products, orders and appointments", "Saves the chat and creates the lead in Zoho CRM", "Passes the chat to your team when a person is needed"].map((t) => `<li>${vi(VI.check, 13)}${t}</li>`).join("")}</ul>
             <div class="wa-act"><a href="/contact-us" class="btn btn-primary" data-open-contact data-contact-mode="demo">Request a demo</a><a href="/ai-apps/whatsapp-ai-agent" class="wa-link">Read more about it</a></div>
           </div>
           ${waDemo(3)}

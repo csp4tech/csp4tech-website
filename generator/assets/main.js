@@ -1232,7 +1232,40 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!box) return;
   var picked = false, picks = box.querySelectorAll("[data-wa-pick]"), chats = box.querySelectorAll("[data-wa-chat]");
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Voice messages: one plays at a time, and the reply of the agent follows the client.
+  var sound = null, playing = null;
+  function hush() {
+    if (sound) { sound.onended = sound.ontimeupdate = null; sound.pause(); sound = null; }
+    if (playing) { playing.setAttribute("aria-pressed", "false"); fill(playing, 0); playing = null; }
+  }
+  function fill(b, part) {
+    var bars = b.parentNode.querySelectorAll(".wa-bars i");
+    Array.prototype.forEach.call(bars, function (x, n) { x.classList.toggle("on", n < part * bars.length); });
+  }
+  function speak(b) {
+    hush();
+    var a = sound = new Audio(b.getAttribute("data-voice"));
+    playing = b; b.setAttribute("aria-pressed", "true");
+    a.ontimeupdate = function () { if (a.duration) fill(b, a.currentTime / a.duration); };
+    a.onended = function () {
+      var next = b.parentNode.nextElementSibling && b.parentNode.nextElementSibling.querySelector("[data-voice]");
+      hush();
+      if (next) speak(next);
+    };
+    var p = a.play();
+    if (p && p.catch) p.catch(function () { if (sound === a) hush(); });
+  }
+  Array.prototype.forEach.call(box.querySelectorAll("[data-voice]"), function (b) { b.addEventListener("click", function () { picked = true; if (playing === b) hush(); else speak(b); }); });
+  var langs = box.querySelectorAll("[data-wa-lang]");
+  function tongue(l) {
+    hush();
+    Array.prototype.forEach.call(langs, function (b) { var on = b.getAttribute("data-wa-lang") === l; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-wa-tongue]"), function (d) { d.hidden = d.getAttribute("data-wa-tongue") !== l; });
+  }
+  Array.prototype.forEach.call(langs, function (b) { b.addEventListener("click", function () { picked = true; tongue(b.getAttribute("data-wa-lang")); }); });
+  if (document.documentElement.lang === "ar") tongue("ar");
   function show(k) {
+    hush();
     Array.prototype.forEach.call(picks, function (b, n) { b.classList.toggle("on", n === k); b.setAttribute("aria-pressed", n === k ? "true" : "false"); });
     Array.prototype.forEach.call(chats, function (c, n) { c.classList.remove("is-play"); c.hidden = n !== k; });
     if (!still) { void chats[k].offsetWidth; chats[k].classList.add("is-play"); }

@@ -23,7 +23,7 @@ module.exports = [
       "New customers write once, get no reply and buy from someone else.",
     ],
     included: [
-      { title: "Automatic replies", text: "The agent answers at any hour, in Arabic or English, in the style of your company." },
+      { title: "Text and voice replies", text: "The agent answers at any hour, in Arabic or English. It understands voice messages and can reply with a voice message too." },
       { title: "Answers from your data", text: "It uses your products, orders, appointments and documents. We set it not to guess: if it does not find the answer, it passes the chat to your team." },
       { title: "Leads in Zoho CRM", text: "A new number becomes a new lead, with the name, the request and the full chat, given to the right salesperson." },
       { title: "Appointments and orders", text: "The customer can ask about an order or book a free time, without waiting for an employee." },
@@ -34,6 +34,7 @@ module.exports = [
     faqs: [
       { q: "What is the difference between this and the auto reply in the WhatsApp Business app?", a: "The app sends the same fixed message to everyone. The AI agent reads the question, looks in your data and writes an answer for that customer." },
       { q: "Does WhatsApp allow AI replies?", a: "Yes, when a company uses them to serve its own customers. The customer must have a clear way to reach a person, and this is part of every agent we build." },
+      { q: "Can the agent answer voice messages?", a: "Yes. It changes the voice message to text, finds the answer in your data and replies with text or with a voice message. You choose which one. The voice is made by AI, and the customer is told that an AI assistant is answering." },
       { q: "Can we keep our WhatsApp number?", a: "Usually yes. The number moves from the WhatsApp Business app to the WhatsApp Business Platform. The old chats on the phone may not move, so we check this first and choose a quiet day for the change." },
       { q: "Does it understand Lebanese and Gulf Arabic?", a: "It understands short messages in dialect well in most cases, also when they are written in English letters. We test it with real messages from your customers before the start. If a message is not clear, the agent asks again or calls your team." },
       { q: "Can the agent give a wrong answer?", a: "Any AI can make a mistake. We reduce this by giving the agent only your approved data and clear limits, and by sending the other questions to your team. We also review its chats with you after the start." },
