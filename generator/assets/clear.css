@@ -398,3 +398,7 @@ html:not([data-theme="dark"]) main > .product-hero:has(+ .section-alt)::after { 
 @media (min-width: 1700px) {
   .hx h1 { font-size: 4.1rem; max-width: 820px; } .hx-lead { font-size: 1.2rem; max-width: 720px; } .hx-art { width: 520px; height: 520px; }
 }
+/* FAQ answers keep a readable line length in the middle of the wide page. */
+.container.faq:not([class*="-faq"]) { max-width: 908px; }
+.faq details p { line-height: 1.7; }
+.od-hero .lead { max-width: 820px; } .about-founder-msg p { max-width: 860px; }
