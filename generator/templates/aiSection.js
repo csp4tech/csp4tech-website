@@ -22,7 +22,7 @@ const ico = (k, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" 
 
 const SCENARIOS = [
   {
-    say: "AI Support", tab: "Build with Vibe", tabText: "Describe a dashboard or app, get it in seconds", icon: "dash", model: "Zia", vibe: true,
+    say: "AI Support", tab: "Dashboards and apps", tabText: "Describe what you need, and Zoho CRM Vibe builds it", icon: "dash", model: "Zia", vibe: true,
     q: "Create a sales performance dashboard for December, by salesperson.",
     a: "Sales Performance · December",
     dash: {
@@ -33,33 +33,33 @@ const SCENARIOS = [
     action: ["Published", "as a new tab in Zoho CRM for the Sales team", "Open tab"],
   },
   {
-    say: "AI Support", tab: "Sales insight", tabText: "Find stalled deals and draft follow-ups", icon: "chart", model: "Zia",
-    q: "Which deals in Negotiation haven't moved in 14 days?",
-    a: "<b>4 deals</b> worth <b>$182,400</b> are stalled. The oldest has waited 23 days.",
+    say: "AI Support", tab: "Sales follow-up", tabText: "See the deals with no activity and prepare follow-up emails", icon: "chart", model: "Zia",
+    q: "Which deals have had no activity for 14 days?",
+    a: "<b>4 deals</b> worth <b>$182,400</b> have had no activity. The longest wait is 23 days.",
     rows: [["Cedar Logistics", "$64,000", "23 days"], ["Harbor Clinics", "$48,500", "17 days"], ["Northline Foods", "$41,900", "15 days"], ["Byblos Foods", "$28,000", "14 days"]],
     action: ["Follow-up agent", "drafted 4 emails", "Review &amp; send"],
   },
   {
-    say: "AI Support", tab: "Collect payments", tabText: "Spot overdue invoices and prepare reminders", icon: "invoice", model: "Claude",
+    say: "AI Support", tab: "Overdue invoices", tabText: "See which customers are late and prepare reminders", icon: "invoice", model: "Claude",
     q: "Which customers have overdue invoices over $5,000?",
-    a: "<b>3 customers</b> owe <b>$41,750</b> in total. Reminders are ready to send.",
+    a: "<b>3 customers</b> owe <b>$41,750</b> in total. The reminders are ready for your approval.",
     rows: [["Byblos Foods", "$18,200", "34 days"], ["Olaya Office Supply", "$14,300", "21 days"], ["Marina Clinics", "$9,250", "12 days"]],
     action: ["Payment agent", "prepared 3 reminders", "Approve &amp; send"],
   },
   {
-    say: "AI Support", tab: "Support at 2 a.m.", tabText: "Summarise tickets and answer the routine ones", icon: "support", model: "ChatGPT",
+    say: "AI Support", tab: "Customer support", tabText: "Summarise support requests and prepare the replies", icon: "support", model: "ChatGPT",
     q: "Summarise today's urgent support tickets.",
-    a: "<b>5 urgent tickets.</b> 3 are about delivery delays from one warehouse; 2 are routine and already answered.",
-    rows: [["Delivery delay #5521", "Warehouse", "Assigned"], ["Delivery delay #5524", "Warehouse", "Assigned"], ["Password reset #5530", "Routine", "Answered"]],
-    action: ["Support agent", "answered 2 routine tickets", "See replies"],
+    a: "<b>5 urgent tickets.</b> 3 are delivery delays from one warehouse. 2 are common questions, and the replies are ready for your approval.",
+    rows: [["Delivery delay #5521", "Warehouse", "Assigned"], ["Delivery delay #5524", "Warehouse", "Assigned"], ["Password reset #5530", "Account", "Reply ready"]],
+    action: ["Support agent", "prepared 2 replies", "Review &amp; send"],
   },
 ];
 
 const AGENTS = [
-  ["inventory.svg", "ERP Agent", "Watches stock and orders, flags shortages and drafts purchase orders for your approval."],
-  ["crm.svg", "CRM Agent", "Scores new leads, routes them to the right salesperson and reminds them to follow up."],
-  ["books.svg", "Accounting Agent", "Matches payments to invoices and drafts polite reminders for overdue customers."],
-  ["people.svg", "HR Agent", "Answers staff questions on leave and policies, and prepares requests for HR to approve."],
+  ["inventory.svg", "ERP Agent", "Checks stock and orders, alerts you to shortages and prepares purchase orders for approval."],
+  ["crm.svg", "CRM Agent", "Ranks new leads, assigns each one to the right salesperson and reminds them to follow up."],
+  ["books.svg", "Accounting Agent", "Matches payments with invoices and prepares reminders for late customers."],
+  ["people.svg", "HR Agent", "Answers staff questions about leave and company policies, and prepares requests for HR to approve."],
 ];
 
 
@@ -292,8 +292,8 @@ module.exports = function aiSection() {
     <div class="container">
       <div class="section-head aix-head">
         <span class="aix-kicker">${SPARK} AI built into your system</span>
-        <h2>Hire AI agents that work <span class="aix-grad">inside your business</span></h2>
-        <p>Every system we deliver comes with AI built in. Ask questions in plain language, let agents handle routine work, and connect Claude or ChatGPT to your own data through Zoho MCP, within each user's permissions.</p>
+        <h2>AI agents that work <span class="aix-grad">with your team</span></h2>
+        <p>Ask a question and get the answer from your own business data. AI agents prepare the routine work, and your team reviews and approves it.</p>
       </div>
 
       <div class="aix-stage" data-aix>
@@ -327,14 +327,14 @@ module.exports = function aiSection() {
             <span class="aix-field"><span data-aix-typed></span><i class="aix-caret"></i></span>
             <span class="aix-send"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></span>
           </div>
-          <p class="aix-note">Demo with sample data &middot; reads only what each user's role allows</p>
+          <p class="aix-note">Example with sample data. Each user sees only what their role allows.</p>
         </div>
       </div>
 
       <div class="aix-agents">
         <div class="aix-agents-head">
-          <h3>Ready-made AI agents, set up for your team</h3>
-          <p>They work on your live records day and night. Anything that reaches a customer or moves money waits for a person to approve it.</p>
+          <h3>An AI agent for each department</h3>
+          <p>Each agent works with your own records. Messages to customers and payments always wait for a person to approve them.</p>
         </div>
         <div class="aix-agent-grid">
           ${AGENTS.map(
@@ -344,7 +344,7 @@ module.exports = function aiSection() {
               <img src="${L(logo)}" alt="" width="40" height="40" loading="lazy" decoding="async">
               <span class="aix-agent-tag">${SPARK} ${["ERP","CRM","Accounting","HR"][i]}</span>
             </div>
-            <div class="aix-agent-body"><h4>${name}</h4><p>${text}</p><span class="aix-agent-more">See a real example →</span></div>
+            <div class="aix-agent-body"><h4>${name}</h4><p>${text}</p><span class="aix-agent-more">See an example →</span></div>
           </a>`
           ).join("")}
         </div>
@@ -354,7 +354,7 @@ module.exports = function aiSection() {
         <div class="aix-mcp-text">
           <div class="aix-mcp-logos" aria-hidden="true">${mlogo("Zia", 26, "aix-mcp-logo")}${mlogo("Claude", 26, "aix-mcp-logo")}${mlogo("ChatGPT", 26, "aix-mcp-logo")}</div>
           <h3>Works with Zia, Claude and ChatGPT</h3>
-          <p>Zoho MCP lets the AI assistant your team already uses look things up and get work done in your Zoho apps, safely and only within each user's permissions.</p>
+          <p>If your team already uses Claude or ChatGPT, we connect it to your Zoho apps through Zoho MCP. Each user sees and changes only what their permissions allow.</p>
         </div>
         <div class="aix-flow" aria-label="Claude, ChatGPT and other MCP apps connect through Zoho MCP to your Zoho apps">
           <div class="aix-flow-col">
@@ -371,7 +371,7 @@ module.exports = function aiSection() {
 
       <div class="aix-cta">
         <a href="/ai-apps/ai-agent-development" class="btn btn-primary">Build an AI agent for your business</a>
-        <a href="/contact-us" class="btn btn-outline-brand" data-open-contact data-contact-mode="demo">See it with your data</a>
+        <a href="/contact-us" class="btn btn-outline-brand" data-open-contact data-contact-mode="demo">Request a demo</a>
       </div>
     </div>
   </section>`;

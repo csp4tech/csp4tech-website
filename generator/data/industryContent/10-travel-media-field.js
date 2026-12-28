@@ -192,7 +192,7 @@ module.exports = {
     "MC-02": {
       term: "Video Production CRM", single: "production company",
       intro: "Briefs, quotes, clients, projects, shoot days, crew, equipment, edits, revisions and deliveries for a video production company, in Zoho.",
-      why: "Production companies juggle crews, gear and revisions across projects. Over-runs hide in all three.",
+      why: "Production companies manage crews, equipment and revisions across projects. Extra costs can come from all three.",
       pains: ["Equipment is double booked.", "Freelancers are booked by phone.", "Revisions go beyond scope.", "Projects are billed late."],
       auto: [
         { t: "Equipment booking", d: "Shoot days reserve equipment." },

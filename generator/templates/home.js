@@ -21,7 +21,7 @@ const about = () => `
         <p>CSP4TECH is a technology company with offices in Beirut, Riyadh and Noida, and active in the UAE. Since ${config.stats.founded}, we have delivered more than ${config.stats.projectsDelivered.replace("+", "")} projects for businesses in Lebanon, the Gulf, Iraq and North Africa.</p>
         <p>Our work covers four areas: ERP and CRM, accounting and HR, AI and custom applications, and training and support. We serve companies of every size, and we set up each system around the way the client works.</p>
         <p>We choose the platform that fits you: Zoho, Odoo or Microsoft Dynamics 365 Business Central. We are certified to ISO 9001 and ISO 27001, we are a Zoho Authorized Partner, and we were named Zoho Emerging Partner for Lebanon in the 2024 Zoho Partner Awards.</p>
-        <p>We know how business is done in the region: more than one currency in the same accounts, different tax and payroll rules in each country, and teams that work in Arabic and English. Our consultants stay with you from the first meeting to everyday use.</p>
+        <p>We know the region well: companies that work in more than one currency, tax and payroll rules that change from country to country, and teams that work in Arabic and English. Our consultants stay with you from the first meeting to daily use.</p>
         <div class="ab-actions">
           <a href="/about" class="btn ab-main">About our company</a>
           <a href="/locations" class="ab-link">See our locations</a>
@@ -73,18 +73,18 @@ const connects = () => {
   return `
   <section class="con">
     <div class="container">
-      <div class="section-head"><h2>Connected to the tools you already use</h2><p>WhatsApp, social media, SAP, your online shop and your email work together with your business system.</p></div>
+      <div class="section-head"><h2>Connected to the tools you already use</h2><p>We connect WhatsApp, social media, SAP, your online shop and your email to your business system.</p></div>
       <div class="con-line"><div class="con-track">${list()}${list(true)}</div></div>
-      <p class="center-link"><a href="/ecosystem">See what we connect</a></p>
+      <p class="center-link"><a href="/ecosystem">See all integrations</a></p>
     </div>
   </section>`;
 };
 
 const WHY = [
-  ['<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>', "We listen first", "We learn how your business works before we recommend any software."],
-  ['<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>', "Set up for your market", "Your currencies, VAT, payroll and e-invoicing rules, country by country."],
-  ['<path d="M3 6h7a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H3zM21 6h-5a3 3 0 0 0-3 3v11a2 2 0 0 1 2-2h6z"/>', "Training in Arabic or English", "Your team learns on your own system, in the language they work in."],
-  ['<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/>', "Support after launch", "You keep working with the same team that built your system."],
+  ['<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>', "We start with your business", "We learn how your company works before we recommend any software."],
+  ['<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>', "Set up for your market", "Currencies, VAT, payroll and e-invoicing follow the rules of your country."],
+  ['<path d="M3 6h7a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H3zM21 6h-5a3 3 0 0 0-3 3v11a2 2 0 0 1 2-2h6z"/>', "Training in Arabic or English", "Your team learns on your own system, in the language they prefer."],
+  ['<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/>', "Support after launch", "The team that built your system continues to support you."],
 ];
 const why = () => `
   <section class="section-alt">
@@ -104,7 +104,7 @@ const clients = () => {
   return `
   <section class="section-alt">
     <div class="container">
-      <div class="section-head"><h2>Our clients</h2><p>Companies in the Gulf, Iraq, Lebanon and Morocco run their work on systems we delivered.</p></div>
+      <div class="section-head"><h2>Our clients</h2><p>Companies in the Gulf, Iraq, Lebanon and Morocco use systems we delivered.</p></div>
       ${row(all.slice(0, half), false)}${row(all.slice(half), true)}
       <p class="center-link"><a href="/clients" class="btn btn-primary">View all clients</a><a href="/case-studies/">Read success stories</a></p>
     </div>
@@ -116,7 +116,7 @@ const contact = () => `
     <div class="container">
       <div class="cta-band">
         <h2>Tell us what you need</h2>
-        <p>Describe how your business works today. We reply within one business day with a clear plan, in Arabic or English.</p>
+        <p>Tell us how your company works today. We reply within one business day, in Arabic or English, and suggest the next step.</p>
         <a href="/contact-us" class="btn btn-accent" data-open-contact>Book a free consultation</a>
       </div>
     </div>

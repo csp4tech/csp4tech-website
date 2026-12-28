@@ -230,7 +230,7 @@ module.exports = {
   practice: {
     heading: "Zoho Practice for accounting firms",
     paragraphs: [
-      "Accounting firms juggle many clients, deadlines and document requests at once. Zoho Practice organises client engagements, recurring tasks, deadlines and a client portal for exchanging documents, built to work alongside Zoho Books.",
+      "Accounting firms manage many clients, deadlines and document requests at the same time. Zoho Practice organises client engagements, recurring tasks, deadlines and a client portal for exchanging documents, built to work alongside Zoho Books.",
       "Availability depends on country, so we first check whether Zoho Practice fits your firm's location. Where it does, we set up your clients, services, recurring work and portal; where it does not, we build the same workflow with Zoho Projects or Zoho Creator.",
     ],
     points: ["Client and engagement tracking", "Recurring tasks and deadlines", "Client portal for documents", "Team workload and capacity", "Works alongside Zoho Books client files"],

@@ -196,7 +196,7 @@ module.exports = {
     "FS-04": {
       term: "Sports Club Management Software", single: "sports club",
       intro: "Members, families, teams, coaches, court bookings, events and fees for a sports club, inside Zoho CRM.",
-      why: "Clubs juggle memberships, court bookings and teams. Each usually has its own spreadsheet and its own person.",
+      why: "Clubs manage memberships, court bookings and teams. Each one is often kept in a separate spreadsheet.",
       pains: ["Court bookings are made by phone and clash.", "Family memberships are hard to bill.", "Team rosters live with each coach.", "Maintenance jobs are reported by word of mouth."],
       auto: [
         { t: "Court booking", d: "Members book courts online within the rules you set, and the facility usage chart fills itself." },

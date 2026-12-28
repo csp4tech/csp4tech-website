@@ -201,7 +201,7 @@ function contactModal(path) {
       </button>
       <aside class="cm-why">
         <span class="cm-pill">Why businesses choose ${config.siteName}</span>
-        <p class="cm-why-title">Systems built around how your business really works, by a team that picks up the phone.</p>
+        <p class="cm-why-title">Systems set up around the way your business works, by a team that is easy to reach.</p>
         <ul class="cm-markets" aria-label="Where we work">
           ${markets.map((m) => `<li>${m}</li>`).join("")}
         </ul>

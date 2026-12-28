@@ -30,7 +30,7 @@ module.exports = (icon) => {
   return `
   <section class="sa" data-sectors>
     <div class="container">
-      <div class="section-head"><h2>Sectors we serve</h2><p>Choose your sector and see what we build for it.</p></div>
+      <div class="section-head"><h2>Sectors we serve</h2><p>Choose your sector to see an example of the system.</p></div>
       <div class="sa-stage">
         <svg class="sa-bg" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="sa-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A3B55"/><stop offset=".5" stop-color="#101A2B"/></linearGradient></defs>${rings}<circle class="sa-wave" cx="550" cy="${BASE}" r="130"/><circle class="sa-wave sa-wave-2" cx="550" cy="${BASE}" r="130"/>${dots}<path d="M0 ${BASE}H${W}" stroke="#5B6B82" stroke-width="1.5"/></svg>
         <div class="sa-hub" aria-hidden="true"><b>CSP4TECH</b></div>
@@ -44,7 +44,7 @@ module.exports = (icon) => {
           </li>`;
         }).join("")}</ul>
       </div>
-      <p class="sa-text" aria-live="polite"><span>Every sector page shows sample dashboards for each type of business.</span></p>
+      <p class="sa-text" aria-live="polite"><span>Each sector page has example dashboards for different types of business.</span></p>
       <p class="center-link"><a href="/industries/" class="btn">See all industries</a></p>
     </div>
   </section>`;

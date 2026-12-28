@@ -38,10 +38,10 @@ module.exports = [
   },
   {
     slug: "contracts", name: "Zoho Contracts", category: "Sales & CRM", logo: "contracts.png",
-    tagline: "Draft, negotiate, and track contracts without the email chaos.",
+    tagline: "Write, negotiate and track your contracts in one place.",
     description: "Contracts manages the full contract lifecycle — templates, redlines, approvals, e-signature, and renewal alerts — so nothing important expires quietly in someone's inbox.",
     features: ["Clause & template library", "Approval workflows", "E-signature built in", "Renewal & expiry alerts"],
-    useCase: "Best for teams juggling vendor, client, or employment contracts on tight timelines."
+    useCase: "Best for teams that manage many vendor, client or employment contracts."
   },
   {
     slug: "forms", name: "Zoho Forms", category: "Sales & CRM", logo: "forms.png",
@@ -71,7 +71,7 @@ module.exports = [
     tagline: "Expense reports your team can file from their phone.",
     description: "Expense lets employees snap a receipt, categorize it, and submit — with approval chains and policy checks running automatically before it ever hits accounting.",
     features: ["Receipt scanning (mobile)", "Approval workflows", "Policy & budget checks", "Direct sync to Zoho Books"],
-    useCase: "Best for teams tired of chasing paper receipts and manual expense spreadsheets."
+    useCase: "Best for teams that still collect paper receipts and type expenses into spreadsheets."
   },
   {
     slug: "checkout", name: "Zoho Checkout", category: "Finance & Operations", logo: "checkout.png",
@@ -141,7 +141,7 @@ module.exports = [
   {
     slug: "workerly", name: "Zoho Workerly", category: "HR & Payroll", logo: "workerly.png",
     tagline: "Staffing agency operations, from placement to invoicing.",
-    description: "Workerly helps staffing agencies manage temp workers, client placements, timesheets, and billing in one place, instead of juggling spreadsheets per client.",
+    description: "Workerly helps staffing agencies manage temporary workers, client placements, timesheets and billing in one place.",
     features: ["Temp worker database", "Client placement tracking", "Digital timesheets", "Placement-based invoicing"],
     useCase: "Best for staffing and recruitment agencies placing temporary or contract workers."
   },
@@ -156,7 +156,7 @@ module.exports = [
   // ---------- Service & Support ----------
   {
     slug: "desk", name: "Zoho Desk", category: "Service & Support", logo: "desk.svg",
-    tagline: "Support tickets that don't fall through the cracks.",
+    tagline: "Every support ticket has an owner, a status and a deadline.",
     description: "Desk organizes support requests from email, chat, and social into one ticket queue, with SLAs and automation so nothing sits unanswered.",
     features: ["Multi-channel ticketing", "SLA & escalation rules", "Knowledge base builder", "Customer satisfaction surveys"],
     useCase: "Best for support teams that need structure once email alone stops scaling."

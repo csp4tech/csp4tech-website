@@ -307,6 +307,7 @@ main > .section-alt:not(.about-hero) { background: rgba(15,94,87,.045); }
 @media (max-width: 480px) { .lb-tb table { font-size: .84rem; } .lb-tb :is(th, td):first-child { width: 46px; } }
 
 /* Titles: one flat green for the coloured words */
+.aix-head h2 { text-wrap: balance; }
 .aix-head h2 span, .aix-head h2 em { background: none; -webkit-text-fill-color: currentColor; color: var(--color-primary); }
 .ab, .sa, .site-footer { position: relative; isolation: isolate; }
 @media (max-width: 860px) { .vb-hero .vb-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } }

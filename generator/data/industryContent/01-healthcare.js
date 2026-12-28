@@ -126,7 +126,7 @@ module.exports = {
     "HW-08": {
       term: "Laboratory Management Dashboard", single: "laboratory",
       intro: "Test orders, samples, home collections, turnaround time and referring doctors for a medical lab, on one Zoho CRM screen. Built around your lab system, not instead of it.",
-      why: "Labs live and die by turnaround time and doctor referrals, yet both are often measured once a year.",
+      why: "Labs depend on fast results and doctor referrals, but many measure them only once a year.",
       pains: ["Home collection requests come in by phone and get lost.", "Nobody knows which doctors send the most patients.", "Critical results depend on someone remembering to call.", "Machine calibration dates are on a sticker."],
       auto: [
         { t: "Results-ready messages", d: "Patients get a message as soon as their results are released, with a secure way to receive them." },
@@ -187,7 +187,7 @@ module.exports = {
     "HW-13": {
       term: "Therapy Practice Software", single: "therapy practice",
       intro: "Sessions, intake forms, waiting lists, online sessions and packages for psychologists and therapists, with private notes kept private. Built inside Zoho CRM.",
-      why: "Therapy practices need privacy first and admin second. The admin still eats hours every week.",
+      why: "Therapy practices need strong privacy, and they also spend many hours on administration every week.",
       pains: ["Intake forms are emailed back and forth.", "The waiting list is a document nobody updates.", "Session notes must be protected from admin staff.", "Missed sessions and late payments are awkward to chase."],
       auto: [
         { t: "Intake before the first session", d: "New clients get an online intake form, and the therapist sees it before they meet." },

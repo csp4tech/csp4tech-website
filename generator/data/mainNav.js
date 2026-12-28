@@ -3,11 +3,11 @@
 const sectors = require("./sectors");
 
 const SOLUTIONS = [
-  { name: "ERP", href: "/solutions/erp-solutions-lebanon", icon: "logos/one.png", shot: "erp", text: "Sales, purchasing, stock, accounting and HR in one system, set up for VAT and for dollars and pounds side by side." },
+  { name: "ERP", href: "/solutions/erp-solutions-lebanon", icon: "logos/one.png", shot: "erp", text: "Sales, purchasing, stock, accounting and HR in one system, with VAT and more than one currency." },
   { name: "CRM", href: "/solutions/crm-software-lebanon", icon: "logos/crm.svg", shot: "crm", text: "Every lead, call, quote and WhatsApp message in one place, so your sales team always knows the next step." },
   { name: "Accounting", title: "Accounting across MENA", href: "/solutions/accounting-mena", icon: "logos/books.svg", shot: "accounting", text: "We work across the MENA region, with accounting set up for Saudi Arabia, the UAE and Lebanon." },
   { name: "HR and Payroll", href: "/solutions/payroll-software-lebanon", icon: "logos/people.svg", shot: "hr", text: "Attendance, leave, employee files and salaries, following the rules of each country you work in." },
-  { name: "Inventory", href: "/solutions/inventory-management-software", icon: "logos/inventory.svg", shot: "inventory", text: "Know what is in every warehouse, what is running low and what still has to be delivered." },
+  { name: "Inventory", href: "/solutions/inventory-management-software", icon: "logos/inventory.svg", shot: "inventory", text: "See the stock in each warehouse, the items running low and the orders still to deliver." },
   { name: "AI and Apps", href: "/ai-apps/", icon: "logos/zia.svg", shot: "ai", text: "AI agents, chatbots and custom web and mobile apps, connected to the systems you already use." },
   { name: "Odoo", href: "/odoo/", icon: "platform-logos/odoo-mark.svg", shot: "odoo", text: "Odoo CRM, sales, stock, manufacturing and accounting, set up from start to finish." },
   { name: "Business Central", href: "/solutions/microsoft-dynamics-365-services", icon: "platform-logos/microsoft.svg", shot: "bc", text: "Microsoft Dynamics 365 Business Central for finance, supply chain and operations." },

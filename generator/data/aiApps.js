@@ -333,7 +333,7 @@ module.exports = [
     metaDescription: "We build business applications with AI inside them, on Zoho Creator, Catalyst or a custom stack. Arabic and English, built and supported from Beirut.",
     intro: [
       "An AI feature is only useful when it sits inside the screen where the work happens. We build applications where the model is one part of the system, next to the records, approvals and reports that make it usable.",
-      "That means the boring parts matter: what happens when the model is wrong, who reviews it, and what gets logged. We design for that from the start rather than bolting a chat box onto a finished app."
+      "So we plan three things from the start: what happens when the AI is wrong, who reviews its work, and what is recorded."
     ],
     problems: [
       "Your team copies text into a chatbot in another browser tab, then pastes the result back by hand.",

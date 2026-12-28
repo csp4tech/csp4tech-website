@@ -136,7 +136,7 @@ module.exports = {
     "PS-06": {
       term: "Social Media Agency CRM", single: "social media agency",
       intro: "Clients, retainers, content calendars, posts, approvals, creatives, ad campaigns, leads, budgets and reports for a digital and social media agency, in Zoho.",
-      why: "Social agencies juggle dozens of calendars and approvals. Monthly reports eat days.",
+      why: "Social media agencies manage many calendars and approvals, and monthly reports take days to prepare.",
       pains: ["Content approvals are chased on WhatsApp.", "Reports are built by hand each month.", "Leads from ads are not followed up by clients.", "Retainer renewals are noticed late."],
       auto: [
         { t: "Content approvals", d: "Posts are sent for approval and reminded until approved." },

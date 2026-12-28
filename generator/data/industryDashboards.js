@@ -427,7 +427,7 @@ module.exports = [
 ],
 "label": "HEALTHCARE",
 "newButton": "+ New Patient",
-"headline": "Keep every chair busy and every patient smiling.",
+"headline": "Appointments, treatment plans and payments in one view.",
 "sub": "Appointments, treatment plans, recalls and payments by dentist.",
 "kpis": [
 {
@@ -8385,7 +8385,7 @@ module.exports = [
 ],
 "label": "FOOD & HOSPITALITY",
 "newButton": "+ New Order",
-"headline": "Fast lines, fresh coffee, loyal regulars.",
+"headline": "Orders, loyalty and stock in one view.",
 "sub": "Orders by hour, best sellers, loyalty cards and bean stock.",
 "kpis": [
 {

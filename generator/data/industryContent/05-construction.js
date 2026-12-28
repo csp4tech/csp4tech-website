@@ -76,7 +76,7 @@ module.exports = {
     "CD-04": {
       term: "Sanitary Showroom CRM", single: "sanitary showroom",
       intro: "Leads, contractor accounts, quotes, orders, stock, back orders and deliveries for a bathroom and sanitary showroom, in Zoho CRM.",
-      why: "Showrooms sell to homeowners and contractors on credit. Back orders and credit limits cause most of the headaches.",
+      why: "Showrooms sell to homeowners and contractors on credit. Back orders and credit limits need close follow-up.",
       pains: ["Contractor credit is extended without a clear limit.", "Back orders are forgotten until the client calls.", "Tile samples go out and are not returned.", "Deliveries are scheduled on paper."],
       auto: [
         { t: "Credit limits", d: "Contractor orders over their limit wait for approval." },

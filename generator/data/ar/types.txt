@@ -1001,7 +1001,7 @@ Custom screens for the parts of a sanitary showroom that no standard app covers.
 The five numbers a sanitary showroom checks first => أهم خمسة أرقام لمعرض أدوات صحية
 sales per month, sales by category, and three quick checks: credit due (contractors), tiles out (samples), customer rating (reviews). => المبيعات شهرياً، والمبيعات حسب الفئة، وثلاثة فحوص سريعة: ديون مستحقة (المقاولون)، بلاط خارج المعرض (العينات)، تقييم العملاء (التقييمات).
 What we hear from bathroom & sanitary showrooms => ما نسمعه من معارض الأدوات الصحية
-Showrooms sell to homeowners and contractors on credit. Back orders and credit limits cause most of the headaches. => تبيع المعارض لأصحاب المنازل وللمقاولين بالدين. والطلبات المؤجلة وحدود الدين سبب معظم المتاعب.
+Showrooms sell to homeowners and contractors on credit. Back orders and credit limits need close follow-up. => تبيع صالات العرض لأصحاب المنازل والمقاولين بالدين، وتحتاج الطلبات المؤجلة وحدود الائتمان إلى متابعة دقيقة.
 Contractor credit is extended without a clear limit. => يُمنح المقاولون ديناً من دون حد واضح.
 Back orders are forgotten until the client calls. => تُنسى الطلبات المؤجلة حتى يتصل العميل.
 Tile samples go out and are not returned. => تخرج عينات البلاط ولا تعود.
@@ -2790,7 +2790,7 @@ Runs the sports club dashboard: customers, deals, follow-ups and reports in one 
 The five numbers a sports club checks first => أهم خمسة أرقام لنادٍ
 bookings per month, facility usage, and three quick checks: this month (events), passes today (guests), open jobs (maintenance). => الحجوزات شهرياً، واستخدام المرافق، وثلاثة فحوص سريعة: هذا الشهر (فعاليات)، بطاقات اليوم (الضيوف)، وظائف مفتوحة (صيانة).
 What we hear from sports clubs => ما نسمعه من نوادي الرياضات والعائلات
-Clubs juggle memberships, court bookings and teams. Each usually has its own spreadsheet and its own person. => توفّق النوادي بين الاشتراكات وحجز الملاعب والفرق. ولكل منها عادةً جدوله وشخصه.
+Clubs manage memberships, court bookings and teams. Each one is often kept in a separate spreadsheet. => تدير النوادي الاشتراكات وحجز الملاعب والفرق، وغالباً ما يكون لكل منها جدول منفصل.
 Court bookings are made by phone and clash. => تُحجز الملاعب بالهاتف وتتعارض.
 Family memberships are hard to bill. => يصعب فوترة اشتراكات العائلات.
 Team rosters live with each coach. => تعيش قوائم الفرق مع كل مدرب.
@@ -2992,7 +2992,7 @@ Baristas => الباريستا
 Coffee Beans => حبوب القهوة
 Milk and Supplies => الحليب والمستلزمات
 Roast & Co. Café => مقهى روست أند كو
-Fast lines, fresh coffee, loyal regulars. => خدمة سريعة وقهوة طازجة وزبائن أوفياء.
+Orders, loyalty and stock in one view. => الطلبات والولاء والمخزون في شاشة واحدة.
 Orders by hour, best sellers, loyalty cards and bean stock. => الطلبات حسب الساعة والأكثر مبيعاً وبطاقات الولاء ومخزون الحبوب.
 +11% vs avg => +11% عن المتوسط
 Of all orders => من كل الطلبات
@@ -3579,7 +3579,7 @@ Runs the laboratory dashboard: customers, deals, follow-ups and reports in one p
 The five numbers a laboratory checks first => أهم خمسة أرقام لمختبر
 samples per day, tests by type, and three quick checks: checks passed (qc), calibration due (machines), top doctors (referrals). => العينات يومياً، والفحوص حسب النوع، وثلاثة فحوص سريعة: فحوص ناجحة (ضبط الجودة)، معايرة مستحقة (الأجهزة)، أهم الأطباء (توصيات).
 What we hear from laboratories => ما نسمعه من المختبرات الطبية
-Labs live and die by turnaround time and doctor referrals, yet both are often measured once a year. => تعيش المختبرات على وقت الإنجاز وإحالات الأطباء، ومع ذلك يُقاس الاثنان غالباً مرة في السنة.
+Labs depend on fast results and doctor referrals, but many measure them only once a year. => تعتمد المختبرات على سرعة النتائج وإحالات الأطباء، لكن كثيراً منها يقيس ذلك مرة واحدة في السنة.
 Home collection requests come in by phone and get lost. => تصل طلبات السحب المنزلي بالهاتف وتضيع.
 Nobody knows which doctors send the most patients. => لا أحد يعرف أي الأطباء يرسل أكبر عدد من المرضى.
 Critical results depend on someone remembering to call. => تعتمد النتائج الحرجة على من يتذكر الاتصال.
@@ -4011,7 +4011,7 @@ Runs the therapy practice dashboard: customers, deals, follow-ups and reports in
 The five numbers a therapy practice checks first => أهم خمسة أرقام لعيادة علاج نفسي
 sessions per week, therapists this week, and three quick checks: intake to review (forms), sent today (reminders), notes encrypted (privacy). => الجلسات أسبوعياً، والمعالجون هذا الأسبوع، وثلاثة فحوص سريعة: نماذج للمراجعة (النماذج)، أُرسلت اليوم (التذكيرات)، ملاحظات مشفّرة (الخصوصية).
 What we hear from psychologists & therapists => ما نسمعه من المعالجين النفسيين
-Therapy practices need privacy first and admin second. The admin still eats hours every week. => تحتاج عيادات العلاج النفسي إلى الخصوصية أولاً والإدارة ثانياً. ومع ذلك تأكل الإدارة ساعات كل أسبوع.
+Therapy practices need strong privacy, and they also spend many hours on administration every week. => تحتاج عيادات العلاج النفسي إلى خصوصية عالية، وتقضي أيضاً ساعات كثيرة في العمل الإداري كل أسبوع.
 Intake forms are emailed back and forth. => تُرسل نماذج الاستقبال ذهاباً وإياباً بالبريد.
 The waiting list is a document nobody updates. => قائمة الانتظار مستند لا يحدّثه أحد.
 Session notes must be protected from admin staff. => يجب حماية ملاحظات الجلسات من موظفي الإدارة.
@@ -5054,7 +5054,7 @@ Runs the production company dashboard: customers, deals, follow-ups and reports 
 The five numbers a production company checks first => أهم خمسة أرقام لشركة إنتاج
 projects per month, project stages, and three quick checks: booked out (equipment), on call (freelancers), client rating (reviews). => المشاريع شهرياً، ومراحل المشاريع، وثلاثة فحوص سريعة: محجوزة (المعدات)، تحت الطلب (المستقلون)، تقييم العملاء (التقييمات).
 What we hear from video production companies => ما نسمعه من شركات إنتاج الفيديو
-Production companies juggle crews, gear and revisions across projects. Over-runs hide in all three. => توفّق شركات الإنتاج بين الطواقم والمعدات والتعديلات في عدة مشاريع. ويختبئ التجاوز فيها كلها.
+Production companies manage crews, equipment and revisions across projects. Extra costs can come from all three. => تدير شركات الإنتاج الفرق والمعدات والتعديلات في عدة مشاريع، وقد تأتي التكاليف الإضافية من أي منها.
 Equipment is double booked. => تُحجز المعدات مرتين.
 Freelancers are booked by phone. => يُحجز المستقلون بالهاتف.
 Revisions go beyond scope. => تتجاوز التعديلات نطاق العمل.
@@ -5448,7 +5448,7 @@ Runs the social media agency dashboard: customers, deals, follow-ups and reports
 The five numbers a social media agency checks first => أهم خمسة أرقام لوكالة وسائل تواصل
 leads per week, results by client, and three quick checks: due this week (reports), in editing (reels), renewals (retainers). => العملاء المحتملون أسبوعياً، والنتائج حسب العميل، وثلاثة فحوص سريعة: مستحقة هذا الأسبوع (التقارير)، قيد المونتاج (الريلز)، التجديدات (العقود الشهرية).
 What we hear from digital & social media agencies => ما نسمعه من وكالات التسويق الرقمي والتواصل
-Social agencies juggle dozens of calendars and approvals. Monthly reports eat days. => توفّق وكالات التواصل بين عشرات التقاويم والموافقات. وتأكل التقارير الشهرية أياماً.
+Social media agencies manage many calendars and approvals, and monthly reports take days to prepare. => تدير وكالات التواصل الاجتماعي تقاويم وموافقات كثيرة، ويستغرق إعداد التقارير الشهرية أياماً.
 Content approvals are chased on WhatsApp. => تُلاحَق الموافقات على المحتوى عبر واتساب.
 Reports are built by hand each month. => تُبنى التقارير يدوياً كل شهر.
 Leads from ads are not followed up by clients. => لا يتابع العملاء من يصلهم من الإعلانات.

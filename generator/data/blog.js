@@ -280,7 +280,7 @@ module.exports = [
     metaTitle: "Zoho Subscriptions for Recurring Billing",
     title: "Zoho Subscriptions for Lebanese SaaS & Recurring Billing",
     date: "2026-06-16", readTime: "5 min read",
-    excerpt: "Recurring billing brings its own headaches — failed payments, plan changes, proration. Here's how to handle them without custom code.",
+    excerpt: "Recurring billing has its own challenges: failed payments, plan changes and part-month charges. Here is how to handle them without custom code.",
     body: [
       { p: "Subscription billing looks simple until you hit the edge cases: a customer upgrades mid-cycle, a card expires, someone wants to pause instead of cancel. Handling those manually doesn't scale past a handful of customers." },
       { ul: ["Automated retry logic for failed payments", "Prorated upgrades and downgrades handled automatically", "Self-service portal so customers manage their own plan", "Revenue reporting that separates new, expansion, and churned revenue"] },
