@@ -46,8 +46,8 @@ module.exports = function solutionsIndex(entries, section, products) {
             (e) => `
         <div class="card">
           <span class="kicker">${e.kicker}</span>
-          <h3>${e.title}</h3>
-          <p>${e.metaDescription}</p>
+          <h3>${e.cardTitle || e.title}</h3>
+          <p>${e.cardText || e.metaDescription}</p>
           <a href="${section.base}${e.slug}" class="btn btn-ghost btn-sm">Read more</a>
         </div>`
           )
@@ -61,8 +61,8 @@ module.exports = function solutionsIndex(entries, section, products) {
   <section${groups.length % 2 === 1 ? ` class="section-alt"` : ""}>
     <div class="container">
       <div class="cta-band">
-        <h2>Not sure which of these is your problem?</h2>
-        <p>Most clients arrive describing a symptom rather than a solution. Tell us what is slowing you down and we'll say which of these — if any — is the right starting point.</p>
+        <h2>${section.key === "markets" ? "Is your country not here?" : "Not sure which of these is your problem?"}</h2>
+        <p>${section.key === "markets" ? "Tell us where your company works. We reply within one business day, in Arabic or English, and explain how we can help." : "Most clients arrive describing a symptom rather than a solution. Tell us what is slowing you down and we'll say which of these — if any — is the right starting point."}</p>
         <a href="/contact-us" class="btn btn-accent">Book a Free Consultation</a>
       </div>
     </div>

@@ -58,7 +58,7 @@ function about() {
     <div class="container">
       <span class="about-eyebrow">About us</span>
       <h1>Making business software simple for every team we work with</h1>
-      <p>CSP4TECH is a Zoho Authorized Partner headquartered in Beirut, with offices in Riyadh and Noida, and active in the UAE. We help organisations across the MENA region unify their operations on one connected platform.</p>
+      <p>CSP4TECH is a Zoho Authorized Partner serving the Middle East and North Africa. We help companies across the region bring their operations together in one connected system.</p>
     </div>
   </section>
 

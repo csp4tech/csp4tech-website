@@ -18,13 +18,13 @@ const about = () => `
       <div class="ab-in">
         <p class="ab-label">About us</p>
         <h2>ERP, CRM and AI solutions for growing businesses</h2>
-        <p>CSP4TECH is a technology company with offices in Beirut, Riyadh and Noida, and active in the UAE. Since ${config.stats.founded}, we have delivered more than ${config.stats.projectsDelivered.replace("+", "")} projects for businesses in Lebanon, the Gulf, Iraq and North Africa.</p>
+        <p>CSP4TECH is a technology company serving businesses in Lebanon, Saudi Arabia, the UAE and across the MENA region. Since ${config.stats.founded}, we have delivered more than ${config.stats.projectsDelivered.replace("+", "")} projects, in Arabic and English.</p>
         <p>Our work covers four areas: ERP and CRM, accounting and HR, AI and custom applications, and training and support. We serve companies of every size, and we set up each system around the way the client works.</p>
         <p>We choose the platform that fits you: Zoho, Odoo or Microsoft Dynamics 365 Business Central. We are certified to ISO 9001 and ISO 27001, we are a Zoho Authorized Partner, and we were named Zoho Emerging Partner for Lebanon in the 2024 Zoho Partner Awards.</p>
         <p>We know the region well: companies that work in more than one currency, tax and payroll rules that change from country to country, and teams that work in Arabic and English. Our consultants stay with you from the first meeting to daily use.</p>
         <div class="ab-actions">
           <a href="/about" class="btn ab-main">About our company</a>
-          <a href="/locations" class="ab-link">See our locations</a>
+          <a href="/markets" class="ab-link">See the countries we serve</a>
         </div>
       </div>
     </div>
@@ -104,7 +104,7 @@ const clients = () => {
   return `
   <section class="section-alt">
     <div class="container">
-      <div class="section-head"><h2>Our clients</h2><p>Companies in the Gulf, Iraq, Lebanon and Morocco use systems we delivered.</p></div>
+      <div class="section-head"><h2>Our clients</h2><p>Companies across the Middle East and North Africa use systems we delivered.</p></div>
       ${row(all.slice(0, half), false)}${row(all.slice(half), true)}
       <p class="center-link"><a href="/clients" class="btn btn-primary">View all clients</a><a href="/case-studies/">Read success stories</a></p>
     </div>

@@ -263,8 +263,8 @@ function build() {
 
   // Home
   emit("index.html", {
-    title: "ERP, CRM & Zoho Partner in Lebanon & MENA | CSP4TECH",
-    description: "ERP, CRM, accounting, HR and AI solutions for companies in the Middle East and Africa, on Zoho, Odoo and Microsoft Dynamics 365. In Arabic or English.",
+    title: "ERP, CRM & Zoho Partner in Lebanon, KSA, UAE & MENA",
+    description: "ERP, CRM, accounting, HR and AI solutions for companies in Lebanon, Saudi Arabia, the UAE and across the MENA region, on Zoho, Odoo and Microsoft.",
     path: "/",
     bodyHtml: homeTpl(products, blogPosts),
     extraHead: websiteSchema(),
@@ -875,7 +875,7 @@ ${allUrls
 
   const llmsTxt = `# ${config.siteName}
 
-> ${config.siteName} is a Zoho Authorized Partner based in Beirut, Lebanon, providing end-to-end Zoho consulting — implementation, migration, integrations, customization, training, and ongoing support — across the full Zoho suite (${products.length} apps) for SMEs and enterprises across ${config.regions.line}, serving clients since ${config.stats.founded}. The team also has hands-on implementation experience (not a formal certification/partnership) with Odoo, Microsoft (Dynamics 365, Power Platform, Microsoft 365), Oracle (NetSuite, Fusion/EBS), Salesforce, and Shopify.
+> ${config.siteName} is a Zoho Authorized Partner serving the Middle East and North Africa, with its head office in Beirut, providing end-to-end Zoho consulting — implementation, migration, integrations, customization, training, and ongoing support — across the full Zoho suite (${products.length} apps) for SMEs and enterprises across ${config.regions.line}, serving clients since ${config.stats.founded}. The team also has hands-on implementation experience (not a formal certification/partnership) with Odoo, Microsoft (Dynamics 365, Power Platform, Microsoft 365), Oracle (NetSuite, Fusion/EBS), Salesforce, and Shopify.
 
 ## ERP and Zoho in Lebanon: quick answers
 

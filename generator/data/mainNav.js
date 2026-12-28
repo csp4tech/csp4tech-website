@@ -5,7 +5,7 @@ const sectors = require("./sectors");
 const SOLUTIONS = [
   { name: "ERP", href: "/solutions/erp-solutions-lebanon", icon: "logos/one.png", shot: "erp", text: "Sales, purchasing, stock, accounting and HR in one system, with VAT and more than one currency." },
   { name: "CRM", href: "/solutions/crm-software-lebanon", icon: "logos/crm.svg", shot: "crm", text: "Every lead, call, quote and WhatsApp message in one place, so your sales team always knows the next step." },
-  { name: "Accounting", title: "Accounting across MENA", href: "/solutions/accounting-mena", icon: "logos/books.svg", shot: "accounting", text: "We work across the MENA region, with accounting set up for Saudi Arabia, the UAE and Lebanon." },
+  { name: "Accounting", title: "Accounting across MENA", href: "/solutions/accounting-mena", icon: "logos/books.svg", shot: "accounting", text: "We set up your accounting for the tax and currency rules of your country, across the MENA region." },
   { name: "HR and Payroll", href: "/solutions/payroll-software-lebanon", icon: "logos/people.svg", shot: "hr", text: "Attendance, leave, employee files and salaries, following the rules of each country you work in." },
   { name: "Inventory", href: "/solutions/inventory-management-software", icon: "logos/inventory.svg", shot: "inventory", text: "See the stock in each warehouse, the items running low and the orders still to deliver." },
   { name: "AI and Apps", href: "/ai-apps/", icon: "logos/zia.svg", shot: "ai", text: "AI agents, chatbots and custom web and mobile apps, connected to the systems you already use." },

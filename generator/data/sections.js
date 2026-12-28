@@ -229,30 +229,30 @@ const SECTIONS = [
     base: "/markets/",
     label: "Where We Work",
     navLabel: "Where We Work",
-    navCta: "Offices in Beirut, Riyadh and Noida, and active in the UAE. Clients across the region and beyond.",
+    navCta: "ERP, CRM and AI solutions for companies across the Middle East and North Africa.",
     indexTitle: "Where We Work | Zoho Partner Across 23 Markets",
     indexDescription:
-      "Zoho partner for the Middle East, the GCC and worldwide: offices in Beirut, Riyadh and Noida, serving businesses across Lebanon, the Gulf, North Africa, Europe and beyond.",
-    indexH1: "Offices in Beirut, Riyadh and Noida, Clients Across Twenty-Three Markets",
+      "Zoho partner for the Middle East, the Gulf and North Africa: ERP, CRM and AI solutions set up for the currency, tax rules and language of your country.",
+    indexH1: "ERP and CRM Solutions Across the Middle East and North Africa",
     indexLead:
-      "Every market below has its own page, because every market genuinely differs: which Zoho data centre is available, which currency and which working week the system has to be built around. Our offices are in Beirut, Riyadh and Noida, and every page says plainly where its market is served from. Together they make CSP4TECH a Zoho partner for the GCC, the wider Middle East and worldwide.",
+      "We set up ERP, CRM and AI solutions for companies across the Middle East, North Africa and beyond. Choose your country to see its currency, tax rules, languages and data location.",
     problemsHeading: "The things that usually bring people to us",
     relatedKicker: "Other markets",
     relatedHeading: "Other countries",
     groups: [
       {
         heading: "Middle East",
-        blurb: "Our home region: shared language, overlapping hours, and compliance detail we deal with routinely.",
-        slugs: ["lebanon", "saudi-arabia", "uae", "qatar", "kuwait", "bahrain", "oman", "iraq", "jordan"],
+        blurb: "Systems in Arabic and English, set up for the currency, tax and invoicing rules of each country.",
+        slugs: ["lebanon", "saudi-arabia", "uae", "qatar", "kuwait", "bahrain", "oman", "iraq", "syria", "jordan"],
       },
       {
         heading: "North Africa",
-        blurb: "Delivered remotely from Beirut in Arabic and English, with e-invoicing and currency set up for each country.",
+        blurb: "Sales, invoices, stock and accounts in one system, with the currency and invoicing rules of each country.",
         slugs: ["egypt", "morocco", "tunisia", "algeria", "libya"],
       },
       {
         heading: "Europe, Asia-Pacific and the Americas",
-        blurb: "Delivered remotely from Beirut. Each page is honest about the time-zone and language realities.",
+        blurb: "We also offer our services online to companies outside the region.",
         slugs: ["turkiye", "georgia", "hungary", "uk", "south-africa", "india", "singapore", "australia", "usa"],
       },
     ],

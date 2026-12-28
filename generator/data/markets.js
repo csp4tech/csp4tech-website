@@ -679,3 +679,12 @@ module.exports.forEach((m) => {
   if (k.title) m.title = k.title;
   if (k.faqs) m.faqs = [...m.faqs, ...k.faqs];
 });
+
+// Cards on the "Where we work" page (Middle East and North Africa): one simple
+// title for each country, and the introduction of its page.
+const CARD_NAME = {"lebanon": "Lebanon", "saudi-arabia": "Saudi Arabia", "uae": "the UAE", "qatar": "Qatar", "kuwait": "Kuwait", "bahrain": "Bahrain", "oman": "Oman", "iraq": "Iraq", "syria": "Syria", "jordan": "Jordan", "egypt": "Egypt", "morocco": "Morocco", "tunisia": "Tunisia", "algeria": "Algeria", "libya": "Libya"};
+module.exports.forEach((m) => {
+  if (!CARD_NAME[m.slug]) return;
+  m.cardTitle = `ERP and CRM Systems in ${CARD_NAME[m.slug]}`;
+  m.cardText = m.slug === "lebanon" ? "We set up ERP and CRM systems for companies in Beirut and across Lebanon, with VAT, salaries, and Lebanese pounds and dollars in one system." : [].concat(m.intro)[0];
+});

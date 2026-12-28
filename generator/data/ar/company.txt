@@ -1,6 +1,6 @@
 # About, clients, partnerships, ecosystem, get started, services and industries pages.
 Making business software simple for every team we work with => نجعل برامج الأعمال سهلة على كل فريق نعمل معه
-CSP4TECH is a Zoho Authorized Partner headquartered in Beirut, with offices in Riyadh and Noida, and active in the UAE. We help organisations across the MENA region unify their operations on one connected platform. => CSP4TECH شريك معتمد من Zoho، مقرّها الرئيسي في بيروت ولها مكتبان في الرياض ونويدا، وتعمل في الإمارات. نساعد الشركات والمؤسسات في الشرق الأوسط وشمال أفريقيا على جمع أعمالها في منصة واحدة مترابطة.
+CSP4TECH is a Zoho Authorized Partner serving the Middle East and North Africa. We help companies across the region bring their operations together in one connected system. => CSP4TECH شريك معتمد من Zoho يخدم الشرق الأوسط وشمال أفريقيا. نساعد الشركات في كل المنطقة على جمع أعمالها في نظام واحد مترابط.
 Who we are => من نحن
 We partner with growing businesses to make their operations => نعمل مع الشركات التي تنمو لنجعل أعمالها
 simpler, faster and better connected => أبسط وأسرع وأكثر ترابطاً
