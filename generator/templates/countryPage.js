@@ -51,7 +51,10 @@ function example(x) {
 module.exports = function countryPage(e, siblings, products, section) {
   const c = EXTRA[e.slug], name = NAME[e.slug] || e.country, saudi = e.slug === "saudi-arabia";
   const acc = c.acc && ACC[c.acc], w = c.work || {};
-  const rules = acc ? [...acc.rules, ...c.rules] : [...(c.tax ? [c.tax] : []), ...e.local.map((l, i) => [l.title, c.mid[i], l.text])];
+  const tax = e.compliance, social = tax && tax.rows.find((r) => r[0] === "Social security");
+  const rules = acc ? [...acc.rules, ...(social ? [["Social security", saudi ? "GOSI" : "GPSSA", social[1]]] : []), ...c.rules] : e.local.map((l, i) => [l.title, c.mid[i], l.text]);
+  const linked = JSON.stringify([c.work, c.example, c.erp]);
+  const guides = (e.guides || []).filter((g) => !linked.includes(`"${g.href}"`));
   const card = ([logo, title, text, href]) => `<a class="card card-link-block" href="${href}"><img src="/images/logos/${logo}" alt="" width="36" height="36" loading="lazy" decoding="async"><h3>${title}</h3><p>${text}</p><span class="card-more">Read more &rarr;</span></a>`;
   const pick = (k, text, href) => w[k] || [text, href];
   const work = [
@@ -76,6 +79,11 @@ module.exports = function countryPage(e, siblings, products, section) {
       <dl class="ind-glance lb-glance">${[["Partner level", "Zoho Authorized Partner, and Zoho Emerging Partner for Lebanon in the 2024 Zoho Partner Awards"], ["Zoho data centre", e.facts.dataCentre], ["Currency", e.facts.currency], ["Working week", e.facts.week], ["Languages", e.facts.languages], ["Certified", "ISO 9001:2015 and ISO 27001:2022"]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
     </div>`,
     ourWork(e.slug, name),
+    e.atAGlance && `
+    <div class="container">
+      <div class="section-head"><h2>Zoho in ${name}: the short answer</h2></div>
+      <dl class="ind-glance ct-short">${e.atAGlance.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+    </div>`,
     `
     <div class="container">
       <div class="section-head"><h2>${e.notice ? "What we prepare" : "What we set up"} for companies in ${name}</h2><p>${e.zoho}</p></div>
@@ -88,9 +96,25 @@ module.exports = function countryPage(e, siblings, products, section) {
         <thead><tr><th>Topic</th><th>The rule</th><th>How we set it up</th></tr></thead>
         <tbody>${rules.map(([a, b, d]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${d}</td></tr>`).join("")}</tbody>
       </table></div>
-      <p class="acc-checked">${acc ? `Checked on ${ACC.CHECKED}. Rules can change, so confirm your own case with your accountant or on the website of the <a href="${acc.source[1]}" target="_blank" rel="noopener">${acc.source[0]}</a>.` : "Checked in December 2026. Rules can change, so confirm your own case with your accountant."}</p>
+      ${acc ? `<p class="acc-checked">Checked on ${ACC.CHECKED}. Rules can change, so confirm your own case with your accountant or on the website of the <a href="${acc.source[1]}" target="_blank" rel="noopener">${acc.source[0]}</a>.</p>` : ""}
+    </div>`,
+    !acc && tax && `
+    <div class="container">
+      <div class="section-head"><h2>Tax and payroll rules in ${name}</h2></div>
+      <div class="acc-rules-wrap ct-tax"><table class="acc-rules"><tbody>${tax.rows.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join("")}</tbody></table></div>
+      <p class="acc-checked">Checked ${tax.asOf} against the <a href="${tax.sourceUrl}" target="_blank" rel="noopener">${tax.sourceLabel}</a>.${tax.note ? ` <span>${tax.note}</span>` : ""}</p>
     </div>`,
     example(c.example),
+    e.sectorCards && `
+    <div class="container">
+      <div class="section-head"><h2>${c.isNew ? `Zoho by type of company in ${name}` : `What companies in ${name} ask us for`}</h2></div>
+      <div class="grid mw-local">${e.sectorCards.map((x) => `<div class="card"><h3>${x.t}</h3><p>${x.d}</p></div>`).join("")}</div>
+    </div>`,
+    guides.length > 1 && `
+    <div class="container">
+      <div class="section-head"><h2>${e.guidesHeading || `Guides for companies in ${name}`}</h2></div>
+      <div class="grid grid-3">${guides.map((g) => `<a class="card card-link-block" href="${g.href}"><h3>${g.t}</h3><p>${g.d}</p><span class="card-more">Read more &rarr;</span></a>`).join("")}</div>
+    </div>`,
     `
     <div class="container">
       <div class="section-head"><h2>How we work with you</h2><p>${e.notice ? "We can finish the first two steps today. The setup starts when Zoho opens new accounts." : "Most projects take 6 to 12 weeks. You get a plan with dates before you commit."}</p></div>

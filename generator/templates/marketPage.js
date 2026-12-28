@@ -50,16 +50,16 @@ function atAGlance(rows, country) {
 
 // The sourced numbers. Dated and attributed on purpose: an undated tax figure
 // on a consulting site is a liability, and the date is what makes it credible.
-function complianceTable(c, country) {
+function complianceTable(c, country, rules) {
   if (!c || !c.rows || !c.rows.length) return "";
   return `
   <section class="section-alt">
     <div class="container" style="max-width:860px;">
       <div class="section-head" style="text-align:left;margin:0 0 10px;max-width:none;">
-        <span class="kicker">The numbers</span>
-        <h2>What ${country} actually requires</h2>
+        <span class="kicker">${rules ? "The rules" : "The numbers"}</span>
+        <h2>${rules ? `Tax and payroll rules in ${country}` : `What ${country} actually requires`}</h2>
       </div>
-      <p class="compliance-meta">Checked ${c.asOf} against <a href="${c.sourceUrl}" target="_blank" rel="noopener">${c.sourceLabel}</a>. We re-check when the budget law moves.</p>
+      <p class="compliance-meta">Checked ${c.asOf} against ${rules ? "the " : ""}<a href="${c.sourceUrl}" target="_blank" rel="noopener">${c.sourceLabel}</a>.${rules ? "" : " We re-check when the budget law moves."}</p>
       <table class="compliance-table">
         <tbody>
           ${c.rows.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join("")}
@@ -88,6 +88,23 @@ function onTheGround(g, country) {
           ${chips(g.sectors)}
           <p class="ground-note">${g.sectorsNote}</p>
         </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+// What each type of company there usually needs, from data/marketsMore.js.
+function sectorCards(cards, country) {
+  if (!cards || !cards.length) return "";
+  return `
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">By type of business</span>
+        <h2>What companies in ${country} ask us for</h2>
+      </div>
+      <div class="grid mw-local">
+        ${cards.map((c) => `<div class="card"><h3>${c.t}</h3><p>${c.d}</p></div>`).join("")}
       </div>
     </div>
   </section>`;
@@ -151,7 +168,7 @@ module.exports = function marketPage(entry, siblings, products, section) {
     </div>
   </section>
 
-  ${atAGlance(entry.atAGlance, entry.country)}
+  ${atAGlance(entry.atAGlance, NAME[entry.slug] || entry.country)}
 
   <section>
     <div class="container">
@@ -173,20 +190,22 @@ module.exports = function marketPage(entry, siblings, products, section) {
     </div>
   </section>
 
-  ${complianceTable(entry.compliance, entry.country)}
+  ${complianceTable(entry.compliance, NAME[entry.slug] || entry.country, section.key === "markets")}
 
   ${entry.guides ? `
   <section>
     <div class="container">
       <div class="section-head">
-        <span class="kicker">From VAT to payroll</span>
-        <h2>Everything for ${entry.slug === "uae" ? "the UAE" : entry.country}: tax, e-invoicing and payroll</h2>
+        <span class="kicker">${entry.guidesHeading ? "Read next" : "From VAT to payroll"}</span>
+        <h2>${entry.guidesHeading || `Everything for ${entry.slug === "uae" ? "the UAE" : entry.country}: tax, e-invoicing and payroll`}</h2>
       </div>
       <div class="grid grid-4 mkt-guides">
         ${entry.guides.map((g) => `<a class="card card-link-block" href="${g.href}"><h3>${g.t}</h3><p>${g.d}</p><span class="card-more">Read more &rarr;</span></a>`).join("")}
       </div>
     </div>
   </section>` : ""}
+
+  ${sectorCards(entry.sectorCards, NAME[entry.slug] || entry.country)}
 
   ${onTheGround(entry.onTheGround, entry.country)}
 

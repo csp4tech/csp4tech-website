@@ -26,7 +26,7 @@ module.exports = {
     ["VAT", "11%, returns every quarter", "Registration starts above LBP 5 billion of turnover, and each return is due within one month. Invoices, credit notes and the VAT return use one tax setting, so a change in the rate takes effect on the right date."],
     ["Two currencies", "US dollars and Lebanese pounds", "One invoice can be paid partly in each. Every payment keeps its own rate, and the exchange difference is recorded."],
     ["Chart of accounts", "Ministry of Finance chart", "Loaded with the official account numbers, or the chart your accountant already uses."],
-    ["NSSF", "Employer 8% + 6% + 5%, employee 3%", "Sickness and maternity, family benefits and end of service, with monthly limits on the first two. Zoho Payroll does not cover Lebanon. We build the calculation in Zoho Creator, using the rules your accountant confirms."],
+    ["NSSF", "Employer 8% + 6% + 8.5%, employee 3%", "Sickness and maternity, family benefits and end of service, with monthly limits on the first two. Zoho Payroll does not cover Lebanon. We build the calculation in Zoho Creator, using the rules your accountant confirms."],
     ["Language", "Arabic and English", "Each user picks a language. Invoices and quotes can carry both."],
   ],
   money: {
@@ -40,7 +40,7 @@ module.exports = {
       ["Payroll", "Salaries in dollars, pounds or both, calculated in an app we build in Zoho Creator, then posted to your accounts."],
       ["NSSF", "Employer and employee shares calculated each month with their limits, together with the end-of-service amount."],
     ],
-    links: [["Zoho Books in Lebanon", "/solutions/zoho-books-lebanon"], ["Payroll software in Lebanon", "/solutions/payroll-software-lebanon"]],
+    links: [["Zoho Books in Lebanon", "/solutions/zoho-books-lebanon"], ["Payroll software in Lebanon", "/solutions/payroll-software-lebanon"], ["Payroll guide and salary calculator", "/lebanon/payroll-guide"]],
   },
   // Sample figures. Debits and credits both total 430,900.
   trial: {
@@ -51,7 +51,8 @@ module.exports = {
     ],
   },
   // Sample payslip: salary of $1,000 at LBP 89,500. Rates and limits from PwC
-  // (reviewed July 2026): 8% and 3% up to LBP 120m, 6% up to LBP 18m, 5% with no limit.
+  // (July 2026): 8% and 3% up to LBP 120m. 6% up to LBP 28m since 1 May 2026 (Decree 2923).
+  // End of service 8.5% with no limit (PwC Doing Business in Lebanon 2025; one PwC page prints 5%).
   pay: { salary: 1000, rate: 89500 },
   steps: [
     ["We listen", "A free first meeting, at your office or online. You show us how the work runs today."],
@@ -75,7 +76,7 @@ module.exports = {
     { q: "Can I get a trial balance on the Lebanese chart of accounts?", a: "Yes. We load the Ministry of Finance chart of accounts into Zoho Books, or the chart your accountant uses, and the trial balance follows it. You can open it for any date and export it for your accountant." },
     { q: "Do you visit companies outside Beirut?", a: "Yes. Our Lebanon office is in Beirut, and we work on site in Tripoli, Sidon, Tyre, Zahle, Jounieh, Byblos and Baabda too. We plan full working days there and do the rest online." },
     { q: "How long does it take to set up Zoho?", a: "One app, such as Zoho CRM or Zoho Books, usually takes weeks, not months. A full system takes longer, depending on the number of apps and the state of your data. You get a plan with dates before you commit." },
-    { q: "How much does it cost?", a: "The first meeting is free, and we quote once we agree on what you need. Zoho licences are billed separately." },
+    { q: "How much does Zoho cost in Lebanon?", a: "It has two parts: the Zoho licences, billed per user or per employee each month or year, and the setup. The setup depends on the apps, the data to move and the training. The first meeting is free, and we quote once we agree on what you need. <a href='/solutions/zoho-pricing-lebanon'>See how Zoho pricing works in Lebanon</a>" },
     { q: "We already use Zoho, but it is not working well. Can you help?", a: "Yes. We review what was set up, tell you what to keep and what to fix, and then repair it, even if another company set it up." },
   ],
 };

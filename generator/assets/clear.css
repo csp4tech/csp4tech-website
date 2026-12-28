@@ -632,4 +632,40 @@ html[data-theme="dark"] .ns-all { color: #9DB8F5; }
 .ct-ex .inv-top em { align-self: start; padding: 4px 12px; border-radius: 99px; background: #DCFCE7; color: #166534; font-style: normal; font-weight: 700; font-size: .85rem; }
 .ct-ex th { padding: 12px 0 8px; font-size: .84rem; color: var(--color-ink-soft); text-align: left; } .ct-ex :is(th, td):nth-child(n+2) { text-align: right; padding-left: 16px; font-variant-numeric: tabular-nums; } .ct-ex tfoot td { border-bottom: 0; border-top: 2px solid var(--color-btn); font-weight: 700; }
 @media (max-width: 960px) { .ct-hero > .container { grid-template-columns: minmax(0, 1fr); } }
+.ct-short { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ct-short > div:first-child { grid-column: auto; } .ct-short > div:last-child:nth-child(odd) { grid-column: 1 / -1; } @media (max-width: 700px) { .ct-short { grid-template-columns: minmax(0, 1fr); } }
+.ct-tax .acc-rules td:nth-child(2) { width: auto; font-weight: 400; color: var(--color-ink); }
 .ct-hero + .mod-shot { padding-top: 56px; }
+
+/* Lebanon payroll guide (/lebanon/payroll-guide) */
+.lbc { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); border: 1px solid var(--color-border); border-radius: 16px; background: #fff; box-shadow: var(--shadow-md); overflow: hidden; }
+.lbc-in { padding: 28px; border-right: 1px solid var(--color-border); }
+.lbc-in h2 { font-size: 1.35rem; margin-bottom: 18px; }
+.lbc-in label { display: block; margin-bottom: 14px; font-size: .92rem; font-weight: 600; color: var(--color-ink); }
+.lbc-in :is(input[type="number"], select) { display: block; width: 100%; margin-top: 6px; padding: 11px 12px; border: 1px solid var(--color-border); border-radius: 8px; background: #fff; color: var(--color-ink); font: inherit; font-size: 1rem; font-weight: 400; }
+.lbc-in label.lbc-check { display: flex; align-items: flex-start; gap: 10px; font-weight: 400; }
+.lbc-check input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: var(--color-btn); }
+.lbc :is(.lbc-in, .lbc-out) p { margin: 0; font-size: .86rem; }
+.lbc-out { padding: 28px; }
+.lbc-out table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+.lbc-out :is(th, td) { padding: 11px 0; border-bottom: 1px solid var(--color-border); text-align: left; font-weight: 400; }
+.lbc-out :is(td, thead th:not(:first-child)) { text-align: right; padding-left: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lbc-out thead th { color: var(--color-ink-soft); font-size: .86rem; }
+.lbc-out td:last-child { color: var(--color-ink-soft); }
+.lbc-out .lbc-total :is(th, td) { font-weight: 700; color: var(--color-btn); }
+.pg-table tbody th { width: auto; }
+.pg-table td:nth-child(n) { width: auto; font-weight: 400; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.pg-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.pg-sources h2 { font-size: 1.35rem; }
+.pg-sources ul { margin-bottom: 16px; }
+.pg-sources li { margin-bottom: 8px; }
+.pg-sources a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 860px) {
+  .lbc, .pg-two { grid-template-columns: minmax(0, 1fr); }
+  .lbc-in { border-right: 0; border-bottom: 1px solid var(--color-border); }
+}
+@media (max-width: 520px) {
+  .lbc-in, .lbc-out { padding: 20px 16px; }
+  .lbc-out :is(th, td) { font-size: .88rem; }
+  .lbc-out :is(td, thead th:not(:first-child)) { padding-left: 10px; }
+}
+.compliance-table { background: #fff; }

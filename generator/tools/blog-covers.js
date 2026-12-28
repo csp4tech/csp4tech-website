@@ -44,6 +44,7 @@ const TAGS = {
   "What's new in Zoho": "جديد Zoho", "Software in Lebanon": "البرامج في لبنان", "CRM automation": "أتمتة إدارة العملاء",
   "ERP in the UAE": "نظام ERP في الإمارات", "Zoho vs Microsoft": "Zoho مقابل Microsoft", "Multi-currency accounting": "المحاسبة بعدة عملات",
   "Choosing a CRM": "اختيار نظام CRM",
+  "Accounting in Lebanon": "المحاسبة في لبنان", "POS systems in Lebanon": "نقاط البيع في لبنان",
 };
 function arabicOf(post) {
   const f = path.join(__dirname, "../../dist/ar/blog", `${post.slug}.html`);

@@ -318,3 +318,4 @@ and => و
 , and across the MENA region. Since 2018, we have delivered more than 150 projects, in Arabic and English. => ، وكل الشرق الأوسط وشمال أفريقيا. منذ عام 2018 أنجزنا أكثر من 150 مشروعاً، بالعربية والإنجليزية.
 ERP company and Zoho partner in Lebanon, Saudi Arabia and the UAE => شركة أنظمة ERP وشريك زوهو في لبنان والسعودية والإمارات
 CSP4TECH is a Zoho Authorized Partner with an office in Riyadh. We set up Zoho for companies across Saudi Arabia (KSA). Your system is ready for ZATCA e-invoicing, works fully in Arabic and English, and your data can stay in the Kingdom. => CSP4TECH شريك معتمد من Zoho ولديها مكتب في الرياض. نجهّز Zoho للشركات في كل مناطق المملكة العربية السعودية. نظامك جاهز لفوترة ZATCA الإلكترونية، ويعمل بالكامل بالعربية والإنجليزية، ويمكن أن تبقى بياناتك داخل المملكة.
+Payroll guide => دليل الرواتب

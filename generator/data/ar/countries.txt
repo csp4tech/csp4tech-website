@@ -695,3 +695,5 @@ Zoho Partner Awards 2024. => جوائز شركاء Zoho لعام 2024.
 VAT #% => الضريبة #%
 #% on sales => #% على المبيعات
 INV-# · part payment => INV-# · دفعة جزئية
+= GPSSA
+Zoho by type of company in Qatar => Zoho حسب نوع الشركة في قطر

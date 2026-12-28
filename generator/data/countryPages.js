@@ -1,7 +1,7 @@
 // Extra content of the country pages (28 Dec 2026), used by
 // templates/countryPage.js together with data/markets.js and marketsAfrica.js.
-// Tax rates: PwC tax summaries and the pages already on this site, checked
-// December 2026. `isNew` = no clients there yet (owner): write "we offer",
+// The tax and payroll table and the short answers come from marketRules.js,
+// the cards by type of company from marketsMore.js. `isNew` = no clients there yet (owner): write "we offer",
 // never "we work with companies in". No office outside Beirut, Riyadh, Noida.
 //   mid: the short middle column for each `local` point of the country, in order.
 //   inv: seller, customer, currency, decimals, tax rate (0 = no VAT).
@@ -63,14 +63,12 @@ module.exports = {
   qatar: {
     isNew: 1, cities: ["Doha", "Al Rayyan", "Al Wakrah", "Lusail"], payroll: 1, erp: "/solutions/erp-software-qatar",
     points: ["Project invoices, retention and purchasing in riyals", "System and training in Arabic and English", "We have implemented Zoho since 2018"],
-    tax: ["VAT", "No VAT today", "Qatar has no VAT (checked December 2026). We prepare the tax settings, so the change is simple if VAT starts."],
     mid: ["Invoices by approved progress", "QAR and foreign currencies", "Friday and Saturday weekend", "No Zoho data centre in the country"],
     inv: ["Al Dafna Contracting", "Lusail Projects WLL", "QAR", 2, 0],
   },
   kuwait: {
     cities: ["Kuwait City", "Hawalli", "Shuwaikh", "Al Ahmadi"], payroll: 1, erp: "/solutions/erp-software-kuwait",
     points: ["Kuwaiti dinars to three decimals", "Branches and warehouses in one system", "System and training in Arabic and English"],
-    tax: ["VAT", "No VAT today", "Kuwait has no VAT (checked December 2026). If this changes, tax can be added to your system without starting again."],
     mid: ["KWD, three decimals", "Stock and profit by branch", "Shipping and customs in the item cost", "No Zoho data centre in the country"],
     inv: ["Shuwaikh Home Stores", "Salmiya Trading Co.", "KWD", 3, 0],
   },
@@ -83,7 +81,6 @@ module.exports = {
   oman: {
     isNew: 1, cities: ["Muscat", "Sohar", "Salalah", "Nizwa"],
     points: ["Ready for Fawtara e-invoicing in 2027", "Omani rials to three decimals, with 5% VAT", "System and training in Arabic and English"],
-    tax: ["VAT and e-invoicing", "5%, e-invoicing from 2027", "Electronic invoicing starts on 1 April 2027 for companies with yearly supplies above OMR 5 million, and on 1 October 2027 for other VAT-registered companies. We prepare your customer, item and VAT details now."],
     mid: ["Mobile, also without a signal", "OMR, three decimals", "Friday and Saturday weekend", "No Zoho data centre in the country"],
     inv: ["Muscat Equipment LLC", "Sohar Industrial Services", "OMR", 3, 5],
     dash: ["Muscat Equipment LLC", "OMR", "Muscat, Sohar and Salalah branches, in Omani rials.", ["Sohar Industrial Services", "Salalah Foods", "Nizwa Trading", "Al Khuwair Stores"], 0.1, "5% on sales"],
@@ -102,7 +99,6 @@ module.exports = {
   jordan: {
     isNew: 1, cities: ["Amman", "Irbid", "Zarqa", "Aqaba"],
     points: ["16% sales tax and JoFotara e-invoicing", "Projects, working hours and invoices together", "System and training in Arabic and English"],
-    tax: ["Sales tax and e-invoicing", "16%, JoFotara required", "The national system, JoFotara, has been mandatory since 1 April 2025. We check how your invoices will connect to it before the project starts."],
     mid: ["JOD and foreign currencies", "Sale, project, hours, invoice", "Your accountant confirms", "Friday and Saturday weekend"],
     inv: ["Rainbow Street Studio", "Aqaba Logistics", "JOD", 3, 16],
     dash: ["Rainbow Street Studio", "JOD", "Offices in Amman, Irbid and Aqaba, in Jordanian dinars.", ["Aqaba Logistics", "Irbid Medical Supplies", "Zarqa Industries", "Abdali Stores"], 0.1, "16% on sales"],
@@ -110,7 +106,6 @@ module.exports = {
   egypt: {
     isNew: 1, cities: ["Cairo", "Giza", "Alexandria", "Port Said"],
     points: ["Electronic invoices for the Egyptian Tax Authority", "Egyptian pounds, dollars and euros", "System and training in Arabic and English"],
-    tax: ["VAT", "14%", "The standard rate is 14%. Lower rates and exemptions are added for the items that need them, and your accountant confirms the list."],
     mid: ["Required, with a code for each item", "For retail shops in the system", "EGP, USD and EUR", "Arabic first, English too"],
     inv: ["Nile Home Supplies", "Alexandria Hotels Co.", "EGP", 2, 14],
     dash: ["Nile Home Supplies", "EGP", "Cairo, Giza and Alexandria branches, in Egyptian pounds.", ["Alexandria Hotels Co.", "Giza Furniture", "Delta Stores", "Port Said Imports"], 10, "14% on sales"],
@@ -118,7 +113,6 @@ module.exports = {
   morocco: {
     cities: ["Casablanca", "Rabat", "Marrakech", "Tangier"],
     points: ["Dirhams, euros and dollars in one system", "French screens, with setup in Arabic or English", "Zoho Authorized Partner, since 2018"],
-    tax: ["VAT", "20%", "The standard rate is 20%. Lower rates are added for the items that need them, and your accountant confirms the list."],
     mid: ["MAD, EUR and USD", "Introduced in stages", "Arabic, English, and French for your documents", "Saturday and Sunday weekend"],
     inv: ["Atlas Interiors SARL", "Tangier Export Co.", "MAD", 2, 20],
     dash: ["Atlas Interiors SARL", "MAD", "Casablanca, Rabat and Tangier branches, in Moroccan dirhams.", ["Tangier Export Co.", "Rabat Stores", "Marrakech Hotels", "Agadir Foods"], 2, "20% on sales"],
@@ -126,7 +120,6 @@ module.exports = {
   tunisia: {
     isNew: 1, cities: ["Tunis", "Sfax", "Sousse", "Bizerte"],
     points: ["Tunisian dinars, euros and dollars", "Planned for El Fatoora e-invoicing", "Setup and training in Arabic or English"],
-    tax: ["VAT", "19%", "The standard rate is 19%. Lower rates are added for the items that need them, and your accountant confirms the list."],
     mid: ["El Fatoora platform", "TND, EUR and USD", "Arabic, English, and French for your documents", "Saturday and Sunday weekend"],
     inv: ["Carthage Textiles", "Sfax Trading", "TND", 3, 19],
     dash: ["Carthage Textiles", "TND", "Tunis, Sfax and Sousse branches, in Tunisian dinars.", ["Sfax Trading", "Sousse Hotels", "Bizerte Marine", "Medina Stores"], 0.6, "19% on sales"],
@@ -134,7 +127,6 @@ module.exports = {
   algeria: {
     isNew: 1, cities: ["Algiers", "Oran", "Constantine", "Annaba"],
     points: ["Your data moved from Excel or older software", "Algerian dinars, euros and dollars", "Setup and training in Arabic or English"],
-    tax: ["VAT", "19%", "The standard rate is 19%. The reduced rate is added for the items that need it, and your accountant confirms the list."],
     mid: ["Customers, items and balances", "DZD, EUR and USD", "Your accountant confirms", "Friday and Saturday weekend"],
     inv: ["Oran Building Supplies", "Constantine Projects", "DZD", 2, 19],
     dash: ["Oran Building Supplies", "DZD", "Algiers, Oran and Constantine branches, in Algerian dinars.", ["Constantine Projects", "Annaba Steel", "Algiers Homes", "Casbah Stores"], 25, "19% on sales"],

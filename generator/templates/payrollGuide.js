@@ -1,0 +1,152 @@
+// /lebanon/payroll-guide: Lebanese payroll rules with a salary calculator.
+// Figures come from assets/lb-payroll.js, so the tables and the calculator
+// cannot disagree. Checked on 28 December 2026 against the sources listed at
+// the end of the page. No prices here (owner's rule).
+const { R, calc } = require("../assets/lb-payroll");
+const RATE = 89500;
+const n = (v) => Math.round(v).toLocaleString("en-US");
+const usd = (v) => `$${n(v / RATE)}`;
+const pct = (v) => `${+(v * 100).toFixed(2)}%`;
+
+const faqs = [
+  { q: "How much is NSSF in Lebanon in 2026?", a: "The employer pays 8% for sickness and maternity, 6% for family allowances and 8.5% for end of service, 22.5% in total. The employee pays 3%. The first two have a monthly ceiling, and end of service has none." },
+  { q: "What is the NSSF ceiling in Lebanon?", a: "LBP 120,000,000 a month for sickness and maternity, and LBP 28,000,000 a month for family allowances since 1 May 2026. End of service is calculated on the full salary." },
+  { q: "What are the salary tax rates in Lebanon?", a: "They rise from 2% to 25% of the yearly taxable salary. Each employee first deducts LBP 450,000,000 a year, with more for a spouse who does not work and for up to five children." },
+  { q: "When is the R10 form due?", a: "Every quarter: by 15 January, 15 April, 15 July and 15 October. The yearly salary declarations are due by the end of February." },
+  { q: "Does Zoho Payroll work in Lebanon?", a: "No. We keep employee files, leave and attendance in Zoho People, and build the salary calculation in Zoho Creator with the rates on this page as settings you can change." },
+  { q: "Can the system pay salaries in dollars and Lebanese pounds?", a: "Yes. Each salary can be split between the two currencies, and the exchange rate used is saved with each month." },
+];
+
+const row = (label, key, r, cls = "") => `<tr${cls ? ` class="${cls}"` : ""}><th scope="row">${label}</th><td data-usd="${key}">${usd(r[key])}</td><td data-lbp="${key}">${n(r[key])}</td></tr>`;
+
+function calculator() {
+  const r = calc({ usd: 1000, rate: RATE });
+  return `
+    <form class="lbc" id="lb-calc" autocomplete="off">
+      <div class="lbc-in">
+        <h2>Salary calculator</h2>
+        <label>Gross monthly salary in dollars<input type="number" name="usd" value="1000" min="0" step="50" inputmode="decimal"></label>
+        <label>Pounds for one dollar<input type="number" name="rate" value="${RATE}" min="1" step="100" inputmode="decimal"></label>
+        <label>Children (up to five)<select name="children">${[0, 1, 2, 3, 4, 5].map((c) => `<option>${c}</option>`).join("")}</select></label>
+        <label class="lbc-check"><input type="checkbox" name="spouse"> Spouse who does not work</label>
+        <label class="lbc-check"><input type="checkbox" name="before"> Deduct the employee NSSF share before tax</label>
+        <p>Practice differs on the last point, so ask your accountant which one applies.</p>
+      </div>
+      <div class="lbc-out" aria-live="polite">
+        <table>
+          <thead><tr><th>Each month</th><th>USD</th><th>LBP</th></tr></thead>
+          <tbody>
+            ${row("Gross salary", "gross", r)}
+            ${row("Employee NSSF, 3%", "staff", r)}
+            ${row("Salary tax", "tax", r)}
+            ${row("Net salary", "net", r, "lbc-total")}
+            ${row("Employer: sickness and maternity, 8%", "sick", r)}
+            ${row("Employer: family allowances, 6%", "family", r)}
+            ${row("Employer: end of service, 8.5%", "end", r)}
+            ${row("Total cost for the company", "cost", r, "lbc-total")}
+          </tbody>
+        </table>
+        <p>An estimate for a full-time employee registered with the NSSF. Transport, school and family allowances are not included.</p>
+      </div>
+    </form>`;
+}
+
+const table = (head, rows) => `<div class="acc-rules-wrap"><table class="acc-rules pg-table"><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(([a, ...rest]) => `<tr><th scope="row">${a}</th>${rest.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+
+module.exports = function payrollGuide() {
+  const bands = R.bands.map(([to, rate], i) => {
+    const from = i ? R.bands[i - 1][0] : 0;
+    return [i === 0 ? `Up to ${n(to)}` : to === Infinity ? `Above ${n(from)}` : `${n(from)} to ${n(to)}`, pct(rate)];
+  });
+  const examples = [500, 1000, 2000, 3500].map((s) => {
+    const r = calc({ usd: s, rate: RATE });
+    return [`$${n(s)}`, usd(r.staff), usd(r.tax), usd(r.net), usd(r.employer), usd(r.cost)];
+  });
+  const blocks = [`
+    <div class="container">
+      <div class="section-head"><h2>NSSF rates and ceilings</h2><p>What the employer and the employee pay to the National Social Security Fund each month.</p></div>
+      ${table(["Branch", "Employer", "Employee", "Monthly ceiling"], [
+        ["Sickness and maternity", pct(R.sickness), pct(R.employee), `LBP ${n(R.sicknessCap)}`],
+        ["Family allowances", pct(R.family), "None", `LBP ${n(R.familyCap)}`],
+        ["End of service", pct(R.endOfService), "None", "No ceiling"],
+        ["Total", pct(R.sickness + R.family + R.endOfService), pct(R.employee), "Ceilings apply to each branch"],
+      ])}
+      <p class="acc-checked">The family allowances ceiling rose from LBP 18,000,000 to LBP 28,000,000 on 1 May 2026, under Decree 2923. Some published guides still show older figures, and a few print 5% for end of service. Confirm the current rate with the NSSF before you change your payroll.</p>
+    </div>`, `
+    <div class="container">
+      <div class="section-head"><h2>Salary tax rates</h2><p>The tax is progressive: each rate applies only to the part of the salary inside its range.</p></div>
+      <div class="pg-two">
+        ${table(["Yearly taxable salary in LBP", "Rate"], bands)}
+        ${table(["Yearly deduction", "LBP"], [["Employee", n(R.self)], ["Spouse who does not work", n(R.spouse)], ["Each child, up to five", n(R.child)]])}
+      </div>
+    </div>`, `
+    <div class="container">
+      <div class="section-head"><h2>What a salary costs and what the employee receives</h2><p>For a single employee without children, at LBP ${n(RATE)} for one dollar.</p></div>
+      ${table(["Gross a month", "Employee NSSF", "Salary tax", "Net salary", "Employer NSSF", "Total cost"], examples)}
+    </div>`, `
+    <div class="container">
+      <div class="section-head"><h2>Payroll dates to remember</h2></div>
+      ${table(["When", "What"], [
+        ["Each month", "Calculate salaries, NSSF and tax, pay the employees and give each one a payslip"],
+        ["15 January, 15 April, 15 July and 15 October", "Declare and pay the salary tax of the last quarter with form R10"],
+        ["End of February", "Send the yearly salary declarations to the Ministry of Finance"],
+        ["Start of the year", "Send the yearly NSSF declaration, signed by the employees"],
+      ])}
+    </div>`, `
+    <div class="container">
+      <div class="section-head"><h2>Where payroll goes wrong</h2><p>The six points we check first when a company asks us to replace its salary spreadsheet.</p></div>
+      <div class="grid grid-3 pg-cards">
+        ${[
+          ["Old ceilings", "The spreadsheet still uses last year's limits, so contributions are wrong for every salary above them."],
+          ["The exchange rate", "Dollar salaries are declared at one rate and paid at another, and nobody can show which rate was used in which month."],
+          ["End of service", "The amount owed to long-serving employees is unknown until someone leaves, and then it is a surprise."],
+          ["Family status", "A marriage or a new child is not recorded, so the employee pays too much tax."],
+          ["Two sets of numbers", "The payroll file and the accounts show different salary costs, because entries are typed twice."],
+          ["The pension law", "Law 319 replaces the end-of-service payment with a monthly pension and is being applied in stages. Keep each employee's age and service dates complete."],
+        ].map(([t, d]) => `<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join("")}
+      </div>
+    </div>`, `
+    <div class="container split-head">
+      <div><h2>How we set this up for your company</h2></div>
+      <div class="split-head-aside">
+        <p>Zoho Payroll does not cover Lebanon. We keep employee files, leave and attendance in Zoho People, build the calculation in Zoho Creator, and post the result to Zoho Books.</p>
+        <p>Rates, ceilings and tax ranges are settings your HR team can change when a new decree is published. Before you switch, we run one or two months next to your current payroll until the figures match.</p>
+        <p><a href="/solutions/payroll-software-lebanon" class="btn btn-ghost">See payroll software for Lebanon</a></p>
+      </div>
+    </div>`, `
+    <div class="container faq" style="max-width:760px;">
+      <div class="section-head" style="text-align:left;margin:0 0 24px;max-width:none;"><h2>Common questions</h2></div>
+      ${faqs.map((f) => `<details><summary>${f.q}</summary><p>${f.a}</p></details>`).join("")}
+    </div>`, `
+    <div class="container pg-sources" style="max-width:760px;">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://taxsummaries.pwc.com/lebanon/corporate/other-taxes" target="_blank" rel="noopener">PwC tax summary for Lebanon: NSSF rates and the sickness ceiling</a></li>
+        <li><a href="https://www.pwc.com/m1/en/tax/documents/doing-business-guides/dbilb.pdf" target="_blank" rel="noopener">PwC, Doing Business in Lebanon 2025: end of service at 8.5%</a></li>
+        <li><a href="https://lebaneselegislation.com/en/topic/income-tax-brackets/" target="_blank" rel="noopener">Lebanese income tax law: salary tax ranges and family deductions</a></li>
+        <li><a href="https://www.finance.gov.lb" target="_blank" rel="noopener">Lebanese Ministry of Finance</a></li>
+      </ul>
+      <p>Checked on 28 December 2026. This guide is general information and not tax advice. Your accountant confirms what applies to your company.</p>
+    </div>`];
+  return `
+  <section class="product-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/lebanon/">Lebanon</a><span>/</span>Payroll guide</p>
+      <h1>Lebanon Payroll Guide 2026: NSSF, Salary Tax and Calculator</h1>
+      <p class="tagline lead" style="margin-bottom:0;max-width:760px;">The rates, ceilings and dates an employer in Lebanon needs, and a calculator that shows the net salary and the full cost to the company.</p>
+    </div>
+  </section>
+  <section class="section-alt pg-calc"><div class="container">${calculator()}</div></section>
+  ${blocks.map((b, i) => `<section${i % 2 ? ' class="section-alt"' : ""}>${b}\n  </section>`).join("\n  ")}
+  <section>
+    <div class="container">
+      <div class="cta-band">
+        <h2>Replace the salary spreadsheet</h2>
+        <p>Show us how you run payroll today. We reply within one business day, in Arabic or English, and suggest the next step.</p>
+        <a href="/contact-us" class="btn btn-accent">Book a Free Consultation</a>
+      </div>
+    </div>
+  </section>
+  <script src="/js/lb-payroll.js" defer></script>`;
+};
+module.exports.faqs = faqs;
