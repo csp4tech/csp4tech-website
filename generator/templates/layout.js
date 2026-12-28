@@ -96,7 +96,7 @@ function footer(path) {
   // The owner wants the homepage left as it is (27 Dec 2026), so this link is on every page but that one.
   const extra = { Company: path === "/" ? [] : [["Zoho in Lebanon", "/lebanon"]] };
   return `
-  <footer class="site-footer foot" data-squares="dark">
+  <footer class="site-footer foot">
     <div class="container">
       <div class="foot-grid">
         ${FOOTER.map(([title, links]) => `
@@ -141,8 +141,7 @@ function footer(path) {
   <button type="button" class="back-to-top" aria-label="Back to top">
     <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 15V5M10 5L4 11M10 5l6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
-  <script src="/js/main.js" defer></script>
-  <script src="/js/squares.js" defer></script>`;
+  <script src="/js/main.js" defer></script>`;
 }
 
 // Search-engine verification meta tags. Each is emitted only when its value is

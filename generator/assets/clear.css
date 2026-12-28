@@ -1,15 +1,15 @@
 /* Clear structure, December 2026. Loads after style.css and gets its own dark
    copy the same way. Same colours, typeface and logo as before. */
 
-/* ---------- The square grid behind every page ---------- */
-body { background:
-  linear-gradient(90deg, rgba(255,255,255,0) 0, rgba(255,255,255,.5) 24%, rgba(255,255,255,.5) 76%, rgba(255,255,255,0) 100%),
+/* ---------- The square grid: first part of every page only, and still ---------- */
+body { background: #fff; }
+main { position: relative; }
+main::before, .hx::after { content: ""; position: absolute; inset: 0 0 auto; height: 560px; z-index: -1; pointer-events: none; background:
   linear-gradient(rgba(30,27,46,.085) 1px, transparent 1px) 0 0 / 100% 48px,
-  linear-gradient(90deg, rgba(30,27,46,.085) 1px, transparent 1px) 0 0 / 48px 100%, #fff; }
-.sq-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.sq-canvas.sq-page { position: fixed; z-index: -1; }
-[data-squares="dark"] { position: relative; isolation: isolate; }
-[data-squares="dark"] > .sq-canvas { z-index: -1; }
+  linear-gradient(90deg, rgba(30,27,46,.085) 1px, transparent 1px) 50% 0 / 48px 100%;
+  -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent); mask-image: linear-gradient(180deg, #000 50%, transparent); }
+.hx { position: relative; } .hx::after { height: 100%; }
+main:has(> .hx)::before { display: none; }
 main > :is(.hx, .hero, .aix, .cs-hero, .cz-hero, .czc, .gs-hero, .od-hero, .od-section, .product-hero, .ind-hero, .section-reviews), .hx-band { background: none; }
 main > .section-alt:not(.about-hero) { background: rgba(15,94,87,.045); }
 .hx::before { background: radial-gradient(900px 420px at 85% 10%, rgba(0,128,119,.08), transparent 70%); }
@@ -49,17 +49,13 @@ main > .section-alt:not(.about-hero) { background: rgba(15,94,87,.045); }
 .hd-spark { width: 42px; right: 8px; }
 
 /* ---------- About ---------- */
-.ab { padding: 84px 0; color: #DCE6F0; background:
-  linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 100% 48px,
-  linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 48px 100%, linear-gradient(160deg, #0B1F3A 0%, #0E2A45 55%, #0B3B3A 100%); }
+.ab { padding: 84px 0; color: #DCE6F0; background: linear-gradient(160deg, #0B1F3A 0%, #0E2A45 55%, #0B3B3A 100%); }
 .ab-label { margin: 0 0 14px; color: #5EEAD4; font-size: 1.15rem; font-weight: 600; }
 .ab h2 { margin: 0 0 36px; max-width: 17em; color: #fff; font-size: clamp(2.1rem, 4.2vw, 3.4rem); line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
 .ab { overflow: hidden; }
 .ab-bg { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: 100% 40%; }
 /* Dark blue behind the text, clearing towards the picture. */
 .ab::before { content: ""; position: absolute; inset: 0; z-index: -2; background:
-  linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 100% 48px,
-  linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 48px 100%,
   linear-gradient(90deg, #0B1F3A 0%, rgba(11,31,58,.96) 38%, rgba(11,31,58,.8) 52%, rgba(11,31,58,.12) 72%, rgba(11,31,58,0) 100%); }
 .ab-in { max-width: 600px; } .ab-in h2 { margin-bottom: 28px; }
 .ab-in p:not(.ab-label) { margin: 0 0 16px; color: #E6EDF5; font-size: 1.06rem; line-height: 1.65; }
@@ -129,9 +125,7 @@ main > .section-alt:not(.about-hero) { background: rgba(15,94,87,.045); }
 .loc-more { max-width: 760px; margin: 26px auto 0; text-align: center; }
 
 /* ---------- Last section ---------- */
-.site-footer.foot { padding: 60px 0 26px; background:
-  linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 100% 48px,
-  linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 48px 100%, #17152A; }
+.site-footer.foot { padding: 60px 0 26px; background: #17152A; }
 .foot-grid { display: grid; grid-template-columns: repeat(3, 1fr) 1.5fr; gap: 36px; }
 .foot-title { margin: 0 0 14px; color: #fff; font-size: 1.05rem; letter-spacing: -.01em; }
 .foot-grid a { display: block; padding: 6px 0; color: #C7C6F5; } .foot-grid a:hover { color: #fff; }
@@ -312,3 +306,8 @@ main > .section-alt:not(.about-hero) { background: rgba(15,94,87,.045); }
 @media (max-width: 480px) { .lb-tb :is(th, td):first-child { width: 42px; } }
 .lb-tb :is(th, td):nth-child(n+3) { padding-left: 14px; }
 @media (max-width: 480px) { .lb-tb table { font-size: .84rem; } .lb-tb :is(th, td):first-child { width: 46px; } }
+
+/* Titles: one flat green for the coloured words */
+.aix-head h2 span, .aix-head h2 em { background: none; -webkit-text-fill-color: currentColor; color: var(--color-primary); }
+.ab, .sa, .site-footer { position: relative; isolation: isolate; }
+@media (max-width: 860px) { .vb-hero .vb-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } }

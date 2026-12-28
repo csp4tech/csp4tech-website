@@ -28,7 +28,7 @@ module.exports = (icon) => {
   const rings = [520, 440, 360, 280, 200].map((r, i) => `<circle cx="550" cy="${BASE}" r="${r}" fill="url(#sa-g)" opacity="${0.5 + i * 0.1}"/>`).join("");
   const dots = [[520, 24, 0], [440, 34, 1], [360, 28, 0], [280, 40, 1]].map(([r, d, rev]) => `<g class="sa-orbit${rev ? " sa-rev" : ""}" style="--d:${d}s"><circle cx="550" cy="${BASE - r}" r="6"/><circle cx="${550 - r}" cy="${BASE}" r="5"/><circle cx="550" cy="${BASE + r}" r="6"/><circle cx="${550 + r}" cy="${BASE}" r="5"/></g>`).join("");
   return `
-  <section class="sa" data-sectors data-squares="dark">
+  <section class="sa" data-sectors>
     <div class="container">
       <div class="section-head"><h2>Sectors we serve</h2><p>Choose your sector and see what we build for it.</p></div>
       <div class="sa-stage">

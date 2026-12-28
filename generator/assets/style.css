@@ -6,14 +6,14 @@
      orange is softened to a copper used only for small highlights, never for
      big buttons. Neutrals are cool greys instead of the earlier violet tint.
      White text on --color-primary is well above WCAG AA. */
-  --color-primary: #0F5E57;      /* deep calm teal — main buttons, links */
+  --color-primary: #007A71;      /* logo green — titles, small labels, links */
   --color-primary-dark: #0A4641;
   --color-primary-light: #EEF5F4;
   --color-accent: #B86B35;       /* muted copper — small highlights only */
   --color-accent-dark: #94531F;
   --color-navy: #1E2A36;         /* secondary solid buttons */
-  --color-btn: #1E3A8A;          /* main buttons: dark blue (Dec 2026) */
-  --color-btn-hover: #172D6B;
+  --color-btn: #14294D;          /* main buttons: dark blue (28 Dec 2026) */
+  --color-btn-hover: #0B1B36;
   --color-btn-light: #EEF2FB;
   --color-ink: #1C2430;
   --color-ink-soft: #4A5563;
@@ -3415,8 +3415,8 @@ a.dm-item:hover .dm-arrow { opacity: .8; transform: none; }
 .vb-preview { display: flex; flex-direction: column; }
 .vb-dash { flex: 1; }
 .vb-kick { display: block; font-size: 8.5px; font-weight: 800; letter-spacing: 1.1px; color: #9D174D; }
-.vb-hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 11px 13px; margin-bottom: 8px; border-radius: 11px; background: linear-gradient(120deg, #FDF2F8, #F5F3FF 55%, #EFF6FF); border: 1px solid #F1E8F5; }
-.vb-hero h5 { margin: 3px 0 3px; font-size: 16px; letter-spacing: -.4px; line-height: 1.2; color: #0F172A; position: relative; display: inline-block; padding: 1px 3px; margin-left: -3px; border-radius: 5px; transition: box-shadow .3s, background .3s; }
+.aix-vibe .vb-hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 11px 13px; margin-bottom: 8px; border-radius: 11px; background: linear-gradient(120deg, #FDF2F8, #F5F3FF 55%, #EFF6FF); border: 1px solid #F1E8F5; }
+.aix-vibe .vb-hero h5 { margin: 3px 0 3px; font-size: 16px; letter-spacing: -.4px; line-height: 1.2; color: #0F172A; position: relative; display: inline-block; padding: 1px 3px; margin-left: -3px; border-radius: 5px; transition: box-shadow .3s, background .3s; }
 .vb-hl .h1b { display: none; }
 .st-edit .vb-hl { box-shadow: 0 0 0 2px #818CF8; background: rgba(129,140,248,.08); }
 .st-edit .vb-hl .h1a { animation: vbSwapOut .01s 1.6s forwards; }
@@ -3426,7 +3426,7 @@ a.dm-item:hover .dm-arrow { opacity: .8; transform: none; }
 .st-pub .vb-hl .h1b { display: inline; animation: none; }
 @keyframes vbSwapOut { to { display: none; } }
 @keyframes vbSwapIn { to { display: inline; } }
-.vb-hero p { margin: 0; font-size: 10px; color: #64748B; }
+.aix-vibe .vb-hero p { margin: 0; font-size: 10px; color: #64748B; }
 .vb-status { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border-radius: 8px; background: #fff; border: 1px solid #E8EDF3; font-size: 9.5px; color: #475569; white-space: nowrap; }
 .vb-status i { width: 6px; height: 6px; border-radius: 50%; background: #10B981; }
 .vb-status b { color: #047857; }
@@ -3465,8 +3465,8 @@ a.dm-item:hover .dm-arrow { opacity: .8; transform: none; }
 @media (max-width: 640px) {
   .aix-stage.is-vibe .aix-body { height: 680px; }
   .vb-ph-a i, .vb-cancel { display: none; }
-  .vb-hero { flex-direction: column; align-items: flex-start; }
-  .vb-hero h5 { font-size: 14px; }
+  .aix-vibe .vb-hero { flex-direction: column; align-items: flex-start; }
+  .aix-vibe .vb-hero h5 { font-size: 14px; }
   .vb-row { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {

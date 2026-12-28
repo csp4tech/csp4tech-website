@@ -121,7 +121,7 @@ function copyAssets() {
     fs.writeFileSync(path.join(DIST, "js", "ar.js"), arabic.runtimeJs());
   }
   fs.copyFileSync(path.join(assetsDir, "main.js"), path.join(DIST, "js", "main.js"));
-  for (const f of ["squares.js", "home.js"]) fs.copyFileSync(path.join(assetsDir, f), path.join(DIST, "js", f));
+  for (const f of ["home.js"]) fs.copyFileSync(path.join(assetsDir, f), path.join(DIST, "js", f));
   fs.cpSync(path.join(assetsDir, "home"), path.join(DIST, "images", "home"), { recursive: true });
   fs.cpSync(path.join(assetsDir, "fonts"), path.join(DIST, "fonts"), { recursive: true });
   fs.copyFileSync(path.join(assetsDir, "theme.js"), path.join(DIST, "js", "theme.js"));
