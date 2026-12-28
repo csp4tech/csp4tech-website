@@ -340,3 +340,5 @@ html:not([data-theme="dark"]) .aix-tab.is-active { background: #fff; border-colo
 html:not([data-theme="dark"]) .aix-win { border-color: #C5DDD7; box-shadow: 0 30px 70px rgba(10,70,65,.18); }
 html:not([data-theme="dark"]) :is(.aix-agent, .aix-mcp) { border-color: #E3DACD; box-shadow: 0 12px 30px rgba(60,45,30,.08); }
 html:not([data-theme="dark"]) :is(.aix-head p, .aix-agents-head p) { color: #3B4A58; }
+/* No line between the sectors and the AI section: the sectors end in the same green in which the AI section starts (#D8EEE9). */
+html:not([data-theme="dark"]) .sa { background: linear-gradient(180deg, var(--sa-bg) 0%, var(--sa-bg) 45%, #D8EEE9 100%); }
