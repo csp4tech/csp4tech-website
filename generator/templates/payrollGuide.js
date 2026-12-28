@@ -30,7 +30,7 @@ function calculator() {
   const keys = ["gross", "staff", "tax", "net", "transport", "paid", "employer", "cost"];
   return `
     <p class="lbc-paper">CSP4TECH · csp4tech.com · <span data-print-date></span></p>
-    <form class="lbc" id="lb-calc" autocomplete="off" novalidate>
+    <form class="lbc ph-no-capture" id="lb-calc" autocomplete="off" novalidate>
       <div class="lbc-in">
         <h2>Salary calculator</h2>
         <label>Employee name (optional)<input type="text" name="employee" maxlength="60"></label>
@@ -65,7 +65,7 @@ function calculator() {
       </div>
       <span id="lb-remove" hidden>Remove</span><span id="lb-unnamed" hidden>Employee</span>
     </form>
-    <div class="lbc-list" id="lb-list" hidden>
+    <div class="lbc-list ph-no-capture" id="lb-list" hidden>
       <div class="lbc-list-head"><h2>Your employees</h2><button type="button" class="btn btn-ghost" data-print>Print the list</button></div>
       <div class="lbc-scroll" tabindex="0">
         <table>

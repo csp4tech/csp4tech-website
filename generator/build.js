@@ -132,6 +132,13 @@ function copyAssets() {
     fs.writeFileSync(path.join(DIST, "js", "ar.js"), arabic.runtimeJs());
   }
   fs.copyFileSync(path.join(assetsDir, "main.js"), path.join(DIST, "js", "main.js"));
+  // PostHog loader, only when a token is configured (see config.seo.posthog).
+  const { token, host } = config.seo.posthog;
+  if (token) {
+    if (!/^phc_\w+$/.test(token) || !/^https:\/\/(us|eu)\.i\.posthog\.com$/.test(host)) throw new Error("config.seo.posthog: bad token or host");
+    const loader = fs.readFileSync(path.join(assetsDir, "posthog.js"), "utf8");
+    fs.writeFileSync(path.join(DIST, "js", "posthog.js"), loader.replace("__POSTHOG_TOKEN__", token).replace("__POSTHOG_HOST__", host));
+  }
   for (const f of ["home.js", "lb-payroll.js"]) fs.copyFileSync(path.join(assetsDir, f), path.join(DIST, "js", f));
   fs.cpSync(path.join(assetsDir, "home"), path.join(DIST, "images", "home"), { recursive: true });
   fs.cpSync(path.join(assetsDir, "audio"), path.join(DIST, "audio"), { recursive: true });

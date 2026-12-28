@@ -5,7 +5,7 @@ module.exports = function privacy() {
   <section class="hero" style="padding-bottom:32px;">
     <div class="container hero-inner">
       <h1>Privacy Policy</h1>
-      <p class="lead">Last updated: 27 December 2026</p>
+      <p class="lead">Last updated: 28 December 2026</p>
     </div>
   </section>
   <section style="padding-top:0;">
@@ -18,7 +18,7 @@ module.exports = function privacy() {
         <p>We do not sell, rent, or trade your personal information to third parties.</p>
 
         <h2>Cookies and analytics</h2>
-        <p>This site uses Google Analytics. It sets cookies in your browser and shows us how visitors use the site: for example, which pages they open and whether they click our phone, WhatsApp or free trial links. We do not use advertising cookies. You can block or delete these cookies at any time in your browser settings.</p>
+        <p>This site uses Google Analytics and PostHog. They set cookies or similar storage in your browser and show us how visitors use the site: for example, which pages they open, what they click, and whether they use our contact form or our phone, WhatsApp, email or free trial links. They do not receive what you type into our forms. We do not use advertising cookies. You can block or delete these cookies at any time in your browser settings.</p>
 
         <h2>How we use your information</h2>
         <ul>

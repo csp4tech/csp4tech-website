@@ -180,6 +180,10 @@ document.addEventListener("DOMContentLoaded", function () {
         if (out && out.ok) {
           // Enquiry sent: the pop-up never opens by itself again this visit.
           try { window.sessionStorage.setItem("csp4tech:contactAutoCount", "99"); } catch (err) {}
+          // Which form and page it came from, never what was typed.
+          if (window.posthog) window.posthog.capture(form.classList.contains("nl-form") ? "newsletter_signup" : "contact_form_submitted", {
+            form: form.closest("[role=dialog]") ? "popup" : "page"
+          }, { transport: "sendBeacon" });
           window.location.assign(CSPL("/thank-you"));
         } else {
           fail((out && out.error) || CSPL("We could not send that just now. Please email info@csp4tech.com."));
@@ -607,7 +611,7 @@ document.addEventListener("DOMContentLoaded", function () {
   })();
 });
 
-// Contact-click tracking for Google Analytics / Google Ads.
+// Contact-click tracking for Google Analytics / Google Ads and PostHog.
 // Most enquiries in Lebanon arrive by WhatsApp or a phone call, not the
 // form, so a tap on any WhatsApp or phone link is sent to GA4 as its own
 // event ("whatsapp_click" / "phone_click"). Those events are marked as key
@@ -618,7 +622,7 @@ document.addEventListener("DOMContentLoaded", function () {
 (function () {
   document.addEventListener("click", function (e) {
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
-    if (!a || typeof window.gtag !== "function") return;
+    if (!a) return;
     var href = a.getAttribute("href") || "";
     var name = null;
     if (/^https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//i.test(href)) name = "whatsapp_click";
@@ -628,13 +632,21 @@ document.addEventListener("DOMContentLoaded", function () {
     // existing generate_lead event on /thank-you).
     else if (/store\.zoho\.com\/ResellerCustomerSignUp/i.test(href)) name = "trial_signup_click";
     else if (a.getAttribute("data-contact-mode") === "demo") name = "demo_request_open";
-    if (!name) return;
-    window.gtag("event", name, {
+    // Email clicks go to PostHog only; Google Analytics keeps its own list.
+    var isEmail = /^mailto:/i.test(href);
+    if (!name && !isEmail) return;
+    var text = (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
+    if (name && typeof window.gtag === "function") window.gtag("event", name, {
       link_url: href,
-      link_text: (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80),
+      link_text: text,
       page_path: location.pathname,
       transport_type: "beacon"
     });
+    // window.posthog exists only on the live site (see assets/posthog.js).
+    if (window.posthog) window.posthog.capture(name || "email_click", {
+      link_url: href,
+      link_text: text
+    }, { transport: "sendBeacon" });
   }, true);
 })();
 

@@ -209,15 +209,17 @@ function verificationTags() {
 // switched on, or the browser will refuse to run the script.
 function analyticsTags() {
   if (!config.seo) return "";
+  // PostHog runs next to whichever provider below is on, from our own file.
+  const posthog = config.seo.posthog.token ? `<script src="/js/posthog.js" defer></script>\n` : "";
   if (config.seo.plausibleDomain) {
-    return `<script defer data-domain="${esc(config.seo.plausibleDomain)}" src="https://plausible.io/js/script.js"></script>`;
+    return posthog + `<script defer data-domain="${esc(config.seo.plausibleDomain)}" src="https://plausible.io/js/script.js"></script>`;
   }
   if (config.seo.googleTagId) {
     const id = esc(config.seo.googleTagId);
-    return `<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script>
+    return posthog + `<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${id}');</script>`;
   }
-  return "";
+  return posthog;
 }
 
 

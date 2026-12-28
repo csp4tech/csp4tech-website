@@ -181,6 +181,11 @@ module.exports = {
     // disagree the browser refuses the tag and no data is collected, with
     // nothing visibly wrong on the page.
     googleTagId: "G-DG8BV28P2Z",
+    // PostHog, alongside Google Analytics. The token is the public project
+    // token ("phc_..."), never a personal key ("phx_..."). Leave it empty and
+    // nothing loads. host: https://us.i.posthog.com or https://eu.i.posthog.com,
+    // matching the region the PostHog account was created in.
+    posthog: { token: "", host: "https://us.i.posthog.com" },
   },
 
   nav: {
