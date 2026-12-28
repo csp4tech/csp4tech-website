@@ -8,8 +8,7 @@
 body, button, input, textarea, select, h1, h2, h3, h4, h5, h6 { font-family: var(--font-ar); }
 /* Arabic letters join: spacing between them breaks the words. */
 *, *::before, *::after { letter-spacing: 0 !important; }
-.ab::before { background: linear-gradient(-90deg, #0B1F3A 0%, rgba(11,31,58,.96) 38%, rgba(11,31,58,.8) 52%, rgba(11,31,58,.12) 72%, rgba(11,31,58,0) 100%); }
-.ab-bg { transform: scaleX(-1); }
+@media (min-width: 1101px) { .ab-bg { inset: 50% calc(76% - var(--w) / 2) auto auto; transform: translateY(-50%) scaleX(-1); } }
 .sol-nav svg, .ind-biz-go svg { transform: scaleX(-1); }
 a[href^="tel:"], a[href^="mailto:"] { direction: ltr; unicode-bidi: isolate; text-align: right; }
 .con-line, .con-track, .trusted-marquee, .trusted-track { direction: ltr; }

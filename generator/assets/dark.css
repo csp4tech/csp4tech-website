@@ -232,7 +232,7 @@ html[data-theme="dark"] :is(.hx-second, .center-link a:not(.btn), .loc-more a, .
 html[data-theme="dark"] :is(.creds li, .plat a, .sec-grid a, .loc-card, .loc-list > *) { background: #131C26; border-color: #263443; }
 html[data-theme="dark"] .cl-wall li { background: #F4F6F8; } html[data-theme="dark"] .cl-wall span { color: #4A5563; }
 html[data-theme="dark"] .plat-logo img { background: #F4F6F8; border-radius: 6px; padding: 5px 7px; box-sizing: content-box; }
-html[data-theme="dark"] .ab { background: linear-gradient(160deg, #0B1F3A 0%, #0E2A45 55%, #0B3B3A 100%); }
+html[data-theme="dark"] .ab { background: #0B1F3A; }
 html[data-theme="dark"] :is(.ab-main, .sol-more .btn, .sa .btn) { background: #fff; color: #1E3A8A; }
 html[data-theme="dark"] .sol-panel { background: #0B1F3A; }
 html[data-theme="dark"] .hub-sectors > div:target { background: #131C26; box-shadow: 0 0 0 10px #131C26, 0 0 0 12px #2DD4BF; }

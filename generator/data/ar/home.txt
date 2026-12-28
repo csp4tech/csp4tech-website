@@ -523,7 +523,7 @@ Zoho MCP logo => شعار Zoho MCP
 Checks permissions first => يتحقق من الصلاحيات أولاً
 Build an AI agent for your business => ابنِ وكيل ذكاء اصطناعي لشركتك
 
-Illustration of a CSP4TECH consultant with a headset and laptop, overlooking the Lebanese coast => رسم لمستشارة من CSP4TECH مع سماعة وحاسوب محمول، مطلة على الساحل اللبناني
+Illustration of a team seen from above, standing in a circle and joining two pieces together => رسم لفريق من الأعلى يقف في دائرة ويجمع قطعتين معاً
 About us => من نحن
 ERP, CRM and AI solutions for growing businesses => حلول ERP وإدارة العملاء والذكاء الاصطناعي للشركات التي تنمو
 CSP4TECH is a technology company with offices in Beirut, Riyadh and Noida, and active in the UAE. Since 2018, we have delivered more than 150 projects for businesses in Lebanon, the Gulf, Iraq and North Africa. => CSP4TECH شركة تقنية لها مكاتب في بيروت والرياض ونويدا، وتعمل في الإمارات. منذ عام 2018 أنجزنا أكثر من 150 مشروعاً لشركات في لبنان والخليج والعراق وشمال أفريقيا.

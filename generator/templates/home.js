@@ -13,7 +13,7 @@ const svg = (d, s = 24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" 
 
 const about = () => `
   <section class="ab">
-    <img class="ab-bg" src="/images/hero/hero-bg-1000.webp" srcset="/images/hero/hero-bg-1000.webp 1000w, /images/hero/hero-bg-1600.webp 1600w" sizes="100vw" alt="Illustration of a CSP4TECH consultant with a headset and laptop, overlooking the Lebanese coast" width="1600" height="900" loading="lazy" decoding="async">
+    <img class="ab-bg" src="/images/hero/about-team-1600.webp" srcset="/images/hero/about-team-1000.webp 1000w, /images/hero/about-team-1600.webp 1600w, /images/hero/about-team-2400.webp 2400w" sizes="100vw" alt="Illustration of a team seen from above, standing in a circle and joining two pieces together" width="1600" height="900" loading="lazy" decoding="async">
     <div class="container">
       <div class="ab-in">
         <p class="ab-label">About us</p>
