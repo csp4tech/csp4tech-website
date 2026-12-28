@@ -32,7 +32,7 @@ module.exports = (icon) => {
     <div class="container">
       <div class="section-head"><h2>Sectors we serve</h2><p>Choose your sector to see an example of the system.</p></div>
       <div class="sa-stage">
-        <svg class="sa-bg" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="sa-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A3B55"/><stop offset=".5" stop-color="#101A2B"/></linearGradient></defs>${rings}<circle class="sa-wave" cx="550" cy="${BASE}" r="130"/><circle class="sa-wave sa-wave-2" cx="550" cy="${BASE}" r="130"/>${dots}<path d="M0 ${BASE}H${W}" stroke="#5B6B82" stroke-width="1.5"/></svg>
+        <svg class="sa-bg" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="sa-g" x1="0" y1="0" x2="0" y2="1"><stop class="sa-s1" offset="0"/><stop class="sa-s2" offset=".5"/></linearGradient></defs>${rings}<circle class="sa-wave" cx="550" cy="${BASE}" r="130"/><circle class="sa-wave sa-wave-2" cx="550" cy="${BASE}" r="130"/>${dots}<path class="sa-base" d="M0 ${BASE}H${W}"/></svg>
         <div class="sa-hub" aria-hidden="true"><b>CSP4TECH</b></div>
         <ul>${Object.entries(SPOT).map(([id, [label, deg, r, col]], n) => {
           const s = [...sectors, ...EXTRA].find((x) => x.id === id), a = (deg * Math.PI) / 180;

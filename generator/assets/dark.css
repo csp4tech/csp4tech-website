@@ -258,3 +258,7 @@ html[data-theme="dark"] .con li img { background: none; padding: 0; filter: none
 html[data-theme="dark"] .mw-logo { background: #F4F6F8; border-color: #F4F6F8; }
 html[data-theme="dark"] .mk-flags a { background: #131C26; border-color: #263443; }
 html[data-theme="dark"] .mw-notice { background: #2A2118; border-color: #5A4430; }
+
+html[data-theme="dark"] .sa { --sa-bg: #0B1F3A; --sa-1: #1F4463; --sa-2: #10294A; --sa-line: #3C5A7C; color: #fff; }
+html[data-theme="dark"] .sa :is(h2) { color: #fff; } html[data-theme="dark"] .sa :is(.section-head p, .sa-text) { color: #DCE6F0; }
+html[data-theme="dark"] .sa-orbit circle, html[data-theme="dark"] .sa-rev circle { fill: #5EEAD4; } html[data-theme="dark"] .sa-wave { stroke: #5EEAD4; }
