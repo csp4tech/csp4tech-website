@@ -573,3 +573,7 @@ html[data-theme="dark"] .rs .sol-card { background: linear-gradient(180deg, colo
 /* A card at the back of the ring hides all its parts. */
 .rs .sol-card:is(:hover, :focus-visible) .sol-more { visibility: inherit; } @media (hover: none) { .rs .sol-more { visibility: inherit; } }
 html[data-theme="dark"] .rs .sol-panel { background: color-mix(in srgb, var(--t) 14%, #10161D) !important; } html[data-theme="dark"] .rs .sol-panel h3 { color: #fff !important; }
+/* AI agents ring, also seen from the front (same shape as our solutions) */
+.ra.is-ring .rg-view { height: 446px; perspective: 1500px; perspective-origin: 50% 90%; } .ra.is-ring .rg-item { top: 30px; }
+@media (min-width: 641px) { .ra .rg-item { width: clamp(256px, 24.4vw, 410px); } .ra .rg-card { height: 392px; } .ra.is-ring .rg-view { height: 500px; perspective: max(2500px, 250vw); perspective-origin: 50% calc(50% + 21vw); } .ra.is-ring .rg-item { top: 34px; } }
+@media (min-width: 1700px) { .ra .rg-card { height: 430px; } .ra .rg-art { height: 214px; } .ra .rg-body b { font-size: 1.3rem; } .ra .rg-body > span { font-size: 1.03rem; } .ra.is-ring .rg-view { height: 560px; } }

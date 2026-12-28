@@ -155,7 +155,7 @@ const AGENTS = [
   ["inventory.svg", "ERP", "ERP Agent", "Checks stock and orders, alerts you to shortages and prepares purchase orders for approval.", "/ai-apps/erp-ai-agent", "#4F46E5", 1],
 ];
 const ring = () => `
-        <div class="rg" data-ring>
+        <div class="rg ra" data-ring="front">
           <div class="rg-view" role="group" aria-label="AI agents"><ul class="rg-track">
             ${AGENTS.map(([ic, tag, name, text, href, col, ex]) => `<li class="rg-item"><a class="rg-card" href="${href}" style="--ac:${col}" draggable="false">
               <span class="rg-art" aria-hidden="true"><span class="rg-tag">${SPARK} ${tag}</span><span class="rg-ic">${ic === "whatsapp" ? '<img src="/images/integration-logos/whatsapp.svg" alt="" width="36" height="36" loading="lazy" decoding="async" draggable="false">' : /svg$/.test(ic) ? `<img src="${L(ic)}" alt="" width="36" height="36" loading="lazy" decoding="async" draggable="false">` : ico(ic, 34)}</span></span>
