@@ -512,3 +512,9 @@ html[data-theme="dark"] .rg-card { background: #151B23; border-color: color-mix(
 .rg-ic::before, .rg-ic::after { content: ""; position: absolute; inset: -17px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ac) 48%, transparent); } .rg-ic::after { inset: -29px; border-color: color-mix(in srgb, var(--ac) 26%, transparent); }
 @media (max-width: 640px) { .rg-item { width: 252px; } .is-ring .rg-view { height: 446px; } }
 @media (min-width: 1700px) { .rg-item { width: 340px; } .rg-card { height: 396px; } .rg-art { height: 190px; } .is-ring .rg-view { height: 570px; } .is-ring .rg-item { top: 84px; } }
+/* WhatsApp agent page */
+.wag h2 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); line-height: 1.2; margin: 20px 0 12px; } .wag .wa-p { align-self: flex-end; background: #E3E9F7; border-end-end-radius: 4px !important; }
+.wa-pick:has(button:nth-child(4)) { flex-wrap: wrap; } .wa-pick:has(button:nth-child(4)) button { flex: 1 1 40%; }
+.wa-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; } .wa-split ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 13px; } .wa-split li { display: flex; gap: 12px; align-items: flex-start; line-height: 1.45; } .wa-split li svg { flex: none; width: 23px; height: 23px; padding: 5px; border-radius: 50%; background: #E3F2EF; color: #00655D; stroke-width: 2.8; } .wa-split > :last-child li svg { background: #FDEBDD; color: #A34E1B; stroke-width: 2.2; padding: 4px; }
+@media (max-width: 760px) { .wa-split { grid-template-columns: minmax(0, 1fr); } }
+html[data-theme="dark"] .wag .wa-p { background: #26345A; }

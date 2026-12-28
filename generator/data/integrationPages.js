@@ -35,7 +35,7 @@ module.exports = [
     limits: [
       "A number used on the normal WhatsApp Business app has to move to the WhatsApp Business Platform. Chat history on the phone does not come with it.",
       "Messages that start a conversation must use a template Meta has approved. Free text works only within 24 hours of the customer's last message.",
-      "Meta charges per conversation in most countries, on top of Zoho. We explain the pricing model before you start.",
+      "Meta charges per message, on top of Zoho. The price depends on the country, and since October 2026 replies are charged too. We explain the cost before you start.",
     ],
     faqs: [
       { q: "Can several staff use the same WhatsApp number?", a: "Yes. Once the number is on the WhatsApp Business Platform and connected to Zoho, several users can answer from Zoho, with chats assigned to each person." },

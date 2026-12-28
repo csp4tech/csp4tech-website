@@ -162,8 +162,8 @@ const SECTIONS = [
     groups: [
       {
         heading: "Ready-made AI agents",
-        blurb: "Four agents we set up inside Zoho, each shown with a worked example. Anything that reaches a customer or moves money waits for a person to approve it.",
-        slugs: ["erp-ai-agent", "crm-ai-agent", "accounting-ai-agent", "hr-ai-agent"],
+        blurb: "Five agents we set up with Zoho, each shown with an example. The WhatsApp agent replies by itself inside the limits you choose. The others wait for a person before anything reaches a customer or moves money.",
+        slugs: ["whatsapp-ai-agent", "erp-ai-agent", "crm-ai-agent", "accounting-ai-agent", "hr-ai-agent"],
       },
       {
         heading: "AI services",

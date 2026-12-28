@@ -5,6 +5,7 @@
 const INDUSTRIES = require("../data/industryHub");
 const INTEGRATIONS = require("../data/integrationPages");
 const accounting = require("./accountingCountry");
+const whatsapp = require("./whatsappAgent");
 
 const WARN = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="17" x2="12" y2="17"/></svg>`;
 const CHECK = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
@@ -90,13 +91,16 @@ module.exports = function solutionPage(entry, siblings, products, section) {
         ${entry.bestFor ? `<div><dt>Best for</dt><dd>${entry.bestFor}</dd></div>` : ""}
         ${apps.length ? `<div><dt>Zoho apps</dt><dd>${apps.map((p) => p.name).join(", ")}</dd></div>` : ""}
         ${ints.length ? `<div><dt>Connects with</dt><dd>${ints.map((i) => i.name).join(", ")}</dd></div>` : ""}
-        <div><dt>Where we work</dt><dd>Offices in Beirut (head office), Riyadh and Noida, and active in the UAE. On site in Lebanon, remote across the region.</dd></div>
+        <div><dt>Where we work</dt><dd>${entry.where || "Offices in Beirut (head office), Riyadh and Noida, and active in the UAE. On site in Lebanon, remote across the region."}</dd></div>
         <div><dt>Languages</dt><dd>Arabic and English, for the system and the training</dd></div>
       </dl>
     </div>`);
   }
 
   if (section.key === "solutions") blocks.push(...accounting.blocks(entry.slug));
+
+  const isWa = entry.slug === "whatsapp-ai-agent";
+  if (isWa) blocks.push(...whatsapp.blocks());
 
   if (entry.example) {
     const x = entry.example;
@@ -185,6 +189,8 @@ module.exports = function solutionPage(entry, siblings, products, section) {
           .join("")}
       </div>
     </div>`);
+
+  if (isWa) blocks.push(whatsapp.rules());
 
   if (entry.measures) {
     blocks.push(`

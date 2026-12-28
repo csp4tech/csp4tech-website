@@ -135,11 +135,12 @@ const ASSISTANTS = [
 const TAB_LOGO = { "Dashboards and apps": "zia.svg", "Sales follow-up": "crm.svg", "Overdue invoices": "books.svg", "Inventory": "inventory.svg", "Projects": "projects.svg", "Customer support": "desk.svg" };
 const ALL = SCENARIOS.concat(ASSISTANTS);
 
-// The ring of colour cards. Every agent opens its own page; WhatsApp jumps to
-// its chat example under the ring. .svg = a logo, anything else = ICON.
+const { waDemo } = require("./whatsappAgent");
+
+// The ring of colour cards. Every agent opens its own page. .svg = a logo, anything else = ICON.
 // [logo, label, name, text, link, colour, has an example]
 const AGENTS = [
-  ["whatsapp", "WhatsApp", "WhatsApp Agent", "Replies to your customers automatically, in Arabic or English, at any hour.", "#whatsapp-agent", "#15803D", 1],
+  ["whatsapp", "WhatsApp", "WhatsApp Agent", "Replies to your customers automatically, in Arabic or English, at any hour.", "/ai-apps/whatsapp-ai-agent", "#15803D", 1],
   ["crm.svg", "CRM", "CRM Agent", "Ranks new leads, assigns each one to the right salesperson and reminds them to follow up.", "/ai-apps/crm-ai-agent", "#E11D48", 1],
   ["books.svg", "Accounting", "Accounting Agent", "Matches payments with invoices and prepares reminders for late customers.", "/ai-apps/accounting-ai-agent", "#059669", 1],
   ["people.svg", "HR", "HR Agent", "Answers staff questions about leave and company policies, and prepares requests for HR to approve.", "/ai-apps/hr-ai-agent", "#C2620A", 1],
@@ -164,12 +165,6 @@ const ring = () => `
           <div class="rg-nav" hidden><button type="button" data-ring-go="-1" aria-label="Previous agent">${vi('<path d="M15 5l-7 7 7 7"/>', 20)}</button><button type="button" data-ring-stop aria-label="Stop the movement"><i></i></button><button type="button" data-ring-go="1" aria-label="Next agent">${vi('<path d="M9 5l7 7-7 7"/>', 20)}</button></div>
         </div>`;
 
-// WhatsApp examples: "c" is the customer, "a" the AI agent, "s" what was saved in Zoho.
-const WA = [
-  ["Order status", [["c", "Hello, where is my order 5521?", "22:14"], ["a", "Hello Rana. Your order left the warehouse today. It will arrive tomorrow between 10:00 and 13:00.", "22:14"], ["c", "Can I change the address?", "22:15"], ["a", "Yes. Please send me the new address, and our delivery team will confirm it in the morning.", "22:15"], ["s", "Chat saved in Zoho CRM, and a task created for the delivery team"]]],
-  ["Appointment", [["c", "I want to book a visit on Thursday.", "19:40"], ["a", "We have two free times on Thursday: 11:00 and 16:30. Which one suits you?", "19:40"], ["c", "16:30 please", "19:41"], ["a", "Your visit is booked for Thursday at 16:30. We will send you a reminder one day before.", "19:41"], ["s", "Appointment added to Zoho Bookings"]]],
-  ["New customer", [["c", "Do you sell office chairs? I need 20.", "21:05"], ["a", "Yes, we have three models. Can I have your name and your company name?", "21:05"], ["c", "Maya, from Cedar Logistics", "21:06"], ["a", "Thank you, Maya. Our sales team has your request and will contact you in the morning.", "21:06"], ["s", "New lead created in Zoho CRM, assigned to Karim Saad"]]],
-];
 const waCard = () => `
         <div class="wag" id="whatsapp-agent" data-wa>
           <div class="wa-text">
@@ -177,16 +172,9 @@ const waCard = () => `
             <h4>WhatsApp AI agent with auto reply</h4>
             <p>Your customers can write at any hour. The agent replies in Arabic or English, using your own data.</p>
             <ul>${["Replies automatically, also after working hours", "Answers questions about products, orders and appointments", "Saves the chat and creates the lead in Zoho CRM", "Passes the chat to your team when a person is needed"].map((t) => `<li>${vi(VI.check, 13)}${t}</li>`).join("")}</ul>
-            <div class="wa-act"><a href="/contact-us" class="btn btn-primary" data-open-contact data-contact-mode="demo">Request a demo</a><a href="/integrations/whatsapp-zoho-integration" class="wa-link">How it works with Zoho</a></div>
+            <div class="wa-act"><a href="/contact-us" class="btn btn-primary" data-open-contact data-contact-mode="demo">Request a demo</a><a href="/ai-apps/whatsapp-ai-agent" class="wa-link">Read more about it</a></div>
           </div>
-          <div class="wa-demo">
-            <div class="wa-pick" role="group" aria-label="WhatsApp examples">${WA.map(([n], i) => `<button type="button" class="${i ? "" : "on"}" aria-pressed="${i ? "false" : "true"}" data-wa-pick="${i}">${n}</button>`).join("")}</div>
-            <div class="wa-phone">
-              <div class="wa-top"><span class="wa-ava">CT</span><div><b>Cedar Trading</b><small>AI assistant, replies automatically</small></div></div>
-              ${WA.map(([, m], i) => `<div class="wa-chat" data-wa-chat="${i}"${i ? " hidden" : ""}>${m.map(([k, t, h], n) => `<p class="wa-${k}" style="--n:${n}">${k === "s" ? vi(VI.check, 12) : ""}<span>${t}</span>${h ? `<time>${h}</time>` : ""}</p>`).join("")}</div>`).join("")}
-            </div>
-            <small class="wa-note">Example with sample data.</small>
-          </div>
+          ${waDemo(3)}
         </div>`;
 
 

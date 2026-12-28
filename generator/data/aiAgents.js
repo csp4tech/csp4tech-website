@@ -1,9 +1,61 @@
-// Four agent pages (Dec 2026), one per card on the homepage AI section:
-// ERP, CRM, Accounting and HR. Each has a worked `example`: a realistic run
+// Five agent pages (Dec 2026): WhatsApp, ERP, CRM, Accounting and HR. Each has a worked `example`: a realistic run
 // of the agent on SAMPLE data (company names and figures are invented and
 // the page says so). Anything that reaches a customer, a supplier or money
 // waits for a person to approve it. No CSP4TECH prices.
 module.exports = [
+  // ------------------------------------------------------------- WhatsApp
+  // Its chat examples and WhatsApp's rules are in templates/whatsappAgent.js.
+  {
+    slug: "whatsapp-ai-agent",
+    kicker: "WhatsApp AI Agent",
+    title: "WhatsApp AI Agent with Auto Reply, in Arabic and English",
+    metaTitle: "WhatsApp AI Agent with Auto Reply | Arabic & English, Zoho",
+    metaDescription: "A WhatsApp AI agent that replies to your customers automatically in Arabic or English, saves each chat in Zoho CRM and passes it to your team when needed.",
+    where: "Lebanon, Saudi Arabia, the UAE and across the MENA region",
+    intro: [
+      "Your customers write on WhatsApp in the evening, on the weekend and while your team is busy. The AI agent answers them immediately, from your own data, and calls your team when a person is needed.",
+      "We connect the agent to your WhatsApp Business number and to your Zoho apps. It reads your products, orders and appointments, so its answers are about the customer who is writing. Every chat stays in your system, not on the phone of one employee.",
+    ],
+    problems: [
+      "Messages arrive after working hours, and nobody answers until the next day.",
+      "Your team answers the same questions many times every day.",
+      "Chats stay on personal phones, and the company cannot see them.",
+      "New customers write once, get no reply and buy from someone else.",
+    ],
+    included: [
+      { title: "Automatic replies", text: "The agent answers at any hour, in Arabic or English, in the style of your company." },
+      { title: "Answers from your data", text: "It uses your products, orders, appointments and documents. We set it not to guess: if it does not find the answer, it passes the chat to your team." },
+      { title: "Leads in Zoho CRM", text: "A new number becomes a new lead, with the name, the request and the full chat, given to the right salesperson." },
+      { title: "Appointments and orders", text: "The customer can ask about an order or book a free time, without waiting for an employee." },
+      { title: "Your team takes over", text: "An employee can enter any chat, see everything that was said and continue from there." },
+      { title: "Clear reports", text: "You see how many chats arrived, how many the agent answered alone and which questions come most." },
+    ],
+    zohoApps: ["salesiq", "crm", "desk", "bookings", "books"],
+    faqs: [
+      { q: "What is the difference between this and the auto reply in the WhatsApp Business app?", a: "The app sends the same fixed message to everyone. The AI agent reads the question, looks in your data and writes an answer for that customer." },
+      { q: "Does WhatsApp allow AI replies?", a: "Yes, when a company uses them to serve its own customers. The customer must have a clear way to reach a person, and this is part of every agent we build." },
+      { q: "Can we keep our WhatsApp number?", a: "Usually yes. The number moves from the WhatsApp Business app to the WhatsApp Business Platform. The old chats on the phone may not move, so we check this first and choose a quiet day for the change." },
+      { q: "Does it understand Lebanese and Gulf Arabic?", a: "It understands short messages in dialect well in most cases, also when they are written in English letters. We test it with real messages from your customers before the start. If a message is not clear, the agent asks again or calls your team." },
+      { q: "Can the agent give a wrong answer?", a: "Any AI can make a mistake. We reduce this by giving the agent only your approved data and clear limits, and by sending the other questions to your team. We also review its chats with you after the start." },
+      { q: "What do we pay for?", a: "There are three parts: our work to build the agent, your Zoho licences with the AI service, and the WhatsApp messages that Meta charges. We give you a written scope with a fixed fee for our work before we start." },
+    ],
+    answerQ: "What is a WhatsApp AI agent?",
+    answer: "It is an AI assistant on your company's WhatsApp number. It reads each message, answers in Arabic or English from your own data, saves the chat in Zoho CRM and passes it to your team when a person is needed.",
+    bestFor: "Shops, clinics, restaurants, real estate companies and service companies that receive many WhatsApp messages every day.",
+    steps: [
+      { t: "Your questions", d: "We collect the questions that your customers ask most, and the right answers." },
+      { t: "Your number", d: "We move or set up your number on the WhatsApp Business Platform." },
+      { t: "Your data", d: "We connect the agent to Zoho and set what it can answer alone." },
+      { t: "Test", d: "Your team writes to it like customers, in Arabic and English, and we correct it." },
+      { t: "Start", d: "The agent starts with your customers, and we review the chats together." },
+    ],
+    notFit: [
+      "If you receive only a few messages a day, the free WhatsApp Business app with its fixed replies is enough.",
+      "If your products, prices and orders are not in a system yet, we organise them first. The agent needs correct data to give correct answers.",
+    ],
+    integrations: ["whatsapp-zoho-integration", "zoho-api-integration"],
+  },
+
   // ------------------------------------------------------------------ ERP
   {
     slug: "erp-ai-agent",
