@@ -1173,6 +1173,76 @@ document.addEventListener("DOMContentLoaded", function () {
   })();
 })();
 
+// Ring of AI agents on the homepage: the cards stand on the inside of a circle
+// and turn slowly. It waits while the visitor points at it, and can be dragged.
+// Without this script the cards are a normal row that scrolls sideways.
+(function () {
+  var box = document.querySelector("[data-ring]");
+  if (!box || !("IntersectionObserver" in window)) return;
+  var view = box.querySelector(".rg-view"), nav = box.querySelector(".rg-nav"), stopBtn = box.querySelector("[data-ring-stop]");
+  var items = Array.prototype.slice.call(box.querySelectorAll(".rg-item")), n = items.length;
+  var sign = document.documentElement.dir === "rtl" ? -1 : 1;
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var pos = 0, target = null, over = false, seen = false, stopped = still, drag = null, last = 0, raf = 0, moved = false;
+  function draw() {
+    var w = items[0].offsetWidth, step = w < 280 ? 0.46 : 0.51, R = (w + (w < 280 ? 14 : 24)) / (2 * Math.tan(step / 2));
+    for (var i = 0; i < n; i++) {
+      var o = ((i - pos) % n + n) % n; if (o > n / 2) o -= n;
+      var a = o * step, far = Math.abs(o), el = items[i];
+      el.style.visibility = far > 3.3 ? "hidden" : "visible";
+      if (far > 3.3) continue;
+      el.style.opacity = Math.min(1, (3.3 - far) * 3).toFixed(2);
+      el.style.transform = "translate3d(calc(-50% + " + (sign * R * Math.sin(a)).toFixed(1) + "px),0," + (R * (1 - Math.cos(a))).toFixed(1) + "px) rotateY(" + (-sign * a * 57.2958).toFixed(2) + "deg)";
+      el.style.zIndex = Math.round(20 - far * 2);
+    }
+  }
+  function tick(t) {
+    var dt = Math.min(50, t - (last || t)); last = t;
+    if (!drag) {
+      if (target !== null) {
+        var d = target - pos;
+        if (Math.abs(d) < 0.004) { pos = target; target = null; } else pos += d * Math.min(1, dt * 0.009);
+      } else if (!stopped && !over) pos += dt * 0.00022;
+    }
+    draw();
+    raf = seen ? requestAnimationFrame(tick) : 0;
+  }
+  function go(k) { target = Math.round(target === null ? pos : target) + k; if (still) { pos = target; target = null; draw(); } }
+  function halt(on) { stopped = on; stopBtn.classList.toggle("is-off", on); if (on && target === null) target = Math.round(pos); }
+  box.classList.add("is-ring"); nav.hidden = false; if (still) stopBtn.hidden = true;
+  Array.prototype.forEach.call(box.querySelectorAll("[data-ring-go]"), function (b) { b.addEventListener("click", function () { halt(true); go(+b.getAttribute("data-ring-go")); }); });
+  stopBtn.addEventListener("click", function () { halt(!stopped); });
+  view.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") over = true; });
+  view.addEventListener("pointerleave", function () { over = false; });
+  items.forEach(function (el, i) { el.addEventListener("focusin", function () { if (!el.querySelector(":focus-visible")) return; var o = ((i - pos) % n + n) % n; if (o > n / 2) o -= n; halt(true); target = Math.round(pos + o); view.scrollLeft = 0; }); });
+  view.addEventListener("pointerdown", function (e) { if (e.button) return; drag = { x: e.clientX, p: pos }; moved = false; });
+  window.addEventListener("pointermove", function (e) { if (!drag) return; var d = e.clientX - drag.x; if (Math.abs(d) > 6) moved = true; if (moved) pos = drag.p - sign * d / (items[0].offsetWidth + 26); });
+  function drop() { if (!drag) return; drag = null; if (moved) target = Math.round(pos); }
+  window.addEventListener("pointerup", drop); window.addEventListener("pointercancel", drop);
+  view.addEventListener("click", function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  window.addEventListener("resize", draw);
+  draw();
+  new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen && !raf) { last = 0; raf = requestAnimationFrame(tick); } }).observe(box);
+})();
+
+// WhatsApp AI example on the homepage: the messages appear one by one when the
+// chat comes into view, and the buttons change the example.
+(function () {
+  var box = document.querySelector("[data-wa]");
+  if (!box) return;
+  var picked = false, picks = box.querySelectorAll("[data-wa-pick]"), chats = box.querySelectorAll("[data-wa-chat]");
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function show(k) {
+    Array.prototype.forEach.call(picks, function (b, n) { b.classList.toggle("on", n === k); b.setAttribute("aria-pressed", n === k ? "true" : "false"); });
+    Array.prototype.forEach.call(chats, function (c, n) { c.classList.remove("is-play"); c.hidden = n !== k; });
+    if (!still) { void chats[k].offsetWidth; chats[k].classList.add("is-play"); }
+  }
+  Array.prototype.forEach.call(picks, function (b, n) { b.addEventListener("click", function () { picked = true; show(n); }); });
+  if (still || !("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); if (!picked) show(0); } }, { threshold: 0.5 });
+  io.observe(box.querySelector(".wa-phone"));
+})();
+
 // Get Started picker: "See similar apps" filters the app list and scrolls to it.
 (function () {
   document.querySelectorAll("[data-gs-jump]").forEach(function (b) {

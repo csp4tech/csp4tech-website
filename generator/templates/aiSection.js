@@ -24,6 +24,12 @@ const ICON = {
   top: '<path class="f" d="M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 15v5M8.5 20h7"/>',
   target: '<circle class="f" cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="3.5"/><path d="M11 13l8-8M16 5l3-2v3h3l-2 2.5h-3z"/>',
   soon: '<rect class="f" x="4" y="5" width="16" height="15" rx="2.5"/><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/>',
+  web: '<rect class="f" x="3" y="4" width="18" height="13" rx="2.5"/><path d="M5.5 4h13A2.5 2.5 0 0 1 21 6.5v8a2.5 2.5 0 0 1-2.5 2.5H13l-4 3.5V17H5.5A2.5 2.5 0 0 1 3 14.5v-8A2.5 2.5 0 0 1 5.5 4z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01" stroke-width="2.4"/>',
+  voice: '<rect class="f" x="9" y="3" width="6" height="11" rx="3"/><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/>',
+  doc: '<path class="f" d="M6 3h8l4 4v14H6z"/><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7zM14 3v4h4M9 12h6M9 16h4"/>',
+  book: '<path class="f" d="M3 5h9v15H3z"/><path d="M12 6.5C10 5 6.5 4.5 3 5v13.5c3.5-.5 7 0 9 1.5 2-1.5 5.5-2 9-1.5V5c-3.5-.5-7 0-9 1.5zM12 6.5V20"/>',
+  flow: '<rect class="f" x="3" y="4" width="7" height="6" rx="1.5"/><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M10 7h5a2.5 2.5 0 0 1 2.5 2.5V14M14 17H9a2.5 2.5 0 0 1-2.5-2.5V10"/>',
+  plus: '<circle class="f" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
   best: '<path class="f" d="M4 20a7 7 0 0 1 14 0z"/><circle cx="10" cy="8.5" r="3.5"/><path d="M3.5 20a6.5 6.5 0 0 1 11-4.7M18 13l1.3 2.6 2.9.4-2.100 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.100-2 2.9-.4z"/>',
 };
 const ico = (k, s = 24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
@@ -129,12 +135,60 @@ const ASSISTANTS = [
 const TAB_LOGO = { "Dashboards and apps": "zia.svg", "Sales follow-up": "crm.svg", "Overdue invoices": "books.svg", "Inventory": "inventory.svg", "Projects": "projects.svg", "Customer support": "desk.svg" };
 const ALL = SCENARIOS.concat(ASSISTANTS);
 
+// The ring of colour cards. Every agent opens its own page; WhatsApp jumps to
+// its chat example under the ring. .svg = a logo, anything else = ICON.
+// [logo, label, name, text, link, colour, has an example]
 const AGENTS = [
-  ["inventory.svg", "ERP Agent", "Checks stock and orders, alerts you to shortages and prepares purchase orders for approval."],
-  ["crm.svg", "CRM Agent", "Ranks new leads, assigns each one to the right salesperson and reminds them to follow up."],
-  ["books.svg", "Accounting Agent", "Matches payments with invoices and prepares reminders for late customers."],
-  ["people.svg", "HR Agent", "Answers staff questions about leave and company policies, and prepares requests for HR to approve."],
+  ["whatsapp", "WhatsApp", "WhatsApp Agent", "Replies to your customers automatically, in Arabic or English, at any hour.", "#whatsapp-agent", "#15803D", 1],
+  ["crm.svg", "CRM", "CRM Agent", "Ranks new leads, assigns each one to the right salesperson and reminds them to follow up.", "/ai-apps/crm-ai-agent", "#E11D48", 1],
+  ["books.svg", "Accounting", "Accounting Agent", "Matches payments with invoices and prepares reminders for late customers.", "/ai-apps/accounting-ai-agent", "#059669", 1],
+  ["people.svg", "HR", "HR Agent", "Answers staff questions about leave and company policies, and prepares requests for HR to approve.", "/ai-apps/hr-ai-agent", "#C2620A", 1],
+  ["web", "Website", "Website Chatbot", "Answers the visitors of your website from your own data, day and night.", "/ai-apps/ai-chatbot-development", "#0369A1"],
+  ["voice", "Phone", "Voice Agent", "Answers simple calls and passes the other calls to your team.", "/ai-apps/ai-voice-agents", "#0F766E"],
+  ["doc", "Documents", "Document Agent", "Reads invoices and contracts, and fills in the fields for your team to check.", "/ai-apps/ai-document-processing", "#A16207"],
+  ["plus", "Custom", "Your Own Agent", "Tell us the task, and we design the agent for it.", "/ai-apps/ai-agent-development", "#14294D"],
+  ["flow", "Back office", "Back-Office Agent", "Does the repeated office work between your systems.", "/ai-apps/ai-business-automation", "#C2410C"],
+  ["book", "Knowledge", "Knowledge Agent", "Finds the answers in your company documents and shows where they come from.", "/ai-apps/ai-knowledge-base-development", "#2563EB"],
+  ["desk.svg", "Support", "Customer Service Agent", "Sorts the support requests and prepares the replies for approval.", "/ai-apps/ai-customer-service-automation", "#15803D"],
+  ["follow", "Sales", "Sales Follow-up Agent", "Prepares follow-ups and quotes, so no deal is forgotten.", "/ai-apps/ai-sales-automation", "#BE185D"],
+  ["inventory.svg", "ERP", "ERP Agent", "Checks stock and orders, alerts you to shortages and prepares purchase orders for approval.", "/ai-apps/erp-ai-agent", "#4F46E5", 1],
 ];
+const ring = () => `
+        <div class="rg" data-ring>
+          <div class="rg-view" role="group" aria-label="AI agents"><ul class="rg-track">
+            ${AGENTS.map(([ic, tag, name, text, href, col, ex]) => `<li class="rg-item"><a class="rg-card" href="${href}" style="--ac:${col}" draggable="false">
+              <span class="rg-art" aria-hidden="true"><span class="rg-tag">${SPARK} ${tag}</span><span class="rg-ic">${ic === "whatsapp" ? '<img src="/images/integration-logos/whatsapp.svg" alt="" width="36" height="36" loading="lazy" decoding="async" draggable="false">' : /svg$/.test(ic) ? `<img src="${L(ic)}" alt="" width="36" height="36" loading="lazy" decoding="async" draggable="false">` : ico(ic, 34)}</span></span>
+              <span class="rg-body"><b>${name}</b><span>${text}</span><em>${ex ? "See an example →" : "Learn more →"}</em></span>
+            </a></li>`).join("")}
+          </ul></div>
+          <div class="rg-nav" hidden><button type="button" data-ring-go="-1" aria-label="Previous agent">${vi('<path d="M15 5l-7 7 7 7"/>', 20)}</button><button type="button" data-ring-stop aria-label="Stop the movement"><i></i></button><button type="button" data-ring-go="1" aria-label="Next agent">${vi('<path d="M9 5l7 7-7 7"/>', 20)}</button></div>
+        </div>`;
+
+// WhatsApp examples: "c" is the customer, "a" the AI agent, "s" what was saved in Zoho.
+const WA = [
+  ["Order status", [["c", "Hello, where is my order 5521?", "22:14"], ["a", "Hello Rana. Your order left the warehouse today. It will arrive tomorrow between 10:00 and 13:00.", "22:14"], ["c", "Can I change the address?", "22:15"], ["a", "Yes. Please send me the new address, and our delivery team will confirm it in the morning.", "22:15"], ["s", "Chat saved in Zoho CRM, and a task created for the delivery team"]]],
+  ["Appointment", [["c", "I want to book a visit on Thursday.", "19:40"], ["a", "We have two free times on Thursday: 11:00 and 16:30. Which one suits you?", "19:40"], ["c", "16:30 please", "19:41"], ["a", "Your visit is booked for Thursday at 16:30. We will send you a reminder one day before.", "19:41"], ["s", "Appointment added to Zoho Bookings"]]],
+  ["New customer", [["c", "Do you sell office chairs? I need 20.", "21:05"], ["a", "Yes, we have three models. Can I have your name and your company name?", "21:05"], ["c", "Maya, from Cedar Logistics", "21:06"], ["a", "Thank you, Maya. Our sales team has your request and will contact you in the morning.", "21:06"], ["s", "New lead created in Zoho CRM, assigned to Karim Saad"]]],
+];
+const waCard = () => `
+        <div class="wag" id="whatsapp-agent" data-wa>
+          <div class="wa-text">
+            <span class="wa-logo"><img src="/images/integration-logos/whatsapp.svg" alt="" width="34" height="34" loading="lazy" decoding="async"></span>
+            <h4>WhatsApp AI agent with auto reply</h4>
+            <p>Your customers can write at any hour. The agent replies in Arabic or English, using your own data.</p>
+            <ul>${["Replies automatically, also after working hours", "Answers questions about products, orders and appointments", "Saves the chat and creates the lead in Zoho CRM", "Passes the chat to your team when a person is needed"].map((t) => `<li>${vi(VI.check, 13)}${t}</li>`).join("")}</ul>
+            <div class="wa-act"><a href="/contact-us" class="btn btn-primary" data-open-contact data-contact-mode="demo">Request a demo</a><a href="/integrations/whatsapp-zoho-integration" class="wa-link">How it works with Zoho</a></div>
+          </div>
+          <div class="wa-demo">
+            <div class="wa-pick" role="group" aria-label="WhatsApp examples">${WA.map(([n], i) => `<button type="button" class="${i ? "" : "on"}" aria-pressed="${i ? "false" : "true"}" data-wa-pick="${i}">${n}</button>`).join("")}</div>
+            <div class="wa-phone">
+              <div class="wa-top"><span class="wa-ava">CT</span><div><b>Cedar Trading</b><small>AI assistant, replies automatically</small></div></div>
+              ${WA.map(([, m], i) => `<div class="wa-chat" data-wa-chat="${i}"${i ? " hidden" : ""}>${m.map(([k, t, h], n) => `<p class="wa-${k}" style="--n:${n}">${k === "s" ? vi(VI.check, 12) : ""}<span>${t}</span>${h ? `<time>${h}</time>` : ""}</p>`).join("")}</div>`).join("")}
+            </div>
+            <small class="wa-note">Example with sample data.</small>
+          </div>
+        </div>`;
+
 
 
 // Original CSP4TECH assistant character (our own design, not a copy of any
@@ -405,21 +459,11 @@ module.exports = function aiSection() {
 
       <div class="aix-agents">
         <div class="aix-agents-head">
-          <h3>An AI agent for each department</h3>
-          <p>Each agent works with your own records. Messages to customers and payments always wait for a person to approve them.</p>
+          <h3>AI agents we can build for you</h3>
+          <p>Each agent works with your own records and follows your rules. You decide what it does alone and what needs your approval.</p>
         </div>
-        <div class="aix-agent-grid">
-          ${AGENTS.map(
-            ([logo, name, text], i) => `<a class="aix-agent" href="/ai-apps/${["erp-ai-agent","crm-ai-agent","accounting-ai-agent","hr-ai-agent"][i]}">
-            <div class="aix-agent-art aix-art-${i}" aria-hidden="true">
-              <span class="aix-agent-ring"></span>
-              <img src="${L(logo)}" alt="" width="40" height="40" loading="lazy" decoding="async">
-              <span class="aix-agent-tag">${SPARK} ${["ERP","CRM","Accounting","HR"][i]}</span>
-            </div>
-            <div class="aix-agent-body"><h4>${name}</h4><p>${text}</p><span class="aix-agent-more">See an example →</span></div>
-          </a>`
-          ).join("")}
-        </div>
+        ${ring()}
+        ${waCard()}
       </div>
 
       <div class="aix-mcp">
