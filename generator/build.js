@@ -49,6 +49,7 @@ const termsTpl = require("./templates/terms");
 const thankYouTpl = require("./templates/thankYou");
 const platformsIndexTpl = require("./templates/platformsIndex");
 const platformPageTpl = require("./templates/platformPage");
+const microsoftTpl = require("./templates/microsoft");
 const odooTpl = require("./templates/odoo");
 const odooApps = require("./data/odooApps");
 const compareIndexTpl = require("./templates/compareIndex");
@@ -475,14 +476,14 @@ function build() {
   platforms.forEach((p) => {
     const crumbs = breadcrumbSchema([
       { name: "Home", url: "/" },
-      { name: "Other Platforms", url: "/platforms/" },
+      p.slug === "microsoft" ? { name: "Solutions", url: "/solutions/" } : { name: "Other Platforms", url: "/platforms/" },
       { name: p.name, url: `/platforms/${p.slug}` },
     ]);
     emit(`platforms/${p.slug}.html`, {
       title: `${p.name} Implementation Services | CSP4TECH`,
       description: `${p.tagline}. Hands-on implementation experience from CSP4TECH, a Zoho Authorized Partner in Beirut.`,
       path: `/platforms/${p.slug}`,
-      bodyHtml: platformPageTpl(p, platforms),
+      bodyHtml: p.slug === "microsoft" ? microsoftTpl(p) : platformPageTpl(p, platforms),
       // /platforms/odoo repeats the dedicated /odoo/ section, which owns
       // the Odoo searches; keep this short page out of the index.
       robots: p.slug === "odoo" ? "noindex, follow" : undefined,

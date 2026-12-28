@@ -726,3 +726,20 @@ html[data-theme="dark"] .ns-all { color: #9DB8F5; }
   body[data-print] .lbc-out :is(th, td) { padding: 6px 0; font-size: 10pt; }
 }
 .lbc-paper span { unicode-bidi: isolate; }
+/* ---------- Microsoft page ---------- */
+.ms-hero h1 { margin-top: 18px; } .ms-hero .lead { margin: 14px 0 26px; }
+.ms-hero .platform-hero-icon { display: block; }
+.ms-shot { margin: 0; } .ms-shot img { width: 100%; height: auto; display: block; } .ms-shot figcaption { margin-top: 6px; text-align: center; font-size: .84rem; color: var(--color-ink-soft); }
+.ms-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ms-bc h2 { margin-bottom: 14px; } .ms-bc .btn { margin-top: 8px; }
+.ms-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; counter-reset: ms; }
+.ms-steps li { counter-increment: ms; padding-top: 18px; border-top: 3px solid var(--color-primary); }
+.ms-steps li::before { content: counter(ms); font-weight: 700; color: var(--color-primary); }
+.ms-steps h3 { margin: 4px 0 6px; font-size: 1.05rem; } .ms-steps p { margin: 0; font-size: .92rem; color: var(--color-ink-soft); }
+.ms-or { margin: 8px 0 14px; font-size: 1.15rem; }
+.ms-other { display: block; margin-bottom: 12px; padding: 16px 18px; background: #fff; border: 1px solid var(--color-border); border-radius: 12px; color: var(--color-ink); }
+.ms-other:hover { border-color: var(--color-primary); } .ms-other b { display: block; margin-bottom: 2px; color: var(--color-primary-dark); } .ms-other span { font-size: .94rem; color: var(--color-ink-soft); }
+.ms-note { margin: 16px 0 0; font-size: .92rem; color: var(--color-ink-soft); }
+html[data-theme="dark"] .ms-other { background: #111921; } html[data-theme="dark"] .ms-other b { color: #4FD1C1; }
+@media (max-width: 1000px) { .ms-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ms-steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .ms-tools, .ms-steps { grid-template-columns: 1fr; } }

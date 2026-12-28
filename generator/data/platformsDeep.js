@@ -2,17 +2,16 @@
 // Same rule as platforms.js: implementation experience, never "certified" or
 // "authorized partner" for these platforms. No prices.
 module.exports = {
+  // Only the questions: the page has its own template, templates/microsoft.js.
   microsoft: {
-    heading: "Dynamics 365 Business Central, Power Platform and Microsoft 365",
-    paragraphs: [
-      "Many companies in the region already run on Microsoft: Outlook, Teams and Excel every day. For them, Dynamics 365 Business Central is a natural ERP choice, covering finance, purchasing, sales, inventory and projects with familiar Microsoft screens and tight links to Excel and Teams.",
-      "We implement Business Central in stages: chart of accounts, VAT, currencies and opening balances first, then purchasing, inventory and sales. Around it we use the Power Platform for what standard screens do not cover: Power Apps for custom forms and mobile apps, Power Automate for approvals and notifications, and Power BI for management dashboards.",
-      "If you are deciding between Business Central, Odoo and Zoho, we compare them honestly for your case. Each fits a different type of company, and the right answer depends on your processes, existing tools and team, not on which platform we prefer.",
-    ],
     faqs: [
-      { q: "Is Dynamics 365 Business Central suitable for mid-sized companies?", a: "Yes. Business Central is designed for small and mid-sized companies that need full ERP: finance, purchasing, inventory, sales and projects." },
-      { q: "Can Business Central handle multiple currencies and VAT?", a: "Yes. Currencies, exchange rates and VAT posting are set up during implementation for each company." },
-      { q: "Are you a Microsoft partner?", a: "Our team has hands-on implementation experience with Microsoft business applications. Zoho is where CSP4TECH holds official Authorized Partner status." },
+      { q: "Is Business Central suitable for a medium-sized company?", a: "Yes. Business Central is made for small and medium companies that need a full ERP: finance, purchasing, stock, sales and projects." },
+      { q: "Can Business Central work with VAT and more than one currency?", a: "Yes. We set up your tax, your currencies and the exchange rates at the start of the project, together with your accountant." },
+      { q: "Does Business Central support e-invoicing in Saudi Arabia and the UAE?", a: "It depends on the country and usually needs an extra app connected to the system. We check the options for your company before you decide." },
+      { q: "We already use Dynamics 365. Can you take it over?", a: "Often yes. We first review what was set up, tell you what to keep and what to fix, and then continue from there." },
+      { q: "Can you connect Microsoft with Zoho or with our other systems?", a: "Yes. We connect them through their APIs, so customers, orders and invoices are not typed twice." },
+      { q: "Do you sell Microsoft licences?", a: "No. You buy them from Microsoft or your reseller. We help you choose the user types, so you do not pay for more than you need." },
+      { q: "Are you a Microsoft partner?", a: "No. We are a Zoho Authorized Partner. For Microsoft we work from implementation experience, and if your project needs a certified Microsoft partner, we tell you." },
     ],
   },
   oracle: {

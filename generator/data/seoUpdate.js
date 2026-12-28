@@ -3,6 +3,7 @@
 // DESCS: search descriptions that were cut off in Google (over 160 characters).
 // FAQS: questions people search for that no page answered yet.
 const DESCS = {
+  "/platforms/microsoft": "Microsoft Dynamics 365 implementation in Lebanon, Saudi Arabia and the UAE: Business Central ERP, Dynamics 365 Sales, Power Apps, Power Automate and Power BI.",
   "/contact-us": "Contact CSP4TECH for a free ERP and CRM consultation. Offices in Beirut, Riyadh and Noida, serving the whole MENA region. We reply within one business day.",
   "/terms": "The terms for using the CSP4TECH website: what the content covers, the limits of the information published here, and how these terms may change.",
   "/privacy-policy": "What CSP4TECH collects through this website, how contact details are used, how long they are kept, and how to ask for your information to be removed.",
