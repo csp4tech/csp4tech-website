@@ -145,7 +145,7 @@ const AGENTS = [
   ["books.svg", "Accounting", "Accounting Agent", "Matches payments with invoices and prepares reminders for late customers.", "/ai-apps/accounting-ai-agent", "#059669", 1],
   ["people.svg", "HR", "HR Agent", "Answers staff questions about leave and company policies, and prepares requests for HR to approve.", "/ai-apps/hr-ai-agent", "#C2620A", 1],
   ["web", "Website", "Website Chatbot", "Answers the visitors of your website from your own data, day and night.", "/ai-apps/ai-chatbot-development", "#0369A1"],
-  ["voice", "Phone", "Voice Agent", "Answers simple calls and passes the other calls to your team.", "/ai-apps/ai-voice-agents", "#0F766E"],
+  ["voice", "Phone", "Voice Agent", "Answers simple calls and passes the other calls to your team.", "/ai-apps/ai-voice-agents", "#0F766E", 1],
   ["doc", "Documents", "Document Agent", "Reads invoices and contracts, and fills in the fields for your team to check.", "/ai-apps/ai-document-processing", "#A16207"],
   ["plus", "Custom", "Your Own Agent", "Tell us the task, and we design the agent for it.", "/ai-apps/ai-agent-development", "#14294D"],
   ["flow", "Back office", "Back-Office Agent", "Does the repeated office work between your systems.", "/ai-apps/ai-business-automation", "#C2410C"],

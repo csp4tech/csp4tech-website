@@ -487,3 +487,6 @@ Text and voice replies => ردود مكتوبة وصوتية
 The agent answers at any hour, in Arabic or English. It understands voice messages and can reply with a voice message too. => يجيب الوكيل في أي ساعة، بالعربية أو الإنجليزية. يفهم الرسائل الصوتية ويستطيع الرد برسالة صوتية أيضاً.
 Can the agent answer voice messages? => هل يستطيع الوكيل الرد على الرسائل الصوتية؟
 Yes. It changes the voice message to text, finds the answer in your data and replies with text or with a voice message. You choose which one. The voice is made by AI, and the customer is told that an AI assistant is answering. => نعم. يحوّل الرسالة الصوتية إلى نص، ويجد الجواب في بياناتك، ويرد كتابةً أو برسالة صوتية. أنت تختار الطريقة. الصوت من صنع الذكاء الاصطناعي، ويُبلَّغ العميل بأن مساعد ذكاء اصطناعي يجيبه.
+Listen to the agent answer a call => استمع إلى الوكيل وهو يرد على مكالمة
+A client calls after working hours. The agent answers, books the visit and saves everything for your team. => يتصل عميل بعد ساعات العمل. يرد الوكيل، ويحجز الزيارة، ويحفظ كل شيء لفريقك.
+Example with sample data. AI made both voices. On a real call, the caller can ask for a person at any time. => مثال ببيانات تجريبية. الصوتان من صنع الذكاء الاصطناعي. في المكالمة الحقيقية، يستطيع المتصل أن يطلب التحدث مع شخص في أي وقت.

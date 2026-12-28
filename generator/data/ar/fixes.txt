@@ -41,4 +41,4 @@ radiology-imaging | Referrals => إحالات
 co-working-spaces | Room bookings => حجوزات القاعات
 clothing-fashion-shops, cosmetics-skincare-brands, electronics-stores | Rate => النسبة
 hr-recruitment-agencies | Jobs => الوظائف
-whatsapp-ai-agent | English => English
+whatsapp-ai-agent, ai-voice-agents | English => English

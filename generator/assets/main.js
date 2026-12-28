@@ -1283,6 +1283,55 @@ document.addEventListener("DOMContentLoaded", function () {
   io.observe(box.querySelector(".wa-phone"));
 })();
 
+// Voice Agent page: the example phone call. The sentence being said is
+// highlighted, and what was saved lights up when the call ends.
+(function () {
+  var box = document.querySelector("[data-vc]");
+  if (!box) return;
+  var sound = null, on = null;
+  var each = function (l, f) { Array.prototype.forEach.call(l, f); };
+  function paint(pane, now, part) {
+    var b = pane.querySelector("[data-call]"), at = b.getAttribute("data-at").split(",").map(Number), k = -1;
+    at.forEach(function (t, n) { if (now >= t - 0.05) k = n; });
+    each(pane.querySelectorAll(".vc-say li"), function (li, n) { li.classList.toggle("is-now", n === k); });
+    pane.querySelector(".vc-line i").style.width = part * 100 + "%";
+    pane.querySelector(".vc-time span").textContent = "0:" + ("0" + Math.floor(now)).slice(-2);
+  }
+  function stop(done) {
+    if (!on) return;
+    var pane = on; on = null;
+    if (sound) { sound.onended = sound.ontimeupdate = null; sound.pause(); sound = null; }
+    var b = pane.querySelector("[data-call]");
+    b.setAttribute("aria-pressed", "false");
+    b.querySelector("span").textContent = b.getAttribute("data-label");
+    pane.classList.remove("is-live"); pane.classList.toggle("is-done", !!done);
+    paint(pane, 0, 0); each(pane.querySelectorAll(".is-now"), function (x) { x.classList.remove("is-now"); });
+  }
+  each(box.querySelectorAll("[data-call]"), function (b) {
+    var pane = b.closest("[data-call-pane]");
+    b.setAttribute("data-label", b.querySelector("span").textContent);
+    b.addEventListener("click", function () {
+      if (on === pane) return stop();
+      stop();
+      var a = sound = new Audio(b.getAttribute("data-call"));
+      on = pane; pane.classList.add("is-live"); pane.classList.remove("is-done");
+      b.setAttribute("aria-pressed", "true"); b.querySelector("span").textContent = b.getAttribute("data-stop");
+      a.ontimeupdate = function () { if (a.duration) paint(pane, a.currentTime, a.currentTime / a.duration); };
+      a.onended = function () { stop(true); };
+      var p = a.play();
+      if (p && p.catch) p.catch(function () { if (sound === a) stop(); });
+    });
+  });
+  var langs = box.querySelectorAll("[data-call-lang]");
+  function tongue(l) {
+    stop();
+    each(langs, function (b) { var y = b.getAttribute("data-call-lang") === l; b.classList.toggle("on", y); b.setAttribute("aria-pressed", y ? "true" : "false"); });
+    each(box.querySelectorAll("[data-call-pane]"), function (d) { d.hidden = d.getAttribute("data-call-pane") !== l; });
+  }
+  each(langs, function (b) { b.addEventListener("click", function () { tongue(b.getAttribute("data-call-lang")); }); });
+  if (document.documentElement.lang === "ar") tongue("ar");
+})();
+
 // Get Started picker: "See similar apps" filters the app list and scrolls to it.
 (function () {
   document.querySelectorAll("[data-gs-jump]").forEach(function (b) {
