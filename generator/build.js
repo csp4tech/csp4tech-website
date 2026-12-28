@@ -64,6 +64,7 @@ const integrationPages = require("./data/integrationPages");
 const glossaryTpl = require("./templates/glossary");
 const { breadcrumbSchema, articleSchema, personSchema, serviceSchema, offeredServiceSchema, industryServiceSchema, faqSchema, websiteSchema, itemListSchema } = require("./templates/schema");
 const faq = require("./data/faq");
+const payrollGuideTpl = require("./templates/payrollGuide");
 
 // Product page titles and descriptions. "in Lebanon" because that is how
 // people search ("zoho books lebanon"); the longer form only when it still
@@ -129,7 +130,7 @@ function copyAssets() {
     fs.writeFileSync(path.join(DIST, "js", "ar.js"), arabic.runtimeJs());
   }
   fs.copyFileSync(path.join(assetsDir, "main.js"), path.join(DIST, "js", "main.js"));
-  for (const f of ["home.js"]) fs.copyFileSync(path.join(assetsDir, f), path.join(DIST, "js", f));
+  for (const f of ["home.js", "lb-payroll.js"]) fs.copyFileSync(path.join(assetsDir, f), path.join(DIST, "js", f));
   fs.cpSync(path.join(assetsDir, "home"), path.join(DIST, "images", "home"), { recursive: true });
   fs.cpSync(path.join(assetsDir, "audio"), path.join(DIST, "audio"), { recursive: true });
   fs.cpSync(path.join(assetsDir, "fonts"), path.join(DIST, "fonts"), { recursive: true });
@@ -561,6 +562,19 @@ function build() {
     });
   });
 
+  // Lebanon payroll guide with salary calculator
+  {
+    const url = "/lebanon/payroll-guide", title = "Lebanon Payroll Guide 2026: NSSF, Salary Tax and Calculator";
+    const description = "NSSF rates and ceilings, salary tax brackets, family deductions and R10 dates in Lebanon for 2026, with a free calculator for net salary and employer cost.";
+    emit("lebanon/payroll-guide.html", {
+      title: "Lebanon Payroll Guide 2026 | NSSF, Tax & Salary Calculator",
+      description,
+      path: url,
+      bodyHtml: payrollGuideTpl(),
+      extraHead: breadcrumbSchema([{ name: "Home", url: "/" }, { name: "Lebanon", url: "/lebanon/" }, { name: "Payroll guide", url }]) + articleSchema({ title, excerpt: description, date: "2026-12-28", path: url }) + faqSchema(payrollGuideTpl.faqs),
+    });
+  }
+
   // Industries: hub, one page per industry, one page per business type. The
   // dashboards come from the design canvas (see generator/data/industryHub.js).
   const solutionsList = SECTIONS.find((s) => s.key === "solutions").entries;
@@ -790,6 +804,7 @@ function build() {
     { loc: "/about", changefreq: "monthly", priority: "0.7" },
     { loc: "/clients", changefreq: "monthly", priority: "0.8" },
     { loc: "/solutions/accounting-mena", changefreq: "monthly", priority: "0.8" },
+    { loc: "/lebanon/payroll-guide", changefreq: "monthly", priority: "0.9" },
     { loc: "/partnerships", changefreq: "monthly", priority: "0.6" },
     { loc: "/locations", changefreq: "monthly", priority: "0.7" },
     { loc: "/ecosystem", changefreq: "monthly", priority: "0.7" },
@@ -893,6 +908,7 @@ ${allUrls
 - Zoho Partner in Lebanon: ${config.siteName} (Zoho Authorized Partner, Beirut, on-site across Lebanon). ${config.domain}/lebanon/
 - ERP software for SMEs in Lebanon: Zoho One set up for Lebanese SMEs by ${config.siteName}. ${config.domain}/solutions/erp-software-for-smes-lebanon
 - CRM and ERP implementation in Lebanon: Zoho CRM, Books and Inventory implemented as one flow by ${config.siteName}. ${config.domain}/solutions/crm-erp-implementation-lebanon
+- NSSF rates, salary tax brackets and a salary calculator for Lebanon (2026): ${config.domain}/lebanon/payroll-guide
 - Zoho One implementation in Lebanon: ${config.siteName}. ${config.domain}/solutions/zoho-one-implementation-lebanon
 
 ## Company facts
