@@ -48,12 +48,12 @@ const SECTIONS = [
     label: "Solutions",
     navLabel: "Solutions",
     navCta: "Industry setups and the capabilities most businesses need.",
-    indexTitle: "ERP in Lebanon | ERP Systems by Industry | CSP4TECH",
+    indexTitle: "ERP & CRM Solutions in MENA | CSP4TECH",
     indexDescription:
-      "ERP in Lebanon for manufacturing, retail, distribution, real estate, contracting, healthcare, education and NGOs: Zoho set up for VAT, LBP/USD and Arabic or English.",
-    indexH1: "ERP in Lebanon, Built Around How Your Industry Works",
+      "ERP and CRM solutions for companies in Lebanon, Saudi Arabia, UAE, Iraq and MENA, with industry-specific accounting, inventory and HR implementation.",
+    indexH1: "ERP and CRM Solutions by Industry Across MENA",
     indexLead:
-      "Every industry has its own paperwork, its own exceptions and its own way of pricing work. These pages describe what we configure for each one, what it costs you in effort, and where we would tell you not to bother.",
+      "Explore industry-specific ERP, CRM, accounting, inventory and HR solutions for businesses in Lebanon, Saudi Arabia, the UAE, Iraq and the wider Middle East and North Africa.",
     problemsHeading: "The things that usually bring people to us",
     relatedKicker: "More solutions",
     relatedHeading: "Other industries and capabilities we set up",
