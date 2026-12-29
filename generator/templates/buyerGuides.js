@@ -62,6 +62,51 @@ const guides = {
     ],
     links: [["CRM software in the UAE", "/solutions/crm-software-uae"], ["ERP software in the UAE", "/solutions/erp-software-uae"], ["Zoho Books in the UAE", "/solutions/zoho-books-uae"]]
   },
+  "/services/zoho-implementation": {
+    heading: "How to compare Zoho implementation proposals",
+    items: [
+      ["Separate licences from the implementation scope", "Ask each partner to list the apps, user licences, configuration, integration, migration and training separately. Compare these against your actual business requirements, not just the number of apps included."],
+      ["Define acceptance criteria before development", "Agree on a business requirements document, the workflows in scope, sample transactions and who will approve user acceptance testing (UAT). Define how changes to scope are estimated and approved."],
+      ["Review relevant project experience", "Look for projects with comparable processes rather than only a similar industry. For example, Areeba needed CRM for distinct business units and merchant onboarding; Morocco Welcome combined travel operations with customer records and invoicing. Review those workflows with your implementation team."],
+    ],
+    links: [["How to choose a Zoho partner", "/blog/how-to-choose-a-zoho-partner"], ["Areeba CRM case study", "/case-studies/areeba"], ["Morocco Welcome case study", "/case-studies/morocco-welcome"]]
+  },
+  "/services/zoho-consulting": {
+    heading: "Zoho consulting: decide where to start",
+    items: [
+      ["CRM or a lighter sales pipeline?", "For a small team with one simple pipeline, Bigin may cover the essentials. Choose Zoho CRM when you need more complex modules, permissions, multiple processes or more advanced integrations. Confirm the features against your chosen edition."],
+      ["One application or Zoho One?", "Map each department to the tools it uses today. If sales, finance, support and HR need connected workflows, compare Zoho One with individual subscriptions. Start with the highest-priority process; plan the other applications around shared data, permissions and adoption."],
+      ["Replace an existing ERP or integrate it?", "An existing accounting or inventory system may remain the system of record while Zoho handles sales or customer service. Before deciding, assess data ownership, available APIs, reconciliation, reporting and the cost of maintaining an integration."],
+    ],
+    links: [["Bigin for small sales teams", "/zoho-products/bigin"], ["Zoho ERP solutions", "/solutions/zoho-erp"], ["Compare Zoho implementation proposals", "/services/zoho-implementation"]]
+  },
+  "/services/zoho-migration": {
+    heading: "Zoho CRM migration services: acceptance checklist",
+    items: [
+      ["Map records and relationships", "Before moving from Salesforce, HubSpot or spreadsheets, define how accounts, contacts, leads, deals and their relationships map to Zoho CRM. Agree which custom fields, attachments, activities and history can be imported and which need an archive."],
+      ["Resolve duplicates and preserve responsibilities", "Define matching rules for customer records, record owners, access permissions, currencies and required values. Run a sample import before loading the full dataset. Review exceptions with the business team rather than silently discarding records."],
+      ["Reconcile and agree the cutover", "Compare record counts and a sample of linked records against the source. Test reports, automations and integrations with the migrated data. Agree on the final data freeze, backups, validation sign-off and rollback plan before switching systems."],
+    ],
+    links: [["CRM implementation services", "/solutions/zoho-crm-implementation"], ["Custom system integrations", "/services/zoho-integration"], ["Ongoing Zoho support", "/services/zoho-support"]]
+  },
+  "/services/zoho-customization": {
+    heading: "Zoho CRM customization: what your team should test",
+    items: [
+      ["Different sales processes and permissions", "Define the stages, required fields and access rules for each business unit. Test whether one user sees only the records appropriate for their role and whether managers have the reporting visibility they need. Areeba is an example of a CRM deployment for multiple business units."],
+      ["Pricing, approvals and custom applications", "For a custom quotation workflow, test the pricing calculation, exception approvals and what is recorded after approval. Consider Creator when the workflow needs a purpose-built application; Atelier33 illustrates the combination of CRM and custom applications."],
+      ["Reliable integrations and automation", "Agree what happens when an integration is unavailable or a transaction is sent twice. Include retry behavior, error notifications, permissions and maintenance ownership in the acceptance tests. Document custom Deluge logic and configuration for future changes."],
+    ],
+    links: [["Areeba CRM case study", "/case-studies/areeba"], ["Atelier33 case study", "/case-studies/atelier33"], ["Zoho Creator development", "/zoho-products/creator"]]
+  },
+  "/zoho-products/creator": {
+    heading: "When to build a low-code ERP on Zoho Creator",
+    items: [
+      ["Keep standard apps for standard processes", "Zoho Books, Inventory and CRM already cover many common business needs. Use Creator for workflows that genuinely require a custom data model, approvals, portals or mobile forms. An ERP built around Creator still needs clear responsibility for accounting, inventory and master data."],
+      ["Build around a real operational workflow", "A project-based business may need supplier quotations, project costing and approval workflows that do not fit a standard sales pipeline. Atelier33 is a CSP4TECH example combining CRM, custom applications and accounting. Start with one representative transaction and validate it end to end."],
+      ["Design the system boundaries before coding", "Agree where customer, product and financial records are maintained, what information is exchanged with other apps and which users may access it. Test permissions, sync failures, reporting and the handover to administrators in a pilot before scaling the application."],
+    ],
+    links: [["Zoho ERP solutions", "/solutions/zoho-erp"], ["Zoho customization services", "/services/zoho-customization"], ["Atelier33 case study", "/case-studies/atelier33"]]
+  },
 };
 const esc = (value) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 function buyerGuide(pagePath) {

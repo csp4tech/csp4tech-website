@@ -3,6 +3,11 @@
 // DESCS: search descriptions that were cut off in Google (over 160 characters).
 // FAQS: questions people search for that no page answered yet.
 const DESCS = {
+  "/markets/saudi-arabia": "Zoho Authorized Partner serving Saudi Arabia from Riyadh. CRM, ERP, Zoho Books, ZATCA e-invoicing, implementation and training in Arabic and English.",
+  "/services/zoho-customization": "Zoho CRM customization services: custom modules, workflows, access rules, Deluge automation and Creator apps tailored to your business processes.",
+  "/services/zoho-migration": "Move to Zoho CRM from Salesforce, HubSpot or Excel. Plan data mapping, duplicate resolution, trial imports, reconciliation and the final cutover.",
+  "/services/zoho-consulting": "Zoho consulting services for MENA businesses: choose CRM, Zoho One or ERP, plan integrations and compare implementation scope before investing.",
+  "/services/zoho-implementation": "Zoho implementation services across MENA: discovery, CRM and ERP configuration, migration, UAT and training by a Zoho Authorized Partner.",
   "/solutions/ai-productivity-software": "AI CRM in Lebanon with Zoho CRM and Zia: lead scoring, customer summaries and sales insights, configured for your Zoho edition and team.",
   "/platforms/microsoft": "Microsoft Dynamics 365 implementation in Lebanon, Saudi Arabia and the UAE: Business Central ERP, Dynamics 365 Sales, Power Apps, Power Automate and Power BI.",
   "/contact-us": "Contact CSP4TECH for a free ERP and CRM consultation. Offices in Beirut, Riyadh and Noida, serving the whole MENA region. We reply within one business day.",
@@ -42,7 +47,7 @@ const DESCS = {
   "/zoho-products/people": "Zoho People for employee files, leave, attendance and reviews, set up in Arabic and English and connected to your payroll. By a Zoho Authorized Partner.",
   "/zoho-products/payroll": "Zoho Payroll for Saudi Arabia, the UAE and the Gulf: WPS files, end-of-service and social security. In Lebanon we build payroll another way.",
   "/zoho-products/inventory": "Zoho Inventory for stock, orders and warehouses: branches, reorder points, barcodes and online shops, connected to Zoho Books. Setup and training included.",
-  "/zoho-products/creator": "Custom apps on Zoho Creator: approvals, field work, portals and forms your team uses on the phone, connected to your other Zoho apps. Built by CSP4TECH.",
+  "/zoho-products/creator": "Build custom business applications and low-code ERP workflows on Zoho Creator. Connect CRM, finance, approvals and mobile forms with CSP4TECH.",
   "/zoho-products/analytics": "Zoho Analytics dashboards for sales, stock, money and staff: data from Zoho, Excel and other systems in one report your managers open every week.",
   "/zoho-products/desk": "Zoho Desk turns emails, WhatsApp messages and calls into tickets with an owner and a deadline. Set up in Arabic and English, with training for your team.",
   "/case-studies": "Real projects by CSP4TECH: payments, lighting imports, real estate, services, taxi and online retail companies in Lebanon, Iraq, Morocco and Syria.",

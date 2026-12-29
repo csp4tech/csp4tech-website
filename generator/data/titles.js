@@ -4,6 +4,10 @@
 // ourselves, never an Odoo, Microsoft, Oracle or Salesforce partnership.
 // Pages not listed here keep the title from their own data file.
 const T = {
+  "/zoho-products/creator": "Zoho Creator Development | Low-Code ERP & Custom Apps",
+  "/services/zoho-migration": "Zoho CRM Migration Services | Salesforce, HubSpot & Excel",
+  "/services/zoho-consulting": "Zoho Consulting Services in MENA | CRM & ERP",
+  "/services/zoho-implementation": "Zoho Implementation Services in MENA | CSP4TECH",
   "/contact-us": "Contact CSP4TECH | Free ERP & CRM Consultation",
   "/about": "About CSP4TECH | ERP & CRM Company in Beirut Since 2018",
   "/clients": "Our Clients | ERP & CRM Projects in Lebanon and the Gulf",
@@ -30,7 +34,7 @@ const T = {
   "/markets": "Zoho Partner in the Middle East, Gulf & Africa | CSP4TECH",
   "/markets/georgia": "Zoho Partner for Georgia | CRM Setup & GEL Accounting",
   "/markets/india": "Zoho Partner in Noida, India | CRM, GST & E-Invoicing",
-  "/markets/saudi-arabia": "Zoho Partner in Saudi Arabia (KSA) | ERP, CRM & ZATCA",
+  "/markets/saudi-arabia": "Zoho Partner in Saudi Arabia | Riyadh, CRM & ZATCA",
   "/markets/singapore": "Zoho Partner for Singapore | CRM, GST & E-Invoicing",
   "/markets/south-africa": "Zoho Partner for South Africa | CRM & ZAR Accounting",
   "/markets/turkiye": "Zoho Partner for Turkiye | CRM Setup & e-Fatura Planning",
@@ -100,7 +104,7 @@ const T = {
   "/services": "Zoho Services in Lebanon & the Gulf | Setup to Support",
   "/services/zoho-audit": "Zoho Audit & Repair | Fix a Zoho CRM That Is Not Working",
   "/services/zoho-automation": "Zoho Workflow Automation | Approvals & Blueprints",
-  "/services/zoho-customization": "Zoho Customization & Development | Deluge & Creator Apps",
+  "/services/zoho-customization": "Zoho CRM Customization & Development | Creator & Deluge",
   "/services/zoho-training": "Zoho Training in Lebanon | Arabic & English, on Your Data",
   "/integrations/payment-gateway-zoho-integration": "Payment Gateway Integration with Zoho | Links & Cards",
   "/integrations/pos-zoho-integration": "POS Integration with Zoho Books, Inventory & CRM",
