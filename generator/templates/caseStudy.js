@@ -6,6 +6,12 @@ const logoBox = (s, big) => s.logo
   : `<span class="cs-logo cs-mono${big ? " big" : ""}">${s.client.split(" ").map((w) => w[0]).join("").slice(0, 2)}</span>`;
 const appChips = (s) => s.apps.map(([f, n]) => `<span class="cs-app"><img src="${L(f)}" alt="" width="18" height="18" loading="lazy">${n}</span>`).join("") + (s.appsExtra ? `<span class="cs-app">${s.appsExtra}</span>` : "");
 
+const projectBand = (s) => s.project ? `
+      <div class="cs-project">
+        <div class="cs-time"><b>${s.project.weeks}</b><span>weeks</span><small>Project time</small></div>
+        <div class="cs-parts"><h2>${s.project.title}</h2><ul>${s.project.parts.map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join("")}</ul></div>
+      </div>` : "";
+
 function card(s) {
   return `
         <a class="cs-card" href="/case-studies/${s.slug}">
@@ -13,6 +19,7 @@ function card(s) {
           <h3>${s.title.split(":")[1] ? s.title.split(":").slice(1).join(":").trim().replace(/^./, (c) => c.toUpperCase()) : s.title}</h3>
           <p>${s.summary}</p>
           <div class="cs-apps">${appChips(s)}</div>
+          ${s.project ? `<span class="cs-weeks">Project time: <b>${s.project.weeks} weeks</b></span>` : ""}
           <span class="read-more">Read the case study →</span>
         </a>`;
 }
@@ -59,7 +66,7 @@ function page(s) {
             <dt>Built with</dt><dd><div class="cs-apps">${appChips(s)}</div></dd>
           </dl>
         </aside>
-      </div>
+      </div>${projectBand(s)}
     </div>
   </section>
   <section style="padding-top:10px;">

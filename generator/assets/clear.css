@@ -743,3 +743,13 @@ html[data-theme="dark"] .ns-all { color: #9DB8F5; }
 html[data-theme="dark"] .ms-other { background: #111921; } html[data-theme="dark"] .ms-other b { color: #4FD1C1; }
 @media (max-width: 1000px) { .ms-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ms-steps { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .ms-tools, .ms-steps { grid-template-columns: 1fr; } }
+
+/* ---------- Case studies: project time and parts ---------- */
+.cs-project { display: grid; grid-template-columns: 200px minmax(0, 1fr); margin-top: 32px; background: #fff; border: 1px solid var(--color-border); border-radius: 16px; box-shadow: var(--shadow-md); overflow: hidden; }
+.cs-time { display: flex; flex-direction: column; justify-content: center; padding: 28px; background: var(--color-btn); color: #fff; } .cs-time b { font-size: 3.6rem; line-height: 1; letter-spacing: -.03em; } .cs-time span { font-size: 1.2rem; font-weight: 700; } .cs-time small { margin-top: 10px; font-size: .9rem; opacity: .85; }
+.cs-parts { padding: 26px 28px; } .cs-parts h2 { margin: 0 0 16px; font-size: 1.3rem; }
+.cs-parts ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px 24px; }
+.cs-parts li { padding-top: 12px; border-top: 3px solid var(--color-primary); } .cs-parts li b { display: block; margin-bottom: 4px; } .cs-parts li span { font-size: .92rem; color: var(--color-ink-soft); }
+.cs-weeks { font-size: .9rem; color: var(--color-ink-soft); } .cs-weeks b { color: var(--color-ink); }
+html[data-theme="dark"] .cs-project { background: #111921; }
+@media (max-width: 700px) { .cs-project { grid-template-columns: minmax(0, 1fr); } .cs-time { padding: 20px 22px; } .cs-parts { padding: 22px; } }

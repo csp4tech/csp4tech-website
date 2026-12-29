@@ -3,13 +3,15 @@
 // owner asked for results, but percentages or time savings that nobody
 // measured would be fabricated claims a prospect can check with the client,
 // so outcomes are described in words. Quotes are the clients' own words from
-// data/testimonials.js. Add real numbers here once a client confirms them.
+// data/testimonials.js. "project" (time and parts) was given by the owner on
+// 29 December 2026. Add real result numbers here once a client confirms them.
 const testimonials = require("./testimonials");
 const quote = (company) => (testimonials.find((t) => t.company === company) || {}).quote || "";
 
 module.exports = [
   {
     slug: "areeba",
+    project: { weeks: 8, title: "One CRM for two business units", parts: [["Platform", "Its own sales process, from the first contact to a live merchant."], ["Commerce", "Its own pipeline and onboarding checks, in the same CRM."]] },
     client: "areeba",
     logo: "areeba.png",
     industry: "Payments and fintech",
@@ -38,6 +40,7 @@ module.exports = [
   },
   {
     slug: "atelier33",
+    project: { weeks: 10, title: "Three connected parts", parts: [["CRM", "Clients, projects and quotations."], ["Custom apps", "Built in Zoho Creator for the way Atelier33 works."], ["Accounting", "Zoho Books, set up for a company that imports."]] },
     client: "Atelier33",
     logo: "atelier-trente-trois.png",
     industry: "Lighting and interior projects",
@@ -67,11 +70,12 @@ module.exports = [
   },
   {
     slug: "avais-real-estate",
+    project: { weeks: 10, title: "Five connected parts", parts: [["CRM", "Leads, viewings and deals."], ["Billing", "Invoices linked to the deal."], ["Human resources", "Team records and leave."], ["Social media", "Managed next to the sales work."], ["Website chatbot", "Zoho SalesIQ welcomes visitors."]] },
     client: "Avais Real Estate Group",
     logo: "avais-real-estate.png",
     industry: "Real estate",
     country: "",
-    apps: [["one.png", "Zoho One"], ["crm.svg", "Zoho CRM"], ["books.svg", "Zoho Books"], ["people.svg", "Zoho People"]],
+    apps: [["one.png", "Zoho One"], ["crm.svg", "Zoho CRM"], ["books.svg", "Zoho Books"], ["people.svg", "Zoho People"], ["salesiq.svg", "Zoho SalesIQ"]],
     title: "Avais Real Estate Group: running a real estate business on Zoho One",
     metaTitle: "Avais Real Estate Case Study: Zoho One for Real Estate",
     summary: "A real estate group moved its sales, finance and team operations onto Zoho One, so leads, deals, invoices and people are managed in one connected system.",
@@ -84,6 +88,8 @@ module.exports = [
       "Zoho CRM organised around real estate: leads, property interests, viewings and deals through to closing.",
       "Finance in Zoho Books connected to the CRM, so a closed deal flows into invoicing.",
       "Team records and HR processes in Zoho People, and reporting across sales and finance.",
+      "Social media work in the same system as sales.",
+      "A Zoho SalesIQ chatbot on the website, so a visitor can ask a question at any time and the sales team can follow up.",
     ],
     changed: [
       "Every lead and deal is in one place, visible to the people who need it.",
@@ -120,6 +126,7 @@ module.exports = [
   },
   {
     slug: "class-a-properties",
+    project: { weeks: 5, title: "Two connected parts", parts: [["CRM", "Enquiries, viewings, offers and deals."], ["Website", "Connected to the CRM, so enquiries arrive there directly."]] },
     client: "Class A Properties",
     logo: "class-a-properties.png",
     industry: "Real estate",
@@ -134,6 +141,7 @@ module.exports = [
     built: [
       "Zoho CRM set up around the real estate sales cycle: enquiries, qualification, viewings, offers and closing.",
       "Lead assignment and follow-up reminders so every enquiry gets an owner and a next step.",
+      "The company website connected to Zoho CRM, so an enquiry sent on the website becomes a lead without anyone typing it in.",
       "Reports on the pipeline and on where leads come from.",
     ],
     changed: [
