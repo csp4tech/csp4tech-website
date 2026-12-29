@@ -167,3 +167,6 @@ Payroll Calculator => حاسبة الرواتب
 Payroll Calculator for Lebanon => حاسبة الرواتب في لبنان
 Enter a salary and see the NSSF, the salary tax, the transport, what the employee receives and what the company pays. It is free, in dollars and pounds, for up to 20 employees. => أدخل الراتب لترى الضمان وضريبة الرواتب وبدل النقل وما يحصل عليه الموظف وما تدفعه الشركة. الحاسبة مجانية، بالدولار والليرة، حتى 20 موظفاً.
 Open the calculator => افتح الحاسبة
+ERP in Lebanon, MENA and Africa => نظام ERP في لبنان والشرق الأوسط وأفريقيا
+ERP Software in Lebanon, the MENA Region and Africa => نظام ERP في لبنان والشرق الأوسط وأفريقيا
+ERP software for companies in Lebanon, the Middle East and Africa: sales, stock, accounting and HR in one system, set up for your currency and tax rules. => نظام ERP للشركات في لبنان والشرق الأوسط وأفريقيا: المبيعات والمخزون والمحاسبة والموارد البشرية في نظام واحد، حسب عملة بلدك وقواعده الضريبية.

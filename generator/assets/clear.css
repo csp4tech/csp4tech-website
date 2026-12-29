@@ -777,3 +777,10 @@ html[data-theme="dark"] :is(.csx-win, .csx-parts > div, .csx-changed li) { backg
 html[data-theme="dark"] .post-table table { background: #111921; }
 @media (max-width: 600px) { .post-table thead { display: none; } .post-table :is(table, tbody, tr, td) { display: block; } .post-table tr { padding: 14px 16px; border-bottom: 1px solid var(--color-border); } .post-table tr:last-child { border: 0; } .post-table td { padding: 3px 0; border: 0; } .post-table td:first-child { margin-bottom: 4px; } .post-table .post-l { display: block; color: var(--color-ink-soft); font-size: .84rem; } .post-table td { padding: 5px 0; } }
 .blog-post-body ol { list-style: decimal; padding-inline-start: 24px; margin-bottom: 1em; } .blog-post-body ol li { margin-bottom: 8px; color: var(--color-ink-soft); }
+
+/* ERP page: countries in three groups */
+.erp-cc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.erp-cc h3 { font-size: 1.05rem; margin: 0 0 14px; }
+.erp-cc .mk-flags { justify-content: flex-start; }
+.erp-cc .mk-flags span { display: inline-flex; align-items: center; gap: 10px; padding: 11px 16px; border: 1px solid var(--color-border); border-radius: 10px; font-weight: 600; font-size: .96rem; }
+@media (max-width: 900px) { .erp-cc { grid-template-columns: minmax(0, 1fr); gap: 26px; } }

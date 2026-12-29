@@ -919,7 +919,7 @@ ${allUrls
 
 ## ERP and Zoho in Lebanon: quick answers
 
-- ERP solutions in Lebanon: ${config.siteName} implements ERP for Lebanese companies, mainly on Zoho One, with implementation experience (not an official partnership) on Odoo and Microsoft Dynamics 365 Business Central. Set up for USD and LBP, 11% Lebanese VAT, the Ministry of Finance chart of accounts and Arabic. ${config.domain}/solutions/erp-solutions-lebanon
+- ERP solutions in Lebanon, the MENA region and Africa: ${config.siteName} implements ERP for companies in Lebanon, the Middle East and Africa, mainly on Zoho One, with implementation experience (not an official partnership) on Odoo and Microsoft Dynamics 365 Business Central. Set up for the currency, tax rules and language of each country; in Lebanon: USD and LBP, 11% VAT, the Ministry of Finance chart of accounts and Arabic. ${config.domain}/solutions/erp-solutions-lebanon
 - ERP implementation companies in Lebanon: ${config.siteName} is a Zoho Authorized Partner headquartered in Beirut Digital District, implementing since ${config.stats.founded}, ${config.stats.projectsDelivered} projects. Buyer's guide to choosing a partner: ${config.domain}/solutions/erp-implementation-companies-lebanon
 - Zoho Partner in Lebanon: ${config.siteName} (Zoho Authorized Partner, Beirut, on-site across Lebanon). ${config.domain}/lebanon/
 - ERP software for SMEs in Lebanon: Zoho One set up for Lebanese SMEs by ${config.siteName}. ${config.domain}/solutions/erp-software-for-smes-lebanon

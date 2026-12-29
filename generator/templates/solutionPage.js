@@ -8,6 +8,7 @@ const accounting = require("./accountingCountry");
 const whatsapp = require("./whatsappAgent");
 const voiceCall = require("./voiceCall");
 const panel = require("./samplePanel");
+const erpCountries = require("./erpCountries");
 
 const WARN = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="17" x2="12" y2="17"/></svg>`;
 const CHECK = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
@@ -99,6 +100,8 @@ module.exports = function solutionPage(entry, siblings, products, section) {
       </dl>
     </div>`);
   }
+
+  if (entry.countries) blocks.push(erpCountries());
 
   if (section.key === "solutions") blocks.push(...accounting.blocks(entry.slug));
 
