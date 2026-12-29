@@ -8,6 +8,8 @@ const { regionalLinks, routes, contextRoutes } = require("../templates/regionalL
 const arPages = require("../data/ar/pages");
 const { buyerGuide, guides } = require("../templates/buyerGuides");
 const titles = require("../data/titles");
+const config = require("../data/config");
+const schema = require("../templates/schema");
 
 const domain = "https://www.csp4tech.com";
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "csp-seo-"));
@@ -67,7 +69,23 @@ try {
     "/zoho-products/creator": "Zoho Creator Development | Low-Code ERP & Custom Apps",
     "/markets/saudi-arabia": "Zoho Partner in Saudi Arabia | Riyadh, CRM & ZATCA"
   })) assert.equal(titles[route], expected, "Unexpected final title for " + route);
+  const parseLd = html => JSON.parse(html.replace(/^<script type="application\/ld\+json">/, "").replace(/<\/script>$/, ""));
+  const org = parseLd(schema.organizationSchema());
+  assert.equal(org["@id"], config.domain + "/#organization");
+  assert.equal(org.award, "Zoho Emerging Partner - Lebanon (Zoho Partner Awards 2024)");
+  assert.equal(org.subjectOf.url, "https://www.zoho.com/partners/awards.html");
+  assert.ok(!org.sameAs.includes(org.subjectOf.url), "An award listing is not an identity alias");
+  const related = [
+    parseLd(schema.websiteSchema()).publisher,
+    parseLd(schema.personSchema()).worksFor,
+    parseLd(schema.articleSchema({ title: "Test", excerpt: "Test", date: "2026-12-29", path: "/blog/test" })).publisher,
+    parseLd(schema.serviceSchema({ name: "CRM", description: "Test", slug: "crm" })).provider,
+    parseLd(schema.offeredServiceSchema({ kicker: "Consulting", metaDescription: "Test", slug: "zoho-consulting" })).provider,
+    parseLd(schema.industryServiceSchema({ name: "Test", description: "Test", path: "/industries/test" })).provider,
+  ];
+  for (const ref of related) assert.equal(ref["@id"], org["@id"], "Organization reference must resolve to company entity");
   console.log("SEO regression tests passed.");
 } finally {
   fs.rmSync(tmp, { recursive: true, force: true });
 }
+
