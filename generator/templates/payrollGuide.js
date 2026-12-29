@@ -169,7 +169,7 @@ module.exports = function payrollGuide() {
           ["End of service", "The amount owed to long-serving employees is unknown until someone leaves. Record it every month."],
           ["Family status", "A marriage or a new child is not recorded, so the employee pays too much tax."],
           ["Two sets of numbers", "The payroll file and the accounts show different salary costs, because entries are typed twice."],
-          ["The pension law", "Law 319 replaces the end-of-service payment with a monthly pension and is being applied in stages. Keep each employee's age and service dates complete."],
+          ["The pension law", "Law 319 will replace the end-of-service payment with a monthly pension, but it is not applied yet. The current system continues until its decrees are issued. Keep each employee's age and service dates complete."],
         ].map(([t, d]) => `<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join("")}
       </div>
     </div>`, `
