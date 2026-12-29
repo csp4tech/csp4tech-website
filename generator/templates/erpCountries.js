@@ -7,7 +7,7 @@ const G = [
   ["North Africa", [["eg", "Egypt", "/markets/egypt"], ["ma", "Morocco", "/markets/morocco"], ["tn", "Tunisia", "/markets/tunisia"], ["dz", "Algeria", "/markets/algeria"], ["ly", "Libya", "/markets/libya"]]],
   // English-speaking countries (asked by the owner, 29 Dec 2026). A country
   // without a page has no link: add the address here once its page exists.
-  ["English-speaking Africa", [["ng", "Nigeria", null], ["gh", "Ghana", null], ["ke", "Kenya", null], ["ug", "Uganda", null], ["tz", "Tanzania", null], ["rw", "Rwanda", null], ["zm", "Zambia", null], ["bw", "Botswana", null], ["na", "Namibia", null], ["za", "South Africa", "/markets/south-africa"]]],
+  ["English-speaking Africa", [["ng", "Nigeria", "/markets/nigeria"], ["ke", "Kenya", "/markets/kenya"], ["gh", "Ghana", "/markets/ghana"], ["ug", "Uganda", null], ["tz", "Tanzania", null], ["rw", "Rwanda", null], ["zm", "Zambia", null], ["bw", "Botswana", null], ["na", "Namibia", null], ["za", "South Africa", "/markets/south-africa"]]],
   ["Other English-speaking countries", [["gb", "United Kingdom", "/markets/uk"], ["us", "United States", "/markets/usa"], ["au", "Australia", "/markets/australia"], ["sg", "Singapore", "/markets/singapore"], ["in", "India", "/markets/india"]]],
 ];
 const flag = (f) => FLAGS[f] || `<img class="fo-flag" src="/images/flags/${f}.svg" alt="" width="24" height="16" loading="lazy">`;

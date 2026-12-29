@@ -170,3 +170,6 @@ Open the calculator => افتح الحاسبة
 ERP in Lebanon, MENA and Africa => نظام ERP في لبنان والشرق الأوسط وأفريقيا
 ERP Software in Lebanon, the MENA Region and Africa => نظام ERP في لبنان والشرق الأوسط وأفريقيا
 ERP software for companies in Lebanon, the Middle East and Africa: sales, stock, accounting and HR in one system, set up for your currency and tax rules. => نظام ERP للشركات في لبنان والشرق الأوسط وأفريقيا: المبيعات والمخزون والمحاسبة والموارد البشرية في نظام واحد، حسب عملة بلدك وقواعده الضريبية.
+Kenya => كينيا
+Ghana => غانا
+Nigeria => نيجيريا

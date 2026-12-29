@@ -19,14 +19,15 @@ const CHECK = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" strok
 function sample(c) {
   if (c.acc) return invoice(ACC[c.acc].invoice);
   if (!c.inv) return "";
-  const [seller, buyer, cur, dec, vat] = c.inv, k = { IQD: 1300000, DZD: 130000, EGP: 50000, MAD: 10000 }[cur] || 1000;
+  const [seller, buyer, cur, dec, vat] = c.inv, k = { IQD: 1300000, DZD: 130000, EGP: 50000, MAD: 10000, NGN: 1000000, KES: 100000, GHS: 10000 }[cur] || 1000;
   const f = (v) => `${cur} ${v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec })}`;
-  const net = k + k / 4, tax = (net * vat) / 100;
+  const taxes = Array.isArray(vat) ? vat : vat ? [[cur === "JOD" ? "Sales tax" : "VAT", vat]] : [];
+  const net = k + k / 4, tax = taxes.reduce((t, x) => t + (net * x[1]) / 100, 0);
   return invoice({
-    seller, buyer, no: "INV-1048", idLabel: "Branch", id: c.cities[0], plain: !vat,
+    seller, buyer, no: "INV-1048", idLabel: "Branch", id: c.cities[0], plain: !vat, english: c.english,
     lines: [["Office desks, 4 units", f(k)], ["Delivery", f(k / 4)]],
-    totals: [...(vat ? [["Net", "", f(net)], [`${cur === "JOD" ? "Sales tax" : "VAT"} ${vat}%`, "", f(tax)]] : []), ["Total", "", f(net + tax)]],
-    extra: [["Language", "Arabic and English"], ["Currency", cur], ["Stock", "Updated"], ["Customer balance", "Updated"]],
+    totals: [...(vat ? [["Net", "", f(net)], ...taxes.map(([n, r]) => [`${n} ${r}%`, "", f((net * r) / 100)])] : []), ["Total", "", f(net + tax)]],
+    extra: [["Language", c.english ? "In English" : "Arabic and English"], ["Currency", cur], ["Stock", "Updated"], ["Customer balance", "Updated"]],
     badge: "Sent to the customer",
   });
 }
@@ -49,7 +50,8 @@ module.exports = function countryPage(e, siblings, products, section) {
     ["zia.svg", "AI, apps and integrations", e.software, "/ai-apps/"],
   ];
   const others = siblings.filter((s) => s.slug !== e.slug && (EXTRA[s.slug] || s.slug === "lebanon"));
-  const how = saudi
+  const lang = c.english ? "in English" : "in Arabic or English";
+  const how = c.english ? `We offer our services online in all of ${name}, in English. Visits can be arranged.` : saudi
     ? "Our Riyadh and Beirut teams work together on your project. Meetings in Riyadh are by appointment, and visits to other cities can be arranged."
     : c.isNew ? `We offer our services online in all of ${name}, in Arabic and English. Visits can be arranged.` : `We work online with companies in all of ${name}, in Arabic and English.${e.slug === "syria" ? "" : " Visits can be arranged."}`;
   const blocks = [
@@ -106,7 +108,7 @@ module.exports = function countryPage(e, siblings, products, section) {
     `
     <div class="container">
       <div class="section-head"><h2>How we work with you</h2><p>${e.notice ? "We can finish the first two steps today. The setup starts when Zoho opens new accounts." : "Most projects take 6 to 12 weeks. You get a plan with dates before you commit."}</p></div>
-      <ol class="ind-steps">${H.steps.map(([t, d], n) => `<li><span>${n + 1}</span><h3>${t}</h3><p>${n === 0 ? "A free first meeting, online or in person. You show us how the work runs today." : n === 3 ? "Your team learns on your real data, in Arabic or English." : d}</p></li>`).join("")}</ol>
+      <ol class="ind-steps">${H.steps.map(([t, d], n) => `<li><span>${n + 1}</span><h3>${t}</h3><p>${n === 0 ? "A free first meeting, online or in person. You show us how the work runs today." : n === 3 ? `Your team learns on your real data, ${lang}.` : d}</p></li>`).join("")}</ol>
     </div>`,
     `
     <div class="container">
@@ -130,7 +132,7 @@ module.exports = function countryPage(e, siblings, products, section) {
       <div class="loc-list">${others.map((s) => `<a href="${s.slug === "lebanon" ? "/lebanon" : section.base + s.slug}">${s.country}</a>`).join("")}</div>
     </div>`,
   ].filter(Boolean);
-  const flag = FLAGS[{ "saudi-arabia": "sa", uae: "ae", qatar: "qa", kuwait: "kw", bahrain: "bh", oman: "om", iraq: "iq", syria: "sy", jordan: "jo", egypt: "eg", morocco: "ma", tunisia: "tn", algeria: "dz", libya: "ly" }[e.slug]] || "";
+  const flag = FLAGS[{ "saudi-arabia": "sa", uae: "ae", qatar: "qa", kuwait: "kw", bahrain: "bh", oman: "om", iraq: "iq", syria: "sy", jordan: "jo", egypt: "eg", morocco: "ma", tunisia: "tn", algeria: "dz", libya: "ly", nigeria: "ng", kenya: "ke", ghana: "gh" }[e.slug]] || "";
   const pic = sample(c);
   return `
   <section class="product-hero ct-hero${pic ? "" : " ct-solo"}">
@@ -161,7 +163,7 @@ ${blocks.map((b, i) => `
     <div class="container">
       <div class="cta-band">
         <h2>${e.notice ? `Planning a system in ${name}?` : `Looking for a Zoho partner in ${name}?`}</h2>
-        <p>Tell us how your business works today. We reply within one business day, in Arabic or English.</p>
+        <p>Tell us how your business works today. We reply within one business day, ${lang}.</p>
         <a href="/contact-us" class="btn btn-accent" data-open-contact>Book a Free Consultation</a>
       </div>
     </div>

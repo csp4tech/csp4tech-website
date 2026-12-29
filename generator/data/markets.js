@@ -655,6 +655,7 @@ module.exports = [
   },
 ];
 module.exports.push(...require("./marketsAfrica"));
+module.exports.push(...require("./marketsEnglishAfrica").markets);
 
 // Search-phrase tuning from the December 2026 keyword study: the city names
 // people search (Dubai, Riyadh, Doha...) in titles and H1s, and the local

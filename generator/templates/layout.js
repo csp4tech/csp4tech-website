@@ -136,6 +136,8 @@ function header(products, activePath) {
 function footer(path) {
   // The owner wants the homepage left as it is (27 Dec 2026), so this link is on every page but that one.
   const extra = { Company: path === "/" ? [] : [["Zoho in Lebanon", "/lebanon"]] };
+  // The three pages of 29 Dec 2026, also not on the homepage.
+  const MORE = path === "/" ? FOOTER_MORE : FOOTER_MORE.map(([t, l]) => (t === "More countries" ? [t, [...l.slice(0, 12), ["Nigeria", "/markets/nigeria"], ["Kenya", "/markets/kenya"], ["Ghana", "/markets/ghana"], ...l.slice(12)]] : [t, l]));
   return `
   <footer class="site-footer foot">
     <div class="container">
@@ -165,7 +167,7 @@ function footer(path) {
         </div>
       </div>
       <div class="foot-more" data-foot-more>
-        ${FOOTER_MORE.map(([title, links]) => `<details open><summary>${title}</summary><p>${links.map(([t, h]) => `<a href="${h}">${t}</a>`).join("")}</p></details>`).join("")}
+        ${MORE.map(([title, links]) => `<details open><summary>${title}</summary><p>${links.map(([t, h]) => `<a href="${h}">${t}</a>`).join("")}</p></details>`).join("")}
       </div>
       <ul class="foot-creds" aria-label="Experience, partnerships and certifications">
         <li><img src="/images/zoho-partner-badge.png" alt="Zoho Authorized Partner" width="150" height="42" loading="lazy"></li>

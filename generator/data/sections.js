@@ -251,9 +251,14 @@ const SECTIONS = [
         slugs: ["egypt", "morocco", "tunisia", "algeria", "libya"],
       },
       {
+        heading: "English-speaking Africa",
+        blurb: "Online projects in English, with the currency, tax and payroll rules of each country.",
+        slugs: ["nigeria", "kenya", "ghana", "south-africa"],
+      },
+      {
         heading: "Europe, Asia-Pacific and the Americas",
         blurb: "We also offer our services online to companies outside the region.",
-        slugs: ["turkiye", "georgia", "hungary", "uk", "south-africa", "india", "singapore", "australia", "usa"],
+        slugs: ["turkiye", "georgia", "hungary", "uk", "india", "singapore", "australia", "usa"],
       },
     ],
   },

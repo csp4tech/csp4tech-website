@@ -22,7 +22,7 @@ function switcher(current) {
 
 function invoice(v) {
   return `<figure class="inv">
-        <div class="inv-top"><div><b>${v.seller}</b><span>${v.idLabel} ${v.id}</span></div><div class="inv-t"><b>${v.plain ? "Invoice" : "Tax Invoice"}</b><b lang="ar" dir="rtl">${v.plain ? "فاتورة" : "فاتورة ضريبية"}</b></div></div>
+        <div class="inv-top"><div><b>${v.seller}</b><span>${v.idLabel} ${v.id}</span></div><div class="inv-t"><b>${v.plain ? "Invoice" : "Tax Invoice"}</b>${v.english ? "" : `<b lang="ar" dir="rtl">${v.plain ? "فاتورة" : "فاتورة ضريبية"}</b>`}</div></div>
         <div class="inv-meta"><span>${v.no}</span><span>Customer: ${v.buyer}</span><em>${v.badge}</em></div>
         <table>${v.lines.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</table>
         <div class="inv-sum">${v.qr ? QR : ""}<table>${v.totals.map(([a, ar, b]) => `<tr><td>${a} <span lang="ar" dir="rtl">${ar}</span></td><td>${b}</td></tr>`).join("")}</table></div>

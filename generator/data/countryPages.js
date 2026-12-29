@@ -139,3 +139,5 @@ module.exports = {
     dash: ["Sahara Trading Co.", "LYD", "Tripoli, Benghazi and Misrata branches, in Libyan dinars.", ["Benghazi Stores", "Misrata Steel", "Zawiya Foods", "Green Square Market"], 0.8, ""],
   },
 };
+// Nigeria, Kenya, Ghana: we work there in English, so `english: 1`.
+Object.assign(module.exports, require("./marketsEnglishAfrica").pages);
