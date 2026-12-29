@@ -59,7 +59,7 @@ function page(s) {
   const others = studies.filter((o) => o.slug !== s.slug).slice(0, 3);
   const facts = [["Client", s.client], ["Industry", s.industry], s.country && ["Location", s.country], s.project && ["Project time", `${s.project.weeks} weeks`], s.project && ["Scope", s.project.scope]].filter(Boolean);
   return `
-  <section class="cs-hero csx-hero${s.screen ? "" : " csx-solo"}">
+  <section class="cs-hero csx-hero${s.screen ? "" : " csx-solo"}${s.stages ? " csx-fit" : ""}">
     <div class="container">
       <p class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/case-studies/">Case studies</a><span>/</span>${s.client}</p>
       <div class="csx-top">
@@ -75,7 +75,7 @@ function page(s) {
   </section>
   <section>
     <div class="container csx-row"><h2>The challenge</h2><div>${s.challenge.map((p) => `<p>${p}</p>`).join("")}</div></div>
-  </section>${s.project ? `
+  </section>${s.project && !s.stages ? `
   <section class="section-alt">
     <div class="container">
       <div class="csx-head"><h2>What the system covers</h2></div>
@@ -85,7 +85,7 @@ function page(s) {
   ${s.stages ? `<section>
     <div class="container">
       <div class="csx-head"><h2>What we built</h2><p>${s.stagesLead}</p></div>
-      <ol class="csx-flow csx-stages">${s.stages.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join("")}</ol>
+      <ol class="csx-flow csx-stages">${s.stages.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join("")}</ol>${s.stagesNote ? `<p class="csx-note">${s.stagesNote}</p>` : ""}
     </div>
   </section>` : `<section>
     <div class="container csx-row"><h2>What we built</h2><ul class="csx-list">${s.built.map((b) => `<li>${TICK}<span>${b}</span></li>`).join("")}</ul></div>

@@ -820,3 +820,8 @@ html[data-theme="dark"] .ei > input:nth-of-type(1):checked ~ .ei-tabs > :nth-chi
 .csx-head p { margin: 10px 0 0; color: var(--color-ink-soft); }
 @media (max-width: 960px) { .csx-stages { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .csx-stages { grid-template-columns: minmax(0, 1fr); } }
+
+/* Short case study page: less space between the parts */
+.csx-fit { padding-bottom: 20px; } .csx-fit ~ section { padding-block: 34px; }
+.csx-note { margin: 22px 0 0; font-weight: 600; }
+@media (max-width: 600px) { .csx-fit ~ section { padding-block: 26px; } }

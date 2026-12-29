@@ -781,3 +781,4 @@ The stages, reminders and website connection match the daily work of any real es
 Real estate software → => نظام إدارة العقارات ←
 CRM for real estate → => إدارة العملاء للعقارات ←
 CRM software in Lebanon → => نظام إدارة العملاء في لبنان ←
+Reports show the full pipeline and which sources bring the most leads. => تُظهر التقارير مسار المبيعات كاملاً والمصادر التي تجلب أكبر عدد من العملاء المحتملين.

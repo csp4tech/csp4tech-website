@@ -150,6 +150,7 @@ module.exports = [
     ],
     // What the CRM does at each stage (his PDF of 29 Dec 2026).
     stagesLead: "We set up Zoho CRM around the way a broker works, from the first enquiry to closing.",
+    stagesNote: "Reports show the full pipeline and which sources bring the most leads.",
     stages: [
       ["Enquiry", "A request sent on the website becomes a lead automatically."],
       ["Qualification", "The lead gets an owner and a next step."],
