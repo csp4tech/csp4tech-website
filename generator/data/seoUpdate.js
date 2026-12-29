@@ -3,11 +3,12 @@
 // DESCS: search descriptions that were cut off in Google (over 160 characters).
 // FAQS: questions people search for that no page answered yet.
 const DESCS = {
+  "/solutions/ai-productivity-software": "AI CRM in Lebanon with Zoho CRM and Zia: lead scoring, customer summaries and sales insights, configured for your Zoho edition and team.",
   "/platforms/microsoft": "Microsoft Dynamics 365 implementation in Lebanon, Saudi Arabia and the UAE: Business Central ERP, Dynamics 365 Sales, Power Apps, Power Automate and Power BI.",
   "/contact-us": "Contact CSP4TECH for a free ERP and CRM consultation. Offices in Beirut, Riyadh and Noida, serving the whole MENA region. We reply within one business day.",
   "/terms": "The terms for using the CSP4TECH website: what the content covers, the limits of the information published here, and how these terms may change.",
   "/privacy-policy": "What CSP4TECH collects through this website, how contact details are used, how long they are kept, and how to ask for your information to be removed.",
-  "/solutions": "ERP, CRM and HR software for manufacturing, retail, distribution, real estate, contracting, healthcare and NGOs in Lebanon, set up for VAT, USD and LBP.",
+  "/solutions": "ERP and CRM solutions for companies in Lebanon, Saudi Arabia, UAE, Iraq and MENA, with industry-specific accounting, inventory and HR implementation.",
   "/solutions/zoho-one-implementation-lebanon": "Zoho One implementation in Lebanon by a Zoho Authorized Partner in Beirut: the right apps, in the right order, set up for USD, LBP, VAT and Arabic.",
   "/solutions/erp-software-for-smes-lebanon": "ERP software for small and medium businesses in Lebanon: Zoho One with USD and LBP, 11% VAT and Arabic. Start with one department and grow from there.",
   "/solutions/erp-implementation-companies-lebanon": "How to choose an ERP implementation company in Lebanon: types of partners, how to check their status, the questions to ask and the warning signs.",

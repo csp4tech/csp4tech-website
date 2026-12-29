@@ -37,10 +37,10 @@ const T = {
   "/markets/usa": "Zoho Partner for US Businesses | CRM & Sales Tax Setup",
 
   // Solutions
-  "/solutions": "Business Software by Industry in Lebanon | ERP, CRM & HR",
+  "/solutions": "ERP & CRM Solutions in MENA | CSP4TECH",
   "/solutions/accounting-erp-software": "Accounting Software in Lebanon | VAT, USD & LBP Invoicing",
   "/solutions/agriculture-erp-solution": "Agriculture ERP Software in Lebanon | Farms & Agri-Trade",
-  "/solutions/ai-productivity-software": "Zoho AI (Zia) Setup & Training in Lebanon | CSP4TECH",
+  "/solutions/ai-productivity-software": "AI CRM in Lebanon | Zoho CRM & Zia Setup | CSP4TECH",
   "/solutions/biometric-attendance-software": "Biometric Attendance Software in Lebanon | Zoho People",
   "/solutions/client-portals": "Client Portal Development | Orders, Invoices & Tickets",
   "/solutions/contracting-management-erp": "Construction ERP Software in Lebanon | BOQ & Job Costing",

@@ -15,6 +15,8 @@ const SECTIONS = require("./data/sections");
 const services = require("./data/services");
 const industryHub = require("./data/industryHub");
 const { cleanHtml } = require("./lib/urls");
+const { regionalLinks } = require("./templates/regionalLinks");
+const { buildSitemap } = require("./lib/sitemap");
 
 // Extra questions from the 28 December keyword check (data/seoUpdate.js).
 const findEntry = (p) => {
@@ -277,6 +279,10 @@ function emit(relPath, opts) {
       const i = opts.bodyHtml.indexOf("</section>");
       if (i > -1) opts = { ...opts, bodyHtml: opts.bodyHtml.slice(0, i + 10) + shot + opts.bodyHtml.slice(i + 10) };
     }
+  }
+  if (opts.path && opts.bodyHtml) {
+    const links = regionalLinks(opts.path);
+    if (links) opts = { ...opts, bodyHtml: opts.bodyHtml + links };
   }
   write(relPath, page({ ...opts, products }));
   pageCount++;
@@ -811,95 +817,8 @@ function build() {
     if (missing.length) console.log(`Arabic ${p.path}: ${missing.length} texts still in English:\n  ${missing.join("\n  ")}`);
   }
 
-  // sitemap.xml — lastmod/changefreq/priority so crawlers can prioritize and
-  // detect freshness rather than treating every URL identically.
-  const buildDate = new Date().toISOString().slice(0, 10);
-  const staticUrls = [
-    { loc: "/", changefreq: "weekly", priority: "1.0" },
-    ...Object.values(arabic.PAGES).filter((p) => p.path !== "/ar/thank-you").map((p) => ({ loc: p.path, changefreq: "weekly", priority: "0.8" })),
-    { loc: "/about", changefreq: "monthly", priority: "0.7" },
-    { loc: "/clients", changefreq: "monthly", priority: "0.8" },
-    { loc: "/solutions/accounting-mena", changefreq: "monthly", priority: "0.8" },
-    { loc: "/lebanon/payroll-guide", changefreq: "monthly", priority: "0.9" },
-    { loc: "/partnerships", changefreq: "monthly", priority: "0.6" },
-    { loc: "/locations", changefreq: "monthly", priority: "0.7" },
-    { loc: "/ecosystem", changefreq: "monthly", priority: "0.7" },
-    { loc: "/get-started", changefreq: "monthly", priority: "0.8" },
-    { loc: "/faq", changefreq: "monthly", priority: "0.7" },
-    { loc: "/case-studies/", changefreq: "monthly", priority: "0.8" },
-    ...require("./data/caseStudies").map((s) => ({ loc: `/case-studies/${s.slug}`, changefreq: "monthly", priority: "0.7" })),
-    { loc: "/contact-us", changefreq: "monthly", priority: "0.8" },
-    { loc: "/zoho-suites", changefreq: "monthly", priority: "0.7" },
-    { loc: "/zoho-products/", changefreq: "weekly", priority: "0.9" },
-    { loc: "/zoho-products/crm/vibe", changefreq: "monthly", priority: "0.8" },
-    { loc: "/platforms/", changefreq: "monthly", priority: "0.6" },
-    { loc: "/blog/", changefreq: "weekly", priority: "0.8" },
-    { loc: "/glossary", changefreq: "monthly", priority: "0.5" },
-    { loc: "/privacy-policy", changefreq: "yearly", priority: "0.3" },
-    { loc: "/terms", changefreq: "yearly", priority: "0.3" },
-  ].map((u) => ({ ...u, lastmod: buildDate }));
-  const productUrls = products.map((p) => ({
-    loc: `/zoho-products/${p.slug}`,
-    lastmod: buildDate,
-    changefreq: "monthly",
-    priority: "0.8",
-  }));
-  const platformUrls = platforms.filter((p) => p.slug !== "odoo").map((p) => ({
-    loc: `/platforms/${p.slug}`,
-    lastmod: buildDate,
-    changefreq: "monthly",
-    priority: "0.5",
-  }));
-  const blogUrls = blogPosts.filter((b) => !b.thin).map((b) => ({
-    loc: `/blog/${b.slug}`,
-    lastmod: new Date(b.date).toISOString().slice(0, 10),
-    changefreq: "yearly",
-    priority: "0.6",
-  }));
-  const compareUrls = [
-    { loc: "/compare/", lastmod: buildDate, changefreq: "monthly", priority: "0.7" },
-    ...compares.map((c) => ({
-      loc: `/compare/${c.slug}`,
-      lastmod: buildDate,
-      changefreq: "monthly",
-      priority: "0.75",
-    })),
-  ];
-  const sectionUrls = SECTIONS.flatMap((section) => [
-    { loc: section.base, lastmod: buildDate, changefreq: "weekly", priority: "0.9" },
-    ...section.entries.filter((e) => !(section.key === "markets" && e.slug === "lebanon")).map((e) => ({
-      loc: `${section.base}${e.slug}`,
-      lastmod: buildDate,
-      changefreq: "monthly",
-      priority: "0.8",
-    })),
-  ]);
-  const industryUrls = [
-    { loc: "/industries/", lastmod: buildDate, changefreq: "weekly", priority: "0.9" },
-    ...industryHub.flatMap((ind) => [
-      { loc: `/industries/${ind.slug}`, lastmod: buildDate, changefreq: "monthly", priority: "0.8" },
-      ...ind.businesses.map((b) => ({ loc: `/industries/${ind.slug}/${b.slug}`, lastmod: buildDate, changefreq: "monthly", priority: "0.7" })),
-    ]),
-  ];
-  const integrationUrls = [
-    { loc: "/integrations/", lastmod: buildDate, changefreq: "monthly", priority: "0.8" },
-    ...integrationPages.map((i) => ({ loc: `/integrations/${i.slug}`, lastmod: buildDate, changefreq: "monthly", priority: "0.75" })),
-  ];
-  const odooUrls = [
-    { loc: "/odoo/", lastmod: buildDate, changefreq: "monthly", priority: "0.8" },
-    ...odooApps.map((a) => ({ loc: `/odoo/${a.slug}`, lastmod: buildDate, changefreq: "monthly", priority: "0.7" })),
-  ];
-  const allUrls = [...staticUrls, ...productUrls, ...odooUrls, ...platformUrls, ...sectionUrls, ...industryUrls, ...integrationUrls, ...compareUrls, ...blogUrls];
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${allUrls
-  .map(
-    (u) =>
-      `  <url><loc>${config.domain}${u.loc}</loc><lastmod>${u.lastmod}</lastmod><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`
-  )
-  .join("\n")}
-</urlset>`;
-  write("sitemap.xml", cleanHtml(sitemap));
+  // Derive the sitemap from the final HTML and its robots/canonical tags.
+  write("sitemap.xml", buildSitemap(DIST, config.domain));
 
   // robots.txt
   const AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Applebot-Extended", "Bingbot"];
