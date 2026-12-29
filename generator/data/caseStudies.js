@@ -171,6 +171,41 @@ module.exports = [
     },
     quote: "",
   },
+  // Ajialouna (29 Dec 2026). Facts from the owner: CRM and supplies app live,
+  // 15 weeks, monthly updates, donor and fundraising campaigns. Founded in
+  // Beirut in 1995: public profiles. No earlier problem and no results were
+  // given, so none are claimed.
+  {
+    slug: "ajialouna",
+    compact: true,
+    project: { weeks: 15, scope: "CRM, supplies app and donor campaigns", parts: [["crm.svg", "Zoho CRM", "One place for the charity's contacts and their follow-up."], ["", "Supplies app", "An app made for Ajialouna to manage its supplies."], ["", "Donor campaigns", "Campaigns that reach donors and support fundraising."], ["", "Monthly updates", "New requirements are added every month."]] },
+    screen: { logo: "crm.svg", app: "Zoho CRM", title: "Donor follow-up", tabs: ["Donors", "Campaigns", "Tasks", "Reports"], on: 0, kpis: [["Active campaigns", "3"], ["Calls today", "9"], ["Thank-you messages", "14"]], cols: ["Donor", "Campaign", "Status", "Next step"], rows: [["Maya H.", "Winter aid", "+Donated", "Send thanks"], ["Cedar Foods", "School support", "~Pledged", "Call Thursday"], ["Karim N.", "Winter aid", "+Donated", "Send report"], ["Nour B.", "Health care", "New", "First call"]] },
+    client: "Ajialouna",
+    logo: "ajialouna.png",
+    industry: "Non-profit",
+    country: "Lebanon",
+    apps: [["crm.svg", "Zoho CRM"]],
+    appsExtra: "Custom supplies app",
+    title: "Ajialouna: a Lebanese charity on Zoho CRM and its own supplies app",
+    metaTitle: "Ajialouna Case Study: Zoho CRM for a Charity in Lebanon",
+    summary: "Ajialouna, a charity founded in Beirut in 1995, runs on Zoho CRM and a supplies app made for its work. Both went live in a 15-week project, and new features are added every month.",
+    challenge: [
+      "A charity has two sides to manage at the same time: the people who give, and the help that goes out. Donors expect a clear answer and a thank-you, and supplies must be available when they are needed.",
+      "Ajialouna works in health, education, social aid and women's empowerment. Work this wide needs a system built around it, not a standard sales tool.",
+    ],
+    built: [],
+    changed: [
+      "The CRM and the supplies app are both live.",
+      "Donor and fundraising campaigns are part of the same work.",
+      "The system grows every month with the charity's new requirements.",
+    ],
+    fits: {
+      title: "Why it fits other non-profits",
+      text: "Most charities need the same base: donors, campaigns and supplies. We start with these, then add what is special to each organisation, month by month.",
+      links: [["Software for non-profits", "/solutions/erp-solution-non-profit"], ["CRM for non-profits", "/industries/non-profit"], ["Custom apps", "/zoho-products/creator"]],
+    },
+    quote: "",
+  },
   {
     slug: "allo-taxi",
     client: "Allo Taxi",

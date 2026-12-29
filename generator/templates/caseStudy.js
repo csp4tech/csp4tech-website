@@ -59,7 +59,7 @@ function page(s) {
   const others = studies.filter((o) => o.slug !== s.slug).slice(0, 3);
   const facts = [["Client", s.client], ["Industry", s.industry], s.country && ["Location", s.country], s.project && ["Project time", `${s.project.weeks} weeks`], s.project && ["Scope", s.project.scope]].filter(Boolean);
   return `
-  <section class="cs-hero csx-hero${s.screen ? "" : " csx-solo"}${s.stages ? " csx-fit" : ""}">
+  <section class="cs-hero csx-hero${s.screen ? "" : " csx-solo"}${s.stages || s.compact ? " csx-fit" : ""}">
     <div class="container">
       <p class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/case-studies/">Case studies</a><span>/</span>${s.client}</p>
       <div class="csx-top">
@@ -78,8 +78,8 @@ function page(s) {
   </section>${s.project && !s.stages ? `
   <section class="section-alt">
     <div class="container">
-      <div class="csx-head"><h2>What the system covers</h2></div>
-      <div class="csx-parts">${s.project.parts.map(([f, t, d]) => `<div><img src="${L(f)}" alt="" width="30" height="30" loading="lazy"><h3>${t}</h3><p>${d}</p></div>`).join("")}</div>
+      <div class="csx-head"><h2>${s.built.length ? "What the system covers" : "What we built"}</h2></div>
+      <div class="csx-parts">${s.project.parts.map(([f, t, d]) => `<div>${f ? `<img src="${L(f)}" alt="" width="30" height="30" loading="lazy">` : `<span class="csx-dot" aria-hidden="true"></span>`}<h3>${t}</h3><p>${d}</p></div>`).join("")}</div>
     </div>
   </section>` : ""}
   ${s.stages ? `<section>
@@ -87,7 +87,7 @@ function page(s) {
       <div class="csx-head"><h2>What we built</h2><p>${s.stagesLead}</p></div>
       <ol class="csx-flow csx-stages">${s.stages.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join("")}</ol>${s.stagesNote ? `<p class="csx-note">${s.stagesNote}</p>` : ""}
     </div>
-  </section>` : `<section>
+  </section>` : !s.built.length ? "" : `<section>
     <div class="container csx-row"><h2>What we built</h2><ul class="csx-list">${s.built.map((b) => `<li>${TICK}<span>${b}</span></li>`).join("")}</ul></div>
   </section>`}${s.flow ? `
   <section class="section-alt">
