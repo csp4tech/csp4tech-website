@@ -6,5 +6,8 @@
   "scripts": {
     "build": "node generator/build.js",
     "check-links": "node checklinks.js"
+  },
+  "dependencies": {
+    "posthog-node": "~6.0"
   }
 }
