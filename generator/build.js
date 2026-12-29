@@ -245,6 +245,8 @@ function copyAssets() {
   // Stripe, Zapier) for the homepage "works with your stack" strip —
   // official brand assets, nominative use only. Shopify/Microsoft 365 in
   // that same strip reuse the files already copied above.
+  // Flags that are files (flag-icons, MIT); the others are drawn in data/flags.js.
+  fs.cpSync(path.join(assetsDir, "flags"), path.join(DIST, "images", "flags"), { recursive: true });
   const integrationLogosDir = path.join(assetsDir, "integration-logos");
   if (fs.existsSync(integrationLogosDir)) {
     fs.mkdirSync(path.join(DIST, "images", "integration-logos"), { recursive: true });

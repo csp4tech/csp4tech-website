@@ -779,11 +779,13 @@ html[data-theme="dark"] .post-table table { background: #111921; }
 .blog-post-body ol { list-style: decimal; padding-inline-start: 24px; margin-bottom: 1em; } .blog-post-body ol li { margin-bottom: 8px; color: var(--color-ink-soft); }
 
 /* ERP page: countries in three groups */
-.erp-cc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.erp-cc { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 36px 32px; } .erp-cc > div { grid-column: span 2; } .erp-cc > div:nth-child(n+4) { grid-column: span 3; }
 .erp-cc h3 { font-size: 1.05rem; margin: 0 0 14px; }
 .erp-cc .mk-flags { justify-content: flex-start; }
 .erp-cc .mk-flags span { display: inline-flex; align-items: center; gap: 10px; padding: 11px 16px; border: 1px solid var(--color-border); border-radius: 10px; font-weight: 600; font-size: .96rem; }
-@media (max-width: 900px) { .erp-cc { grid-template-columns: minmax(0, 1fr); gap: 26px; } }
+.erp-cc img.fo-flag { width: 24px; height: 16px; object-fit: cover; }
+html[data-theme="dark"] .erp-cc .mk-flags span { border-color: #263443; }
+@media (max-width: 900px) { .erp-cc { grid-template-columns: minmax(0, 1fr); gap: 26px; } .erp-cc > div, .erp-cc > div:nth-child(n+4) { grid-column: auto; } }
 
 /* ERP page: a dashboard and platform for each industry */
 .ei { position: relative; }
