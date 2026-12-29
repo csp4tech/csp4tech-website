@@ -4,6 +4,8 @@ const config = require("../data/config");
 // Kept as a plain constant here (rather than parsed) so it stays obviously correct/edit-able.
 const OPENING_HOURS = "Mo-Sa 09:00-18:00";
 const FULL_ADDRESS = `${config.siteName}, ${config.address.lebanon}`;
+// One stable entity for the company across its service, article and website markup.
+const ORGANIZATION_ID = `${config.domain}/#organization`;
 
 function ld(obj) {
   return `<script type="application/ld+json">${JSON.stringify(obj)}</script>`;
@@ -13,6 +15,7 @@ function organizationSchema() {
   return ld({
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
+    "@id": ORGANIZATION_ID,
     name: config.siteName,
     url: config.domain,
     logo: `${config.domain}/images/logo-mark.png`,
@@ -77,6 +80,15 @@ function organizationSchema() {
     },
     hasMap: `https://www.google.com/maps/search/?api=1&query=${config.geo.lat},${config.geo.lng}`,
     sameAs: Object.values(config.social),
+    // Zoho's own public award listing, already linked in the site's footer.
+    // This is evidence about the company, not a social-profile identity URL.
+    award: "Zoho Emerging Partner - Lebanon (Zoho Partner Awards 2024)",
+    subjectOf: {
+      "@type": "WebPage",
+      name: "Zoho Partner Awards",
+      url: "https://www.zoho.com/partners/awards.html",
+      publisher: { "@type": "Organization", name: "Zoho", url: "https://www.zoho.com/" },
+    },
   });
 }
 
@@ -105,7 +117,7 @@ function founderPerson() {
     image: `${config.domain}/images/team/mohamad-zeib.jpg`,
     url: `${config.domain}/about`,
     sameAs: [config.founderLinkedin],
-    worksFor: { "@type": "Organization", name: config.siteName, url: config.domain },
+    worksFor: { "@type": "Organization", "@id": ORGANIZATION_ID, name: config.siteName, url: config.domain },
     knowsAbout: ["Zoho CRM", "Zoho Books", "Zoho One", "Zoho Creator", "ERP implementation", "CRM implementation", "Business process automation", "Odoo", "Microsoft Dynamics 365 Business Central"],
   };
 }
@@ -126,6 +138,7 @@ function articleSchema({ title, excerpt, date, path, image }) {
     author: founderPerson(),
     publisher: {
       "@type": "Organization",
+      "@id": ORGANIZATION_ID,
       name: config.siteName,
       logo: { "@type": "ImageObject", url: `${config.domain}/images/logo-mark.png` },
     },
@@ -143,7 +156,7 @@ function serviceSchema(product, basePath, area) {
     serviceType: `${product.name} Implementation & Support`,
     name: `${product.name} Implementation`,
     description: product.description,
-    provider: { "@type": "Organization", name: config.siteName, url: config.domain },
+    provider: { "@type": "Organization", "@id": ORGANIZATION_ID, name: config.siteName, url: config.domain },
     areaServed: area || config.regions.schema,
     url: `${config.domain}${base}${product.slug}`,
   });
@@ -161,6 +174,7 @@ function offeredServiceSchema(entry) {
     url: `${config.domain}/services/${entry.slug}`,
     provider: {
       "@type": "Organization",
+      "@id": ORGANIZATION_ID,
       name: config.siteName,
       url: config.domain,
       telephone: `+${config.phone.href}`,
@@ -190,7 +204,7 @@ function industryServiceSchema({ name, description, path, audience }) {
     description,
     url: `${config.domain}${path}`,
     audience: audience ? { "@type": "BusinessAudience", name: audience } : undefined,
-    provider: { "@type": "Organization", name: config.siteName, url: config.domain },
+    provider: { "@type": "Organization", "@id": ORGANIZATION_ID, name: config.siteName, url: config.domain },
     areaServed: config.regions.schema,
     availableLanguage: ["en", "ar"],
   });
@@ -219,7 +233,7 @@ function websiteSchema() {
     name: config.siteName,
     url: config.domain,
     inLanguage: "en",
-    publisher: { "@type": "Organization", name: config.siteName, url: config.domain },
+    publisher: { "@type": "Organization", "@id": ORGANIZATION_ID, name: config.siteName, url: config.domain },
   });
 }
 
@@ -254,3 +268,4 @@ module.exports = {
   websiteSchema,
   itemListSchema,
 };
+
