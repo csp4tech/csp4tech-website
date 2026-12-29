@@ -60,7 +60,7 @@ function calculator() {
             ${row("Total cost for the company", "cost", r, "lbc-total")}
           </tbody>
         </table>
-        <p>An estimate for a full-time employee registered with the NSSF. Transport has no NSSF or salary tax up to the legal amount. Anything above it is counted as salary. School and family allowances are not included.</p>
+        <p>An estimate for a full-time employee registered with the NSSF. Transport has no salary tax and no NSSF contributions for sickness and family up to the legal amount. We also don't count the 8.5% end-of-service contribution on it. Confirm this point with the NSSF. Anything above the legal amount is counted as salary. School and family allowances are not included.</p>
         <div class="lbc-actions"><button type="submit" class="btn btn-primary" data-add>Add to the list</button><button type="button" class="btn btn-ghost" data-print>Print this result</button></div>
         <p id="lb-full" role="status" hidden>The list is full: 20 employees is the limit.</p>
       </div>
