@@ -231,8 +231,12 @@ module.exports = [
     ],
     quote: "",
   },
+  // Kapitano rebuilt (29 Dec 2026). Shop facts from kapitano.shop. No project
+  // time and no result numbers were given, so none are shown.
   {
     slug: "kapitano",
+    project: { scope: "CRM connected to the online store" },
+    screen: { logo: "crm.svg", app: "Zoho CRM", title: "Orders from the website", tabs: ["Customers", "Orders", "Follow-ups", "Reports"], on: 1, kpis: [["New orders today", "18"], ["New customers", "7"], ["Follow-ups due", "5"]], cols: ["Customer", "Category", "City", "Status"], rows: [["Rana M.", "Perfumes", "Damascus", "+Delivered"], ["Omar S.", "Home and kitchen", "Aleppo", "~On the way"], ["Lina K.", "Skin care", "Homs", "New"], ["Fadi A.", "Books and novels", "Latakia", "+Delivered"]] },
     client: "Kapitano",
     logo: "kapitano.png",
     industry: "E-commerce and retail",
@@ -241,23 +245,30 @@ module.exports = [
     appsExtra: "E-commerce integration",
     title: "Kapitano: Zoho CRM connected to an online store in Syria",
     metaTitle: "Kapitano Case Study: Zoho CRM + E-commerce in Syria",
-    summary: "An online retailer in Syria connected its e-commerce website to Zoho CRM, so customers and orders from the store arrive in one place for the sales and service team.",
+    summary: "Kapitano is an online store in Damascus that delivers to every governorate in Syria. We connected its website to Zoho CRM, so each customer and order reaches the team on its own.",
     challenge: [
-      "Kapitano sells through its own e-commerce website. Orders and customer details lived in the store, separate from the team that follows up with customers, so there was no single view of who bought what.",
-      "Following up with customers, answering questions about orders and spotting repeat buyers meant checking several places by hand.",
+      "Kapitano sells many kinds of products on its own website, from perfumes and skin care to home, tech and books. Customers pay in cash on delivery, so the team needs to be close to every order until it arrives.",
+      "Orders and customer details lived in the store, separate from the team that follows up. There was no single view of who bought what.",
     ],
-    built: [
-      "Zoho CRM set up for an online store: customers, orders and follow-ups in one system.",
-      "An integration between the e-commerce website and Zoho CRM, so new customers and orders from the store are created in the CRM automatically.",
-      "Customer history in each record, so the team sees every order a customer has placed.",
-      "Views and reports on orders and customers for the sales team and management.",
+    stagesLead: "We connected the online store to Zoho CRM, from the order to the next purchase.",
+    stages: [
+      ["Order", "A customer orders on the website."],
+      ["Customer record", "The customer is created in Zoho CRM automatically."],
+      ["Order history", "The order is added to the customer's record."],
+      ["Follow-up", "The team sees every past order before it replies."],
+      ["Reports", "Management sees orders and customers in one system."],
     ],
+    built: [],
     changed: [
-      "Customers and orders from the website reach the CRM without anyone typing them in.",
-      "The team sees each customer's full order history in one place before they reply.",
+      "Customers and orders reach the CRM without anyone typing them in.",
+      "The team sees each customer's full order history in one place.",
       "Repeat customers are easy to recognise and follow up with.",
-      "Management sees online sales and customer activity in the same system the team uses.",
     ],
+    fits: {
+      title: "Why it fits other online stores",
+      text: "Any online store has the same path: an order, a customer and a follow-up. The same connection can be adapted to another store without starting from zero.",
+      links: [["Shopify and Zoho", "/integrations/shopify-zoho-integration"], ["CRM software", "/solutions/crm-software-lebanon"], ["ERP and CRM in Syria", "/markets/syria"]],
+    },
     quote: "Working with CSP4Tech has been a great experience. Their team combines technical knowledge with a customer-focused approach, ensuring that our requirements are understood and addressed professionally. We appreciate their commitment, communication, and dedication to providing effective business solutions.",
   },
 ];

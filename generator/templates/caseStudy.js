@@ -29,7 +29,7 @@ function card(s) {
           <h3>${s.title.split(":")[1] ? s.title.split(":").slice(1).join(":").trim().replace(/^./, (c) => c.toUpperCase()) : s.title}</h3>
           <p>${s.summary}</p>
           <div class="cs-apps">${appChips(s)}</div>
-          ${s.project ? `<span class="cs-weeks">Project time: <b>${s.project.weeks} weeks</b></span>` : ""}
+          ${s.project && s.project.weeks ? `<span class="cs-weeks">Project time: <b>${s.project.weeks} weeks</b></span>` : ""}
           <span class="read-more">Read the case study →</span>
         </a>`;
 }
@@ -57,7 +57,7 @@ function index() {
 
 function page(s) {
   const others = studies.filter((o) => o.slug !== s.slug).slice(0, 3);
-  const facts = [["Client", s.client], ["Industry", s.industry], s.country && ["Location", s.country], s.project && ["Project time", `${s.project.weeks} weeks`], s.project && ["Scope", s.project.scope]].filter(Boolean);
+  const facts = [["Client", s.client], ["Industry", s.industry], s.country && ["Location", s.country], s.project && s.project.weeks && ["Project time", `${s.project.weeks} weeks`], s.project && ["Scope", s.project.scope]].filter(Boolean);
   return `
   <section class="cs-hero csx-hero${s.screen ? "" : " csx-solo"}${s.stages || s.compact ? " csx-fit" : ""}">
     <div class="container">
