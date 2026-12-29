@@ -6,11 +6,21 @@ const logoBox = (s, big) => s.logo
   : `<span class="cs-logo cs-mono${big ? " big" : ""}">${s.client.split(" ").map((w) => w[0]).join("").slice(0, 2)}</span>`;
 const appChips = (s) => s.apps.map(([f, n]) => `<span class="cs-app"><img src="${L(f)}" alt="" width="18" height="18" loading="lazy">${n}</span>`).join("") + (s.appsExtra ? `<span class="cs-app">${s.appsExtra}</span>` : "");
 
-const projectBand = (s) => s.project ? `
-      <div class="cs-project">
-        <div class="cs-time"><b>${s.project.weeks}</b><span>weeks</span><small>Project time</small></div>
-        <div class="cs-parts"><h2>${s.project.title}</h2><ul>${s.project.parts.map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join("")}</ul></div>
-      </div>` : "";
+const PILL = { "+": "ok", "~": "wait", "-": "no" };
+const cell = (v) => PILL[v[0]] ? `<em class="${PILL[v[0]]}">${v.slice(1)}</em>` : v;
+const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+
+// The system screen beside the title. Always sample data, always labelled.
+const screen = (s) => `
+        <figure class="csx-shot">
+          <div class="csx-win${s.screen.num ? " num" : ""}">
+            <div class="csx-bar"><img src="${L(s.screen.logo)}" alt="" width="20" height="20"><b>${s.screen.app}</b><span class="csx-tabs">${s.screen.tabs.map((t, i) => `<span${i === s.screen.on ? ' class="on"' : ""}>${t}</span>`).join("")}</span></div>
+            <p class="csx-title">${s.screen.title}</p>
+            <div class="csx-kpis">${s.screen.kpis.map(([t, v]) => `<div><span>${t}</span><b>${v}</b></div>`).join("")}</div>
+            <table><thead><tr>${s.screen.cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>${s.screen.rows.map((r) => `<tr>${r.map((v) => `<td>${cell(v)}</td>`).join("")}</tr>`).join("")}</tbody>${s.screen.total ? `<tfoot><tr>${s.screen.total.map((v) => `<td>${v}</td>`).join("")}</tr></tfoot>` : ""}</table>
+          </div>
+          <figcaption>Illustration with sample data, not client data</figcaption>
+        </figure>`;
 
 function card(s) {
   return `
@@ -47,33 +57,44 @@ function index() {
 
 function page(s) {
   const others = studies.filter((o) => o.slug !== s.slug).slice(0, 3);
+  const facts = [["Client", s.client], ["Industry", s.industry], s.country && ["Location", s.country], s.project && ["Project time", `${s.project.weeks} weeks`], s.project && ["Scope", s.project.scope]].filter(Boolean);
   return `
-  <section class="cs-hero">
+  <section class="cs-hero csx-hero${s.screen ? "" : " csx-solo"}">
     <div class="container">
       <p class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/case-studies/">Case studies</a><span>/</span>${s.client}</p>
-      <div class="cs-hero-grid">
+      <div class="csx-top">
         <div>
-          <span class="eyebrow">Case study · ${s.industry}</span>
+          ${logoBox(s, true)}
           <h1>${s.title}</h1>
           <p class="lead">${s.summary}</p>
-        </div>
-        <aside class="cs-facts">
-          ${logoBox(s, true)}
-          <dl>
-            <dt>Client</dt><dd>${s.client}</dd>
-            <dt>Industry</dt><dd>${s.industry}</dd>
-            ${s.country ? `<dt>Location</dt><dd>${s.country}</dd>` : ""}
-            <dt>Built with</dt><dd><div class="cs-apps">${appChips(s)}</div></dd>
-          </dl>
-        </aside>
-      </div>${projectBand(s)}
+          <div class="cs-apps">${appChips(s)}</div>
+        </div>${s.screen ? screen(s) : ""}
+      </div>
+      <dl class="csx-facts">${facts.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl>
     </div>
   </section>
-  <section style="padding-top:10px;">
-    <div class="container cs-body">
-      <div class="cs-block"><span class="cs-num">01</span><div><h2>The challenge</h2>${s.challenge.map((p) => `<p>${p}</p>`).join("")}</div></div>
-      <div class="cs-block"><span class="cs-num">02</span><div><h2>What we built</h2><ul class="cs-list">${s.built.map((b) => `<li>${b}</li>`).join("")}</ul></div></div>
-      <div class="cs-block"><span class="cs-num">03</span><div><h2>What changed for the team</h2><ul class="cs-list cs-check">${s.changed.map((b) => `<li>${b}</li>`).join("")}</ul></div></div>
+  <section>
+    <div class="container csx-row"><h2>The challenge</h2><div>${s.challenge.map((p) => `<p>${p}</p>`).join("")}</div></div>
+  </section>${s.project ? `
+  <section class="section-alt">
+    <div class="container">
+      <div class="csx-head"><h2>What the system covers</h2></div>
+      <div class="csx-parts">${s.project.parts.map(([f, t, d]) => `<div><img src="${L(f)}" alt="" width="30" height="30" loading="lazy"><h3>${t}</h3><p>${d}</p></div>`).join("")}</div>
+    </div>
+  </section>` : ""}
+  <section>
+    <div class="container csx-row"><h2>What we built</h2><ul class="csx-list">${s.built.map((b) => `<li>${TICK}<span>${b}</span></li>`).join("")}</ul></div>
+  </section>${s.flow ? `
+  <section class="section-alt">
+    <div class="container">
+      <div class="csx-head"><h2>How the work moves now</h2></div>
+      <ol class="csx-flow">${s.flow.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join("")}</ol>
+    </div>
+  </section>` : ""}
+  <section>
+    <div class="container">
+      <div class="csx-head"><h2>What changed for the team</h2></div>
+      <ul class="csx-changed">${s.changed.map((b) => `<li>${TICK}<span>${b}</span></li>`).join("")}</ul>
       ${s.quote && require("../data/testimonials").show ? `<figure class="cs-quote"><blockquote>“${s.quote}”</blockquote><figcaption>${logoBox(s)}<span><b>${s.client}</b>Client feedback</span></figcaption></figure>` : ""}
     </div>
   </section>

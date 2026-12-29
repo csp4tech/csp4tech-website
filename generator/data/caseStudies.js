@@ -4,19 +4,21 @@
 // measured would be fabricated claims a prospect can check with the client,
 // so outcomes are described in words. Quotes are the clients' own words from
 // data/testimonials.js. "project" (time and parts) was given by the owner on
-// 29 December 2026. Add real result numbers here once a client confirms them.
+// 29 December 2026; "screen" is sample data and is labelled so. Add real result numbers here once a client confirms them.
 const testimonials = require("./testimonials");
 const quote = (company) => (testimonials.find((t) => t.company === company) || {}).quote || "";
 
 module.exports = [
   {
     slug: "areeba",
-    project: { weeks: 8, title: "One CRM for two business units", parts: [["Platform", "Its own sales process, from the first contact to a live merchant."], ["Commerce", "Its own pipeline and onboarding checks, in the same CRM."]] },
+    project: { weeks: 8, scope: "CRM for two business units", parts: [["crm.svg", "Platform", "A dedicated sales process with its own stages, decisions and reports."], ["crm.svg", "Commerce", "A dedicated pipeline and merchant onboarding checks, in the same CRM."], ["projects.svg", "Projects", "Tasks, owners and dates planned and followed in Zoho Projects."], ["sprints.svg", "Sprints", "Development work organised in short cycles in Zoho Sprints."], ["desk.svg", "Support", "Zoho Desk with an internal portal for employees and an external portal for customers."]] },
+    screen: { logo: "crm.svg", app: "Zoho CRM", title: "Merchant onboarding", tabs: ["Leads", "Deals", "Companies", "Reports"], on: 1, kpis: [["In onboarding", "18"], ["Missing documents", "4"], ["Live this month", "7"]], cols: ["Merchant", "Business unit", "Decision", "Stage"], rows: [["Cedar Pharmacy", "Platform", "+Accepted", "Onboarding"], ["Noor Electronics", "Commerce", "~Missing document", "KYC"], ["Blue Coast Hotel", "Platform", "+Accepted", "Compliance review"], ["Baghdad Home Store", "Commerce", "-Rejected", "Closed"]] },
+    flow: [["New deal", "The sales team records the merchant and the documents."], ["Account manager decision", "Accepted, rejected or missing document."], ["Onboarding checks", "Every check is tracked on the deal."], ["Merchant live", "Management sees the progress at every step."]],
     client: "areeba",
     logo: "areeba.png",
     industry: "Payments and fintech",
     country: "Lebanon and Iraq",
-    apps: [["crm.svg", "Zoho CRM"], ["projects.svg", "Zoho Projects"], ["sprints.svg", "Zoho Sprints"], ["zia.svg", "AI"]],
+    apps: [["crm.svg", "Zoho CRM"], ["projects.svg", "Zoho Projects"], ["sprints.svg", "Zoho Sprints"], ["desk.svg", "Zoho Desk"], ["zia.svg", "AI"]],
     title: "areeba: automating merchant onboarding decisions across Lebanon and Iraq",
     metaTitle: "areeba Case Study: Zoho CRM for Payments Onboarding",
     summary: "A payments company's sales, account management and onboarding teams now follow one automated flow in Zoho CRM, for both acquiring and issuing, in Lebanon and Iraq.",
@@ -28,19 +30,23 @@ module.exports = [
       "Account manager decisions on a deal (Accepted, Rejected or Missing document) now move the deal to the right stage automatically, for both the acquiring and the issuing pipelines.",
       "Onboarding status is tracked per deal. If any onboarding check is rejected the deal closes, if documents are missing it returns to the KYC stage and is tagged, and the tag clears itself once documents arrive.",
       "A separate set-up for areeba Commerce Iraq: its own role hierarchy, sales layouts for acquiring and issuing, and a merchant onboarding (KYC) flow, while contacts and companies stay shared with Lebanon so nothing is duplicated.",
+      "Zoho Desk for support, with an internal portal for employees and an external portal for customers.",
       "Delivery planned and tracked in Zoho Projects and Zoho Sprints, and AI-assisted proposal editing to cut the time spent preparing proposals.",
     ],
     changed: [
       "No deal waits for someone to remember to move it: the decision itself moves it.",
       "Missing documents are visible at a glance through tags, instead of being tracked in emails.",
       "Lebanon and Iraq work in one CRM with their own processes and one shared customer base.",
+      "Internal and external support requests are recorded and followed in one support desk.",
       "Management sees where every merchant is in onboarding, in one place.",
     ],
     quote: quote("areeba"),
   },
   {
     slug: "atelier33",
-    project: { weeks: 10, title: "Three connected parts", parts: [["CRM", "Clients, projects and quotations."], ["Custom apps", "Built in Zoho Creator for the way Atelier33 works."], ["Accounting", "Zoho Books, set up for a company that imports."]] },
+    project: { weeks: 10, scope: "CRM, custom apps and accounting", parts: [["crm.svg", "CRM", "Clients, projects and quotations, with an agreed price history for each client."], ["creator.svg", "Custom apps", "Zoho Creator apps for the steps that standard screens do not cover."], ["books.svg", "Accounting", "Zoho Books set up for a company that imports from several countries."]] },
+    screen: { logo: "crm.svg", app: "Zoho CRM", title: "Quotation: Villa in Beirut", tabs: ["Projects", "Quotations", "Suppliers", "Rates"], on: 1, kpis: [["Route", "Italy to Lebanon"], ["Shipping terms", "DDP"], ["Valid for", "20 days"]], cols: ["Item", "Quantity", "Supplier cost", "Landed cost"], num: true, rows: [["Pendant light", "12", "$2,400", "$3,096"], ["Wall light", "20", "$1,800", "$2,322"], ["Track system", "4", "$3,000", "$3,870"]], total: ["Total", "36", "$7,200", "$9,288"] },
+    flow: [["Supplier costs", "Goods and fees are entered for each supplier."], ["Landed cost", "Freight, insurance, duty and tax are added by route."], ["Client quotation", "The offer is printed by area, with the agreed prices."], ["Orders and accounts", "The accepted offer is ready to continue in Zoho Books."]],
     client: "Atelier33",
     logo: "atelier-trente-trois.png",
     industry: "Lighting and interior projects",
@@ -70,7 +76,9 @@ module.exports = [
   },
   {
     slug: "avais-real-estate",
-    project: { weeks: 10, title: "Five connected parts", parts: [["CRM", "Leads, viewings and deals."], ["Billing", "Invoices linked to the deal."], ["Human resources", "Team records and leave."], ["Social media", "Managed next to the sales work."], ["Website chatbot", "Zoho SalesIQ welcomes visitors."]] },
+    project: { weeks: 10, scope: "CRM, billing, HR, social media and chatbot", parts: [["crm.svg", "CRM", "Leads, property interests, viewings and deals, managed through to closing."], ["books.svg", "Billing", "Invoices prepared from the closed deal, with the same client record."], ["people.svg", "Human resources", "Employee records and HR processes in one place."], ["social.svg", "Social media", "The company's social channels managed alongside sales."], ["salesiq.svg", "Website chatbot", "Zoho SalesIQ answers visitors and passes enquiries to the sales team."]] },
+    screen: { logo: "crm.svg", app: "Zoho CRM", title: "Property deals", tabs: ["Leads", "Properties", "Deals", "Reports"], on: 2, kpis: [["New leads", "46"], ["Viewings this week", "12"], ["Invoices sent", "9"]], cols: ["Property", "Client", "Stage", "Invoice"], rows: [["Apartment 1204", "R. Haddad", "Viewing", "Not started"], ["Villa 8", "M. Saleh", "Offer", "~Draft"], ["Office 305", "L. Karam", "Closed", "+Paid"], ["Apartment 702", "N. Aziz", "Closed", "+Sent"]] },
+    flow: [["Enquiry", "It arrives from the website, the chatbot or social media."], ["Viewing and offer", "The sales team follows every step in the CRM."], ["Closed deal", "The client and the price are already recorded."], ["Invoice", "Finance prepares it from the same record."]],
     client: "Avais Real Estate Group",
     logo: "avais-real-estate.png",
     industry: "Real estate",
@@ -88,7 +96,7 @@ module.exports = [
       "Zoho CRM organised around real estate: leads, property interests, viewings and deals through to closing.",
       "Finance in Zoho Books connected to the CRM, so a closed deal flows into invoicing.",
       "Team records and HR processes in Zoho People, and reporting across sales and finance.",
-      "Social media work in the same system as sales.",
+      "The company's social media managed in the same system as sales.",
       "A Zoho SalesIQ chatbot on the website, so a visitor can ask a question at any time and the sales team can follow up.",
     ],
     changed: [
@@ -126,7 +134,9 @@ module.exports = [
   },
   {
     slug: "class-a-properties",
-    project: { weeks: 5, title: "Two connected parts", parts: [["CRM", "Enquiries, viewings, offers and deals."], ["Website", "Connected to the CRM, so enquiries arrive there directly."]] },
+    project: { weeks: 5, scope: "CRM connected to the website", parts: [["crm.svg", "CRM", "Enquiries, viewings, offers and deals in one sales pipeline."], ["crm.svg", "Website connection", "Enquiries from the website are created in the CRM as leads."]] },
+    screen: { logo: "crm.svg", app: "Zoho CRM", title: "New enquiries", tabs: ["Leads", "Properties", "Deals", "Reports"], on: 0, kpis: [["New today", "8"], ["From the website", "5"], ["Follow-ups today", "11"]], cols: ["Client", "Interested in", "Source", "Next step"], rows: [["Rana K.", "Apartment, Achrafieh", "+Website", "Call today"], ["Fadi M.", "Office, Hamra", "+Website", "Viewing booked"], ["Lina S.", "Villa, Broummana", "Phone", "Send offer"], ["Omar T.", "Apartment, Jounieh", "+Website", "Call today"]] },
+    flow: [["Website enquiry", "A visitor asks about a property."], ["Lead in the CRM", "It is recorded with an owner and a next step."], ["Viewing and offer", "Reminders keep every follow-up on time."], ["Closing", "Management sees the full pipeline."]],
     client: "Class A Properties",
     logo: "class-a-properties.png",
     industry: "Real estate",
