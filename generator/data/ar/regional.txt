@@ -1,0 +1,35 @@
+# Regional navigation and solutions hub
+Implementation by country => تنفيذ الأنظمة حسب البلد
+Explore how our Zoho setup, integrations and support adapt to business requirements in your market. => تعرّف على كيفية تهيئة Zoho وربطه بالأنظمة الأخرى وتقديم الدعم بما يتناسب مع متطلبات الأعمال في سوقك.
+CRM software in Lebanon => نظام إدارة العملاء CRM في لبنان
+CRM software in Saudi Arabia => نظام إدارة العملاء CRM في السعودية
+CRM software in the UAE => نظام إدارة العملاء CRM في الإمارات
+Zoho implementation in Iraq => تنفيذ أنظمة Zoho في العراق
+Zoho Books in Lebanon => برنامج Zoho Books للمحاسبة في لبنان
+Zoho Books in Saudi Arabia => برنامج Zoho Books للمحاسبة في السعودية
+Zoho Books in the UAE => برنامج Zoho Books للمحاسبة في الإمارات
+Accounting across MENA => المحاسبة في الشرق الأوسط وشمال أفريقيا
+ERP in Lebanon => نظام ERP في لبنان
+ERP software in Saudi Arabia => نظام ERP في السعودية
+ERP software in the UAE => نظام ERP في الإمارات
+ERP software in Iraq => نظام ERP في العراق
+ERP software in Qatar => نظام ERP في قطر
+ERP software in Kuwait => نظام ERP في الكويت
+ERP software in Bahrain => نظام ERP في البحرين
+Zoho implementation in Lebanon => تنفيذ أنظمة Zoho في لبنان
+Zoho implementation in Saudi Arabia => تنفيذ أنظمة Zoho في السعودية
+Zoho implementation in the UAE => تنفيذ أنظمة Zoho في الإمارات
+Zoho implementation in Kuwait => تنفيذ أنظمة Zoho في الكويت
+Lebanon payroll guide => دليل الرواتب في لبنان
+Payroll software in Saudi Arabia => نظام الرواتب في السعودية
+Payroll software in the UAE => نظام الرواتب في الإمارات
+See all markets we serve => اطّلع على جميع الأسواق التي نخدمها
+
+ERP and CRM Solutions by Industry Across MENA => حلول ERP وإدارة العملاء CRM حسب القطاع في الشرق الأوسط وشمال أفريقيا
+Explore industry-specific ERP, CRM, accounting, inventory and HR solutions for businesses in Lebanon, Saudi Arabia, the UAE, Iraq and the wider Middle East and North Africa. => اكتشف حلول ERP وإدارة العملاء CRM والمحاسبة والمخزون والموارد البشرية المخصصة لكل قطاع في لبنان والسعودية والإمارات والعراق ودول الشرق الأوسط وشمال أفريقيا.
+Related ERP and CRM solutions => حلول ERP وإدارة العملاء CRM ذات الصلة
+Explore related implementation options for your business. => تعرّف على خيارات التنفيذ المرتبطة باحتياجات شركتك.
+ERP software and implementation in Lebanon => برامج ERP وتنفيذها في لبنان
+Inventory management software => برنامج إدارة المخزون
+AI CRM in Lebanon => نظام CRM بالذكاء الاصطناعي في لبنان
+Zoho CRM implementation => تنفيذ Zoho CRM
