@@ -262,7 +262,7 @@ const _wordCache = new Map();
 function articleWords(b) {
   if (_wordCache.has(b.slug)) return _wordCache.get(b.slug);
   const parts = [b.excerpt || ""];
-  (b.body || []).forEach((blk) => parts.push(blk.h2 || "", blk.p || "", ...(blk.ul || [])));
+  (b.body || []).forEach((blk) => parts.push(blk.h2 || "", blk.p || "", ...(blk.ul || []), ...(blk.ol || []), ...((blk.table || {}).rows || []).flat()));
   const text = parts.join(" ").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ");
   const n = text.split(/\s+/).filter(Boolean).length;
   _wordCache.set(b.slug, n);

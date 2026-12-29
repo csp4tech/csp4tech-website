@@ -3,6 +3,11 @@ function renderBlock(block) {
   if (block.h2) return `<h2>${block.h2}</h2>`;
   if (block.p) return `<p>${block.p}</p>`;
   if (block.ul) return `<ul>${block.ul.map((li) => `<li>${li}</li>`).join("")}</ul>`;
+  if (block.ol) return `<ol>${block.ol.map((li) => `<li>${li}</li>`).join("")}</ol>`;
+  if (block.table) {
+    const { cols, rows, note } = block.table;
+    return `<div class="post-table"><table><thead><tr>${cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((v, i) => `<td${/^(LBP|\$)[\d, ]+$/.test(v) ? ' class="n"' : ""}>${i ? `<span class="post-l">${cols[i]}</span>` : ""}${v}</td>`).join("")}</tr>`).join("")}</tbody></table>${note ? `<p>${note}</p>` : ""}</div>`;
+  }
   return "";
 }
 

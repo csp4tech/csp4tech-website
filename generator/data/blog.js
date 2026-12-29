@@ -379,6 +379,7 @@ module.exports.push(...compare.posts);
 module.exports.forEach((p) => { if (compare.overrides[p.slug]) Object.assign(p, compare.overrides[p.slug]); });
 module.exports.push(...require("./blogGuides"));
 module.exports.push(...require("./blogCrmGuide"));
+module.exports.push(...require("./blogMoveToBooks"));
 module.exports.push(...require("./blogLebanonGuides"));
 
 // Longer versions of the short posts that search engines were told to skip.
