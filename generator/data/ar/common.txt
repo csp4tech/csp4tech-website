@@ -173,3 +173,5 @@ ERP software for companies in Lebanon, the Middle East and Africa: sales, stock,
 Kenya => كينيا
 Ghana => غانا
 Nigeria => نيجيريا
+A Lebanese real estate broker on Zoho CRM => وسيط عقاري لبناني على Zoho CRM
+A real estate broker in Lebanon moved its enquiries from scattered channels into one Zoho CRM pipeline connected to its website, in 5 weeks. => وسيط عقاري في لبنان نقل استفساراته من قنوات متفرقة إلى مسار مبيعات واحد في Zoho CRM مرتبط بموقعه الإلكتروني، خلال 5 أسابيع.

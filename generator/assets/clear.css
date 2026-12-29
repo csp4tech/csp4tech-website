@@ -814,3 +814,9 @@ html[data-theme="dark"] .ei > input:nth-of-type(1):checked ~ .ei-tabs > :nth-chi
   .ei-info { grid-template-columns: minmax(0, 1fr); padding: 18px; }
   .ei-plat { border-inline-end: 0; padding: 0; }
 }
+
+/* Case study: the stages of the work, five in a row */
+.csx-stages { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.csx-head p { margin: 10px 0 0; color: var(--color-ink-soft); }
+@media (max-width: 960px) { .csx-stages { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .csx-stages { grid-template-columns: minmax(0, 1fr); } }

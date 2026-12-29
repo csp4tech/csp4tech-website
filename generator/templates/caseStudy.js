@@ -82,9 +82,14 @@ function page(s) {
       <div class="csx-parts">${s.project.parts.map(([f, t, d]) => `<div><img src="${L(f)}" alt="" width="30" height="30" loading="lazy"><h3>${t}</h3><p>${d}</p></div>`).join("")}</div>
     </div>
   </section>` : ""}
-  <section>
+  ${s.stages ? `<section>
+    <div class="container">
+      <div class="csx-head"><h2>What we built</h2><p>${s.stagesLead}</p></div>
+      <ol class="csx-flow csx-stages">${s.stages.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join("")}</ol>
+    </div>
+  </section>` : `<section>
     <div class="container csx-row"><h2>What we built</h2><ul class="csx-list">${s.built.map((b) => `<li>${TICK}<span>${b}</span></li>`).join("")}</ul></div>
-  </section>${s.flow ? `
+  </section>`}${s.flow ? `
   <section class="section-alt">
     <div class="container">
       <div class="csx-head"><h2>How the work moves now</h2></div>
@@ -98,6 +103,10 @@ function page(s) {
       ${s.quote && require("../data/testimonials").show ? `<figure class="cs-quote"><blockquote>“${s.quote}”</blockquote><figcaption>${logoBox(s)}<span><b>${s.client}</b>Client feedback</span></figcaption></figure>` : ""}
     </div>
   </section>
+${s.fits ? `
+  <section>
+    <div class="container csx-row"><h2>${s.fits.title}</h2><div><p>${s.fits.text}</p><p class="lb-links">${s.fits.links.map(([t, h]) => `<a href="${h}">${t} &rarr;</a>`).join("")}</p></div></div>
+  </section>` : ""}
   <section class="section-alt">
     <div class="container">
       <div class="section-head"><span class="kicker">More case studies</span><h2>Other systems we have built</h2></div>
