@@ -7,6 +7,7 @@ const { buildSitemap } = require("../lib/sitemap");
 const { regionalLinks, routes, contextRoutes } = require("../templates/regionalLinks");
 const arPages = require("../data/ar/pages");
 const { buyerGuide, guides } = require("../templates/buyerGuides");
+const titles = require("../data/titles");
 
 const domain = "https://www.csp4tech.com";
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "csp-seo-"));
@@ -58,6 +59,14 @@ try {
     }
   }
   assert.equal(buyerGuide("/unknown"), "");
+  for (const [route, expected] of Object.entries({
+    "/services/zoho-implementation": "Zoho Implementation Services in MENA | CSP4TECH",
+    "/services/zoho-consulting": "Zoho Consulting Services in MENA | CRM & ERP",
+    "/services/zoho-migration": "Zoho CRM Migration Services | Salesforce, HubSpot & Excel",
+    "/services/zoho-customization": "Zoho CRM Customization & Development | Creator & Deluge",
+    "/zoho-products/creator": "Zoho Creator Development | Low-Code ERP & Custom Apps",
+    "/markets/saudi-arabia": "Zoho Partner in Saudi Arabia | Riyadh, CRM & ZATCA"
+  })) assert.equal(titles[route], expected, "Unexpected final title for " + route);
   console.log("SEO regression tests passed.");
 } finally {
   fs.rmSync(tmp, { recursive: true, force: true });

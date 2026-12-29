@@ -4,7 +4,6 @@
 // ourselves, never an Odoo, Microsoft, Oracle or Salesforce partnership.
 // Pages not listed here keep the title from their own data file.
 const T = {
-  "/zoho-products/creator": "Zoho Creator Development | Low-Code ERP & Custom Apps",
   "/services/zoho-migration": "Zoho CRM Migration Services | Salesforce, HubSpot & Excel",
   "/services/zoho-consulting": "Zoho Consulting Services in MENA | CRM & ERP",
   "/services/zoho-implementation": "Zoho Implementation Services in MENA | CSP4TECH",
@@ -164,7 +163,7 @@ const APPS = {
   cliq: "Zoho Cliq in Lebanon | Team Chat Software Setup",
   commerce: "Zoho Commerce in Lebanon | Online Store Builder",
   contracts: "Zoho Contracts in Lebanon | Contract Management",
-  creator: "Zoho Creator in Lebanon | Custom Low-Code Apps",
+  creator: "Zoho Creator Development | Low-Code ERP & Custom Apps",
   crm: "Zoho CRM in Lebanon | Setup, WhatsApp & Training",
   crmplus: "Zoho CRM Plus in Lebanon | Sales, Marketing & Support",
   dataprep: "Zoho DataPrep in Lebanon | Data Cleaning Software",
