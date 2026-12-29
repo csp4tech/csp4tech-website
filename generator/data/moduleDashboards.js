@@ -559,3 +559,5 @@ Object.entries(require("./countryPages")).forEach(([slug, c]) => {
 });
 
 module.exports = Object.fromEntries(Object.entries(SPECS).map(([path, s]) => [path, build(s)]));
+// Used by data/erpIndustries.js. Not enumerable, so it is never taken for a page.
+Object.defineProperty(module.exports, "build", { value: build });
