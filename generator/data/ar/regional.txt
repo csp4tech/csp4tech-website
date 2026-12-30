@@ -497,3 +497,5 @@ Compare distribution software in Lebanon for wholesale, van sales, warehouse sto
 Distribution software in Lebanon connects orders, warehouse and van stock, customer price lists, invoicing and collections. For wholesalers and distributors, the test is whether a sales route can be reconciled at the end of the day without checking several spreadsheets. => تربط برامج التوزيع في لبنان الطلبات ومخزون المستودعات والشاحنات وقوائم أسعار العملاء والفوترة والتحصيل. بالنسبة إلى تجار الجملة والموزعين، يكمن الاختبار في تسوية مسار المبيعات في نهاية اليوم دون مراجعة عدة جداول بيانات.
 AI Consulting in Lebanon: Assess, Plan and Pilot => استشارات الذكاء الاصطناعي في لبنان: التقييم والتخطيط والتجربة
 AI consulting in Lebanon: assess data readiness, prioritize CRM and ERP automation, and define a measurable pilot with CSP4TECH. => استشارات الذكاء الاصطناعي في لبنان: قيّم جاهزية البيانات وحدّد أولويات أتمتة CRM وERP وخطّط لتجربة قابلة للقياس مع CSP4TECH.
+
+2027 CRM buying guide for Saudi Arabia => دليل شراء CRM لعام 2027 في السعودية

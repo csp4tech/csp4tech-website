@@ -8,6 +8,7 @@ const EXTRA = require("../data/countryPages");
 const ACC = require("../data/accountingCountries");
 const H = require("../data/lebanonHub");
 const FLAGS = require("../data/flags");
+const CHOOSE = require("../data/choose2027");
 const creds = require("./credentials");
 const { invoice } = require("./accountingCountry");
 const { ourWork, ARAB, NAME } = require("./marketPage");
@@ -93,6 +94,12 @@ module.exports = function countryPage(e, siblings, products, section) {
       <div class="section-head"><h2>Tax and payroll rules in ${name}</h2></div>
       <div class="acc-rules-wrap ct-tax"><table class="acc-rules"><tbody>${tax.rows.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join("")}</tbody></table></div>
       <p class="acc-checked">Checked ${tax.asOf} against the <a href="${tax.sourceUrl}" target="_blank" rel="noopener">${tax.sourceLabel}</a>.${tax.note ? ` <span>${tax.note}</span>` : ""}</p>
+    </div>`,
+    CHOOSE[e.slug] && `
+    <div class="container" id="choose-2027">
+      <div class="section-head"><h2>Best ERP and CRM software in ${name}: how to choose for 2027</h2><p>${CHOOSE[e.slug].short}</p></div>
+      <div class="acc-rules-wrap ct-choose"><table class="acc-rules"><thead><tr><th>Your company</th><th>What to ask for in the demonstration</th></tr></thead><tbody>${CHOOSE[e.slug].tests.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join("")}</tbody></table></div>
+      <p class="acc-checked"><span>We are a Zoho Authorized Partner, so we are not neutral. Give every supplier the same tests, including us.</span> <a href="/blog/business-software-buying-guide-mena">Business software buying guide for 2027</a></p>
     </div>`,
     example(c.example || e.example),
     e.sectorCards && `

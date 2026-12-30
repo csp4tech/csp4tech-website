@@ -33,6 +33,7 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 // Orange label in Arabic. The title is read from the built Arabic page, so run
 // the build first.
 const TAGS = {
+  "CRM in Saudi Arabia": "CRM في السعودية",
   "Inventory & distribution": "المخزون والتوزيع", "Zoho CRM": "Zoho CRM", "Zoho Books": "Zoho Books",
   "Zoho CRM vs Salesforce": "Zoho CRM مقابل Salesforce", "Zoho One": "Zoho One", "HR & payroll": "الموارد البشرية والرواتب",
   "Zoho Creator": "Zoho Creator", "Zoho CRM vs HubSpot": "Zoho CRM مقابل HubSpot", "WhatsApp + Zoho CRM": "واتساب مع Zoho CRM",

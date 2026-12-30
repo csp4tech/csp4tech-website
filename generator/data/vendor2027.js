@@ -346,6 +346,10 @@ module.exports = {
         ]
       ],
       "links": [
+          [
+            "2027 CRM buying guide for Saudi Arabia",
+            "/blog/best-crm-software-saudi-arabia"
+          ],
         [
           "2027 ERP buying guide for Saudi Arabia",
           "/blog/best-erp-software-saudi-arabia"

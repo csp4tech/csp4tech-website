@@ -31,6 +31,7 @@ const focusRoutes = {
   "/solutions/human-resource-software": [/HR|human resource|موارد بشرية|الموارد البشرية/i],
   "/blog/best-erp-software-saudi-arabia": [/ERP/i,/Saudi|السعودي/i],
   "/blog/best-erp-software-uae-dubai": [/ERP/i,/UAE|Dubai|الإمارات|دبي/i],
+  "/blog/best-crm-software-saudi-arabia": [/CRM|إدارة (?:علاقات )?العملاء/i,/Saudi|السعودية/i],
   "/blog/best-crm-software-uae": [/CRM|إدارة (?:علاقات )?العملاء/i,/UAE|Dubai|الإمارات|دبي/i],
   "/blog/business-software-buying-guide-mena": [/business software|برامج الأعمال/i,/MENA|Middle East|الشرق الأوسط|المنطقة/i],
   "/blog/best-crm-software-lebanon-middle-east": [/CRM|إدارة (?:علاقات )?العملاء/i,/Lebanon|Middle East|لبنان|الشرق الأوسط/i]

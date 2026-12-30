@@ -146,6 +146,10 @@ const sections = {
     ],
     "links": [
       [
+        "2027 CRM buying guide for Saudi Arabia",
+        "/blog/best-crm-software-saudi-arabia"
+      ],
+      [
         "ERP software in Saudi Arabia",
         "/solutions/erp-software-saudi-arabia"
       ],

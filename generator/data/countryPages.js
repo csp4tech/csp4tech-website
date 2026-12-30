@@ -8,7 +8,7 @@
 module.exports = {
   "saudi-arabia": {
     cities: ["Riyadh", "Jeddah", "Dammam", "Al Khobar", "Makkah", "Madinah"],
-    points: ["Office in Al Olaya, Riyadh", "15% VAT and ZATCA e-invoicing", "System and training in Arabic and English"],
+    points: ["Zoho Authorized Partner, certified ISO 27001 and ISO 9001", "Office in Al Olaya, Riyadh", "15% VAT and ZATCA e-invoicing", "System and training in Arabic and English"],
     acc: "zoho-books-saudi-arabia",
     rules: [
       ["Payroll", "GOSI, and wage files for Mudad", "The Saudi edition of Zoho Payroll calculates GOSI under the old and the new system, prepares the wage file and calculates end-of-service benefits."],
@@ -34,7 +34,7 @@ module.exports = {
   },
   uae: {
     cities: ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras Al Khaimah"],
-    points: ["5% VAT, corporate tax and WPS payroll", "Mainland and free zone companies in one group report", "System and training in Arabic and English"],
+    points: ["Zoho Authorized Partner, certified ISO 27001 and ISO 9001", "Clients include Avais Real Estate Group and Ohana Development", "5% VAT, corporate tax and WPS payroll", "Mainland and free zone companies in one group report", "System and training in Arabic and English"],
     acc: "zoho-books-uae",
     rules: [
       ["Payroll", "WPS salary file", "The UAE edition of Zoho Payroll prepares the WPS file and calculates end-of-service pay."],

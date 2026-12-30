@@ -697,3 +697,6 @@ VAT #% => الضريبة #%
 INV-# · part payment => INV-# · دفعة جزئية
 = GPSSA
 Zoho by type of company in Qatar => Zoho حسب نوع الشركة في قطر
+
+Zoho Authorized Partner, certified ISO 27001 and ISO 9001 => شريك معتمد من Zoho، مع شهادتي ISO 27001 وISO 9001
+Clients include Avais Real Estate Group and Ohana Development => من عملائنا Avais Real Estate Group وOhana Development

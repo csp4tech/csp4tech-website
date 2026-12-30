@@ -846,3 +846,4 @@ html[data-theme="dark"] .ei > input:nth-of-type(1):checked ~ .ei-tabs > :nth-chi
 .aix .vb-hello .vb-greeting span { color: #007A71; }
 .wag h3.wa-heading { font-size: clamp(1.45rem, 2.3vw, 2rem); line-height: 1.2; letter-spacing: -.02em; margin: 20px 0 12px; color: var(--color-ink); }
 @media(max-width:600px) { .aix .vb-hello .vb-greeting { font-size: 18px; } }
+.ct-choose .acc-rules td { font-weight: 400; color: var(--color-ink); } .ct-choose .acc-rules tbody th { width: 34%; }
