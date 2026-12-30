@@ -113,9 +113,9 @@ module.exports = [
     kicker: "Distribution",
     title: "Distribution ERP Software for Wholesalers in Lebanon",
     metaTitle: "Distribution ERP Software in Lebanon | CSP4TECH",
-    metaDescription: "Zoho ERP for distributors and wholesalers in Lebanon: price lists per customer, van sales, warehouse stock, credit limits, collections and VAT invoicing.",
+    metaDescription: "Compare distribution software in Lebanon for wholesale, van sales, warehouse stock, pricing, returns and collections. Plan a workflow-based ERP implementation.",
     intro: [
-      "A van leaves in the morning with stock that was only roughly written down, and comes back with invoices, returns and cash that take the rest of the day to sort out. A customer disputes a price and nobody can say which list applied.",
+      "Distribution software in Lebanon connects orders, warehouse and van stock, customer price lists, invoicing and collections. For wholesalers and distributors, the test is whether a sales route can be reconciled at the end of the day without checking several spreadsheets.",
       "We build the Zoho setup around the way goods and money actually move. Price lists per customer, stock by warehouse and by van, credit limits checked when the order is raised, and collections tracked against the invoice."
     ],
     problems: [
@@ -545,11 +545,11 @@ module.exports = [
   {
     slug: "ai-productivity-software",
     kicker: "AI Productivity",
-    title: "Zoho AI Features, Set Up and Actually Used",
+    title: "AI CRM and Productivity Software in Lebanon",
     metaTitle: "AI Productivity Tools in Lebanon | CSP4TECH",
-    metaDescription: "CSP4TECH configures and trains teams on Zia and the AI features already included in your Zoho edition, across CRM, Desk, Books, Writer and Analytics.",
+    metaDescription: "Evaluate AI CRM in Lebanon for lead scoring, summaries and sales assistance. CSP4TECH configures Zoho Zia features based on your edition and business needs.",
     intro: [
-      "Everyone is being asked what the company is doing about AI. Meanwhile sales reps paste customer details into a public chatbot to draft a reply, and the assistant features inside the Zoho licences you already pay for have never been switched on.",
+      "AI CRM software can help sales teams in Lebanon prioritize leads, summarize customer records and draft follow-ups. Start by evaluating the features available in your current software, the quality of your data and the review steps your team needs.",
       "We start with what is already in your subscription. Zia sits across CRM, Desk, Books, Writer and Analytics, and most of it needs configuration and clean data before it is worth anything. We set it up, show each team the two or three things that help them, and come back to see whether they are still using it."
     ],
     problems: [
