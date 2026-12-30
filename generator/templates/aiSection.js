@@ -324,7 +324,7 @@ function vibeConversation(s, i) {
                         <div class="vb-hero">
                           <div>
                             <small class="vb-kick">CEDAR TRADING · SALES TEAM</small>
-                            <h5 class="vb-hl"><span class="h1a">December is our strongest month this year.</span><span class="h1b">Best December on record.</span></h5>
+                            <div class="vb-hl" style="font-weight:700"><span class="h1a">December is our strongest month this year.</span><span class="h1b">Best December on record.</span></div>
                             <p>Revenue, pipeline and the deals worth acting on this week.</p>
                           </div>
                           <span class="vb-status"><i></i>Monthly target <b>103%</b></span>

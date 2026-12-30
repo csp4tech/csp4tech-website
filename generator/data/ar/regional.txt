@@ -378,3 +378,5 @@ There is no single CRM that suits every MENA company. Run the same lead, quote, 
 Zoho and Odoo comparison => مقارنة Zoho وOdoo
 CRM implementation in Lebanon => تنفيذ CRM في لبنان
 Book a free CRM consultation => احجز استشارة مجانية حول CRM
+
+HR software in Lebanon: Zoho People for employee records, attendance, leave, onboarding, reviews and self-service. Implementation and training in Arabic or English. => برامج الموارد البشرية في لبنان: Zoho People لسجلات الموظفين والحضور والإجازات والتأهيل والتقييم والخدمة الذاتية. تنفيذ وتدريب بالعربية أو الإنجليزية.
