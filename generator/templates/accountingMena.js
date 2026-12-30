@@ -12,7 +12,7 @@ module.exports = function accountingMena() {
     <div class="container">
       <p class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/solutions/">Solutions</a><span>/</span>Accounting</p>
       <h1>Accounting software for the MENA region</h1>
-      <p class="lead">We set up Zoho Books for companies in Saudi Arabia, the UAE and Lebanon, with the tax rules, currency and language of each country.</p>
+      <p class="lead">Accounting software across MENA helps businesses manage invoices, receivables, purchases and financial reporting. CSP4TECH implements Zoho Books for companies in Saudi Arabia, the UAE and Lebanon, with the currency, language and configuration appropriate to each entity.</p>
     </div>
   </section>
   <section class="tight-top">

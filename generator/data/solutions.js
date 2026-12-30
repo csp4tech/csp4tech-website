@@ -363,7 +363,7 @@ module.exports = [
     metaTitle: "Inventory Management Software in Lebanon | CSP4TECH",
     metaDescription: "Zoho Inventory setup for businesses in Lebanon: multi-location stock, reorder points, barcode picking, stock counts and accurate numbers your team trusts.",
     intro: [
-      "The system says fourteen, the shelf has nine, and the last full count was months ago. Purchasing buys more of what is already stacked in the back and not enough of what sells every week.",
+      "Inventory management software in Lebanon helps distributors, retailers and other businesses track stock across warehouses, purchases, sales and returns. Start with reliable item codes, stock counts and approval rules. Test the movements and reports your team needs before replacing a working warehouse system.",
       "We configure Zoho Inventory around your locations, your items and the way your team already works. Movements are recorded where they happen, reorder points come from your own sales, and counting becomes routine instead of a shutdown."
     ],
     problems: [
@@ -423,9 +423,9 @@ module.exports = [
     kicker: "HR Software",
     title: "Zoho People as Your HR System of Record",
     metaTitle: "Zoho People HR Software in Lebanon | CSP4TECH",
-    metaDescription: "Zoho People setup in Lebanon: employee records, leave, attendance, appraisals, onboarding and self-service, configured by CSP4TECH in Beirut.",
+    metaDescription: "HR software in Lebanon: Zoho People for employee records, attendance, leave, onboarding, reviews and self-service. Implementation and training in Arabic or English.",
     intro: [
-      "Staff files live in a folder of scanned contracts, leave balances sit in a spreadsheet only one person really understands, and every question about remaining days goes through HR by message. When that person is away, the answers stop.",
+      "HR software in Lebanon brings employee records, attendance, leave requests, approvals and performance reviews into one system. Employees can submit requests and HR can monitor the process without relying on scattered spreadsheets. Choose the HR and payroll scope separately, based on the needs of each entity.",
       "Zoho People gives you one place where employee information lives and one set of rules for leave, attendance and reviews. We configure it around your handbook, your Lebanese public holidays and your actual approval chain, then train the people who will use it."
     ],
     problems: [
@@ -614,8 +614,8 @@ module.exports = [
     metaDescription:
       "CRM in Lebanon: Zoho CRM with WhatsApp as a real sales channel, quoting in USD and collecting in LBP, Arabic and English, and when you do not need a CRM.",
     intro: [
-      "Most Lebanese companies do not lose deals because nobody is selling. They lose them because the pipeline lives in three places at once: a WhatsApp thread on one person's phone, a spreadsheet somebody updates on Fridays, and the memory of whoever took the call. Nothing is written down in a way that survives that person being on leave, and quotes get re-typed from scratch every time.",
-      "A CRM fixes that only if it matches how selling here actually happens. The single biggest reason CRM projects fail in Lebanon is that the system ignores WhatsApp, so the real conversation stays on the phone and the CRM slowly fills with stale records nobody trusts. We configure around that rather than against it.",
+      "CRM software in Lebanon helps sales teams keep enquiries, WhatsApp conversations, contacts and quotations together instead of losing information across phones and spreadsheets. Define the sales pipeline, assign each enquiry and track the next action. Managers can then see open deals and follow-up activity without asking for manual updates.",
+      "The CRM needs to match the way your team sells. If WhatsApp is a key channel, agree how authorized conversations will connect to customer records and who can access them. We design the workflow with your team before configuring automation.",
     ],
     problems: [
       "The pipeline is a spreadsheet, and the only accurate version is in one person's head.",

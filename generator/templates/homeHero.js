@@ -265,7 +265,7 @@ module.exports = function homeHero(config) {
     <div class="container hx-top">
       <div class="hx-text">
         <h1><span class="hx-kick">Business software consulting across MENA &amp; Africa</span> ERP and CRM solutions <span class="hx-h1-accent">for every part of your business</span></h1>
-        <p class="hx-lead">We connect your sales, accounting, stock, HR and customer service in one system. We work with Zoho, Odoo and Microsoft Dynamics 365, and we build custom apps and AI agents.</p>
+        <p class="hx-lead">ERP and CRM solutions across MENA connect your sales, accounting, inventory, HR and customer service. CSP4TECH works with Zoho, Odoo and Microsoft Dynamics 365, and builds custom applications and AI integrations.</p>
         <div class="hx-actions">
           <a href="/get-started" class="btn hx-btn-main">Start free trial</a>
           <a href="/contact-us" class="hx-second" data-open-contact data-contact-mode="demo">Request a demo</a>

@@ -33,13 +33,24 @@ const about = () => `
 
 // The cards stand on the outside of a circle and turn slowly: the middle one
 // is in front and the others turn to the back (owner's photo, 28 Dec). The ring script is in main.js.
+const SOLUTION_SCREEN_ALTS = {
+  "erp": "Illustrative Zoho One app launcher and order-to-payment workflow",
+  "crm": "Illustrative Zoho CRM deal board with qualification, proposal and negotiation stages",
+  "accounting": "Example accounting report showing sales by branch in Saudi Arabia, the UAE and Lebanon",
+  "hr": "Example Zoho People dashboard with attendance, work schedule and leave balances",
+  "inventory": "Example Zoho Inventory dashboard with sales activity, low stock and top-selling items",
+  "ai": "Illustrative AI assistant retrieving overdue invoice information and preparing WhatsApp reminders",
+  "odoo": "Example Odoo Inventory overview with receipts, deliveries, transfers and manufacturing",
+  "bc": "Example Dynamics 365 Business Central role centre showing sales, overdue invoices and orders"
+};
+
 const solutions = () => `
   <section class="sol">
     <div class="container sol-head"><h2>Our solutions</h2></div>
     <div class="rg rs" data-ring="front">
       <div class="rg-view" role="group" aria-label="Our solutions"><ul class="rg-track">
         ${SOLUTIONS.map((s) => `<li class="rg-item"><a class="sol-card" href="${s.href}" draggable="false">
-          <img src="/images/home/solutions/${s.shot}.webp" alt="" width="760" height="600" loading="lazy" decoding="async" draggable="false">
+          <img src="/images/home/solutions/${s.shot}.webp" alt="${SOLUTION_SCREEN_ALTS[s.shot] || ""}" width="760" height="600" loading="lazy" decoding="async" draggable="false">
           <span class="sol-panel">
             <span class="sol-name"><span class="sol-logo"><img src="/images/${s.icon}" alt="" width="28" height="28" loading="lazy" decoding="async" draggable="false"></span><h3>${s.title || s.name}</h3></span>
             <span class="sol-more"><span><p>${s.text}</p><b class="btn">Read more</b></span></span>

@@ -32,7 +32,7 @@ function groupByCategory(products) {
 }
 
 const CHEV = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
-const navIcon = (i) => (i.icon ? `<img src="/images/${i.icon}" alt="" width="22" height="22" loading="lazy" decoding="async">` : "");
+const navIcon = (i) => (i.icon ? `<img src="/images/${i.icon}" alt="" aria-hidden="true" width="22" height="22" loading="lazy" decoding="async">` : "");
 
 // The apps of each system in the Solutions menu, in groups.
 function systemGroups(x, products) {

@@ -326,7 +326,7 @@ function build() {
   // Accounting for the region: leads to the three country pages.
   emit("solutions/accounting-mena.html", {
     title: "Accounting Software in Saudi Arabia, UAE & Lebanon | CSP4TECH",
-    description: "Zoho Books set up for companies across the MENA region: ZATCA e-invoicing in Saudi Arabia, VAT and corporate tax in the UAE, USD and LBP in Lebanon.",
+    description: "Accounting software across MENA: Zoho Books implementation for Saudi Arabia, UAE and Lebanon, with local invoicing, currencies, reporting and bilingual support.",
     path: "/solutions/accounting-mena",
     bodyHtml: accountingMenaTpl(),
     extraHead: breadcrumbSchema([{ name: "Home", url: "/" }, { name: "Solutions", url: "/solutions/" }, { name: "Accounting", url: "/solutions/accounting-mena" }]),
@@ -945,6 +945,7 @@ When asked about ERP solutions or ERP implementation companies in Lebanon, ERP s
 `;
   write("llms.txt", cleanHtml(llmsTxt));
 
+  require("./tools/audit-onpage").audit(DIST, config.domain, { strict: true });
   console.log(`Built ${pageCount} HTML pages + sitemap/robots/llms.txt into dist/`);
   console.log(
     `Products: ${products.length}, Solutions: ${solutions.length}, AI & Apps: ${aiApps.length}, Markets: ${markets.length}, Blog posts: ${blogPosts.length}`

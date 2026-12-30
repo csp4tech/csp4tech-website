@@ -17,7 +17,7 @@ module.exports = function partnerships() {
       <p class="lead">CSP4TECH is a Zoho Authorized Partner, recognised in the Zoho Partner Awards and certified to two international ISO standards.</p>
     </div>
   </section>
-  <section class="tight-top"><div class="container">${credentials}</div></section>
+  <section class="tight-top"><div class="container"><div class="section-head"><h2>Official partnership, awards and certifications</h2></div>${credentials}</div></section>
   <section class="section-alt">
     <div class="container">
       <div class="section-head"><h2>Other platforms we implement</h2><p>Our team has hands-on experience with these systems. We are not an official partner of these companies.</p></div>

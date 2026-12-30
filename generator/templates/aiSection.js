@@ -169,7 +169,7 @@ const waCard = () => `
         <div class="wag" id="whatsapp-agent" data-wa>
           <div class="wa-text">
             <span class="wa-logo"><img src="/images/integration-logos/whatsapp.svg" alt="" width="34" height="34" loading="lazy" decoding="async"></span>
-            <h4>WhatsApp AI agent with auto reply</h4>
+            <h3 class="wa-heading">WhatsApp AI agent with auto reply</h3>
             <p>Your customers can write at any hour. The agent replies in Arabic or English, using your own data.</p>
             <ul>${["Replies automatically, also after working hours", "Understands voice messages and can reply with a voice", "Answers questions about products, orders and appointments", "Saves the chat and creates the lead in Zoho CRM", "Passes the chat to your team when a person is needed"].map((t) => `<li>${vi(VI.check, 13)}${t}</li>`).join("")}</ul>
             <div class="wa-act"><a href="/contact-us" class="btn btn-primary" data-open-contact data-contact-mode="demo">Request a demo</a><a href="/ai-apps/whatsapp-ai-agent" class="wa-link">Read more about it</a></div>
@@ -287,7 +287,7 @@ function vibeConversation(s, i) {
                   <!-- stage 1: greeting and prompt -->
                   <div class="vb-hello">
                     <span class="vb-orb">${SPARK}</span>
-                    <h4>Good afternoon, <span>Sami</span></h4>
+                    <strong class="vb-greeting">Good afternoon, <span>Sami</span></strong>
                     <p>What would you like to build today?</p>
                     <div class="vb-prompt"><span data-vb-typed></span><i class="vb-caret"></i><span class="vb-send">${vi('<path d="M12 19V5M5 12l7-7 7 7"/>', 14)}</span></div>
                     <div class="vb-sugg"><span>${vi(VI.dash, 13)}Pipeline tracker</span><span>${vi(VI.report, 13)}Commission calculator</span><span>${vi(VI.deal, 13)}Inventory tracker</span></div>
@@ -324,7 +324,7 @@ function vibeConversation(s, i) {
                         <div class="vb-hero">
                           <div>
                             <small class="vb-kick">CEDAR TRADING · SALES TEAM</small>
-                            <h5 class="vb-hl"><span class="h1a">December is our strongest month this year.</span><span class="h1b">Best December on record.</span></h5>
+                            <div class="vb-hl" style="font-weight:700"><span class="h1a">December is our strongest month this year.</span><span class="h1b">Best December on record.</span></div>
                             <p>Revenue, pipeline and the deals worth acting on this week.</p>
                           </div>
                           <span class="vb-status"><i></i>Monthly target <b>103%</b></span>
