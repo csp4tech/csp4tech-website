@@ -342,7 +342,7 @@ module.exports = function solutionPage(entry, siblings, products, section) {
       <div class="product-hero-icon-row">
         <span class="category-tag" style="margin-bottom:0;">${entry.kicker}</span>
       </div>
-      <h1>${entry.title}</h1>
+      <h1>${h.h1 || entry.title}</h1>
       <p class="tagline lead" style="margin-bottom:24px;max-width:720px;">${entry.intro[0]}</p>
       <div class="hero-actions" style="justify-content:flex-start;margin-bottom:0;">
         <a href="/contact-us" class="btn btn-primary" data-open-contact>Get a Free Consultation</a>

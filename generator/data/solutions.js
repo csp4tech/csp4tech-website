@@ -329,11 +329,12 @@ module.exports = [
     slug: "accounting-erp-software",
     kicker: "Accounting",
     title: "Accounting and ERP Software for Lebanese Businesses",
+    h: { h1: "Accounting Software in Lebanon, Connected to Your ERP", included: "What our accounting software setup in Lebanon includes", faq: "Questions about accounting software in Lebanon" },
     metaTitle: "Accounting ERP Software in Lebanon | CSP4TECH",
     metaDescription: "Zoho Books setup for Lebanon: VAT invoicing, LBP and USD dual-currency accounting, MOF reporting and a chart of accounts your accountant can work with.",
     intro: [
-      "Invoices are typed in Word, numbered by hand and sent as PDFs, then the same figures are keyed in again by the accountant at month end. VAT time becomes a search through folders for what was issued and what was actually paid.",
-      "We set up Zoho Books for how business is done here: VAT on sales and purchases, LBP and USD side by side, and a chart of accounts your accountant recognises. They carry on with the accounting, with far less to re-enter."
+      "Accounting software in Lebanon must handle 11% VAT, with dollars and pounds in the same books. In many companies, invoices are still typed in Word and entered again by the accountant. At VAT time, someone searches through folders to find what was issued and what was paid.",
+      "We set up Zoho Books for how business is done here. It covers VAT on sales and purchases, LBP and USD side by side, and a chart of accounts your accountant recognises. They carry on with the accounting, with far less to re-enter."
     ],
     problems: [
       "Invoice numbering and VAT details change depending on who produced the document.",
@@ -360,6 +361,7 @@ module.exports = [
     slug: "inventory-management-software",
     kicker: "Inventory",
     title: "Inventory Management Software for Warehouses and Branches",
+    h: { h1: "Inventory Management Software in Lebanon for Warehouses and Branches", included: "What our inventory software setup in Lebanon includes", faq: "Questions about inventory software in Lebanon" },
     metaTitle: "Inventory Management Software in Lebanon | CSP4TECH",
     metaDescription: "Zoho Inventory setup for businesses in Lebanon: multi-location stock, reorder points, barcode picking, stock counts and accurate numbers your team trusts.",
     intro: [
@@ -422,6 +424,7 @@ module.exports = [
     slug: "human-resource-software",
     kicker: "HR Software",
     title: "Zoho People as Your HR System of Record",
+    h: { h1: "HR Software in Lebanon, Built on Zoho People", included: "What our HR software setup in Lebanon includes", faq: "Questions about HR software in Lebanon" },
     metaTitle: "Zoho People HR Software in Lebanon | CSP4TECH",
     metaDescription: "HR software in Lebanon: Zoho People for employee records, attendance, leave, onboarding, reviews and self-service. Implementation and training in Arabic or English.",
     intro: [

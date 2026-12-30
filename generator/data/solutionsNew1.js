@@ -7,10 +7,11 @@ module.exports = [
     slug: "zoho-books-lebanon",
     kicker: "Zoho Books Lebanon",
     title: "Zoho Books in Lebanon: USD, Lebanese Pounds and 11% VAT",
+    h: { included: "What our Zoho Books setup in Lebanon includes", faq: "Questions about Zoho Books in Lebanon" },
     metaTitle: "Zoho Books Lebanon | USD, LBP & 11% VAT | CSP4TECH",
     metaDescription: "Zoho Books set up for Lebanon: US dollars and Lebanese pounds, 11% VAT, the Lebanese chart of accounts and bank reconciliation, by a Zoho Books partner.",
     intro: [
-      "Most Lebanese companies keep two sets of numbers in their head: what the invoice says in dollars, and what was actually paid in dollars, lira or both. The accounting software usually understands only one of them.",
+      "Zoho Books in Lebanon can keep dollars and pounds in the same accounts. This matters because an invoice is often in dollars, while the payment comes in dollars, pounds or both. Your books then show what was invoiced and what was really paid.",
       "We set up Zoho Books for how business is really done in Lebanon. Invoices in US dollars, payments in either currency at the rate on the day, 11% VAT on sales and purchases, and a chart of accounts your accountant recognises. As a Zoho Books partner we handle the implementation, the migration and the support after go-live.",
     ],
     problems: [
@@ -35,7 +36,7 @@ module.exports = [
       { q: "Do you also support Zoho Books after setup?", a: "Yes. As a Zoho Books partner we stay available for questions, changes and new entities after go-live." },
     ],
     answerQ: "Is Zoho Books right for a Lebanese company?",
-    answer: "Yes, when it is set up for Lebanon: US dollars and Lebanese pounds side by side, 11% VAT, the chart of accounts your accountant uses and a clean opening balance. That setup is the part most companies get wrong on their own.",
+    answer: "Yes, when it is set up for Lebanon. That means US dollars and Lebanese pounds side by side, 11% VAT, the chart of accounts your accountant uses and a clean opening balance. That setup is the part most companies get wrong on their own.",
     bestFor: "Lebanese SMEs invoicing in dollars and collecting in both currencies, and accountants who want clean, current books.",
     measures: [
       { t: "VAT due for the period", d: "Output and input VAT ready for the return, from real invoices and bills." },
@@ -196,11 +197,12 @@ module.exports = [
     slug: "crm-for-small-business",
     kicker: "CRM for Small Business",
     title: "Best CRM for Small Business: Bigin or Zoho CRM, Set Up Right",
+    h: { h1: "Best CRM for Small Business in Lebanon: Bigin or Zoho CRM", included: "What our small business CRM setup in Lebanon includes", faq: "Questions about CRM for small business in Lebanon" },
     metaTitle: "CRM for Small Business in Lebanon | CSP4TECH",
     metaDescription: "The best CRM for a small business is one your team uses. Bigin and Zoho CRM for small businesses in Lebanon and the Gulf: simple pipelines, WhatsApp and mobile.",
     intro: [
-      "Small businesses rarely lose deals because they lack effort. They lose them because leads live in WhatsApp, a notebook and one person's memory, and follow-ups depend on someone remembering.",
-      "A small business CRM fixes that if it is simple enough to use every day. We set up Bigin or Zoho CRM for small teams: one pipeline, WhatsApp connected, reminders that run themselves and a mobile app your team will actually open.",
+      "A CRM for a small business in Lebanon keeps every customer, chat and follow-up in one place. Without it, leads stay in WhatsApp, a notebook and one person's memory. Deals are then lost because nobody remembered to call back.",
+      "A small business CRM fixes that if it is simple enough to use every day. We set up Bigin or Zoho CRM for small teams, with one pipeline and WhatsApp connected. Reminders run by themselves, and your team works from a mobile app.",
     ],
     problems: [
       "Leads arrive on WhatsApp, Instagram and phone and nobody owns them.",
@@ -218,7 +220,7 @@ module.exports = [
     zohoApps: ["bigin", "crm", "salesiq", "forms", "books"],
     faqs: [
       { q: "What is the best CRM for a small business?", a: "Among the top CRMs for small businesses, the best is the one your team will use every day. For many small businesses that is Bigin, which is simple and pipeline-first. Teams needing automation, several pipelines or custom modules usually need Zoho CRM. We compare both against your work, not a feature list." },
-      { q: "What is a small business CRM?", a: "A customer relationship management system sized for a small team: one place for contacts, deals, follow-ups and history, with reminders and a mobile app, without the setup of an enterprise CRM." },
+      { q: "What is a small business CRM?", a: "It is a customer relationship management system sized for a small team. Contacts, deals, follow-ups and history are in one place, with reminders and a mobile app. It does not need the setup of an enterprise CRM." },
       { q: "Why does a small business need a CRM?", a: "Because follow-ups, quotes and customer history should not depend on memory. A CRM makes sure every lead has an owner and a next step, and lets the owner see the pipeline at a glance." },
       { q: "Is there a free CRM?", a: "Yes. Bigin has a free plan and Zoho CRM has a free edition for up to three users. They are a good start; paid plans add automation and more users." },
     ],

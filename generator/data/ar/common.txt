@@ -175,3 +175,15 @@ Ghana => غانا
 Nigeria => نيجيريا
 A Lebanese real estate broker on Zoho CRM => وسيط عقاري لبناني على Zoho CRM
 A real estate broker in Lebanon moved its enquiries from scattered channels into one Zoho CRM pipeline connected to its website, in 5 weeks. => وسيط عقاري في لبنان نقل استفساراته من قنوات متفرقة إلى مسار مبيعات واحد في Zoho CRM مرتبط بموقعه الإلكتروني، خلال 5 أسابيع.
+
+# Headings with the search words, five Lebanon pages (30 Dec 2026)
+What our accounting software setup in Lebanon includes => ماذا يشمل تجهيز برنامج المحاسبة في لبنان
+Questions about accounting software in Lebanon => أسئلة عن برامج المحاسبة في لبنان
+What our HR software setup in Lebanon includes => ماذا يشمل تجهيز برنامج الموارد البشرية في لبنان
+Questions about HR software in Lebanon => أسئلة عن برامج الموارد البشرية في لبنان
+What our inventory software setup in Lebanon includes => ماذا يشمل تجهيز برنامج المخزون في لبنان
+Questions about inventory software in Lebanon => أسئلة عن برامج المخزون في لبنان
+What our small business CRM setup in Lebanon includes => ماذا يشمل تجهيز نظام CRM للشركات الصغيرة في لبنان
+Questions about CRM for small business in Lebanon => أسئلة عن CRM للشركات الصغيرة في لبنان
+What our Zoho Books setup in Lebanon includes => ماذا يشمل تجهيز Zoho Books في لبنان
+Questions about Zoho Books in Lebanon => أسئلة عن Zoho Books في لبنان

@@ -1074,7 +1074,7 @@ Yes. Zoho Books supports the VAT profit margin scheme for eligible second-hand g
 Can our data be hosted in the UAE? => هل يمكن استضافة بياناتنا في الإمارات؟
 Yes. Zoho has data centres in the UAE, and the hosting region is chosen when the account is created. => نعم. لدى Zoho مراكز بيانات في الإمارات، وتُختار منطقة الاستضافة عند إنشاء الحساب.
 Zoho Books in Lebanon: USD, Lebanese Pounds and 11% VAT => Zoho Books في لبنان: الدولار والليرة اللبنانية وضريبة 11%
-Most Lebanese companies keep two sets of numbers in their head: what the invoice says in dollars, and what was actually paid in dollars, lira or both. The accounting software usually understands only one of them. => معظم الشركات اللبنانية تحفظ رقمين في ذهنها: ما تقوله الفاتورة بالدولار، وما دُفع فعلاً بالدولار أو بالليرة أو بالاثنين. وبرنامج المحاسبة يفهم عادةً واحداً منهما فقط.
+Zoho Books in Lebanon can keep dollars and pounds in the same accounts. This matters because an invoice is often in dollars, while the payment comes in dollars, pounds or both. Your books then show what was invoiced and what was really paid. => يستطيع Zoho Books في لبنان أن يحفظ الدولار والليرة في الحسابات نفسها. وهذا مهم لأن الفاتورة غالباً بالدولار، بينما يأتي الدفع بالدولار أو بالليرة أو بالاثنين. فتُظهر دفاترك ما صدر من فواتير وما دُفع فعلاً.
 A look inside Zoho Books Lebanon => نظرة من داخل Zoho Books لبنان
 Payments USD => مدفوعات بالدولار
 Payments LBP => مدفوعات بالليرة
@@ -1113,7 +1113,7 @@ Ministry of Finance => وزارة المالية
 Loaded => تم التحميل
 Sample screen. Byblos Foods SAL and every figure shown are invented for illustration; your screen runs on your own live data. => شاشة توضيحية. بيبلوس للأغذية ش.م.ل. وكل الأرقام الظاهرة من نسج الخيال للتوضيح، أما شاشتك فتعمل على بياناتك الفعلية.
 Is Zoho Books right for a Lebanese company? => هل Zoho Books مناسب لشركة لبنانية؟
-Yes, when it is set up for Lebanon: US dollars and Lebanese pounds side by side, 11% VAT, the chart of accounts your accountant uses and a clean opening balance. That setup is the part most companies get wrong on their own. => نعم، عندما يُجهَّز للبنان: الدولار والليرة جنباً إلى جنب، وضريبة 11%، ودليل الحسابات الذي يستخدمه محاسبك، ورصيد افتتاحي نظيف. وهذا التجهيز هو ما تخطئ فيه معظم الشركات عندما تنجزه وحدها.
+Yes, when it is set up for Lebanon. That means US dollars and Lebanese pounds side by side, 11% VAT, the chart of accounts your accountant uses and a clean opening balance. That setup is the part most companies get wrong on their own. => نعم، عندما يُجهَّز للبنان: الدولار والليرة جنباً إلى جنب، وضريبة 11%، ودليل الحسابات الذي يستخدمه محاسبك، ورصيد افتتاحي نظيف. وهذا التجهيز هو ما تخطئ فيه معظم الشركات عندما تنجزه وحدها.
 Lebanese SMEs invoicing in dollars and collecting in both currencies, and accountants who want clean, current books. => الشركات اللبنانية الصغيرة والمتوسطة التي تصدر فواتيرها بالدولار وتحصّل بالعملتين، والمحاسبون الذين يريدون دفاتر نظيفة ومحدّثة.
 Zoho Books, Zoho Expense, Zoho Inventory, Zoho Billing, Zoho Analytics => Zoho Books وZoho Expense وZoho Inventory وZoho Billing وZoho Analytics
 Lebanese accounting rules => قواعد المحاسبة اللبنانية

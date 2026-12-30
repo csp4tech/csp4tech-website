@@ -35,7 +35,7 @@ module.exports = {
   },
   "inventory-management-software": {
     answerQ: "What does Zoho Inventory do?",
-    answer: "It tracks every item by warehouse, branch, bin, batch or serial number, raises purchase orders when stock runs low, handles transfers and counts, and passes the value of stock to Zoho Books. Barcodes work with ordinary scanners or phones.",
+    answer: "It tracks every item by warehouse, branch, bin, batch or serial number. It raises purchase orders when stock runs low, handles transfers and counts, and passes the value of stock to Zoho Books. Barcodes work with ordinary scanners or phones.",
     bestFor: "Businesses with several locations, a few hundred to tens of thousands of items, and stock figures nobody trusts.",
     measures: [
       { t: "Stock accuracy", d: "System stock against counted stock, per location." },
@@ -101,7 +101,7 @@ module.exports = {
   },
   "human-resource-software": {
     answerQ: "Is Zoho People good human resource software?",
-    answer: "Yes. Zoho People is human resource software covering employee records and documents, leave, attendance and shifts, onboarding and exit, performance reviews and self-service, in Arabic and English. It becomes the one place for HR information, with rules that match your handbook.",
+    answer: "Yes. Zoho People is human resource software in Arabic and English. It covers employee records, leave, attendance, shifts, onboarding, performance reviews and self-service. It becomes the one place for HR information, with rules that match your handbook.",
     bestFor: "Companies with 10 to a few thousand employees, whose HR lives in folders, spreadsheets and messages.",
     measures: [
       { t: "Leave balances", d: "Accurate balances for every employee, always up to date." },
