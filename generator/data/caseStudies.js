@@ -106,8 +106,12 @@ module.exports = [
     ],
     quote: quote("Avais Real Estate Group"),
   },
+  // Morocco Welcome rebuilt (30 Dec 2026). Owner: live in full with Zoho Books,
+  // 9 weeks. No result numbers were given, so none are shown.
   {
     slug: "morocco-welcome",
+    project: { weeks: 9, scope: "CRM, documents and invoicing" },
+    screen: { logo: "crm.svg", app: "Zoho CRM", title: "Client requests", tabs: ["Clients", "Requests", "Documents", "Invoices"], on: 1, kpis: [["Open requests", "12"], ["Documents ready", "8"], ["Invoices sent", "5"]], cols: ["Client", "Request", "Document", "Invoice"], rows: [["Salma B.", "New request", "+Ready", "~Draft"], ["Youssef A.", "Confirmed", "+Ready", "+Paid"], ["Claire D.", "Confirmed", "+Ready", "~Sent"], ["Hamza R.", "New request", "~In progress", "Not yet"]] },
     client: "Morocco Welcome",
     logo: "morocco-welcome.png",
     industry: "Services",
@@ -116,20 +120,30 @@ module.exports = [
     appsExtra: "Zoho Writer",
     title: "Morocco Welcome: CRM, documents and invoicing connected on Zoho",
     metaTitle: "Morocco Welcome Case Study: Zoho CRM, Writer and Books",
-    summary: "Clients, documents and invoices now live in one connected flow: Zoho CRM for clients and requests, Zoho Writer for documents, and Zoho Books for invoicing.",
+    summary: "In 9 weeks, Morocco Welcome moved its clients, documents and invoices into one connected system: Zoho CRM, Zoho Writer and Zoho Books. All of it is live.",
     challenge: [
-      "Morocco Welcome needed one place to manage clients and their requests, and a faster way to produce the documents and invoices each request requires, without retyping the same details in several tools.",
+      "Every client request needs documents and an invoice. Morocco Welcome wanted one place to manage its clients and their requests.",
+      "It also wanted to prepare documents and invoices faster, without typing the same details again in several tools.",
     ],
-    built: [
-      "Zoho CRM for clients, requests and follow-ups.",
-      "Document templates in Zoho Writer that fill in automatically from CRM records.",
-      "Invoicing in Zoho Books, connected to the same client records.",
+    stagesLead: "We connected three Zoho apps, so the client's details move from the first request to the invoice.",
+    stages: [
+      ["Client", "The client is saved once in Zoho CRM."],
+      ["Request", "Each request and its follow-up stay on the client's record."],
+      ["Document", "Zoho Writer fills the template with the CRM details."],
+      ["Invoice", "The invoice is made in Zoho Books for the same client."],
+      ["Full history", "The team sees requests, documents and invoices together."],
     ],
+    built: [],
     changed: [
       "Client details are entered once and reused in documents and invoices.",
-      "Documents are produced from templates instead of being written by hand each time.",
+      "Documents come from templates instead of being written by hand each time.",
       "The team sees each client's history, documents and invoices together.",
     ],
+    fits: {
+      title: "Why it fits other service companies",
+      text: "Many service companies follow the same path: a client, a request, a document and an invoice. The same setup can be adapted to another company without starting from zero.",
+      links: [["Zoho in Morocco", "/markets/morocco"], ["CRM for professional services", "/industries/professional-services"], ["Zoho CRM implementation", "/solutions/zoho-crm-implementation"]],
+    },
     quote: "",
   },
   {
