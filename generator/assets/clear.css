@@ -827,3 +827,16 @@ html[data-theme="dark"] .ei > input:nth-of-type(1):checked ~ .ei-tabs > :nth-chi
 @media (max-width: 600px) { .csx-fit ~ section { padding-block: 26px; } }
 
 .csx-dot{display:block;width:30px;height:30px;border-radius:9px;background:#e6f0fb;border:9px solid #1467c8;box-sizing:border-box}
+
+/* CRM in Lebanon: comparison and checklist */
+.crmx { overflow: hidden; border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-surface, #fff); }
+.crmx table { width: 100%; border-collapse: collapse; font-size: .95rem; } .crmx :is(th, td) { padding: 14px 16px; text-align: start; vertical-align: top; border-top: 1px solid var(--color-border); }
+.crmx thead th { border-top: 0; font-size: .85rem; color: var(--color-muted, #5a6678); } .crmx tbody th { font-weight: 700; width: 17%; } .crmx-l { display: none; }
+.crmx tbody tr:first-child { background: rgba(10, 125, 112, .08); } .crmx-n { margin-top: 14px; font-size: .9rem; }
+.crmx-c { list-style: none; counter-reset: c; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+.crmx-c li { counter-increment: c; } .crmx-c li::before { content: counter(c); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #0A7D70; color: #fff; font-weight: 700; margin-bottom: 12px; }
+.crmx-c h3 { font-size: 1.02rem; margin: 0 0 6px; } .crmx-c p { margin: 0; font-size: .94rem; }
+@media (max-width: 900px) { .crmx-c { grid-template-columns: minmax(0, 1fr); } .crmx-c li { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 14px; } .crmx-c li::before { grid-row: span 2; margin: 0; }
+  .crmx thead { display: none; } .crmx :is(table, tbody, tr, th, td) { display: block; width: auto; } .crmx tbody tr { padding: 14px 16px; border-top: 1px solid var(--color-border); } .crmx tbody tr:first-child { border-top: 0; }
+  .crmx tbody :is(th, td) { border: 0; padding: 4px 0; } .crmx tbody th { font-size: 1.08rem; } .crmx td { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; } .crmx-l { display: block; font-size: .85rem; opacity: .75; } }
+.crmx-n a { color: #0A7D70; text-decoration: underline; } html[data-theme="dark"] .crmx-n a { color: #5FD0C0; } @media (max-width: 900px) { .crmx tbody th { width: auto; } }

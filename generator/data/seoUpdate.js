@@ -130,6 +130,7 @@ const FAQS = {
   ],
   "/solutions/crm-software-lebanon": [
     CHOOSE,
+    { q: "How much does a CRM cost in Lebanon?", a: "There are two parts: the licence, paid per user, and the setup, which depends on your data, your channels and the size of your team. Our guide to <a href=\"/solutions/zoho-pricing-lebanon\">Zoho pricing in Lebanon</a> explains the licence side, and we give you a clear offer for the setup after a free consultation." },
     { q: "Do you offer CRM consulting and training in Lebanon?", a: "Yes. Our CRM consultants work from Beirut and visit companies across Lebanon. They study how you sell, set up the CRM and train your team in Arabic or English, on your own data." },
     { q: "Is it a sales management software too?", a: "Yes. Managers see targets, open deals, follow-ups and results for each salesperson, and the system reminds the team about every quotation that needs an answer." },
   ],

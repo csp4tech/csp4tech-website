@@ -102,6 +102,8 @@ module.exports = function solutionPage(entry, siblings, products, section) {
     </div>`);
   }
 
+  if (entry.slug === "crm-software-lebanon") blocks.push(...require("./crmLebanon").blocks());
+
   if (entry.countries) blocks.push(erpIndustries(products), erpCountries());
 
   if (section.key === "solutions") blocks.push(...accounting.blocks(entry.slug));
