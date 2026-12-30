@@ -374,7 +374,7 @@ Real estate sales involve many enquiries, site visits, offers and follow-ups, an
 With information spread across different tools, it was hard to see the full picture of each client and each property. => ومع توزع المعلومات على أدوات مختلفة، كان من الصعب رؤية الصورة الكاملة لكل عميل وكل عقار.
 Zoho One as the group's single system, with users, permissions and data shared across the apps. => Zoho One كنظام واحد للمجموعة، بمستخدمين وصلاحيات وبيانات مشتركة بين التطبيقات.
 Zoho CRM organised around real estate: leads, property interests, viewings and deals through to closing. => Zoho CRM منظم حول العقارات: العملاء المحتملون، والعقارات التي تهمهم، والمعاينات، والصفقات حتى الإغلاق.
-Finance in Zoho Books connected to the CRM, so a closed deal flows into invoicing. => المالية في Zoho Books مرتبطة مع نظام إدارة العملاء، فتنتقل الصفقة المغلقة إلى الفوترة.
+Finance in Zoho Billing connected to the CRM, so a closed deal flows into invoicing. => المالية في Zoho Billing مرتبطة مع نظام إدارة العملاء، فتنتقل الصفقة المغلقة إلى الفوترة.
 Team records and HR processes in Zoho People, and reporting across sales and finance. => سجلات الفريق وإجراءات الموارد البشرية في Zoho People، وتقارير تجمع المبيعات والمالية.
 Every lead and deal is in one place, visible to the people who need it. => كل عميل محتمل وصفقة في مكان واحد، ظاهر لمن يحتاج إليه.
 Sales and finance work from the same client records. => تعمل المبيعات والمالية على سجلات العملاء نفسها.
