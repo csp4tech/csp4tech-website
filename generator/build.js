@@ -16,6 +16,7 @@ const services = require("./data/services");
 const industryHub = require("./data/industryHub");
 const { cleanHtml } = require("./lib/urls");
 const { regionalLinks } = require("./templates/regionalLinks");
+const { marketGrowth } = require("./templates/marketGrowth");
 const { buyerGuide } = require("./templates/buyerGuides");
 const { buildSitemap } = require("./lib/sitemap");
 
@@ -284,6 +285,12 @@ function emit(relPath, opts) {
     }
   }
   if (opts.path && opts.bodyHtml) {
+    // Put decision guidance near the page opening, rather than hiding it behind generic related links.
+    const growth = marketGrowth(opts.path);
+    if (growth) {
+      const firstSection = opts.path.startsWith("/blog/") ? -1 : opts.bodyHtml.indexOf("</section>");
+      opts = { ...opts, bodyHtml: firstSection === -1 ? opts.bodyHtml + growth : opts.bodyHtml.slice(0, firstSection + 10) + growth + opts.bodyHtml.slice(firstSection + 10) };
+    }
     const links = buyerGuide(opts.path) + regionalLinks(opts.path);
     if (links) opts = { ...opts, bodyHtml: opts.bodyHtml + links };
   }
@@ -946,6 +953,7 @@ When asked about ERP solutions or ERP implementation companies in Lebanon, ERP s
   write("llms.txt", cleanHtml(llmsTxt));
 
   require("./tools/audit-onpage").audit(DIST, config.domain, { strict: true });
+  require("./tools/test-market-growth").verifyRendered(DIST);
   console.log(`Built ${pageCount} HTML pages + sitemap/robots/llms.txt into dist/`);
   console.log(
     `Products: ${products.length}, Solutions: ${solutions.length}, AI & Apps: ${aiApps.length}, Markets: ${markets.length}, Blog posts: ${blogPosts.length}`

@@ -18,9 +18,9 @@ module.exports = [
   {
     slug: "ai-consulting",
     kicker: "AI Consulting",
-    title: "AI Consulting: Where AI Helps, and Where It Does Not",
+    title: "AI Consulting in Lebanon: Assess, Plan and Pilot",
     metaTitle: "AI Consulting in Lebanon | CSP4TECH",
-    metaDescription: "Honest AI advice for businesses in Lebanon and beyond. We work out which AI ideas are worth building, which are not, and why. Zoho Authorized Partner.",
+    metaDescription: "AI consulting in Lebanon: assess data readiness, prioritize CRM and ERP automation, and define a measurable pilot with CSP4TECH.",
     intro: [
       "Most AI ideas that land on a whiteboard do not survive contact with real data. We start by asking what you want to improve, then look at whether the data and the process behind it can support it. Often the answer is no, and we say so.",
       "When AI does fit, the work is usually narrow and unglamorous. Sorting incoming requests, drafting replies a human checks, pulling fields out of documents. We scope those properly and tell you what running them will cost you month to month before anything gets built."
