@@ -61,6 +61,27 @@ try {
     }
   }
   assert.equal(buyerGuide("/unknown"), "");
+  const vendor = require("../data/vendor2027");
+  const newSlugs = new Set();
+  for (const post of vendor.posts) {
+    const route = "/blog/" + post.slug;
+    assert.ok(!newSlugs.has(post.slug), "Duplicate 2027 slug");
+    newSlugs.add(post.slug);
+    assert.ok(arPages[route] && arPages[route].title.includes("2027"), "Missing Arabic post metadata");
+    assert.ok(post.title.includes("2027") && post.metaTitle.includes("2027"));
+    assert.ok(post.body.some(b => b.h2) && post.body.some(b => b.h3), "Missing semantic subheadings");
+    const blocks = [post.title, post.excerpt, ...post.body.flatMap(b => [b.h2, b.h3, b.p, ...(b.ul || [])].filter(Boolean))];
+    const words = blocks.map(x => x.replace(/<[^>]+>/g, "")).join(" ").split(/\s+/).length;
+    assert.ok(words > 400, "Too little buying guidance: " + route);
+    for (const block of blocks) {
+      const label = block.replace(/<[^>]+>/g, "");
+      assert.ok(translated.has(label), "Missing guide translation: " + label);
+      const href = block.match(/href="([^"]+)"/);
+      if (href && href[1].startsWith("/")) assert.ok(arPages[href[1]], "Unlocalized guide destination: " + href[1]);
+    }
+    assert.ok(Object.values(guides).some(g => g.links.some(([, href]) => href === route)), "Orphan guide: " + route);
+  }
+  assert.equal(newSlugs.size, 3);
   for (const [route, expected] of Object.entries({
     "/services/zoho-implementation": "Zoho Implementation Services in MENA | CSP4TECH",
     "/services/zoho-consulting": "Zoho Consulting Services in MENA | CRM & ERP",

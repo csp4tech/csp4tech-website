@@ -1,6 +1,7 @@
 const newsletter = require("./newsletter");
 function renderBlock(block) {
   if (block.h2) return `<h2>${block.h2}</h2>`;
+  if (block.h3) return `<h3>${block.h3}</h3>`;
   if (block.p) return `<p>${block.p}</p>`;
   if (block.ul) return `<ul>${block.ul.map((li) => `<li>${li}</li>`).join("")}</ul>`;
   if (block.ol) return `<ol>${block.ol.map((li) => `<li>${li}</li>`).join("")}</ol>`;

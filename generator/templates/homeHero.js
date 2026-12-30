@@ -264,7 +264,7 @@ module.exports = function homeHero(config) {
   <section class="hx">
     <div class="container hx-top">
       <div class="hx-text">
-        <h1><span class="hx-kick">ERP, CRM and AI solutions for MENA &amp; Africa</span> The ERP and operating system <span class="hx-h1-accent">for your whole business</span></h1>
+        <h1><span class="hx-kick">Business software consulting across MENA &amp; Africa</span> ERP and CRM solutions <span class="hx-h1-accent">for every part of your business</span></h1>
         <p class="hx-lead">We connect your sales, accounting, stock, HR and customer service in one system. We work with Zoho, Odoo and Microsoft Dynamics 365, and we build custom apps and AI agents.</p>
         <div class="hx-actions">
           <a href="/get-started" class="btn hx-btn-main">Start free trial</a>

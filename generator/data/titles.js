@@ -49,7 +49,7 @@ const T = {
   "/solutions/contracting-management-erp": "Construction ERP Software in Lebanon | BOQ & Job Costing",
   "/solutions/crm-erp-implementation-lebanon": "CRM & ERP Implementation in Lebanon | From Lead to Payment",
   "/solutions/crm-for-small-business": "Best CRM for Small Business in Lebanon | Bigin or Zoho CRM",
-  "/solutions/crm-software-lebanon": "CRM Software in Lebanon | Zoho CRM Setup & WhatsApp",
+  "/solutions/crm-software-lebanon": "CRM Software in Lebanon | Sales, WhatsApp & Automation",
   "/solutions/custom-crm-development": "Custom CRM Development in Lebanon | On Zoho or From Scratch",
   "/solutions/distribution-erp-software": "Distribution ERP Software in Lebanon | Van Sales & Stock",
   "/solutions/education-erp-software": "School ERP Software in Lebanon | Admissions, Fees & HR",

@@ -7,7 +7,7 @@ module.exports = [
   {
     slug: "erp-software-saudi-arabia",
     kicker: "ERP in Saudi Arabia",
-    title: "ERP Software in Saudi Arabia for Riyadh, Jeddah and Dammam, Ready for ZATCA",
+    title: "ERP Software in Saudi Arabia: Compare, Select and Implement",
     metaTitle: "ERP Software in Saudi Arabia | Riyadh, Jeddah & Dammam",
     metaDescription: "ERP software for Riyadh, Jeddah, Dammam and all Saudi Arabia: sales, stock, accounting and HR with ZATCA e-invoicing, 15% VAT and GOSI. Riyadh office.",
     intro: [
@@ -73,7 +73,7 @@ module.exports = [
   {
     slug: "erp-software-uae",
     kicker: "ERP in the UAE",
-    title: "ERP Software in the UAE: One System for Companies in Dubai and Abu Dhabi",
+    title: "ERP Software in the UAE: Finance, Inventory and Operations",
     metaTitle: "ERP Software in UAE | Dubai & Abu Dhabi, VAT & WPS Payroll",
     metaDescription: "ERP software for companies in Dubai, Abu Dhabi and the UAE: sales, stock, accounting and HR, with 5% VAT, corporate tax, WPS and e-invoicing. Free demo.",
     intro: [
@@ -139,7 +139,7 @@ module.exports = [
   {
     slug: "crm-software-saudi-arabia",
     kicker: "CRM in Saudi Arabia",
-    title: "CRM Software in Saudi Arabia: Every Lead, WhatsApp Chat and Quote in One Place",
+    title: "CRM Software in Saudi Arabia: Sales, Leads and Automation",
     metaTitle: "CRM Software in Saudi Arabia | WhatsApp, Arabic & Quotes",
     metaDescription: "CRM software in Saudi Arabia, in Arabic and English: leads, WhatsApp chats, visits and quotes in riyals with 15% VAT. Set up from our Riyadh office. Free demo.",
     intro: [
@@ -203,7 +203,7 @@ module.exports = [
   {
     slug: "crm-software-uae",
     kicker: "CRM in the UAE",
-    title: "CRM Software in the UAE: From the First WhatsApp Message to the Signed Quote",
+    title: "CRM Software in the UAE: Sales, WhatsApp and Automation",
     metaTitle: "CRM Software in UAE & Dubai | WhatsApp, Sales & Quotes",
     metaDescription: "CRM software in the UAE and Dubai: leads, WhatsApp chats, calls and quotes in dirhams with 5% VAT, in Arabic and English. Set up by CSP4TECH. Book a free demo.",
     intro: [
