@@ -26,14 +26,14 @@ const focusRoutes = {
   "/solutions/crm-software-lebanon": [/CRM|إدارة (?:علاقات )?العملاء/i,/Lebanon|لبنان/i],
   "/solutions/crm-software-saudi-arabia": [/CRM|إدارة (?:علاقات )?العملاء/i,/Saudi|السعودي/i],
   "/solutions/crm-software-uae": [/CRM|إدارة (?:علاقات )?العملاء/i,/UAE|Dubai|Emirates|الإمارات|دبي/i],
-  "/solutions/accounting-mena": [/accounting|محاسب/i,/MENA|Saudi|UAE|Lebanon|السعودي|الإمارات|لبنان|الشرق الأوسط/i],
+  "/solutions/accounting-mena": [/accounting|محاسب/i,/MENA|Saudi|UAE|Lebanon|السعودي|الإمارات|لبنان|(?:ال|لل)شرق الأوسط/i],
   "/solutions/inventory-management-software": [/inventory|stock|مخزون/i],
   "/solutions/human-resource-software": [/HR|human resource|موارد بشرية|الموارد البشرية/i],
   "/blog/best-erp-software-saudi-arabia": [/ERP/i,/Saudi|السعودي/i],
   "/blog/best-erp-software-uae-dubai": [/ERP/i,/UAE|Dubai|الإمارات|دبي/i],
-  "/blog/best-crm-software-uae": [/CRM/i,/UAE|Dubai|الإمارات|دبي/i],
+  "/blog/best-crm-software-uae": [/CRM|إدارة (?:علاقات )?العملاء/i,/UAE|Dubai|الإمارات|دبي/i],
   "/blog/business-software-buying-guide-mena": [/business software|برامج الأعمال/i,/MENA|Middle East|الشرق الأوسط|المنطقة/i],
-  "/blog/best-crm-software-lebanon-middle-east": [/CRM/i,/Lebanon|Middle East|لبنان|الشرق الأوسط/i]
+  "/blog/best-crm-software-lebanon-middle-east": [/CRM|إدارة (?:علاقات )?العملاء/i,/Lebanon|Middle East|لبنان|الشرق الأوسط/i]
 };
 function audit(dist, domain="https://www.csp4tech.com", {log=console.log, strict=false}={}) {
   const xml=fs.readFileSync(path.join(dist,"sitemap.xml"),"utf8");
@@ -81,6 +81,8 @@ function audit(dist, domain="https://www.csp4tech.com", {log=console.log, strict
     }
     const allImgs=elements(withoutCode(html),"img"),mainImgs=elements(main,"img");
     for(const img of allImgs)if(!Object.hasOwn(img,"alt"))push("image-alt-attribute-missing",route,{src:img.src||""});
+    for(const img of mainImgs)if(/\/images\/home\/solutions\/[^/]+\.webp$/i.test(img.src||"")&&!img.alt?.trim())push("informative-screen-alt-missing",route,{src:img.src});
+    for(const img of mainImgs)if(/\/images\/home\/solutions\/[^/]+\.webp$/i.test(img.src||"")&&ar&&img.alt?.trim()&&!/[\u0600-\u06ff]/.test(img.alt))push("informative-screen-alt-unlocalized",route,{src:img.src,alt:img.alt});
     for(const img of mainImgs)if(Object.hasOwn(img,"alt")&&!img.alt.trim()&&img["aria-hidden"]!=="true"){
       const bucket=(img.src||"").split("/").slice(0,4).join("/");const g=emptyImages[bucket] ||= {count:0,example:"",route:""};g.count++;if(!g.example){g.example=img.src||"";g.route=route}
     }
@@ -108,7 +110,7 @@ function audit(dist, domain="https://www.csp4tech.com", {log=console.log, strict
   const issues={};for(const [id,f] of Object.entries(findings).sort()) {issues[id]={pages:f.routes.size,occurrences:f.occurrences,examples:f.examples};log("ONPAGE_ISSUE "+JSON.stringify({id,...issues[id]}))}
   log("ONPAGE_EMPTY_IMAGE_GROUPS "+JSON.stringify(Object.entries(emptyImages).sort((a,b)=>b[1].count-a[1].count).slice(0,14).map(([group,v])=>({group,...v}))));
   if(strict){
-    const blocking=["sitemap-file-missing","main-missing","title-missing","description-missing","canonical-mismatch","sitemap-noindex","language-mismatch","hreflang-mismatch","h1-count","empty-h1","image-alt-attribute-missing","unnamed-image-link","internal-link-target-missing"];
+    const blocking=["sitemap-file-missing","main-missing","title-missing","description-missing","canonical-mismatch","sitemap-noindex","language-mismatch","hreflang-mismatch","h1-count","empty-h1","image-alt-attribute-missing","informative-screen-alt-missing","informative-screen-alt-unlocalized","unnamed-image-link","internal-link-target-missing"];
     const fails=blocking.filter(k=>issues[k]?.occurrences);
     if(fails.length)throw new Error("On-page required checks failed: "+fails.join(", "));
   }

@@ -47,6 +47,7 @@ function index() {
   </section>
   <section style="padding-top:10px;">
     <div class="container">
+      <div class="section-head"><h2>Client implementation case studies</h2></div>
       <div class="cs-grid">${studies.map(card).join("")}</div>
     </div>
   </section>

@@ -34,7 +34,7 @@ module.exports = [
     metaTitle: "ERP Software in Qatar | Doha, Projects, Stock & WPS Payroll",
     metaDescription: "ERP software in Qatar for contracting, trading, retail and services: projects, stock, accounts in riyals and WPS payroll, in Arabic and English. Free demo.",
     intro: [
-      "Many companies in Doha grew faster than their systems. Estimating works in Excel, the store has its own list, and accounts find out what a project cost after it is finished. An ERP puts the quote, the purchase order, the stock, the invoice and the salary in one place, so the cost is visible while you can still act on it.",
+      "ERP software in Qatar connects project budgets, purchasing, stock and accounting. For contracting or trading businesses in Doha, the system should show actual costs while the team can still act on them. Test purchase approvals, deliveries and project billing before selecting a platform.",
       "CSP4TECH is a Zoho Authorized Partner that has implemented business systems since 2018. We offer our services in Qatar remotely, in Arabic and English, from our offices in Beirut and Riyadh. We also have implementation experience with Odoo and Microsoft Dynamics 365 Business Central (we are not an official partner of either), so we can recommend the platform that fits and explain why.",
     ],
     problems: [
@@ -94,7 +94,7 @@ module.exports = [
     metaTitle: "ERP Software in Bahrain | 10% VAT, Stock & Payroll, Manama",
     metaDescription: "ERP software in Bahrain for sales, stock, accounting and HR, with 10% VAT, dinars to three decimals and WPS payroll, in Arabic and English. Free demo.",
     intro: [
-      "In many companies in Bahrain, one or two people look after sales, accounts and HR together. When each of these lives in a different program, those people spend their day copying numbers from one to another. The VAT return is where the mistakes show.",
+      "ERP software in Bahrain helps companies connect sales, purchasing, inventory, accounting and employee workflows instead of entering the same information in separate programs. Test BHD transactions, stock movements and local reporting with your accountant. Choose the platform and implementation scope that fit the size of your team.",
       "CSP4TECH sets up one system that a small team can run by itself. We are a Zoho Authorized Partner, implementing business systems since 2018, and we offer our services in Manama and across Bahrain remotely, in Arabic and English. We also have implementation experience with Odoo and Microsoft Dynamics 365 Business Central (we are not an official partner of either).",
     ],
     problems: [
@@ -154,7 +154,7 @@ module.exports = [
     metaTitle: "ERP Software in Kuwait | Branches, Stock & KWD Accounting",
     metaDescription: "ERP software in Kuwait for trading, retail and distribution: branches, stock, accounts in dinars and payroll in one system, in Arabic and English. Free demo.",
     intro: [
-      "A trading or retail company in Kuwait often has several branches, a central warehouse and thousands of items. If each branch keeps its own numbers, the owner waits for the end of the month to learn what was sold, what is missing and which branch makes money.",
+      "ERP software in Kuwait helps trading and retail companies connect branch sales, warehouse stock, purchasing and accounting. A reliable system should show item availability and branch performance without waiting for month-end spreadsheets. Test returns, transfers and KWD transactions with your own records.",
       "We connect the branches, the warehouse and the accounts in one system. CSP4TECH is a Zoho Authorized Partner, implementing business systems since 2018, and we work with companies in Kuwait remotely, in Arabic and English. We also have implementation experience with Odoo and Microsoft Dynamics 365 Business Central (we are not an official partner of either).",
     ],
     problems: [
@@ -213,7 +213,7 @@ module.exports = [
     metaTitle: "ERP Software in Iraq | Baghdad & Erbil, IQD & USD Accounts",
     metaDescription: "ERP system for companies in Iraq: stock, sales, accounts in dinars and dollars, branches and HR in one system, in Arabic and English. Book a free demo.",
     intro: [
-      "A company in Iraq often buys in dollars, sells in dinars and collects cash in several cities. The rate changes between the day you buy and the day you are paid. If stock, sales and cash are in separate files, nobody can say if a shipment made money.",
+      "ERP software in Iraq connects sales, stock, procurement and financial reporting across currencies and branches. For companies that buy in USD and sell in IQD, test the exchange-rate workflow and stock costs against real transactions. Agree local accounting requirements and branch access before migration.",
       "We set up an ERP that keeps both currencies on every transaction and connects the branches to one set of accounts. CSP4TECH is a Zoho Authorized Partner, implementing business systems since 2018. We work with companies in Baghdad, Erbil, Basra and other cities remotely, in Arabic and English. We also have implementation experience with Odoo and Microsoft Dynamics 365 Business Central (we are not an official partner of either).",
     ],
     problems: [

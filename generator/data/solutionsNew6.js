@@ -11,7 +11,7 @@ module.exports = [
     metaTitle: "ERP Software in Saudi Arabia | Riyadh, Jeddah & Dammam",
     metaDescription: "ERP software for Riyadh, Jeddah, Dammam and all Saudi Arabia: sales, stock, accounting and HR with ZATCA e-invoicing, 15% VAT and GOSI. Riyadh office.",
     intro: [
-      "An ERP system in Saudi Arabia has to do more than join sales, stock and accounts. Once ZATCA calls your company, invoices go through its Fatoora platform. VAT is 15%, salaries are paid with a wage file for Mudad, and GOSI now runs two sets of rates side by side. If these sit outside the ERP, your team does the work twice.",
+      "ERP software in Saudi Arabia should connect sales, purchasing, inventory and finance while supporting local business requirements. Test the applicable ZATCA e-invoicing workflow, tax reporting and payroll integration with your adviser and implementation provider. CSP4TECH helps you compare platforms and implement the right scope for your business.",
       "CSP4TECH has an office in Al Olaya, Riyadh, and has implemented business systems since 2018. We are a Zoho Authorized Partner, and we also have implementation experience with Odoo and Microsoft Dynamics 365 Business Central (we are not an official partner of either), so we can recommend the platform that fits your company and explain why.",
     ],
     problems: [
@@ -77,7 +77,7 @@ module.exports = [
     metaTitle: "ERP Software in UAE | Dubai & Abu Dhabi, VAT & WPS Payroll",
     metaDescription: "ERP software for companies in Dubai, Abu Dhabi and the UAE: sales, stock, accounting and HR, with 5% VAT, corporate tax, WPS and e-invoicing. Free demo.",
     intro: [
-      "For a company in the UAE, an ERP now has to be ready for four things at once: 5% VAT, 9% corporate tax above AED 375,000 of taxable income, salaries through the Wage Protection System, and e-invoicing, which starts in 2027. When sales, stock and accounts are in different systems, each of these becomes a separate project.",
+      "ERP software in the UAE connects finance, inventory, sales and purchasing across your business. A company in Dubai or Abu Dhabi should test its accounting, invoicing, payroll and legal-entity reporting requirements before selecting a system. We help you compare the platforms and plan the migration, integrations and training.",
       "CSP4TECH puts them in one system. We are a Zoho Authorized Partner active in the UAE, implementing business systems since 2018, and we also have implementation experience with Odoo and Microsoft Dynamics 365 Business Central (we are not an official partner of either). We recommend the platform after we understand your work, not before.",
     ],
     problems: [
@@ -143,7 +143,7 @@ module.exports = [
     metaTitle: "CRM Software in Saudi Arabia | WhatsApp, Arabic & Quotes",
     metaDescription: "CRM software in Saudi Arabia, in Arabic and English: leads, WhatsApp chats, visits and quotes in riyals with 15% VAT. Set up from our Riyadh office. Free demo.",
     intro: [
-      "Many sales teams in Saudi Arabia work from personal phones: the customer writes on WhatsApp, the quote is made in Excel, and the manager asks for an update in the evening. When a salesperson leaves, the customers leave with the phone.",
+      "CRM software in Saudi Arabia brings website leads, WhatsApp conversations, sales visits and quotations into one customer record. Your team can follow up in Arabic or English and managers can see the sales pipeline. Start by defining who owns each enquiry, which approvals are required and how sales hands over to finance.",
       "We set up a CRM that follows the way your team already sells. Chats, calls, visits and quotes are saved on the customer's record, in Arabic or English, and the manager sees the pipeline without asking. We work from our office in Al Olaya, Riyadh, mainly with Zoho CRM as a Zoho Authorized Partner.",
     ],
     problems: [
@@ -207,7 +207,7 @@ module.exports = [
     metaTitle: "CRM Software in UAE & Dubai | WhatsApp, Sales & Quotes",
     metaDescription: "CRM software in the UAE and Dubai: leads, WhatsApp chats, calls and quotes in dirhams with 5% VAT, in Arabic and English. Set up by CSP4TECH. Book a free demo.",
     intro: [
-      "In Dubai and across the UAE, a customer often writes to three companies on the same day, and the first good answer usually gets the meeting. If leads arrive on WhatsApp, Instagram, the website and the phone, and each one is in a different place, some will wait until tomorrow.",
+      "CRM software in the UAE helps sales teams capture enquiries, assign leads, follow up and track quotations in one place. For businesses in Dubai, Abu Dhabi and other emirates, test the WhatsApp, website and telephone workflows your team actually uses. A well-designed CRM provides a clear handover to service or finance.",
       "We set up a CRM that brings every lead to one list, assigns it to a person and reminds them to follow up. Quotes, calls and chats stay on the customer's record. CSP4TECH is a Zoho Authorized Partner active in the UAE, and we have implemented CRM since 2018.",
     ],
     problems: [

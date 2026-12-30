@@ -120,6 +120,78 @@ for (const [route, links] of Object.entries(vendor.additions)) {
     if (!guides[route].links.some(([, href]) => href === link[1])) guides[route].links.push(link);
   }
 }
+// Decision-focused copy for overview pages, rather than filler text.
+Object.assign(guides, {
+  "/ecosystem": {
+    "heading": "Plan your business software integrations",
+    "items": [
+      [
+        "Decide which system owns each record",
+        "Before connecting CRM, accounting, e-commerce and messaging, agree which system manages customers, products, orders and financial transactions. Map the fields, unique identifiers and update directions. Avoid creating competing versions of financial or customer information."
+      ],
+      [
+        "Test the connection before launch",
+        "Use authorized APIs or connectors and confirm available features with the providers. Demonstrate a normal transaction, duplicate delivery and failed synchronization. Agree retry behavior, permissions, error visibility and the team responsible for support."
+      ]
+    ],
+    "links": [
+      [
+        "Explore integration services",
+        "/integrations"
+      ],
+      [
+        "2027 business software buying guide for MENA",
+        "/blog/business-software-buying-guide-mena"
+      ]
+    ]
+  },
+  "/platforms": {
+    "heading": "Compare business software platforms by operational fit",
+    "items": [
+      [
+        "Keep or replace your current system?",
+        "Begin with a shared requirements list. A working finance system may only need CRM or operational integration, while disconnected stock and accounts may justify a wider ERP project. Compare the cost of change, integrations, data migration and future administration using the same sample transactions."
+      ],
+      [
+        "Evaluate platform and implementation scope separately",
+        "Ask which edition, localization and extensions are needed. Review security, data ownership, user acceptance criteria and training before signing. CSP4TECH is a Zoho Authorized Partner; our work with other platforms is implementation experience, not a claim of vendor accreditation."
+      ]
+    ],
+    "links": [
+      [
+        "2027 business software buying guide for MENA",
+        "/blog/business-software-buying-guide-mena"
+      ],
+      [
+        "Request a business software consultation",
+        "/contact-us"
+      ]
+    ]
+  },
+  "/partnerships": {
+    "heading": "What to check when choosing an implementation provider",
+    "items": [
+      [
+        "Verify credentials with the issuing organization",
+        "Confirm a claimed partnership in the software vendor's directory or through the vendor directly. Ask for the scope of relevant certifications and specific implementation experience. A credential and practical experience are different forms of evidence, and neither replaces a project demonstration."
+      ],
+      [
+        "Ask how the project will be delivered",
+        "Review the discovery, requirements documentation, migration, testing, user training and post-launch support plan. Request relevant case studies and agree on who is responsible for system administration and future improvements."
+      ]
+    ],
+    "links": [
+      [
+        "Client implementation case studies",
+        "/case-studies"
+      ],
+      [
+        "Request a business software consultation",
+        "/contact-us"
+      ]
+    ]
+  }
+});
 const esc = (value) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 function buyerGuide(pagePath) {
   const g = guides[pagePath.replace(/(.)\/$/, "$1")];

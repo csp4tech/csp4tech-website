@@ -19,7 +19,7 @@ module.exports = [
     metaTitle: "ERP Software in Lebanon & MENA | Consulting & Setup",
     metaDescription: "ERP software for companies in Lebanon, the Middle East and Africa: sales, stock, accounting and HR in one system, set up for your currency and tax rules.",
     intro: [
-      "An ERP (enterprise resource planning) system puts sales, purchasing, stock, accounting, HR and reporting in one connected system, so each number is entered once and everyone works from the same figures. CSP4TECH sets it up for companies in Lebanon, across the Middle East and North Africa, and in the rest of Africa, with the currency, tax rules and language of each country.",
+      "ERP software in Lebanon connects sales, purchasing, inventory, accounting and HR so teams can work from the same records. CSP4TECH helps companies choose and implement a system that fits their operations in Lebanon and across MENA, with appropriate currency, reporting and bilingual workflows.",
       "CSP4TECH is a Zoho Authorized Partner that has implemented ERP since 2018, starting in Lebanon and now serving the MENA region and Africa. Most of our ERP projects run on Zoho One. We also have hands-on implementation experience with Odoo and Microsoft Dynamics 365 Business Central (we are not an official partner of either), so we can tell you honestly which one fits your business.",
     ],
     problems: [
