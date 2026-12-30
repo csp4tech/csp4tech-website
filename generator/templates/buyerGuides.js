@@ -108,6 +108,18 @@ const guides = {
     links: [["Zoho ERP solutions", "/solutions/zoho-erp"], ["Zoho customization services", "/services/zoho-customization"], ["Atelier33 case study", "/case-studies/atelier33"]]
   },
 };
+// Keep established pages and add decision-specific headings and buying guides.
+const vendor = require("../data/vendor2027");
+for (const [route, guide] of Object.entries(vendor.guides)) {
+  if (guides[route]) throw new Error("Duplicate buyer guide route: " + route);
+  guides[route] = guide;
+}
+for (const [route, links] of Object.entries(vendor.additions)) {
+  if (!guides[route]) throw new Error("Missing existing buyer guide: " + route);
+  for (const link of links) {
+    if (!guides[route].links.some(([, href]) => href === link[1])) guides[route].links.push(link);
+  }
+}
 const esc = (value) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 function buyerGuide(pagePath) {
   const g = guides[pagePath.replace(/(.)\/$/, "$1")];

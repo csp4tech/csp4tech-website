@@ -15,8 +15,8 @@ module.exports = [
   {
     slug: "erp-solutions-lebanon",
     kicker: "ERP in Lebanon, MENA and Africa",
-    title: "ERP Software in Lebanon, the MENA Region and Africa",
-    metaTitle: "ERP Software in Lebanon, MENA & Africa | Zoho & Odoo",
+    title: "ERP Software in Lebanon and MENA: Implementation and Consulting",
+    metaTitle: "ERP Software in Lebanon & MENA | Consulting & Setup",
     metaDescription: "ERP software for companies in Lebanon, the Middle East and Africa: sales, stock, accounting and HR in one system, set up for your currency and tax rules.",
     intro: [
       "An ERP (enterprise resource planning) system puts sales, purchasing, stock, accounting, HR and reporting in one connected system, so each number is entered once and everyone works from the same figures. CSP4TECH sets it up for companies in Lebanon, across the Middle East and North Africa, and in the rest of Africa, with the currency, tax rules and language of each country.",

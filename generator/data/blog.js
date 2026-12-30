@@ -409,3 +409,6 @@ if (bestCrm) {
     { p: "For small teams, see our <a href=\"/solutions/crm-for-small-business\">CRM for small business</a> page; for larger teams, <a href=\"/solutions/zoho-crm-implementation\">Zoho CRM implementation</a>." }
   );
 }
+
+// Localized 2027 buyer guides for category and country searches.
+module.exports.push(...require("./vendor2027").posts);

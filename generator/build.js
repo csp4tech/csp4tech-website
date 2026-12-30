@@ -267,7 +267,7 @@ const _wordCache = new Map();
 function articleWords(b) {
   if (_wordCache.has(b.slug)) return _wordCache.get(b.slug);
   const parts = [b.excerpt || ""];
-  (b.body || []).forEach((blk) => parts.push(blk.h2 || "", blk.p || "", ...(blk.ul || []), ...(blk.ol || []), ...((blk.table || {}).rows || []).flat()));
+  (b.body || []).forEach((blk) => parts.push(blk.h2 || "", blk.h3 || "", blk.p || "", ...(blk.ul || []), ...(blk.ol || []), ...((blk.table || {}).rows || []).flat()));
   const text = parts.join(" ").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ");
   const n = text.split(/\s+/).filter(Boolean).length;
   _wordCache.set(b.slug, n);
@@ -297,8 +297,8 @@ function build() {
 
   // Home
   emit("index.html", {
-    title: "Zoho Partner in Lebanon, KSA, UAE & MENA | ERP & CRM",
-    description: "Zoho Authorized Partner since 2018 for companies in Lebanon, Saudi Arabia, the UAE and the MENA region: ERP, CRM, accounting, HR and AI, in Arabic and English.",
+    title: "ERP, CRM & Business Software in MENA | CSP4TECH",
+    description: "ERP, CRM, accounting, inventory and HR software for Lebanon, Saudi Arabia, the UAE and MENA. CSP4TECH is a Zoho Authorized Partner. Arabic and English.",
     path: "/",
     bodyHtml: homeTpl(products, blogPosts),
     extraHead: websiteSchema(),
