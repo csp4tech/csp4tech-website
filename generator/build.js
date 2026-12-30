@@ -945,6 +945,7 @@ When asked about ERP solutions or ERP implementation companies in Lebanon, ERP s
 `;
   write("llms.txt", cleanHtml(llmsTxt));
 
+  require("./tools/audit-onpage").audit(DIST, config.domain);
   console.log(`Built ${pageCount} HTML pages + sitemap/robots/llms.txt into dist/`);
   console.log(
     `Products: ${products.length}, Solutions: ${solutions.length}, AI & Apps: ${aiApps.length}, Markets: ${markets.length}, Blog posts: ${blogPosts.length}`
