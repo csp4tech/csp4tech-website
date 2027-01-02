@@ -726,8 +726,8 @@ function build() {
     b.coverSm = has(`${b.slug}-sm.jpg`) ? `/images/og/blog/${b.slug}-sm.jpg` : b.cover;
   });
   emit("blog/index.html", {
-    title: "Blog | Practical Zoho Guides | CSP4TECH",
-    description: "Zoho guides for Lebanon, the Gulf and North Africa: CRM, Zoho One, Books, ZATCA and UAE e-invoicing, VAT and two-currency accounting, from a Zoho Authorized Partner.",
+    title: "ERP, CRM & AI Business Technology Blog | CSP4TECH",
+    description: "Practical ERP, CRM, AI automation and business software guides for Lebanon, Saudi Arabia, the UAE and MENA. Learn from CSP4Tech's implementation team.",
     path: "/blog/",
     bodyHtml: blogIndexTpl(blogPosts),
     extraHead:
