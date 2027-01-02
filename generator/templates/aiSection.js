@@ -15,6 +15,7 @@ const mlogo = (m, s = 16, cls = "aix-mlogo") => `<img class="${cls}" src="${MODE
 const SPARK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2z"/></svg>';
 // Two-tone icons: soft fill (class "f") under a clear outline.
 const ICON = {
+  property: '<path class="f" d="M3 10l9-7 9 7v11H3z"/><path d="M3 10l9-7 9 7M5 9v12h14V9M10 21v-7h4v7"/>',
   dash: '<rect class="f" x="3" y="4" width="18" height="16" rx="3"/><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 16.5v-3M12 16.5v-4.5M16 16.5v-2"/>',
   follow: '<path class="f" d="M3 6h18v12H3z"/><path d="M12 18H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3"/><path d="m3.5 7.5 8.5 6 8.5-6M14 18h7M18.5 15.5 21 18l-2.5 2.5"/>',
   late: '<path class="f" d="M5 3h10l4 4v14H5z"/><path d="M19 11V7l-4-4H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h5M9 9h5M9 13h3"/><circle cx="17" cy="17" r="4.5"/><path d="M17 15v2.2l1.5 1"/>',
@@ -140,26 +141,23 @@ const { waDemo } = require("./whatsappAgent");
 // The ring of colour cards. Every agent opens its own page. .svg = a logo, anything else = ICON.
 // [logo, label, name, text, link, colour, has an example]
 const AGENTS = [
-  ["whatsapp", "WhatsApp", "WhatsApp Agent", "Replies to your customers automatically, in Arabic or English, at any hour.", "/ai-apps/whatsapp-ai-agent", "#15803D", 1],
-  ["crm.svg", "CRM", "CRM Agent", "Ranks new leads, assigns each one to the right salesperson and reminds them to follow up.", "/ai-apps/crm-ai-agent", "#E11D48", 1],
-  ["books.svg", "Accounting", "Accounting Agent", "Matches payments with invoices and prepares reminders for late customers.", "/ai-apps/accounting-ai-agent", "#059669", 1],
-  ["people.svg", "HR", "HR Agent", "Answers staff questions about leave and company policies, and prepares requests for HR to approve.", "/ai-apps/hr-ai-agent", "#C2620A", 1],
-  ["web", "Website", "Website Chatbot", "Answers the visitors of your website from your own data, day and night.", "/ai-apps/ai-chatbot-development", "#0369A1"],
-  ["voice", "Phone", "Voice Agent", "Answers simple calls and passes the other calls to your team.", "/ai-apps/ai-voice-agents", "#0F766E", 1],
-  ["doc", "Documents", "Document Agent", "Reads invoices and contracts, and fills in the fields for your team to check.", "/ai-apps/ai-document-processing", "#A16207"],
-  ["plus", "Custom", "Your Own Agent", "Tell us the task, and we design the agent for it.", "/ai-apps/ai-agent-development", "#14294D"],
-  ["flow", "Back office", "Back-Office Agent", "Does the repeated office work between your systems.", "/ai-apps/ai-business-automation", "#C2410C"],
-  ["book", "Knowledge", "Knowledge Agent", "Finds the answers in your company documents and shows where they come from.", "/ai-apps/ai-knowledge-base-development", "#2563EB"],
-  ["desk.svg", "Support", "Customer Service Agent", "Sorts the support requests and prepares the replies for approval.", "/ai-apps/ai-customer-service-automation", "#15803D"],
-  ["follow", "Sales", "Sales Follow-up Agent", "Prepares follow-ups and quotes, so no deal is forgotten.", "/ai-apps/ai-sales-automation", "#BE185D"],
-  ["inventory.svg", "ERP", "ERP Agent", "Checks stock and orders, alerts you to shortages and prepares purchase orders for approval.", "/ai-apps/erp-ai-agent", "#4F46E5", 1],
+  ["crm.svg","Sales","AI Sales Agent","Qualifies leads, updates Zoho CRM, prepares follow-ups and helps your team book meetings.","/ai-apps/crm-ai-agent","#E11D48",1],
+  ["desk.svg","Support","AI Customer Support Agent","Answers common questions in Arabic or English, classifies Zoho Desk tickets and escalates complex cases.","/ai-apps/ai-customer-service-automation","#0369A1",0],
+  ["property","Real Estate","AI Real Estate Agent","Matches buyers with available properties in Zoho CRM, prepares property details and coordinates viewings.","/industries/real-estate/real-estate-agencies","#0F766E",2],
+  ["books.svg","Finance","AI Finance & Collection Agent","Checks overdue invoices in Zoho Books, highlights outstanding balances and prepares reminders for approval.","/ai-apps/accounting-ai-agent","#059669",1],
+  ["dash","Executive","AI Executive Assistant","Summarizes sales, revenue and operational KPIs from Zoho Analytics and flags exceptions for management.","/zoho-products/analytics","#14294D",2],
+  ["inventory.svg","Inventory","AI Inventory Agent","Checks stock, identifies shortages and suggests replenishment using Zoho Inventory.","/ai-apps/erp-ai-agent","#4F46E5",1],
+  ["flow","Procurement","AI Procurement Agent","Compares supplier quotations, prepares purchase requests and routes them for approval in Zoho.","/solutions/purchase-management-software","#A16207",2],
+  ["people.svg","HR","AI HR & Recruitment Agent","Answers employee questions, prepares HR requests and summarizes candidate profiles in Zoho People and Recruit.","/ai-apps/hr-ai-agent","#C2620A",1],
+  ["soon","Field Service","AI Field Service Agent","Reviews service requests, suggests technician schedules and prepares job summaries with Zoho FSM.","/zoho-products/fsm","#0E7490",2],
+  ["trend","Marketing","AI Marketing Agent","Segments approved audiences, drafts campaigns and summarizes results using Zoho Marketing Plus.","/zoho-products/marketingplus","#BE185D",2],
 ];
 const ring = () => `
         <div class="rg ra" data-ring="front">
           <div class="rg-view" role="group" aria-label="AI agents"><ul class="rg-track">
             ${AGENTS.map(([ic, tag, name, text, href, col, ex]) => `<li class="rg-item"><a class="rg-card" href="${href}" style="--ac:${col}" draggable="false">
               <span class="rg-art" aria-hidden="true"><span class="rg-tag">${SPARK} ${tag}</span><span class="rg-ic">${ic === "whatsapp" ? '<img src="/images/integration-logos/whatsapp.svg" alt="" width="36" height="36" loading="lazy" decoding="async" draggable="false">' : /svg$/.test(ic) ? `<img src="${L(ic)}" alt="" width="36" height="36" loading="lazy" decoding="async" draggable="false">` : ico(ic, 34)}</span></span>
-              <span class="rg-body"><b>${name}</b><span>${text}</span><em>${ex ? "See an example →" : "Learn more →"}</em></span>
+              <span class="rg-body"><b>${name}</b><span>${text}</span><em>${ex === 2 ? "Explore related solution →" : ex ? "See an example →" : "Learn more →"}</em></span>
             </a></li>`).join("")}
           </ul></div>
           <div class="rg-nav" hidden><button type="button" data-ring-go="-1" aria-label="Previous agent">${vi('<path d="M15 5l-7 7 7 7"/>', 20)}</button><button type="button" data-ring-stop aria-label="Stop the movement"><i></i></button><button type="button" data-ring-go="1" aria-label="Next agent">${vi('<path d="M9 5l7 7-7 7"/>', 20)}</button></div>
@@ -447,8 +445,8 @@ module.exports = function aiSection() {
 
       <div class="aix-agents">
         <div class="aix-agents-head">
-          <h3>AI agents we can build for you</h3>
-          <p>Each agent works with your own records and follows your rules. You decide what it does alone and what needs your approval.</p>
+          <h3>10 AI agents we can build for your business</h3>
+          <p>Connect AI agents to Zoho CRM, ERP and your other business systems. You decide which actions they can take and which need your team's approval.</p>
         </div>
         ${ring()}
         ${waCard()}
