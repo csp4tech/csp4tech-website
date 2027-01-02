@@ -413,3 +413,6 @@ if (bestCrm) {
 // Localized 2027 buyer guides for category and country searches.
 module.exports.push(...require("./vendor2027").posts);
 module.exports.push(require("./blogCrmSaudi"));
+
+// Evergreen informational guides, kept separate from commercial service pages.
+module.exports.push(...require("./blogKnowledge"));
