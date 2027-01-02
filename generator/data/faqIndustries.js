@@ -1,5 +1,4 @@
-// Three questions for each business type in these groups: trading,
-// retail, construction, food, healthcare, real estate, manufacturing (2 Jan 2027). Same rules as faqPages.js: no prices, no
+// Three questions for each business type page (all groups, 2 Jan 2027). Same rules as faqPages.js: no prices, no
 // fixed support period. Arabic: ar/faqIndustries.txt.
 module.exports = {
   "/industries/retail/bookstores-stationery": [
@@ -386,5 +385,430 @@ module.exports = {
     { q: "How do we manage colors and sizes in one order?", a: "The order has a table with sizes and colors. Cutting, sewing and packing use the same table, so the totals agree at each step." },
     { q: "How do we follow fabric from the roll to the finished piece?", a: "Each roll has its color lot and length. You compare the planned consumption with the real one, and keep one lot for the same order." },
     { q: "Can we give work to outside workshops and control it?", a: "Yes. You record the pieces sent, returned and refused, with the date and the price. The workshop is paid only for accepted pieces." },
+  ],
+  "/industries/agriculture/agricultural-suppliers": [
+    { q: "Can farmers buy now and pay after the harvest?", a: "Yes. Each farmer has a credit limit and a payment date linked to the season. You see the total that is due after each harvest." },
+    { q: "How do we prepare stock for the planting season?", a: "Use last year's sales by crop and by month. Order seeds and fertilizers early, and watch the expiry dates of what remains." },
+    { q: "Can we see which product was sold for which crop?", a: "Yes. The sale can keep the crop and the surface. Your team then gives better advice at the next visit and knows what to offer." },
+  ],
+  "/industries/agriculture/farms": [
+    { q: "How do we know the cost of each crop?", a: "Record seeds, water, fertilizer and labor on the field where they are used. At harvest, you divide the cost by the quantity." },
+    { q: "Can workers record the harvest in the field?", a: "Yes. They enter the field, the crates and the weight on a phone. If the signal is weak, test the form without internet first." },
+    { q: "Can we follow sales to markets and to fixed buyers?", a: "Yes. Each buyer has a price and a quality. You compare what each channel really pays after transport and returns." },
+  ],
+  "/industries/agriculture/nurseries-plant-shops": [
+    { q: "How do we manage plants that grow and change price?", a: "Each plant type has sizes, and a group moves to the next size with a new price. The stock stays correct without new items." },
+    { q: "Can we sell to landscapers and to families?", a: "Yes. Landscapers get a trade price and an account, and families pay the shop price. Both use the same stock." },
+    { q: "How can we help customers after the sale?", a: "Send a short care message for the plant that they bought, and another at the change of season. Fewer plants die, and people return." },
+  ],
+  "/industries/agriculture/poultry-livestock": [
+    { q: "How do we follow feed and its cost?", a: "Record the feed for each barn every day. The report compares it with the weight or the eggs, so you see which barn costs more." },
+    { q: "Can we plan vaccinations and medicine?", a: "Yes. Your veterinarian gives the plan, and the system reminds the team. Each treatment is recorded with its date and batch." },
+    { q: "Can we follow a group from arrival to sale?", a: "Yes. The group keeps its number, feed, treatments, losses and sale. At the end, you see its profit." },
+  ],
+  "/industries/automotive/auto-repair-garages": [
+    { q: "How do we find the history of a car quickly?", a: "Search the plate number. You see the earlier repairs, the parts, the mileage and the advice that the customer did not follow." },
+    { q: "Can we see which cars are waiting for parts?", a: "Yes. Each car has a state, and the missing part shows its supplier and date. You call the customer before they call you." },
+    { q: "How do we remind customers about an oil change?", a: "The system uses the last date and the usual mileage. It sends one message when the service is near." },
+  ],
+  "/industries/automotive/car-dealerships": [
+    { q: "How do we follow a buyer after the test drive?", a: "Save the model, the color, the budget and the reason for waiting. The salesperson gets a reminder and calls with a real answer." },
+    { q: "Can we manage a trade-in car in the same deal?", a: "Yes. The old car has its value, photos and papers. The value is taken from the price, and the car enters your used stock." },
+    { q: "Can sales and the service center share the customer?", a: "Yes. The service team sees the sale and the warranty. Sales sees when a car is old enough to offer a new one." },
+  ],
+  "/industries/automotive/car-rental-companies": [
+    { q: "How do we avoid giving the same car to two customers?", a: "One calendar shows each car as booked, out or in service. A new booking is refused when the dates cross." },
+    { q: "How do we follow deposits and fines?", a: "The deposit stays on the contract until the return. A fine is linked to the driver by the date and the plate, and then added to the invoice." },
+    { q: "Which cars should we sell and replace?", a: "Compare the income of each car with its repairs and the days without rent. The result is clearer than its age alone." },
+  ],
+  "/industries/automotive/car-wash-detailing": [
+    { q: "How do we reduce waiting at busy hours?", a: "Let customers book a time for long services, and keep other places for quick washes. The screen shows the real waiting time." },
+    { q: "Can we follow the chemicals used for each car?", a: "Yes. Each service has a standard quantity. If the stock goes down faster than the number of cars, you check why." },
+    { q: "Can companies wash their cars on one monthly invoice?", a: "Yes. The plates of the company are saved. Each wash is added to its account, and the invoice shows the details." },
+  ],
+  "/industries/automotive/fleet-management-companies": [
+    { q: "How do we know the cost of each vehicle per kilometer?", a: "Add fuel, repairs, tires and insurance, and divide by the distance. A vehicle that is far above the others needs attention." },
+    { q: "Can we follow licences, insurance and inspections?", a: "Yes. Each document has an end date and a person responsible. The reminder comes early enough to plan a day without the vehicle." },
+    { q: "Can drivers report a problem from the road?", a: "Yes. They send a photo and the place when the vehicle is parked. The workshop answers and records the repair in the vehicle file." },
+  ],
+  "/industries/automotive/spare-parts-shops": [
+    { q: "How do we handle one part with several brands?", a: "Link the original number with its alternatives. The seller sees the prices and the stock of each one and explains the difference." },
+    { q: "Can garages order from us on account?", a: "Yes. Each garage has its discount, limit and statement. Orders by WhatsApp can be saved in the same customer file." },
+    { q: "What do we do with parts that never sell?", a: "Make a list of parts without a sale in the last 12 months. Return them, offer them to other shops or reduce the price, and do not order them again." },
+  ],
+  "/industries/automotive/tire-shops": [
+    { q: "Can we store the tires of customers between seasons?", a: "Yes. Each set has a label, a place and the owner's plate. You find it in a minute when the customer returns." },
+    { q: "How do we follow the production date of our tires?", a: "Save the week and year when you receive them. The system proposes the oldest ones first and shows those that are getting old." },
+    { q: "Can we offer tires, fitting and balancing together?", a: "Yes. The offer adds the work to the set automatically. The customer sees one price, and you see the margin of each part." },
+  ],
+  "/industries/automotive/used-car-showrooms": [
+    { q: "How do we know which cars stay too long?", a: "The list shows the days since each car arrived. Decide a limit, and then reduce the price or move the car to another place." },
+    { q: "Can we publish cars on our website from the system?", a: "Yes. The photos, the details and the price are entered once. When the car is sold, it disappears from the website." },
+    { q: "How do we keep the papers of each car complete?", a: "Each car has a list of required documents. The sale cannot be closed while one is missing, so there is no surprise on delivery day." },
+  ],
+  "/industries/beauty/barbershops": [
+    { q: "Can a customer always get the same barber?", a: "Yes. The customer chooses the barber when booking, and the usual style is saved. If the barber is away, the system offers another day." },
+    { q: "How do we calculate commissions and tips?", a: "Each service is linked to one barber. The commission follows your rule, and tips are kept apart from the shop's income." },
+    { q: "How do we fill the quiet days?", a: "Look at the empty hours of the last month. Send an offer only for these hours, and only to customers who have not visited for some weeks." },
+  ],
+  "/industries/beauty/beauty-salons": [
+    { q: "How do we save the color formula of a client?", a: "The stylist writes the products and the quantities after the visit. Another stylist can then repeat the same color." },
+    { q: "Can we avoid empty places when someone cancels?", a: "Keep a list of clients who want an earlier time. When a place becomes free, the system sends them a message, and the first answer gets it." },
+    { q: "Do our products and services use the same bill?", a: "Yes. The service and the shampoo are paid together. The report separates them, because their costs and commissions are different." },
+  ],
+  "/industries/beauty/cosmetics-skincare-brands": [
+    { q: "How do we follow sales in shops that resell our brand?", a: "Each shop sends its sales or its stock, and you compare it with your deliveries. You see where products sell and where they only stay on the shelf." },
+    { q: "Can we follow testers and free samples?", a: "Yes. They leave the stock with a reason and a person. The cost goes to marketing and not to sales." },
+    { q: "What should we prepare before we launch a product?", a: "The price for each channel, the stock for two months, the photos and the texts. One list with dates and owners keeps the launch on time." },
+  ],
+  "/industries/beauty/laser-hair-removal-centers": [
+    { q: "How do we keep the right time between two sessions?", a: "Your specialist sets the number of weeks for each area. The calendar does not offer an earlier date, and the client gets a reminder." },
+    { q: "Can we see how much each machine is used?", a: "Yes. Each session is linked to a machine. You see the use, plan the maintenance and know when a second machine is worth it." },
+    { q: "What happens when a client buys a package and stops coming?", a: "The system shows the unused sessions and the last visit. One friendly message is often enough to bring her back." },
+  ],
+  "/industries/beauty/nail-studios": [
+    { q: "How long should we plan for each service?", a: "Measure the real time of each technician for two weeks. Use these numbers in the calendar, and the delays at the end of the day will fall." },
+    { q: "Can clients send a photo of the design before the visit?", a: "Yes. The photo is added to the booking. You plan the right time and price, and the colors are ready." },
+    { q: "Can we ask for a deposit on busy days?", a: "Yes, if you connect a payment service that works in your country. You choose the days and the services, and the rule is shown before the booking." },
+  ],
+  "/industries/beauty/perfume-shops": [
+    { q: "Can we mix perfumes and follow the ingredients?", a: "Yes. The recipe of each mix reduces the oil, the alcohol and the bottle from the stock. You see the real cost of each size." },
+    { q: "How do we remember what each customer likes?", a: "Save the perfumes that the customer bought and the ones they tried. At the next visit, or before a holiday, you propose something close." },
+    { q: "How do we follow testers in each branch?", a: "Move one bottle from the sales stock to testers and record the date. You can compare the use between branches." },
+  ],
+  "/industries/beauty/spas": [
+    { q: "Can hotel guests and local members use the same calendar?", a: "Yes. Each group has its price and its way to pay. You can keep some hours for members on busy days." },
+    { q: "How do we give therapists a fair number of treatments?", a: "The system shows the hours of each therapist for the week. Reception can offer the one with fewer treatments when the guest has no preference." },
+    { q: "Can we sell a full day with several treatments?", a: "Yes. One booking holds the treatments, the rooms and a break for lunch in the right order. The guest sees one plan and one price." },
+  ],
+  "/industries/education/driving-schools": [
+    { q: "Can students book lessons by themselves?", a: "Yes. They see the free hours of their instructor and the lessons left. A late cancellation follows the rule that you set." },
+    { q: "How do we plan cars and instructors together?", a: "Each lesson needs one instructor and one car of the right type. The calendar checks both, and also the service days of the car." },
+    { q: "How do we know if a student is ready for the test?", a: "The instructor marks each skill after the lesson. You see what is missing before the test is booked." },
+  ],
+  "/industries/education/language-institutes": [
+    { q: "How do we place a new student in the right class?", a: "The student takes a short test online. The result goes to the file, and you see the classes of that level with free places." },
+    { q: "When should we open or close a class?", a: "Set the number of students that covers the cost. The list shows each class and how many are missing, one week before the start." },
+    { q: "How do we bring students to the next level?", a: "Contact them two weeks before the end, while they still come to class. Show the next dates, because it is easier than bringing them back later." },
+  ],
+  "/industries/education/music-art-schools": [
+    { q: "How do we manage private lessons and groups?", a: "Both are in one calendar with the teacher, the room and the student. Each type has its own price and its own rule for missed lessons." },
+    { q: "Can we organize the yearly concert in the system?", a: "Yes. Make it a project with the students, the pieces, the practice times and the tickets. Parents receive one clear plan." },
+    { q: "How do we calculate what we pay each teacher?", a: "The confirmed lessons are counted by type and length. The teacher sees the same list before the payment, so there is less discussion." },
+  ],
+  "/industries/education/nurseries-daycare": [
+    { q: "How do we make sure a child leaves with the right person?", a: "The file has the names and photos of the people allowed. Staff must still check the person at the door each time." },
+    { q: "Can we keep allergies and medical notes visible to staff?", a: "Yes. The parents give the information, and the staff responsible for the child see it first. Also keep a printed list in the kitchen." },
+    { q: "How do we plan places for next year?", a: "The system shows how many children move up by age and how many places become free. The waiting list is in order of date." },
+  ],
+  "/industries/education/online-course-creators": [
+    { q: "How do we know why students do not finish a course?", a: "Look at the lesson where most of them stop, and ask five of them why. The problem is often one long lesson and not the whole course." },
+    { q: "Can a student pay in installments?", a: "Yes, with a payment service that supports it in your country. If a payment fails, the student receives a message before the access stops." },
+    { q: "What should we do with people who ask but do not buy?", a: "Save the subject that interests them, and send one useful free lesson. Ask for their permission first, and write again only when you have something new." },
+  ],
+  "/industries/education/schools": [
+    { q: "How do parents receive information without many WhatsApp groups?", a: "Messages are sent by class, by bus or by activity. Each parent receives only what concerns their child." },
+    { q: "Can families with several children have one account?", a: "Yes. The family sees one statement with the fees, discounts and payments of each child. The accounting office answers fewer calls." },
+    { q: "Which information should we keep private?", a: "Family situation, health and fees. Teachers see what they need for the class, and only a few people see the rest." },
+  ],
+  "/industries/education/training-centers": [
+    { q: "How do we sell training to companies?", a: "Each company has its contact, its needs and the employees trained. You see who needs a renewal and can send an offer with dates." },
+    { q: "Can we manage trainers who work with us sometimes?", a: "Yes. Save their subjects, prices and free dates. The confirmed days go to their payment automatically." },
+    { q: "How do we measure if a course was useful?", a: "Ask two questions on the last day and one more after a month. The second answer tells you if people use what they learned." },
+  ],
+  "/industries/education/tutoring-centers": [
+    { q: "How do we match a student with a tutor?", a: "Save the subject, the level, the language and the free hours of each tutor. The system proposes the ones who fit, and you choose." },
+    { q: "Can we prepare for the busy weeks before exams?", a: "Yes. Last year's bookings show the weeks and the subjects. Ask tutors for extra hours early, and give places to regular students first." },
+    { q: "How do we manage prepaid hours?", a: "Each lesson reduces the balance. The parents receive a message when two lessons are left, so the lessons do not stop suddenly." },
+  ],
+  "/industries/education/universities": [
+    { q: "How do we answer thousands of questions before registration?", a: "Put the common answers on a page and in a chat assistant. Questions about one person's file go to an employee, with the history." },
+    { q: "Can we follow students from the school visit to registration?", a: "Yes. Each student keeps the source, the major and the last contact. You see which schools and events bring students who really register." },
+    { q: "Can the system stay in touch with graduates?", a: "Yes, with their permission. Save the faculty, the year and the work field, and invite them to events that fit." },
+  ],
+  "/industries/field-services/ac-installation-maintenance": [
+    { q: "How do we send the right technician with the right parts?", a: "The request keeps the model and the problem. You see who knows this type and which parts are in the van." },
+    { q: "Can we sell yearly contracts to our old customers?", a: "Yes. List the customers whose warranty ends in the next months. An offer at this moment is more useful than a general advertisement." },
+    { q: "How do we quote several units in one building?", a: "The technician saves each room with its size and photos. The quote lists the units, pipes and work by floor." },
+  ],
+  "/industries/field-services/cleaning-companies": [
+    { q: "How do we replace an employee who is absent?", a: "You see who is free, who is near and who knows the place. The client gets the new name before the team arrives." },
+    { q: "How do we know if a contract makes money?", a: "Compare the monthly price with the hours, the products and the transport. Many contracts lose money slowly, when the work grows and the price does not." },
+    { q: "Can one-time and regular jobs be planned together?", a: "Yes. Regular visits fill the calendar first, and single jobs use the free times. You see at once if you can accept a new one." },
+  ],
+  "/industries/field-services/generator-electricity-providers": [
+    { q: "How do we collect payments from many subscribers?", a: "Each collector has a list by street and records the payment on the phone. The subscriber gets a receipt, and the office sees the cash to receive." },
+    { q: "Can we follow diesel and the cost of each kilowatt hour?", a: "Yes. Compare the liters used with the production and the meters. A sudden difference shows a loss or a wrong reading." },
+    { q: "How do we tell subscribers about a planned stop?", a: "Choose the area or the line, and only these people receive the message. Send a second one when the power is back." },
+  ],
+  "/industries/field-services/laundry-dry-cleaning": [
+    { q: "Can we offer pickup and delivery at home?", a: "Yes. The customer chooses a time, and the driver gets a route. Each bag is counted at the door and confirmed by message." },
+    { q: "How do we work with hotels and restaurants?", a: "Each one has a price by piece or by kilo, a pickup plan and a monthly invoice. The counted pieces are the same on both sides." },
+    { q: "How do we avoid discussions about old stains?", a: "Take a photo and write a note at reception, in front of the customer. It is saved with the item and protects both sides." },
+  ],
+  "/industries/field-services/maintenance-repair-companies": [
+    { q: "How do we decide which job comes first?", a: "Use three levels: danger, no service and normal. Each level has a time limit, and the list changes its order automatically." },
+    { q: "Can we give the price before the technician goes?", a: "For common work, yes, from a price list. For other work, you give the visit cost and send the full price after the check." },
+    { q: "How do we reduce second visits?", a: "Write the reason each time a technician must return. Most of them come from a missing part or an unclear request, and both can be corrected." },
+  ],
+  "/industries/field-services/pest-control": [
+    { q: "Can we follow the products that we use at each site?", a: "Yes. The technician records the product, the quantity and the place. Follow the safety rules of the product and of your country." },
+    { q: "How do we plan follow-up treatments?", a: "The second visit is created with the first one. The client confirms the date, and the technician sees what was found before." },
+    { q: "Can restaurants and hotels see their reports?", a: "Yes. A private page keeps the visits, photos and certificates. They are ready when an inspector asks for them." },
+  ],
+  "/industries/field-services/security-guarding": [
+    { q: "How do we plan guards for many sites?", a: "Each site has its hours and the skills needed. The plan shows an empty shift early and warns you when a guard works too many hours." },
+    { q: "How are incidents reported to the client?", a: "The guard writes a short report with the time and photos. A supervisor checks it, and the client receives it the same day." },
+    { q: "Can we follow licences and training of guards?", a: "Yes. Each document has an end date. A guard with an expired licence is not proposed for a new shift." },
+  ],
+  "/industries/field-services/water-gas-delivery": [
+    { q: "Can customers repeat their usual order quickly?", a: "Yes. One WhatsApp message or one click is enough, because the address and the quantity are saved." },
+    { q: "How do we plan the trucks each day?", a: "Orders are grouped by area and by the load of the truck. The driver sees the list and marks each delivery." },
+    { q: "Can we know who will need a delivery soon?", a: "Yes. The system uses the usual number of days between two orders. You send a question before the customer calls someone else." },
+  ],
+  "/industries/finance/banks": [
+    { q: "Does a CRM replace our core banking system?", a: "No. Accounts and payments stay in the core system. The CRM follows requests, visits, offers and complaints around the client." },
+    { q: "How do we start without moving sensitive data?", a: "Begin with new requests and company visits, and agree the list of fields with your compliance team. Nothing else enters the system." },
+    { q: "Can we see where a loan request is waiting?", a: "Yes. Each step has a person and a time limit. The branch can answer the client without calling three departments." },
+  ],
+  "/industries/finance/investment-firms": [
+    { q: "How do we prepare for a client meeting?", a: "One page shows the last notes, the open questions and the documents. The adviser writes the decisions after the meeting on the same page." },
+    { q: "Can we follow client documents that must be renewed?", a: "Yes. Identity papers, forms and risk profiles have a date. The adviser gets a reminder, and the compliance team sees what is late." },
+    { q: "Does the system give investment advice?", a: "No. It organizes clients, meetings and documents. Your licensed advisers make the recommendations, and the system records them." },
+  ],
+  "/industries/finance/microfinance-institutions": [
+    { q: "How do we see late payments early?", a: "The officer sees who is one day late, and not only one month. A quick visit or call often solves the problem while it is small." },
+    { q: "Can we manage group loans?", a: "Yes. The group and each member have their own record. You see the payment of the group and who still owes their part." },
+    { q: "How do we report to our donors or investors?", a: "The report uses the same records as the daily work: loans, women, regions and repayment. You do not prepare separate Excel files." },
+  ],
+  "/industries/finance/money-transfer-exchange": [
+    { q: "How do we follow agents and their balances?", a: "Each agent has a limit, a daily balance and a contact person. You see early who needs money or has passed the limit." },
+    { q: "Can the system help with customer checks?", a: "It can keep documents, dates and the result of each check. Your compliance officer decides, and the official rules of your country apply." },
+    { q: "How do we handle a complaint about a transfer?", a: "The complaint has the transfer number, the state and a time for the answer. Any branch can see it, so the customer does not explain it again." },
+  ],
+  "/industries/finance/payment-companies": [
+    { q: "How do we follow a merchant from request to first payment?", a: "The steps are documents, approval, contract, installation and test. You see the number of days in each step and where files wait." },
+    { q: "Can we see merchants who stop using our service?", a: "Yes, when the monthly volume is connected. The account manager gets a message if it falls, and calls before the merchant leaves." },
+    { q: "Should card numbers be saved in the CRM?", a: "No. Never save them there. The CRM keeps the merchant, the contract and the support requests. Card data stays in your certified payment system." },
+  ],
+  "/industries/fitness/gyms": [
+    { q: "How do we keep new members after the first month?", a: "Watch the number of visits in the first weeks. A call from a trainer helps more when a member has missed one week than after a month." },
+    { q: "Can members freeze their membership?", a: "Yes, with your rules. The end date moves automatically, and the member receives the new date in writing." },
+    { q: "Can the door open only for active members?", a: "Often, yes, if your access system can be connected. We check the device first and tell you what is possible." },
+  ],
+  "/industries/fitness/martial-arts-academies": [
+    { q: "How do we follow belts and exams?", a: "Each student has the belt, the date and the classes since the last exam. You see who can take the next one." },
+    { q: "Can we manage registration for competitions?", a: "Yes. Parents confirm, pay and send the papers in one form. The coach sees the list by age and category." },
+    { q: "How do we turn a trial class into a membership?", a: "Call the same evening and ask how it was. Offer one clear start date, and keep the choice of plans short." },
+  ],
+  "/industries/fitness/personal-trainers": [
+    { q: "How do I manage sessions in several places?", a: "Each session has its place, and the calendar leaves time for travel. The client gets the address with the reminder." },
+    { q: "How do I follow paid and used sessions?", a: "Each client has a balance that goes down after the session. You and the client see the same number." },
+    { q: "Can I start alone and add other trainers later?", a: "Yes. Begin with bookings and payments. When you hire a trainer, they get their own calendar and see only their clients." },
+  ],
+  "/industries/fitness/sports-clubs": [
+    { q: "How do we manage membership renewals each year?", a: "Members receive a message with the amount and the date before the season. You see who renewed, who did not and why." },
+    { q: "Can we organize teams, training and matches?", a: "Yes. Each team has its players, coach and calendar. A change of time reaches only the people of this team." },
+    { q: "Can we follow sponsors and what we promised them?", a: "Yes. The contract lists the logo places, the events and the payments. You see what is still to deliver before you ask for a renewal." },
+  ],
+  "/industries/fitness/swimming-pools": [
+    { q: "How do we control the number of people in the pool?", a: "Bookings and tickets use one limit for each hour. The lifeguard must still count and decide at the pool." },
+    { q: "Can we manage swimming lessons by level?", a: "Yes. Each child has a level, a group and a teacher. Parents receive a message when the child can move up." },
+    { q: "How do we plan staff for hot days and weekends?", a: "Compare the visitors of the same weeks last year. Keep two people on call, and decide with the weather forecast one day before." },
+  ],
+  "/industries/fitness/yoga-pilates-studios": [
+    { q: "What happens when a class is full?", a: "The client joins a waiting list and gets a message when a place is free. You also see which classes need a second time." },
+    { q: "Can we offer classes online and in the studio?", a: "Yes. Both use the same package. The client chooses, and online clients receive the link before the class." },
+    { q: "How do we choose the right class times?", a: "Look at how full each class is for eight weeks. Change one time at a time, so you know what made the difference." },
+  ],
+  "/industries/logistics/cold-storage": [
+    { q: "How do we react when the temperature changes?", a: "If your sensors can be connected, a message goes to the person on duty. The event, the action and the goods affected are recorded." },
+    { q: "Can clients see their goods and dates?", a: "Yes. A private page shows the quantity, the batch and the expiry date. They can ask for a delivery from the same page." },
+    { q: "How do we know how much space is free?", a: "The system shows the free places by room and by temperature. Sales can answer a new client before promising the space." },
+  ],
+  "/industries/logistics/courier-delivery-companies": [
+    { q: "How do we reduce failed deliveries?", a: "Confirm the place and the time by message before the driver leaves. Record the reason of each failure, and look at the three most common ones." },
+    { q: "Can the customer follow the parcel?", a: "Yes. A link shows the state and the expected time. Your team answers fewer calls about the place of a parcel." },
+    { q: "How do we price by area and weight?", a: "A table keeps the price of each area and weight, with special prices for large merchants. The order takes the right price automatically." },
+  ],
+  "/industries/logistics/freight-forwarders": [
+    { q: "How do we answer a price request faster?", a: "Keep the prices of carriers with their end dates. You choose the route and add your margin, and old prices cannot be used by mistake." },
+    { q: "Can we avoid extra charges for late containers?", a: "Save the free days of each container. The system warns the team and the client before the last free day." },
+    { q: "Can we invoice in several currencies?", a: "Yes. The carrier can be paid in dollars and the client can pay in another currency. The rates are saved, and the margin of the file is correct." },
+  ],
+  "/industries/logistics/moving-companies": [
+    { q: "How do we estimate the volume before moving day?", a: "Use a list of rooms and furniture, or a short video call. The volume gives the truck, the team and the price." },
+    { q: "How do we avoid claims about damage?", a: "Take photos of fragile pieces before packing, and let the client sign the list. At delivery, both sides check the same list." },
+    { q: "Can we plan teams at the end of the month?", a: "Yes. These days fill first, so the calendar shows the trucks and people left. You can offer a better price for the middle of the month." },
+  ],
+  "/industries/logistics/shipping-customs-clearance": [
+    { q: "How do we make sure the documents are complete?", a: "Each type of goods has its list of papers. The client sees what is missing and uploads it, and your team checks it before the ship arrives." },
+    { q: "How do we follow the money that we pay for clients?", a: "Customs duties and port fees are recorded on the file with the receipt. The invoice separates these amounts from your own fee." },
+    { q: "Can we see which files take too long?", a: "Yes. The list shows the days in each step. You learn if the delay comes from the client, the authority or your own team." },
+  ],
+  "/industries/media/graphic-design-studios": [
+    { q: "How do we receive a clear request from the client?", a: "Use a short form with the goal, the sizes, the texts and the date. Work starts when the form is complete, not after five messages." },
+    { q: "Can the client approve the design in writing?", a: "Yes. The client opens the version, comments or approves. The date and the name are saved before the file goes to print." },
+    { q: "How do we find an old file after two years?", a: "Keep one folder for each client and the same name rule for every file. The final version and the source file stay together." },
+  ],
+  "/industries/media/photography-studios": [
+    { q: "How do we confirm a booking safely?", a: "The date is held when the client signs and pays the deposit. Until then, it is only an option with an end date." },
+    { q: "Can clients choose their photos online?", a: "Yes, through a private link. They mark the photos for the album, and you see the choice and any extra pictures to invoice." },
+    { q: "How do we follow cameras and other equipment?", a: "Each piece is booked with the session and checked on return. You see who has it and when it needs service." },
+  ],
+  "/industries/media/publishing-houses": [
+    { q: "How do we follow a book from the text to the printer?", a: "Each book has steps for editing, design, proof and print, with a person and a date. You see which one may miss the book fair." },
+    { q: "Can we follow books that are with bookshops?", a: "Yes. Books on deposit stay in your stock but in the name of the shop. You invoice only what was sold." },
+    { q: "How do we decide on a second print?", a: "Look at the sales by month and the copies left, and not only at the total. Add the time that the printer needs." },
+  ],
+  "/industries/media/radio-tv-stations": [
+    { q: "Can sales see which advertising times are free?", a: "Yes. The plan shows sold, reserved and free times. Two salespeople cannot sell the same place." },
+    { q: "How do we work with advertising agencies?", a: "Save both the agency and the final client, with the commission. You see who decides, who pays and the total of each one." },
+    { q: "What happens when a spot is not shown?", a: "It is marked with the reason, and a new time is proposed. The invoice is corrected if the client does not accept it." },
+  ],
+  "/industries/media/video-production-companies": [
+    { q: "How do we keep a shooting day inside the budget?", a: "Enter the team, the place, the equipment and the food before the day. Add the real costs the next morning, while everybody remembers them." },
+    { q: "How do we manage comments on a video?", a: "Collect the comments of the client in one list for each version, with the time in the video. Ask for one person to confirm the list." },
+    { q: "Can we invoice in steps?", a: "Yes. A common way is at signature, after the shooting and at delivery. Each step prepares its own invoice." },
+  ],
+  "/industries/non-profit/associations-syndicates": [
+    { q: "How do we collect yearly fees?", a: "Members receive a message with the amount and the ways to pay. The list of paid members is always up to date, also before a vote." },
+    { q: "Can we prepare the general assembly in the system?", a: "Yes. Invitations, answers, documents and attendance are in one place. Your legal rules decide who may vote." },
+    { q: "How do we update old member information?", a: "Send each member a private link with their own details. They correct them, and your team checks only the changes." },
+  ],
+  "/industries/non-profit/charities": [
+    { q: "How do we thank donors and keep them informed?", a: "Send a receipt and a thank-you message on the same day. Later, show what the gift made possible, without the names of the families." },
+    { q: "Can we follow gifts in kind, such as food and clothes?", a: "Yes. They enter a store with the donor and the date, and leave with the family or the distribution. Expiry dates are visible." },
+    { q: "How do we plan volunteers for a distribution day?", a: "Volunteers choose a time and a task in a form. You see where people are missing, and they receive a reminder the day before." },
+  ],
+  "/industries/non-profit/embassies-consulates": [
+    { q: "Can people see the required documents before the visit?", a: "Yes. The list changes with the service they choose, in Arabic and English. Fewer people arrive with an incomplete file." },
+    { q: "How do we protect personal information?", a: "Save only what the service needs, limit who can open it and choose where the data is kept. Your own rules come first." },
+    { q: "Can we send an urgent message to citizens in one region?", a: "Yes, to the people who registered and agreed. Keep the text short, and test the list before you need it." },
+  ],
+  "/industries/non-profit/municipalities": [
+    { q: "How do we follow a request until it is finished?", a: "Each request has a number, a department and a date. The citizen sees the state, and the head of the municipality sees what is late." },
+    { q: "Can field teams report problems with a photo?", a: "Yes. A photo and the place are sent from the phone. The repair is closed with a second photo, so the result is visible." },
+    { q: "Where should a small municipality start?", a: "Start with one service, such as complaints or certificates. Show the result to the citizens, and then add the next one." },
+  ],
+  "/industries/non-profit/ngos": [
+    { q: "Can we follow the budget of each donor and project?", a: "Yes. Each expense belongs to a project and a budget line. You see what is left before you sign a new purchase." },
+    { q: "How do field teams collect information without internet?", a: "They fill in a form on the phone, and it is sent when the connection returns. We test this in your real places before the project starts." },
+    { q: "How do we protect the data of beneficiaries?", a: "Collect only what the service needs, explain why and hide names in reports. Give access by project, and remove it when a person leaves." },
+  ],
+  "/industries/non-profit/religious-organizations": [
+    { q: "Can we record gifts and give receipts?", a: "Yes. Each gift has its purpose, and the giver can stay unnamed in the reports. Only a few people see the amounts." },
+    { q: "How do we plan halls, events and services?", a: "One calendar shows each hall and the person responsible. Families can ask for a date in a form, and you confirm it." },
+    { q: "Can we follow people who need a visit or help?", a: "Yes, with care. Write only what is needed to help, and let only the responsible team open these notes." },
+  ],
+  "/industries/professional-services/accounting-audit-firms": [
+    { q: "How do we avoid missing a tax deadline?", a: "Each client has a calendar of returns. The responsible person gets a reminder, and the partner sees what is not finished one week before." },
+    { q: "How do we get documents from clients on time?", a: "Send a list and a private upload link each month. The system reminds the client, and your team sees what has arrived." },
+    { q: "Which clients take more time than they pay for?", a: "Record the hours by client for three months and compare them with the fees. You then have facts for the next price discussion." },
+  ],
+  "/industries/professional-services/business-setup-services": [
+    { q: "How do we follow the steps with each authority?", a: "Each type of company has a list of steps, papers and fees. You start a new file from the list and change only what is different." },
+    { q: "Can we remind clients about licence renewals?", a: "Yes. The end date of each licence, visa and lease is saved. The client gets a message in time, and you prepare the renewal." },
+    { q: "How do we separate our fee from government fees?", a: "The offer and the invoice show two parts. The client sees what goes to the authority, and your report shows only your income." },
+  ],
+  "/industries/professional-services/consulting-firms": [
+    { q: "How do we write offers faster?", a: "Keep good parts of earlier offers by subject. You choose the parts, change the details for the client and check the price." },
+    { q: "How do we see that a project is growing without payment?", a: "Compare the work done with the signed scope every two weeks. New work becomes a small extra offer before it starts." },
+    { q: "How do we keep the knowledge when a consultant leaves?", a: "Notes, files and decisions stay in the client's project and not in a private mailbox. The next person can read the story in one hour." },
+  ],
+  "/industries/professional-services/digital-social-media-agencies": [
+    { q: "How do we get client approval for posts on time?", a: "The client sees the month in one calendar and approves or comments. A reminder goes out three days before the date." },
+    { q: "Can we separate our fee from the advertising budget?", a: "Yes. The money for the ads is followed apart, with what was spent and what is left. Your income stays clear." },
+    { q: "Which result should we show to a client?", a: "Show requests and sales first, and then clicks and views. If the client's CRM is connected, you can see which ad brought a real customer." },
+  ],
+  "/industries/professional-services/hr-recruitment-agencies": [
+    { q: "How do we find a candidate we met last year?", a: "Search by skill, language, city or salary range. The notes of the interview are there, so you do not start again." },
+    { q: "Can we show the client where each position stands?", a: "Yes. A short report shows the candidates sent, interviewed and refused, with the reasons. It also shows when the client is slow to answer." },
+    { q: "How do we follow the guarantee period after hiring?", a: "The end date is saved with the placement. You call the client and the candidate before it, and you see possible replacements." },
+  ],
+  "/industries/professional-services/law-firms": [
+    { q: "How do we follow court dates and deadlines?", a: "Each case has its dates, with two reminders and a second person responsible. The lawyer must still confirm each deadline." },
+    { q: "Can we record hours and invoice them?", a: "Yes. Lawyers record time on the case from a computer or phone. The draft invoice shows the hours, expenses and agreed rate." },
+    { q: "How do we keep a case confidential inside the firm?", a: "Only the team of the case can open it. Management can see the number and the income without the content." },
+  ],
+  "/industries/professional-services/marketing-advertising-agencies": [
+    { q: "How do we plan designers who work for several clients?", a: "One weekly view shows the hours of each person. You see who is full before you promise a date." },
+    { q: "How do we know the profit of each campaign?", a: "Add the hours and the outside costs, such as printing and media, to the campaign. Compare the total with the invoice when it ends." },
+    { q: "Can we follow pitches that we win and lose?", a: "Yes. Save the type of client, the hours spent and the reason. You then choose better which pitches to accept." },
+  ],
+  "/industries/professional-services/notaries": [
+    { q: "Can clients send their papers before the appointment?", a: "Yes, through a private link. Your team checks them and asks for what is missing, and the visit is shorter." },
+    { q: "How do we find an old document quickly?", a: "Search by name, date or number. The system shows where the paper original is kept and who opened the file." },
+    { q: "Does the system replace the official register?", a: "No. The official register follows your law. The system helps with appointments, files, fees and reminders." },
+  ],
+  "/industries/professional-services/pr-agencies": [
+    { q: "How do we keep our journalist list correct?", a: "Save the subject, the language and the last contact of each journalist. Correct the record each time a message comes back." },
+    { q: "Can we send the same news to all journalists?", a: "You can, but choose by subject. A short personal line to twenty people usually works better than one email to five hundred." },
+    { q: "How do we prepare for a difficult situation with a client?", a: "Keep the contacts, the approved texts and the order of calls in one file. Check it with the client twice a year." },
+  ],
+  "/industries/professional-services/translation-offices": [
+    { q: "How do we choose the right translator?", a: "Search by language, subject and free days. The earlier ratings and the price of each translator are in the same place." },
+    { q: "How do we follow certified translations?", a: "Each file has its stamp, copies and authority steps. The client gets a message when the paper is ready." },
+    { q: "Can we keep client documents confidential?", a: "Yes. Only the translator and the reviewer open the file, and the link ends after the delivery. You decide how long a copy is kept." },
+  ],
+  "/industries/technology/cctv-security-systems": [
+    { q: "How do we prepare an offer after the site visit?", a: "The technician saves the number of cameras, the cable lengths and photos. The office adds the recorder and the work, and sends the offer." },
+    { q: "Should we save client passwords in the CRM?", a: "No. Use a password manager with limited access. The CRM keeps the site, the devices, the contract and the visits." },
+    { q: "Can we offer maintenance contracts after installation?", a: "Yes. The system finds the sites without a contract and proposes a date to call. Each contract creates its visits for the year." },
+  ],
+  "/industries/technology/computer-networking-shops": [
+    { q: "How do we follow laptops that are in repair?", a: "Each one has a ticket, its serial number and the accessories received. The customer approves the price before the work." },
+    { q: "Can we quote a full office network?", a: "Yes. Start from a ready list with the switch, cables, access points and work, and change the quantities after the visit." },
+    { q: "How do we manage supplier warranties?", a: "Save the supplier and the purchase date with the serial number. You know if the supplier or the customer pays for the repair." },
+  ],
+  "/industries/technology/it-services-support": [
+    { q: "How do we prove that we respect our contract?", a: "Each ticket records the time to answer and to solve. The client receives a monthly report with the same numbers that you see." },
+    { q: "Can we follow licences and renewals for clients?", a: "Yes. Each licence has its number of users and end date. You ask the client 60 days before, or the period that you choose." },
+    { q: "How do we reduce repeated problems?", a: "Group the tickets by cause every month. Correct one cause completely, and then look at the next one." },
+  ],
+  "/industries/technology/software-companies": [
+    { q: "How do we connect sales, projects and support?", a: "The signed deal creates the project, and the delivered project opens the support account. The client does not explain the same thing three times." },
+    { q: "Can we follow requests for new functions?", a: "Yes. Each request is linked to the clients who asked for it. You see its value, and you can inform them when it is ready." },
+    { q: "When should we contact a client before the renewal?", a: "About 90 days before, and earlier if the use goes down. A review of the results is a better start than an invoice." },
+  ],
+  "/industries/technology/telecom-companies": [
+    { q: "How do we follow a new line from sale to activation?", a: "Each order has its documents, installation and test. Sales sees the state and can inform the customer without asking the technical team." },
+    { q: "Can we manage resellers and their commissions?", a: "Yes. Each reseller registers the sale, and the commission follows the plan and the activation. They see their total on a private page." },
+    { q: "How do we handle many calls during a service stop?", a: "Create one main case and link the calls to it. Customers get the same message, and another when the service is back." },
+  ],
+  "/industries/technology/web-design-agencies": [
+    { q: "How do we stop projects from waiting for client content?", a: "Write the content list and dates in the offer. The system reminds the client, and the new delivery date moves with the delay." },
+    { q: "Can we sell care plans after the launch?", a: "Yes. The plan has its hours, updates and monthly invoice. You see the hours used before you accept more work." },
+    { q: "How do we hand over a website properly?", a: "Use one list: accounts, domain owner, backup, training and signature. The client's company must own the domain and the accounts." },
+  ],
+  "/industries/travel/airline-service-agents": [
+    { q: "How do we follow groups and their name lists?", a: "Each group has its seats, payments and the last date for names. A reminder goes to the agency before the airline takes the seats back." },
+    { q: "Can we see the sales of each travel agency?", a: "Yes. Compare them by route and by month. You see who grows, who stops and where a visit is useful." },
+    { q: "How do we inform passengers about a schedule change?", a: "Choose the flight, and the people booked on it receive the message. Your team sees who has not confirmed and calls them." },
+  ],
+  "/industries/travel/concierge-services": [
+    { q: "How do we remember the preferences of each client?", a: "Save the restaurants, dates and small details that the client has shared. Any person on duty can then give the same service." },
+    { q: "How do we work with many suppliers?", a: "Each supplier has prices, hours, a contact and a rating after each request. You find a good second choice when the first is full." },
+    { q: "Can a company offer our service to its employees?", a: "Yes. The company has one contract and one invoice, and each employee sends their own requests. The company sees the use, not private details." },
+  ],
+  "/industries/travel/event-wedding-planners": [
+    { q: "How do we follow suppliers for each event?", a: "Each supplier has the contract, the payments and the arrival time. One page shows who has not confirmed one week before." },
+    { q: "Can guests answer the invitation online?", a: "Yes. They confirm the number of people and any food needs in a short form. The tables and the kitchen use the same list." },
+    { q: "How do we manage several events on one weekend?", a: "Give each event one leader and one timeline. The office sees the three next steps of each event on the same screen." },
+  ],
+  "/industries/travel/tour-operators": [
+    { q: "How do we know the profit of each tour?", a: "Add the hotel, the bus, the guide and the tickets to the tour. You see the number of travelers needed to cover the cost." },
+    { q: "Can guides see the plan on their phones?", a: "Yes. They see the names, the hotels, the times and special needs. When something changes, they get the new version." },
+    { q: "How do we follow rooms held in hotels?", a: "Each hotel has the number of rooms and the last date to return them. The system warns you before you must pay for empty rooms." },
+  ],
+  "/industries/travel/travel-agencies": [
+    { q: "How do we follow offers that clients do not answer?", a: "Call after one or two days, because prices change quickly. Save the reason, and propose another date or hotel if the price is the problem." },
+    { q: "Can we remind clients about passports and payments?", a: "Yes. The system checks the passport date against the travel date and sends the payment reminders. Your team corrects problems before the trip." },
+    { q: "How do we help a client who has a problem during the trip?", a: "The person on duty opens one file with the flights, the hotel and the supplier's number. Everything done is written there for the next colleague." },
+  ],
+  "/industries/travel/visa-services": [
+    { q: "How do clients know the state of their request?", a: "They receive a message at each step: papers received, sent, answer ready. You do not promise the decision, because it belongs to the embassy." },
+    { q: "How do we protect passport copies?", a: "Keep them in the client's file with limited access, and not in WhatsApp chats. Delete them after the period that you announce." },
+    { q: "How do we manage family or group requests?", a: "Each person has their own list of papers under one main request. You see who is complete and who delays the group." },
   ],
 };
