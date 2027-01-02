@@ -78,6 +78,7 @@ module.exports = [
       { q: "Is Zoho a real ERP?", a: "Zoho One covers what an ERP does for most SMEs: CRM, sales orders, purchasing, inventory, accounting, HR, payroll, projects and analytics in one connected suite. See <a href=\"/solutions/zoho-erp\">Zoho as an ERP</a>." },
       { q: "Can we start with one department?", a: "Yes. Many clients start with accounting and stock, or with CRM, and add departments later on the same system." },
     ],
+    ...require("./erpLebanonContent").entry,
   },
 
   // ---------------------------------------------- ERP implementation companies
