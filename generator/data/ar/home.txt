@@ -1,5 +1,6 @@
 # Arabic homepage. Same format as common.txt.
 = Zoho CRM
+= Dynamics 365 Business Central
 = Zoho One
 = Zoho MCP
 = Zia
@@ -832,3 +833,24 @@ Quotation.pdf => Quotation.pdf
 Quotation saved in Zoho Books and Zoho CRM => حُفظ عرض السعر في Zoho Books وZoho CRM
 PDF => PDF
 عرض السعر.pdf => عرض السعر.pdf
+
+# Systems we implement (homepage, 2 Jan 2027)
+Choose a product to see what it does and how we set it up. => اختر أي منتج لترى ما يقدّمه وكيف نجهّزه لشركتك.
+See all Zoho products => شاهد كل منتجات Zoho
+See all Odoo apps => شاهد كل تطبيقات Odoo
+Implementation experience => خبرة في التنفيذ
+All the apps together => كل التطبيقات معاً
+Leads and deals => العملاء المحتملون والصفقات
+Accounting and VAT => المحاسبة والضريبة
+Stock and orders => المخزون والطلبات
+Attendance and leave => الحضور والإجازات
+Custom applications => تطبيقات مخصّصة
+Customer support => دعم العملاء
+Reports and dashboards => التقارير ولوحات المتابعة
+Quotations and orders => عروض الأسعار والطلبات
+Warehouses and transfers => المستودعات والتحويلات
+Invoices and payments => الفواتير والمدفوعات
+Production and costs => الإنتاج والتكاليف
+Employee files => ملفات الموظفين
+Salaries and payslips => الرواتب وقسائمها
+Finance, supply chain and operations => المالية وسلسلة التوريد والعمليات

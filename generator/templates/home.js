@@ -62,6 +62,44 @@ const solutions = () => `
     <p class="container sol-note">Example screens with sample data.</p>
   </section>`;
 
+// The main products of each system, by name (asked by the owner, 2 Jan 2027).
+// Short on purpose: the full lists are in the Solutions menu. CSP4TECH is an
+// official partner of Zoho only, so Odoo and Microsoft say "experience".
+// A <div>, not a <section>: the band colours count the sections of the page.
+const SYSTEMS = [
+  { name: "Zoho", logo: '<img src="/images/zoho-logo.png" alt="Zoho" width="261" height="114" loading="lazy" decoding="async">', status: "Zoho Authorized Partner", href: "/zoho-products/", all: "See all Zoho products", apps: [
+    ["Zoho One", "All the apps together", "logos/one.png", "/zoho-products/one"],
+    ["Zoho CRM", "Leads and deals", "logos/crm.svg", "/zoho-products/crm"],
+    ["Zoho Books", "Accounting and VAT", "logos/books.svg", "/zoho-products/books"],
+    ["Zoho Inventory", "Stock and orders", "logos/inventory.svg", "/zoho-products/inventory"],
+    ["Zoho People", "Attendance and leave", "logos/people.svg", "/zoho-products/people"],
+    ["Zoho Creator", "Custom applications", "logos/creator.svg", "/zoho-products/creator"],
+    ["Zoho Desk", "Customer support", "logos/desk.svg", "/zoho-products/desk"],
+    ["Zoho Analytics", "Reports and dashboards", "logos/analytics.svg", "/zoho-products/analytics"],
+  ] },
+  { name: "Odoo", logo: '<img src="/images/platform-logos/odoo.svg" alt="Odoo" width="240" height="76" loading="lazy" decoding="async">', status: "Implementation experience", href: "/odoo/", all: "See all Odoo apps", apps: [
+    ["Odoo Sales", "Quotations and orders", "platform-logos/odoo-app-sales.svg", "/odoo/sales"],
+    ["Odoo Inventory", "Warehouses and transfers", "platform-logos/odoo-app-inventory.svg", "/odoo/inventory"],
+    ["Odoo Accounting", "Invoices and payments", "platform-logos/odoo-app-accounting.svg", "/odoo/accounting"],
+    ["Odoo Manufacturing", "Production and costs", "platform-logos/odoo-app-manufacturing.svg", "/odoo/manufacturing"],
+    ["Odoo Employees", "Employee files", "platform-logos/odoo-app-employees.svg", "/odoo/employees"],
+    ["Odoo Payroll", "Salaries and payslips", "platform-logos/odoo-app-payroll.png", "/odoo/payroll"],
+  ] },
+  { name: "Microsoft", logo: '<img src="/images/platform-logos/microsoft.svg" alt="" width="30" height="30" loading="lazy" decoding="async">Microsoft', status: "Implementation experience", apps: [
+    ["Dynamics 365 Business Central", "Finance, supply chain and operations", "platform-logos/microsoft.svg", "/solutions/microsoft-dynamics-365-services"],
+  ] },
+];
+const systems = () => `
+  <div class="sy">
+    <div class="container">
+      <div class="section-head"><h2>Systems we implement</h2><p>Choose a product to see what it does and how we set it up.</p></div>
+      ${SYSTEMS.map((x) => `<div class="sy-row">
+        <div class="sy-id"><h3 class="sy-${x.name.toLowerCase()}">${x.logo}</h3><p>${x.status}</p>${x.all ? `<a href="${x.href}">${x.all}</a>` : ""}</div>
+        <ul>${x.apps.map(([n, t, f, h]) => `<li><a href="${h}"><span class="sy-ic"><img src="/images/${f}" alt="" width="34" height="34" loading="lazy" decoding="async"></span><span><b>${n}</b><small>${t}</small></span></a></li>`).join("")}</ul>
+      </div>`).join("")}
+    </div>
+  </div>`;
+
 // Small on purpose: one line of round logos that loops. The full map is /ecosystem.
 // Logos name the tools only; no partnership is claimed.
 const TOOLS = [
@@ -152,4 +190,4 @@ const contact = () => `
     </div>
   </section>`;
 
-module.exports = () => homeHero(config) + sectorTiles() + aiSection() + about() + solutions() + connects() + why() + clients() + faq() + contact() + '\n  <script src="/js/home.js" defer></script>';
+module.exports = () => homeHero(config) + sectorTiles() + aiSection() + about() + solutions() + systems() + connects() + why() + clients() + faq() + contact() + '\n  <script src="/js/home.js" defer></script>';

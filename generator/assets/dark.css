@@ -265,3 +265,7 @@ html[data-theme="dark"] .sa-orbit circle, html[data-theme="dark"] .sa-rev circle
 /* Payroll calculator */
 html[data-theme="dark"] :is(.lbc, .lbc-list) { background: #131C26; border-color: #263443; }
 html[data-theme="dark"] :is(.lbc-out .lbc-total :is(th, td), .lbc-list tfoot :is(th, td), .lbc-list td button) { color: #9DB8F5; }
+
+/* Homepage "Systems we implement": real logos keep a white tile */
+html[data-theme="dark"] .sy-ic { background: #fff; } html[data-theme="dark"] .sy-ic img { background: none; padding: 0; }
+html[data-theme="dark"] .sy-id :is(.sy-zoho, .sy-odoo) img { box-sizing: content-box; padding: 6px 10px; border-radius: 10px; background: #fff; }
