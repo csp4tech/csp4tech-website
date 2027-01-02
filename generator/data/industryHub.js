@@ -2,6 +2,7 @@
 // design canvas (industryDashboards.js) plus the hand-written copy for each
 // industry and business type (industryContent/*.js). The build fails loudly if
 // a page is missing copy, so a half-written page can never ship.
+const FAQ_INDUSTRIES = require("./faqIndustries"); // questions per business type
 const low = (t) => t.toLowerCase().replace(/\b(ac|hr|pr|mep|cctv|tv)\b/g, (m) => m.toUpperCase()).replace(/\bngos\b/g, "NGOs").replace(/^it /, "IT ").replace("airbnb", "Airbnb");
 const fs = require("fs");
 const path = require("path");
@@ -97,6 +98,7 @@ const industries = ORDER.map((slug) => {
         },
         ...(c.faq2 ? [c.faq2] : []),
         ...(c.moreFaqs || []),
+        ...(FAQ_INDUSTRIES[`/industries/${slug}/${d.slug}`] || []),
       ];
       const term = c.term;
       return {
