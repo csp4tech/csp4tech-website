@@ -2,6 +2,8 @@
 // language variants, contact modal, buttons, brand tokens and schema pipeline.
 const { copy: c } = require("../data/erpLebanonContent");
 const ICONS = {
+  logistics: '<path d="M2 5h13v12H2zM15 9h4l3 4v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
+  production: '<path d="M3 21V10l6 3V8l6 4V3h4l2 18H3Zm4-4h2m3 0h2m3 0h2"/>',
   sales: '<path d="M3 20h18M5 17v-4m5 4V9m5 8V5m5 12V3"/>',
   procurement: '<path d="M4 4h3l2 12h10l2-8H8M10 20h.01M18 20h.01"/>',
   inventory: '<path d="m3 7 9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7M12 11v10m-4-16 9 4"/>',
@@ -30,26 +32,28 @@ function platform(p, main) {
 // is CSS-only; content and SEO never depend on JavaScript or a 3D engine.
 function ecosystem() {
   const areas = [
+    { kind: "production", title: "Production", detail: "Production planning, work orders and quality control" },
     c.workflow.find(w => w.kind === "sales"),
     c.workflow.find(w => w.kind === "inventory"),
     c.workflow.find(w => w.kind === "finance"),
-    { kind: "people", title: "HR", detail: "Employee records, attendance and leave" }
+    { kind: "people", title: "HR", detail: "Employee records, attendance and leave" },
+    { kind: "logistics", title: "Logistics", detail: "Dispatch, shipment tracking and delivery coordination" }
   ];
   return `<figure class="erp-lb-workflow erp-lb-ecosystem">
     <div class="erp-lb-workflow-panel erp-lb-scene-panel">
-      <div class="erp-lb-workflow-head"><span class="erp-lb-brand-icon">${icon("layers",24)}</span><div><strong>${c.workflowTitle}</strong><span>${c.workflowSub}</span></div></div>
+      <div class="erp-lb-workflow-head"><span class="erp-lb-brand-icon">${icon("layers",24)}</span><div><strong>Connected manufacturing operations</strong><span>${c.workflowSub}</span></div></div>
       <div class="erp-lb-scene">
-        <img class="erp-lb-scene-img" src="/images/hero/erp-ecosystem.webp" srcset="/images/hero/erp-ecosystem-sm.webp 640w, /images/hero/erp-ecosystem.webp 1120w" sizes="(max-width:760px) calc(100vw - 48px), (max-width:1240px) 48vw, 640px" width="1120" height="701" alt="" fetchpriority="high" decoding="async">
+        <img class="erp-lb-scene-img" src="/images/hero/erp-manufacturing.webp" srcset="/images/hero/erp-manufacturing-sm.webp 640w, /images/hero/erp-manufacturing.webp 1120w" sizes="(max-width:760px) calc(100vw - 48px), (max-width:1240px) 48vw, 640px" width="1120" height="701" alt="" fetchpriority="high" decoding="async">
         ${areas.map(w => `<label class="erp-lb-scene-marker marker-${w.kind}" for="erp-scene-${w.kind}" aria-hidden="true"><span></span></label><span class="erp-lb-scene-signal signal-${w.kind}" aria-hidden="true"></span>`).join("")}
       </div>
-      <div role="radiogroup" aria-label="${c.workflowTitle}" class="erp-lb-scene-options">
+      <div role="radiogroup" aria-label="Connected manufacturing operations" class="erp-lb-scene-options">
         ${areas.map((w,i)=>`<label class="erp-lb-scene-option"><input type="radio" id="erp-scene-${w.kind}" name="erp-scene-module" aria-describedby="erp-scene-info-${w.kind}" ${i===0?"checked":""}><span>${icon(w.kind,18)}<span>${w.title}</span></span></label>`).join("")}
       </div>
       <div class="erp-lb-scene-details">
         ${areas.map(w=>`<div id="erp-scene-info-${w.kind}" class="erp-lb-scene-info info-${w.kind}"><strong>${w.title}</strong><span>${w.detail}</span></div>`).join("")}
       </div>
     </div>
-    <figcaption>${c.workflowCaption}</figcaption>
+    <figcaption>Illustrative example of how production, inventory, sales, finance, HR and logistics can be connected through ERP. Exact modules depend on your implementation.</figcaption>
   </figure>`;
 }
 module.exports = function erpLebanon(entry) {
