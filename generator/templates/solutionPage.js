@@ -71,6 +71,7 @@ function industryLinks(entry, section) {
 }
 
 module.exports = function solutionPage(entry, siblings, products, section) {
+  if (section.key === "solutions" && entry.slug === "erp-solutions-lebanon") return require("./erpLebanon")(entry);
   const others = siblings.filter((e) => e.slug !== entry.slug);
   const apps = entry.zohoApps
     .map((slug) => products.find((p) => p.slug === slug))
