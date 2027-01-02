@@ -1,6 +1,9 @@
 // A dedicated, conversion-focused ERP page. Keeps the shared header/footer,
 // language variants, contact modal, buttons, brand tokens and schema pipeline.
-const { copy: c } = require("../data/erpLebanonContent");
+const { copy: c, back: b } = require("../data/erpLebanonContent");
+const INTEGRATIONS = require("../data/integrationPages");
+const erpIndustries = require("./erpIndustries");
+const erpCountries = require("./erpCountries");
 const ICONS = {
   logistics: '<path d="M2 5h13v12H2zM15 9h4l3 4v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
   production: '<path d="M3 21V10l6 3V8l6 4V3h4l2 18H3Zm4-4h2m3 0h2m3 0h2"/>',
@@ -56,7 +59,9 @@ function ecosystem() {
     <figcaption>Illustrative example of how production, inventory, sales, finance, HR and logistics can be connected through ERP. Exact modules depend on your implementation.</figcaption>
   </figure>`;
 }
-module.exports = function erpLebanon(entry) {
+module.exports = function erpLebanon(entry, products) {
+  const ints = entry.integrations.map((slug) => INTEGRATIONS.find((i) => i.slug === slug)).filter(Boolean);
+  const chips = (list) => `<div class="related-products erp-lb-chips">${list.map(([label, href]) => `<a href="${href}">${label}</a>`).join("")}</div>`;
   return `
   <section class="product-hero erp-lb erp-lb-hero">
     <div class="container">
@@ -77,6 +82,10 @@ module.exports = function erpLebanon(entry) {
     <div class="container">
       ${head(c.proofTitle,c.proofText)}
       <div class="erp-lb-grid erp-lb-three">${cards(c.proofItems)}</div>
+      <div class="erp-lb-answer">
+        <div><h2>${entry.answerQ}</h2><p>${entry.answer}</p></div>
+        <div><h3>${b.problemsTitle}</h3><ul class="feature-list">${entry.problems.map(p=>`<li><span class="check check-warn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 7v6M12 17v.01"/></svg></span>${p}</li>`).join("")}</ul></div>
+      </div>
     </div>
   </section>
   <section class="erp-lb section-alt" id="erp-platforms">
@@ -105,14 +114,16 @@ module.exports = function erpLebanon(entry) {
   </section>
   <section class="erp-lb section-alt">
     <div class="container">
-      ${head(c.localTitle,c.localLead)}
-      <div class="erp-lb-grid erp-lb-two">${cards(c.localCards)}</div>
+      ${head(c.localTitle,entry.marketsLead)}
+      <div class="erp-lb-grid erp-lb-two">${entry.markets.map(m=>`<article class="card erp-lb-card"><h3>${m.t}</h3><p>${m.d}</p></article>`).join("")}</div>
+      <p class="erp-lb-note">${c.localCards[3].text}</p>
     </div>
   </section>
   <section class="erp-lb">
-    <div class="container">
-      ${head(c.industryTitle,c.industryLead)}
-      <div class="erp-lb-grid erp-lb-three">${c.industries.map(i=>`<a class="card erp-lb-card erp-lb-industry" href="${i.href}"><h3>${i.title}</h3><p>${i.text}</p><span class="erp-lb-link"><span>${c.industryLink}</span>${icon("link",17)}</span></a>`).join("")}</div>
+    ${erpIndustries(products)}
+    <div class="container erp-lb-more">
+      <h3>${b.industryMore}</h3>
+      ${chips(b.industryLinks)}
     </div>
   </section>
   <section class="erp-lb section-alt">
@@ -131,17 +142,27 @@ module.exports = function erpLebanon(entry) {
   </section>
   <section class="erp-lb section-alt">
     <div class="container">
-      ${head(c.faqTitle)}
-      <div class="faq erp-lb-faq">${entry.faqs.map(f=>`<details><summary>${f.q}</summary><p>${f.a}</p></details>`).join("")}</div>
+      ${head(b.measuresTitle,b.measuresLead)}
+      <div class="sol-measures">${entry.measures.map(m=>`<div class="card"><h3>${m.t}</h3><p>${m.d}</p></div>`).join("")}</div>
+      <div class="erp-lb-more"><h3>${b.appsTitle}</h3>${chips(entry.zohoApps.map(slug=>products.find(p=>p.slug===slug)).filter(Boolean).map(p=>[p.name,`/zoho-products/${p.slug}`]))}</div>
+      <div class="erp-lb-more"><h3>${b.integrationsTitle}</h3>${chips(ints.map(i=>[i.title,`/integrations/${i.slug}`]))}</div>
+      <div class="erp-lb-more"><h3>${b.notFitTitle}</h3><p>${entry.notFit[0]}</p></div>
     </div>
   </section>
   <section class="erp-lb">
     <div class="container">
-      ${head(c.regionalTitle,c.regionalLead)}
-      <ul class="erp-lb-regional">${c.regional.map(r=>`<li>${textLink(r.href,r.title)}</li>`).join("")}</ul>
+      ${head(c.faqTitle)}
+      <div class="faq erp-lb-faq">${entry.faqs.map(f=>`<details><summary>${f.q}</summary><p>${f.a}</p></details>`).join("")}</div>
     </div>
   </section>
-  <section class="erp-lb erp-lb-end">
+  <section class="erp-lb section-alt">
+    ${erpCountries()}
+    <div class="container erp-lb-more">
+      <h3>${b.relatedTitle}</h3>
+      ${chips(b.related)}
+    </div>
+  </section>
+  <section class="erp-lb erp-lb-last">
     <div class="container"><div class="cta-band"><h2>${c.ctaTitle}</h2><p>${c.ctaText}</p>${contact(c.contact,"btn-accent")}</div></div>
   </section>`;
 };

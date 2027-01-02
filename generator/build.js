@@ -304,7 +304,7 @@ function build() {
 
   // Home
   emit("index.html", {
-    title: "ERP, CRM & Business Software in MENA | CSP4TECH",
+    title: "Zoho Partner in Lebanon, KSA, UAE & MENA | ERP & CRM",
     description: "ERP, CRM, accounting, inventory and HR software for Lebanon, Saudi Arabia, the UAE and MENA. CSP4TECH is a Zoho Authorized Partner. Arabic and English.",
     path: "/",
     bodyHtml: homeTpl(products, blogPosts),

@@ -321,4 +321,50 @@ const copy = {
   "contact": "Book a free ERP consultation",
   "caseAll": "View all case studies"
 };
-module.exports = { copy, entry: { kicker: "ERP in Lebanon", title: copy.title, metaTitle: copy.metaTitle, metaDescription: copy.metaDescription, intro: [copy.heroLead, copy.proofText], faqs: copy.faqs, extraFaqs: [] } };
+// Parts of the earlier page brought back into this design (2 Jan 2027, owner's yes):
+// industry dashboards, all countries, Lebanese setup, numbers, apps and links.
+const back = {
+  problemsTitle: "The things that usually bring people to us",
+  measuresTitle: "The numbers you get once it runs",
+  measuresLead: "Each one comes straight from the records your team keeps, so it is right without anyone building a report.",
+  appsTitle: "The Zoho apps this usually involves",
+  integrationsTitle: "Connected to the tools you already use",
+  notFitTitle: "When this is not the right fit",
+  industryMore: "ERP software for your sector",
+  industryLinks: [
+    ["Small and medium businesses", "/solutions/erp-software-for-smes-lebanon"],
+    ["Trading and distribution", "/solutions/distribution-erp-software"],
+    ["Retail", "/solutions/retail-erp-solution"],
+    ["Manufacturing", "/solutions/manufacturing-erp-software"],
+    ["Construction", "/solutions/contracting-management-erp"],
+    ["Real Estate", "/solutions/real-estate-erp"],
+    ["Healthcare", "/solutions/healthcare-erp-solution"],
+    ["Education", "/solutions/education-erp-software"],
+    ["Agriculture", "/solutions/agriculture-erp-solution"],
+    ["Non-Profit", "/solutions/erp-solution-non-profit"],
+    ["All industries", "/industries/"],
+  ],
+  relatedTitle: "Related software and guides",
+  related: [
+    ["Zoho partner in Lebanon", "/lebanon"],
+    ["CRM software", "/solutions/crm-software-lebanon"],
+    ["Accounting software", "/solutions/accounting-erp-software"],
+    ["Payroll software", "/solutions/payroll-software-lebanon"],
+    ["HR software", "/solutions/human-resource-software"],
+    ["Point of sale", "/solutions/pos-system-lebanon"],
+    ["Zoho Books in Lebanon", "/solutions/zoho-books-lebanon"],
+    ["Zoho One in Lebanon", "/solutions/zoho-one-implementation-lebanon"],
+    ["Zoho pricing", "/solutions/zoho-pricing-lebanon"],
+    ["CRM and ERP together", "/solutions/crm-erp-implementation-lebanon"],
+    ["Choosing an ERP company", "/solutions/erp-implementation-companies-lebanon"],
+    ["Business software buying guide for MENA", "/blog/business-software-buying-guide-mena"],
+  ],
+};
+const faqs = copy.faqs.map((f) => (/How long does an ERP implementation take/.test(f.q)
+  ? { q: f.q, a: "Most of our projects take 6 to 12 weeks, depending on the number of departments and the data to move. The plan is agreed after requirements are signed off." }
+  : f)).concat([
+  { q: "Which countries do you offer ERP in?", a: "Lebanon, the Gulf, Iraq, Jordan, Egypt and North Africa. We also offer it in English in Nigeria, Ghana, Kenya, Uganda, Tanzania, Rwanda, Zambia, Botswana, Namibia and South Africa, and in the United Kingdom, the United States, Australia, Singapore and India. Our country pages explain the currency, tax rules and local setup. See <a href=\"/markets/\">all the countries we serve</a>." },
+  { q: "Can one ERP cover branches in several countries?", a: "Yes. Each company keeps its own books, in its own currency and with its own tax rules, and management sees all of them together in Zoho Analytics." },
+  { q: "Can we start with one department?", a: "Yes. Many clients start with accounting and stock, or with CRM, and add departments later on the same system." },
+]);
+module.exports = { copy, back, entry: { kicker: "ERP in Lebanon", title: copy.title, metaTitle: copy.metaTitle, metaDescription: copy.metaDescription, intro: [copy.heroLead, copy.proofText], faqs, extraFaqs: [] } };

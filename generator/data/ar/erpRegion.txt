@@ -545,3 +545,7 @@ Production planning, work orders and quality control => تخطيط الإنتا�
 Illustrative example of how production, inventory, sales, finance, HR and logistics can be connected through ERP. Exact modules depend on your implementation. => مثال توضيحي لكيفية ربط الإنتاج والمخزون والمبيعات والمالية والموارد البشرية والخدمات اللوجستية عبر نظام ERP. وتختلف الوحدات وفق متطلبات التطبيق.
 Logistics => الخدمات اللوجستية
 Dispatch, shipment tracking and delivery coordination => الإرسال وتتبع الشحنات وتنسيق التسليم
+
+# Parts brought back (2 Jan 2027)
+ERP software for your sector => نظام ERP لقطاعك
+Related software and guides => برامج وأدلة ذات صلة

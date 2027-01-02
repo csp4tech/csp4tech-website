@@ -1034,3 +1034,11 @@ html[dir="rtl"] .erp-lb-link svg { transform:scaleX(-1); }
   .erp-lb-ecosystem *, .erp-lb-ecosystem *::after, .erp-lb-ecosystem *::before { animation:none!important; transition:none!important; }
   .erp-lb-scene-signal { visibility:hidden; }
 }
+
+/* ERP Lebanon: parts brought back into the new design (2 Jan 2027). */
+.erp-lb-answer { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 48px; margin-top:44px; }
+.erp-lb-answer h2 { font-size:clamp(1.4rem,2.5vw,1.9rem); } .erp-lb-answer h3 { font-size:1.19rem; margin:0 0 16px; } .erp-lb-answer p { line-height:1.65; margin:0; }
+.erp-lb-more { margin-top:32px; } .erp-lb-more h3 { font-size:1.05rem; margin:0 0 12px; } .erp-lb-more p { margin:0; max-width:760px; line-height:1.65; }
+.erp-lb-last { padding-top:64px; }
+@media(max-width:760px) { .erp-lb-answer { grid-template-columns:minmax(0,1fr); } .erp-lb-last { padding-top:44px; } }
+.erp-lb-chips { display:flex; flex-wrap:wrap; gap:10px; } .erp-lb-chips a { width:auto; flex:0 0 auto; max-width:100%; }
