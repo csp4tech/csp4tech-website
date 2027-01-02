@@ -533,3 +533,7 @@ Tell us about your current systems, departments and goals. We will help you iden
 Book a free ERP consultation => احجز استشارة ERP مجانية
 View all case studies => شاهد جميع دراسات الحالة
 ERP in Lebanon => نظام ERP في لبنان
+
+# Interactive ERP visual
+HR => الموارد البشرية
+Employee records, attendance and leave => سجلات الموظفين والحضور والإجازات

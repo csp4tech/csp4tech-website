@@ -26,6 +26,32 @@ function platform(p, main) {
     ${textLink(p.href,p.link)}
   </article>`;
 }
+// A compact photorealistic illustration with native radio controls. The pulse
+// is CSS-only; content and SEO never depend on JavaScript or a 3D engine.
+function ecosystem() {
+  const areas = [
+    c.workflow.find(w => w.kind === "sales"),
+    c.workflow.find(w => w.kind === "inventory"),
+    c.workflow.find(w => w.kind === "finance"),
+    { kind: "people", title: "HR", detail: "Employee records, attendance and leave" }
+  ];
+  return `<figure class="erp-lb-workflow erp-lb-ecosystem">
+    <div class="erp-lb-workflow-panel erp-lb-scene-panel">
+      <div class="erp-lb-workflow-head"><span class="erp-lb-brand-icon">${icon("layers",24)}</span><div><strong>${c.workflowTitle}</strong><span>${c.workflowSub}</span></div></div>
+      <div class="erp-lb-scene">
+        <img class="erp-lb-scene-img" src="/images/hero/erp-ecosystem.webp" srcset="/images/hero/erp-ecosystem-sm.webp 640w, /images/hero/erp-ecosystem.webp 1120w" sizes="(max-width:760px) calc(100vw - 48px), (max-width:1240px) 48vw, 640px" width="1120" height="701" alt="" fetchpriority="high" decoding="async">
+        ${areas.map(w => `<label class="erp-lb-scene-marker marker-${w.kind}" for="erp-scene-${w.kind}" aria-hidden="true"><span></span></label><span class="erp-lb-scene-signal signal-${w.kind}" aria-hidden="true"></span>`).join("")}
+      </div>
+      <div role="radiogroup" aria-label="${c.workflowTitle}" class="erp-lb-scene-options">
+        ${areas.map((w,i)=>`<label class="erp-lb-scene-option"><input type="radio" id="erp-scene-${w.kind}" name="erp-scene-module" aria-describedby="erp-scene-info-${w.kind}" ${i===0?"checked":""}><span>${icon(w.kind,18)}<span>${w.title}</span></span></label>`).join("")}
+      </div>
+      <div class="erp-lb-scene-details">
+        ${areas.map(w=>`<div id="erp-scene-info-${w.kind}" class="erp-lb-scene-info info-${w.kind}"><strong>${w.title}</strong><span>${w.detail}</span></div>`).join("")}
+      </div>
+    </div>
+    <figcaption>${c.workflowCaption}</figcaption>
+  </figure>`;
+}
 module.exports = function erpLebanon(entry) {
   return `
   <section class="product-hero erp-lb erp-lb-hero">
@@ -39,17 +65,7 @@ module.exports = function erpLebanon(entry) {
           <div class="erp-lb-actions">${contact(c.demo)}<a class="btn btn-ghost" href="#erp-platforms">${c.explore}</a></div>
           <ul class="erp-lb-proof erp-lb-hero-proof">${[c.partner,c.local,c.bilingual].map(proof).join("")}</ul>
         </div>
-        <figure class="erp-lb-workflow">
-          <div class="erp-lb-workflow-panel">
-            <div class="erp-lb-workflow-head"><span class="erp-lb-brand-icon">${icon("layers",24)}</span><div><strong>${c.workflowTitle}</strong><span>${c.workflowSub}</span></div></div>
-            <div class="erp-lb-workflow-top">${c.workflow.slice(0,2).map(w=>`<div class="erp-lb-node"><span class="erp-lb-icon">${icon(w.kind)}</span><div><strong>${w.title}</strong><small>${w.detail}</small></div></div>`).join("")}</div>
-            <div class="erp-lb-flow-lines" aria-hidden="true"><i></i><i></i></div>
-            <div class="erp-lb-workflow-center">${icon("layers",27)}<div><strong>${c.workflowCenter}</strong><small>${c.workflowCenterSub}</small></div></div>
-            <div class="erp-lb-flow-lines" aria-hidden="true"><i></i><i></i></div>
-            <div class="erp-lb-workflow-bottom">${c.workflow.slice(2).map(w=>`<div class="erp-lb-node"><span class="erp-lb-icon">${icon(w.kind)}</span><div><strong>${w.title}</strong><small>${w.detail}</small></div></div>`).join("")}</div>
-          </div>
-          <figcaption>${c.workflowCaption}</figcaption>
-        </figure>
+        ${ecosystem()}
       </div>
     </div>
   </section>

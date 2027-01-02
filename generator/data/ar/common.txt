@@ -187,3 +187,7 @@ What our small business CRM setup in Lebanon includes => ماذا يشمل تج�
 Questions about CRM for small business in Lebanon => أسئلة عن CRM للشركات الصغيرة في لبنان
 What our Zoho Books setup in Lebanon includes => ماذا يشمل تجهيز Zoho Books في لبنان
 Questions about Zoho Books in Lebanon => أسئلة عن Zoho Books في لبنان
+
+# Shared ERP Lebanon index card
+ERP Software in Lebanon => نظام ERP في لبنان
+Connect finance, inventory, sales and operations with ERP software in Lebanon. CSP4TECH implements Zoho One, Odoo and Business Central with local support. => اربط المالية والمخزون والمبيعات والعمليات مع نظام ERP في لبنان. تنفذ CSP4TECH حلول Zoho One وOdoo وBusiness Central مع دعم محلي.
