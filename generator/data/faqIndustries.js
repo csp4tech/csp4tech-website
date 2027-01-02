@@ -1,5 +1,5 @@
-// Three questions for each business type in trading, retail, construction and
-// food and hospitality (2 Jan 2027). Same rules as faqPages.js: no prices, no
+// Three questions for each business type in these groups: trading,
+// retail, construction, food, healthcare, real estate, manufacturing (2 Jan 2027). Same rules as faqPages.js: no prices, no
 // fixed support period. Arabic: ar/faqIndustries.txt.
 module.exports = {
   "/industries/retail/bookstores-stationery": [
@@ -241,5 +241,150 @@ module.exports = {
     { q: "Can our customers order by themselves?", a: "Yes, through a private page. Each customer sees their own prices, the available items and their old orders, and can repeat one quickly." },
     { q: "How do we manage different prices by quantity?", a: "You set the price for each level, for example 10, 50 and 100 boxes. The right price appears by itself, and a lower one needs approval." },
     { q: "How do we collect late payments without losing the customer?", a: "Send a polite reminder before the date, and a second one after it. The salesperson calls only when needed and sees the full account on the phone." },
+  ],
+  "/industries/healthcare/dentists": [
+    { q: "How do we bring patients back for a regular check-up?", a: "Set the next visit before the patient leaves. If they do not book, the system sends a reminder on the date that you choose." },
+    { q: "Can a patient pay for a long treatment in parts?", a: "Yes. You save the total, the payments and their dates. Reception sees what is due when the patient arrives." },
+    { q: "How do we follow work that is sent to the dental lab?", a: "Each crown or bridge has its patient, lab and return date. You see what is late before you confirm the next appointment." },
+  ],
+  "/industries/healthcare/dermatology-clinics": [
+    { q: "How do we manage packages of several sessions?", a: "The package shows the sessions paid, used and left. Reception books the next one with the right time between two sessions." },
+    { q: "Can we follow creams and products that we sell?", a: "Yes. Each product has its stock and expiry date, and the sale is linked to the patient. You see what to order and what will expire soon." },
+    { q: "Which advertising brings us new patients?", a: "Ask each new patient how they heard about you and save the answer. After two months, compare the cost of each source with the visits it brought." },
+  ],
+  "/industries/healthcare/home-care-nursing": [
+    { q: "How do we choose the right nurse for each visit?", a: "Save the skills, the area and the free hours of each nurse. The coordinator sees who fits, and the family can keep the same person when possible." },
+    { q: "How does the family know that the visit took place?", a: "The nurse records the arrival and the departure on the phone. The family can receive a short message, without medical details." },
+    { q: "Can we calculate salaries and invoices from the same hours?", a: "Yes. The confirmed hours go to the nurse's pay and to the client's invoice, each with its own rate. Nobody adds the hours twice." },
+  ],
+  "/industries/healthcare/hospitals": [
+    { q: "Which department should a hospital start with?", a: "Start with a part that touches many people but not the medical record, such as appointments, complaints or purchasing. A good result there makes the next step easier." },
+    { q: "Can the system connect to our hospital program?", a: "Often, yes, if your program allows a connection. We agree with your IT team which data may move, and we send only what is needed." },
+    { q: "How do we follow patient complaints until they are closed?", a: "Each complaint has a number, a department and a time limit. Management sees the open ones and the causes that return most often." },
+  ],
+  "/industries/healthcare/laboratories": [
+    { q: "Can doctors and clinics send us requests online?", a: "Yes. They fill in a short form on a private page and see the state of the request. Results stay in your laboratory system." },
+    { q: "How do we invoice clinics at the end of the month?", a: "The tests of each clinic are collected during the month with the agreed prices. One invoice is then prepared, with a list to check." },
+    { q: "Can we follow the materials used for tests?", a: "Yes. Each material has a batch and an expiry date. The system warns you before the stock is too low or too old." },
+  ],
+  "/industries/healthcare/medical-clinics": [
+    { q: "How do we reduce missed appointments?", a: "Send a reminder the day before, and let the patient confirm or change with one answer. Keep a short waiting list to fill the empty times." },
+    { q: "Can several doctors share the same rooms?", a: "Yes. The calendar checks the doctor and the room together, so two visits cannot use the same room at the same time." },
+    { q: "Can reception see the appointments without private details?", a: "Yes. Reception sees the name, the time and the payment. Other fields are hidden, and each access is given by role." },
+  ],
+  "/industries/healthcare/medical-equipment-suppliers": [
+    { q: "How do we follow a sale that takes several months?", a: "Write the steps of the hospital: request, demonstration, committee, offer and order. Each step has a next date, so the file is not forgotten." },
+    { q: "Can we lend equipment for a trial?", a: "Yes. The device leaves the stock as a loan, with its serial number and return date. You see where each demo device is." },
+    { q: "How do we remind clients about maintenance and calibration?", a: "Each installed device has its own plan. The system prepares the visit, and the certificate is saved in the file of the device." },
+  ],
+  "/industries/healthcare/nutritionists-dietitians": [
+    { q: "How do we sell and follow a program of several visits?", a: "The client pays for a program, and each visit reduces the number left. You see who has stopped coming and can send a kind message." },
+    { q: "Can we work online with clients in other countries?", a: "Yes. The client books in their own time zone, receives the meeting link and can pay online if a payment service is connected." },
+    { q: "How do we save time on repeated messages?", a: "Prepare short messages for the first visit, the preparation and the follow-up. The system sends them at the right time, and you write only the personal ones." },
+  ],
+  "/industries/healthcare/optical-shops-optometrists": [
+    { q: "How do we follow glasses from order to delivery?", a: "Each order has the frame, the lenses, the lab and the promised date. The customer receives a message when the glasses are ready." },
+    { q: "Can we remind customers to renew their contact lenses?", a: "Yes. The system knows the number of lenses sold and when they will finish. A message goes out a few days before." },
+    { q: "How do we know which frames to order again?", a: "Look at the sales by brand, shape and price for each branch. Return or discount the frames that stay on the wall for a full season." },
+  ],
+  "/industries/healthcare/pharmaceutical-distributors": [
+    { q: "What happens if a batch must be recalled?", a: "You search the batch number and see every pharmacy that received it, with the quantity. You can contact them all from the same list." },
+    { q: "How do we follow the visits of our representatives?", a: "Each representative has a plan by area. After the visit, they record the person, the products and the next step on the phone." },
+    { q: "Can we sell the oldest stock first?", a: "Yes. The system proposes the batch that expires first when the order is prepared. The warehouse worker confirms it with a scan." },
+  ],
+  "/industries/healthcare/pharmacies": [
+    { q: "How do we avoid running out of common medicines?", a: "Set a minimum for each item and change it with the season. The system prepares a list for the supplier, and the pharmacist checks it." },
+    { q: "Can we move stock between our pharmacies?", a: "Yes. You see where the item is and ask for a transfer. Items that will expire soon can go to the branch that sells them faster." },
+    { q: "How do we follow what insurance companies owe us?", a: "Each claim has its date, amount and answer. You see the refused ones, the reason and the money that is still expected." },
+  ],
+  "/industries/healthcare/physiotherapy-centers": [
+    { q: "How do we make sure patients finish their sessions?", a: "Book all the sessions on the first day, and watch the ones who miss two in a row. A call at that moment often brings them back." },
+    { q: "Can we plan therapists, rooms and machines together?", a: "Yes. A booking checks the three at the same time. You also see which machine or hour is always full." },
+    { q: "How do we work with the doctors who send us patients?", a: "Save the doctor's name with each new patient. You can thank them, and send a report when the patient has agreed." },
+  ],
+  "/industries/healthcare/plastic-surgery-centers": [
+    { q: "How do we follow a person between the first question and the decision?", a: "Each request has a coordinator and a next step. Give people time and clear information, and do not send daily messages." },
+    { q: "Can we plan the surgeon, the room and the team?", a: "Yes. The date is confirmed only when all of them are free and the required papers are complete. The coordinator sees what is missing." },
+    { q: "Who can open the photos of patients?", a: "Only the roles that you choose, and not reception or marketing. A photo is used in public only with a separate written agreement." },
+  ],
+  "/industries/healthcare/psychologists-therapists": [
+    { q: "Can clients book without speaking to anyone?", a: "Yes. They choose a time on a private page and receive a confirmation. The message can be neutral and need not mention the type of visit." },
+    { q: "Where should session notes be kept?", a: "In your clinical record system, if you have one. The CRM is for bookings, payments and contact details. We help you keep the two apart." },
+    { q: "How do we manage late cancellations fairly?", a: "Show your rule before the booking is confirmed, and send a reminder early enough to change. The system then applies the same rule to everyone." },
+  ],
+  "/industries/healthcare/radiology-imaging": [
+    { q: "How do we give patients the right preparation instructions?", a: "Your medical team writes one text for each examination. The system sends the right one with the appointment, in Arabic or English." },
+    { q: "Can we see which doctors send us patients?", a: "Yes. The report shows the number of examinations by doctor and by type. You notice early when a doctor stops sending patients." },
+    { q: "Does the CRM store the images?", a: "No. Images stay in your imaging system. The CRM manages the appointment, the payment, the delivery date and the follow-up." },
+  ],
+  "/industries/healthcare/skincare-aesthetic-clinics": [
+    { q: "How do we follow the quantity used in each treatment?", a: "Each treatment records the product, the batch and the quantity. You compare it with the stock and see the real cost of the service." },
+    { q: "Can we sell gift cards and memberships?", a: "Yes. Each card has a balance and an end date. Reception sees both when the client books or pays." },
+    { q: "When is the right time to contact a client again?", a: "It depends on the treatment. You set the number of weeks for each service, and the system prepares one message, not a series of offers." },
+  ],
+  "/industries/healthcare/veterinary-clinics": [
+    { q: "Can owners receive vaccination reminders?", a: "Yes. The next date is saved for each animal. The owner receives one message, even when two pets are due in the same week." },
+    { q: "How do we manage emergencies and booked visits together?", a: "Keep a few free times each day for emergencies. When one arrives, reception sees which visits can move and informs the owners." },
+    { q: "Can we sell food and medicine in the same system?", a: "Yes. The sale is added to the visit, and the stock is reduced. You see the income from care and from products separately." },
+  ],
+  "/industries/real-estate/co-working-spaces": [
+    { q: "How do we invoice members every month?", a: "The membership creates the invoice, and extra services such as meeting rooms are added. A reminder goes to members who have not paid." },
+    { q: "How do we know how full the space will be next month?", a: "The system shows the contracts that end, the new ones and the free desks. You start to offer a place before it is empty." },
+    { q: "Can a visitor book a tour from the website?", a: "Yes. The visitor chooses a time, and the request enters the CRM. After the tour, your team sends an offer and follows the answer." },
+  ],
+  "/industries/real-estate/facility-management": [
+    { q: "How do people in the building report a problem?", a: "They scan a code on the wall or open a page, choose the place and add a photo. The request goes to the right team with its priority." },
+    { q: "Can we plan maintenance before something breaks?", a: "Yes. Each machine has a plan by date or by hours of use. You compare planned work with urgent repairs, and the urgent share should go down." },
+    { q: "How do we control outside companies?", a: "Each one has its contract, its visits and its results. You approve the invoice after you see the signed work and the photos." },
+  ],
+  "/industries/real-estate/property-developers": [
+    { q: "How do we stop two salespeople from selling the same unit?", a: "Each unit has one state: free, reserved or sold. A reservation has an end date, and everybody sees the change immediately." },
+    { q: "Can we follow sales made by outside agents?", a: "Yes. An agent registers the client first, so there is no argument later. The commission is calculated after the buyer pays the agreed part." },
+    { q: "How do we manage remarks at the handover of a unit?", a: "The team records each remark with a photo and a room. The contractor receives the list, and the buyer signs when everything is finished." },
+  ],
+  "/industries/real-estate/property-management-companies": [
+    { q: "How do we follow contracts that will end soon?", a: "The system shows them 90 days before the end, or the period that you choose. You discuss the renewal early and avoid an empty apartment." },
+    { q: "Can tenants pay and send requests online?", a: "Yes. A private page shows their invoices and requests. Online payment depends on the services that work in your country." },
+    { q: "How do we divide shared costs between the apartments?", a: "You set the rule once, by surface or by equal share. Each bill for the lift, the guard or the generator is then divided in the same way." },
+  ],
+  "/industries/real-estate/real-estate-agencies": [
+    { q: "How fast do we need to answer a request from a property site?", a: "As fast as possible, because the person often writes to several agencies. The system gives the request to one agent and sends a first message at once." },
+    { q: "Can we keep owners informed about their property?", a: "Yes. A short weekly report shows the visits, the comments and the offers. It also helps when you need to discuss the price." },
+    { q: "How do we share a commission between two agents?", a: "Write the rule before the sale, for example one part for the listing and one for the buyer. The system calculates it from the final price." },
+  ],
+  "/industries/manufacturing/chemical-detergent-producers": [
+    { q: "Can we protect our formulas?", a: "Yes. Only the people you choose can open a formula. Production workers see the quantities for their batch, and changes are recorded." },
+    { q: "Can one product be sold in several sizes?", a: "Yes. You produce the liquid once and fill bottles or gallons. The stock shows the liquid, the packaging and each finished size." },
+    { q: "How do we record quality checks for a batch?", a: "You define the checks and the accepted limits. The batch cannot be sold until the responsible person approves the results." },
+  ],
+  "/industries/manufacturing/factories": [
+    { q: "How do we know the real cost of a product?", a: "Add the materials, the hours, the energy and the waste of each order. Compare it with the planned cost, and check the largest difference first." },
+    { q: "Can sales promise a correct delivery date?", a: "Yes, when sales can see the stock and the production plan. They give a date from real capacity and not from hope." },
+    { q: "How do we follow why a machine stops?", a: "The operator chooses a reason on a tablet, such as repair, material or cleaning. After a month, you see which reason costs the most hours." },
+  ],
+  "/industries/manufacturing/metal-workshops": [
+    { q: "Can we calculate the weight and the price automatically?", a: "Yes, with a small calculator. You enter the shape, the length and the thickness. The quote uses the weight, the price of the day and the work." },
+    { q: "How do we follow several small jobs at the same time?", a: "Each job has a card with its drawing and steps. A board shows what is being cut, welded or painted, and which job is late." },
+    { q: "What do we do with leftover metal?", a: "Save useful pieces with their size and place, so a worker can look there before cutting a new sheet. Record the rest as scrap with its weight." },
+  ],
+  "/industries/manufacturing/packaging-companies": [
+    { q: "How do we repeat an old order without mistakes?", a: "Copy the approved order with its size, material, colors and print file. Your team checks only what the customer wants to change." },
+    { q: "Can we quote different quantities quickly?", a: "Yes. The preparation cost is fixed, and the material follows the quantity. The offer can show three quantities, so the customer sees the saving." },
+    { q: "Can we keep stock for a customer and deliver it in parts?", a: "Yes. The goods are reserved in the customer's name. Each delivery reduces the quantity, and you see when to produce again." },
+  ],
+  "/industries/manufacturing/plastic-manufacturers": [
+    { q: "Can we reuse plastic waste and follow it?", a: "Yes. Ground material returns to the stock as its own item. You see how much is used again and how much is lost." },
+    { q: "How do we choose which order runs on which machine?", a: "Save which molds fit each machine and the time needed to change them. Group orders with the same color or mold to lose less time." },
+    { q: "What can we do when raw material prices change?", a: "Link each product to its weight of material. When the price changes, you see the new cost of every product and which offers must be updated." },
+  ],
+  "/industries/manufacturing/printing-presses": [
+    { q: "How do we price a printing job in the same way each time?", a: "A calculator uses the paper, the size, the colors, the quantity and the finishing. Every salesperson gives the same price, and you see the margin." },
+    { q: "How do we manage urgent jobs?", a: "The plan shows which jobs can move and which cannot. You see the effect before you accept, and you can add a price for urgent work." },
+    { q: "Can we follow paper stock by job?", a: "Yes. Paper is reserved when the job is confirmed. After printing, the quantity used and the waste are recorded on the same job." },
+  ],
+  "/industries/manufacturing/textile-garment-manufacturers": [
+    { q: "How do we manage colors and sizes in one order?", a: "The order has a table with sizes and colors. Cutting, sewing and packing use the same table, so the totals agree at each step." },
+    { q: "How do we follow fabric from the roll to the finished piece?", a: "Each roll has its color lot and length. You compare the planned consumption with the real one, and keep one lot for the same order." },
+    { q: "Can we give work to outside workshops and control it?", a: "Yes. You record the pieces sent, returned and refused, with the date and the price. The workshop is paid only for accepted pieces." },
   ],
 };
