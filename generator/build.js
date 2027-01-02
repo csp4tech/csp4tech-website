@@ -275,7 +275,35 @@ function articleWords(b) {
   return n;
 }
 
+// Questions for pages that had none (data/faqPages.js): placed before the last
+// "contact us" block, with their FAQPage data. Country and
+// product pages get theirs in data/markets.js and data/products.js instead.
+const PAGE_FAQS = require("./data/faqPages");
+function withFaqs(opts) {
+  const key = (opts.path || "").replace(/\/$/, "");
+  const faqs = !/^\/(markets|zoho-products)\/./.test(key) && PAGE_FAQS[key];
+  if (!faqs || !opts.bodyHtml) return opts;
+  if ((opts.extraHead || "").includes("FAQPage")) throw new Error(`${key} already has questions`);
+  const html = `
+  <section class="bg-subtle page-faq"><div class="container faq lb-faq">
+    <div class="section-head"><h2>Frequently asked questions</h2></div>
+    ${faqs.map((f) => `<details><summary>${f.q}</summary><p>${f.a}</p></details>`).join("")}
+  </div></section>`;
+  const body = opts.bodyHtml, cta = body.lastIndexOf('<div class="cta-band"');
+  let out = body + html;
+  if (cta > -1) {
+    const sec = body.lastIndexOf("<section", cta), between = body.slice(sec, cta);
+    const depth = (between.match(/<div/g) || []).length - (between.match(/<\/div>/g) || []).length;
+    if (/^<section[^>]*>\s*<div class="container[^"]*">\s*$/.test(between)) out = body.slice(0, sec) + html + "\n  " + body.slice(sec);
+    else if (depth === 1) out = body.slice(0, cta) + "</div></section>" + html + '\n  <section><div class="container">' + body.slice(cta);
+  }
+  const news = body.indexOf('<section class="nl-sec');
+  if (key.startsWith("/blog/") && news > -1) out = body.slice(0, news) + html + "\n  " + body.slice(news);
+  return { ...opts, bodyHtml: out, extraHead: (opts.extraHead || "") + faqSchema(faqs) };
+}
+
 function emit(relPath, opts) {
+  opts = withFaqs(opts);
   // Module pages get a sample screen straight after their header.
   const guide = opts.path && opts.bodyHtml && require("./templates/countryStory").forPage(opts.path.replace(/\/$/, ""));
   if (guide) {

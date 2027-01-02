@@ -678,3 +678,7 @@ module.exports.forEach((e) => {
   const r = RULES[e.slug];
   if (r) Object.assign(e, { atAGlance: r.atAGlance, compliance: r.compliance, faqs: [...e.faqs, ...r.faqs] });
 });
+
+// More questions for the focus countries (data/faqPages.js, 2 Jan 2027).
+const FAQ_PAGES = require("./faqPages");
+module.exports.forEach((e) => { e.faqs = [...e.faqs, ...(FAQ_PAGES[`/markets/${e.slug}`] || [])]; });

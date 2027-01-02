@@ -2,7 +2,9 @@
 // in a .txt file) and the build makes the page, the language links on both
 // versions and the sitemap entry. Modern Standard Arabic.
 const FOLDERS = ["/", "/services", "/industries", "/solutions", "/ai-apps", "/odoo", "/integrations", "/case-studies", "/compare", "/lebanon", "/platforms", "/markets", "/zoho-products", "/blog"]; // addresses that are a folder's index.html
+const FAQ_PAGES = require("../faqPages");
 const page = (en, texts, title, description) => {
+  if (FAQ_PAGES[en]) texts = [...texts, "faqPages", "faqPagesMore"];
   const p = en === "/" ? "" : en, end = FOLDERS.includes(en) ? "/index.html" : ".html";
   return [en, { path: `/ar${p}`, file: `ar${p}${end}`, from: `${p}${end}`.slice(1), texts, title, description }];
 };

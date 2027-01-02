@@ -333,3 +333,12 @@ module.exports.forEach((p) => {
     if (mc[p.slug] && mc[p.slug].faqs && p.deep) p.deep.faqs = [...(p.deep.faqs || []), ...mc[p.slug].faqs];
   });
 }
+
+// Two more questions on the Zoho product pages (data/faqPagesMore.js, 2 Jan 2027).
+{
+  const more = require("./faqPagesMore");
+  module.exports.forEach((p) => {
+    const add = more[`/zoho-products/${p.slug}`];
+    if (add && p.deep) p.deep.faqs = [...(p.deep.faqs || []), ...add];
+  });
+}

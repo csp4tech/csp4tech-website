@@ -137,7 +137,7 @@ function footer(path) {
   // The owner wants the homepage left as it is (27 Dec 2026), so this link is on every page but that one.
   const extra = { Company: path === "/" ? [] : [["Zoho in Lebanon", "/lebanon"]] };
   // The three pages of 29 Dec 2026, also not on the homepage.
-  const MORE = path === "/" ? FOOTER_MORE : FOOTER_MORE.map(([t, l]) => (t === "More countries" ? [t, [...l.slice(0, 12), ["Nigeria", "/markets/nigeria"], ["Kenya", "/markets/kenya"], ["Ghana", "/markets/ghana"], ...l.slice(12)]] : [t, l]));
+  const MORE = path === "/" ? FOOTER_MORE : FOOTER_MORE.map(([t, l]) => (t === "More countries" ? [t, [...l.slice(0, 12), ["Nigeria", "/markets/nigeria"], ["Kenya", "/markets/kenya"], ["Ghana", "/markets/ghana"], ["South Africa", "/markets/south-africa"], ...l.slice(12)]] : [t, l]));
   return `
   <footer class="site-footer foot">
     <div class="container">
