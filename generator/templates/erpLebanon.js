@@ -1,0 +1,127 @@
+// A dedicated, conversion-focused ERP page. Keeps the shared header/footer,
+// language variants, contact modal, buttons, brand tokens and schema pipeline.
+const { copy: c } = require("../data/erpLebanonContent");
+const ICONS = {
+  sales: '<path d="M3 20h18M5 17v-4m5 4V9m5 8V5m5 12V3"/>',
+  procurement: '<path d="M4 4h3l2 12h10l2-8H8M10 20h.01M18 20h.01"/>',
+  inventory: '<path d="m3 7 9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7M12 11v10m-4-16 9 4"/>',
+  finance: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2m4 0h2m-8 4h2m4 0h2"/>',
+  people: '<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m2-15a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 5"/>',
+  analytics: '<path d="M3 3v18h18M7 15l4-5 4 3 5-7"/>',
+  check: '<path d="m5 12 4 4L19 6"/>',
+  link: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>'
+};
+const icon = (kind, size = 22) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[kind] || ICONS.layers}</svg>`;
+const textLink = (href, label) => `<a class="erp-lb-link" href="${href}"><span>${label}</span>${icon("link", 17)}</a>`;
+const head = (title, lead = "") => `<div class="section-head erp-lb-head"><h2>${title}</h2>${lead ? `<p>${lead}</p>` : ""}</div>`;
+const contact = (label, cls = "btn-primary") => `<a href="/contact-us" class="btn ${cls}" data-open-contact>${label}</a>`;
+const proof = (label) => `<li>${icon("check",18)}<span>${label}</span></li>`;
+const cards = (items) => items.map(x=>`<article class="card erp-lb-card"><h3>${x.title}</h3><p>${x.text}</p></article>`).join("");
+function platform(p, main) {
+  return `<article class="erp-lb-platform ${main ? "erp-lb-platform-main" : ""}">
+    <div class="erp-lb-platform-top"><span class="erp-lb-platform-logo"><img src="${p.logo}" alt="" width="40" height="40" loading="lazy"></span><span class="erp-lb-platform-label">${p.tag}</span></div>
+    <h3>${p.name}</h3><p>${p.desc}</p>
+    ${p.features ? `<ul class="erp-lb-proof">${p.features.map(proof).join("")}</ul>` : ""}
+    ${textLink(p.href,p.link)}
+  </article>`;
+}
+module.exports = function erpLebanon(entry) {
+  return `
+  <section class="product-hero erp-lb erp-lb-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/solutions/">Solutions</a><span>/</span>${entry.kicker}</p>
+      <div class="erp-lb-hero-grid">
+        <div class="erp-lb-hero-copy">
+          <h1>${c.title}</h1>
+          <p class="erp-lb-hero-sub">${c.heroSub}</p>
+          <p class="lead">${c.heroLead}</p>
+          <div class="erp-lb-actions">${contact(c.demo)}<a class="btn btn-ghost" href="#erp-platforms">${c.explore}</a></div>
+          <ul class="erp-lb-proof erp-lb-hero-proof">${[c.partner,c.local,c.bilingual].map(proof).join("")}</ul>
+        </div>
+        <figure class="erp-lb-workflow">
+          <div class="erp-lb-workflow-panel">
+            <div class="erp-lb-workflow-head"><span class="erp-lb-brand-icon">${icon("layers",24)}</span><div><strong>${c.workflowTitle}</strong><span>${c.workflowSub}</span></div></div>
+            <div class="erp-lb-workflow-top">${c.workflow.slice(0,2).map(w=>`<div class="erp-lb-node"><span class="erp-lb-icon">${icon(w.kind)}</span><div><strong>${w.title}</strong><small>${w.detail}</small></div></div>`).join("")}</div>
+            <div class="erp-lb-flow-lines" aria-hidden="true"><i></i><i></i></div>
+            <div class="erp-lb-workflow-center">${icon("layers",27)}<div><strong>${c.workflowCenter}</strong><small>${c.workflowCenterSub}</small></div></div>
+            <div class="erp-lb-flow-lines" aria-hidden="true"><i></i><i></i></div>
+            <div class="erp-lb-workflow-bottom">${c.workflow.slice(2).map(w=>`<div class="erp-lb-node"><span class="erp-lb-icon">${icon(w.kind)}</span><div><strong>${w.title}</strong><small>${w.detail}</small></div></div>`).join("")}</div>
+          </div>
+          <figcaption>${c.workflowCaption}</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="erp-lb erp-lb-benefits">
+    <div class="container">
+      ${head(c.proofTitle,c.proofText)}
+      <div class="erp-lb-grid erp-lb-three">${cards(c.proofItems)}</div>
+    </div>
+  </section>
+  <section class="erp-lb section-alt" id="erp-platforms">
+    <div class="container">
+      ${head(c.platformTitle,c.platformLead)}
+      <div class="erp-lb-platforms">
+        ${platform(c.platforms[0],true)}
+        <div class="erp-lb-platform-side">${c.platforms.slice(1).map(p=>platform(p,false)).join("")}</div>
+      </div>
+      <p class="erp-lb-note">${c.partnerClarification}</p>
+    </div>
+  </section>
+  <section class="erp-lb">
+    <div class="container">
+      ${head(c.modulesTitle,c.modulesLead)}
+      <div class="erp-lb-grid erp-lb-three">${c.modules.map(m=>`<article class="card erp-lb-card erp-lb-module"><span class="erp-lb-icon">${icon(m.kind,25)}</span><h3>${m.title}</h3><p>${m.text}</p>${textLink(m.href,m.link)}</article>`).join("")}</div>
+    </div>
+  </section>
+  <section class="erp-lb erp-lb-ai">
+    <div class="container">
+      <div class="erp-lb-ai-panel">
+        <div><h2>${c.aiTitle}</h2><p>${c.aiLead}</p>${textLink("/ai-apps/erp-ai-agent",c.aiLink)}</div>
+        <ul class="erp-lb-proof">${c.aiBullets.map(proof).join("")}</ul>
+      </div>
+    </div>
+  </section>
+  <section class="erp-lb section-alt">
+    <div class="container">
+      ${head(c.localTitle,c.localLead)}
+      <div class="erp-lb-grid erp-lb-two">${cards(c.localCards)}</div>
+    </div>
+  </section>
+  <section class="erp-lb">
+    <div class="container">
+      ${head(c.industryTitle,c.industryLead)}
+      <div class="erp-lb-grid erp-lb-three">${c.industries.map(i=>`<a class="card erp-lb-card erp-lb-industry" href="${i.href}"><h3>${i.title}</h3><p>${i.text}</p><span class="erp-lb-link"><span>${c.industryLink}</span>${icon("link",17)}</span></a>`).join("")}</div>
+    </div>
+  </section>
+  <section class="erp-lb section-alt">
+    <div class="container">
+      ${head(c.casesTitle,c.casesLead)}
+      <div class="erp-lb-grid erp-lb-three">${c.cases.map(s=>`<article class="card erp-lb-card erp-lb-case"><div class="erp-lb-case-logo"><img src="/images/clients/${s.logo}" alt="${s.name}" width="140" height="64" loading="lazy"></div><p class="erp-lb-sector">${s.sector}</p><h3>${s.name}</h3><p>${s.text}</p>${textLink(s.href,c.caseLink)}</article>`).join("")}</div>
+      <div class="erp-lb-center-link"><a href="/case-studies/" class="btn btn-ghost">${c.caseAll}</a></div>
+    </div>
+  </section>
+  <section class="erp-lb">
+    <div class="container">
+      ${head(c.processTitle,c.processLead)}
+      <ol class="erp-lb-steps">${c.steps.map((s,index)=>`<li><span class="erp-lb-step-number" aria-hidden="true">${index+1}</span><h3>${s.title}</h3><p>${s.text}</p></li>`).join("")}</ol>
+      <div class="erp-lb-pricing"><div><h2>${c.pricingTitle}</h2><p>${c.pricingText}</p></div>${contact(c.priceLink)}</div>
+    </div>
+  </section>
+  <section class="erp-lb section-alt">
+    <div class="container">
+      ${head(c.faqTitle)}
+      <div class="faq erp-lb-faq">${entry.faqs.map(f=>`<details><summary>${f.q}</summary><p>${f.a}</p></details>`).join("")}</div>
+    </div>
+  </section>
+  <section class="erp-lb">
+    <div class="container">
+      ${head(c.regionalTitle,c.regionalLead)}
+      <ul class="erp-lb-regional">${c.regional.map(r=>`<li>${textLink(r.href,r.title)}</li>`).join("")}</ul>
+    </div>
+  </section>
+  <section class="erp-lb erp-lb-end">
+    <div class="container"><div class="cta-band"><h2>${c.ctaTitle}</h2><p>${c.ctaText}</p>${contact(c.contact,"btn-accent")}</div></div>
+  </section>`;
+};
