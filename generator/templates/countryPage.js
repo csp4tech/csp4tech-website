@@ -13,6 +13,7 @@ const creds = require("./credentials");
 const { invoice } = require("./accountingCountry");
 const { ourWork, ARAB, NAME } = require("./marketPage");
 const example = require("./samplePanel");
+const STORY = require("./countryStory");
 
 const CHECK = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
 
@@ -20,7 +21,7 @@ const CHECK = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" strok
 function sample(c) {
   if (c.acc) return invoice(ACC[c.acc].invoice);
   if (!c.inv) return "";
-  const [seller, buyer, cur, dec, vat] = c.inv, k = { IQD: 1300000, DZD: 130000, EGP: 50000, MAD: 10000, NGN: 1000000, KES: 100000, GHS: 10000 }[cur] || 1000;
+  const [seller, buyer, cur, dec, vat] = c.inv, k = { IQD: 1300000, DZD: 130000, EGP: 50000, MAD: 10000, NGN: 1000000, KES: 100000, GHS: 10000, ZAR: 10000 }[cur] || 1000;
   const f = (v) => `${cur} ${v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec })}`;
   const taxes = Array.isArray(vat) ? vat : vat ? [[cur === "JOD" ? "Sales tax" : "VAT", vat]] : [];
   const net = k + k / 4, tax = taxes.reduce((t, x) => t + (net * x[1]) / 100, 0);
@@ -139,7 +140,7 @@ module.exports = function countryPage(e, siblings, products, section) {
       <div class="loc-list">${others.map((s) => `<a href="${s.slug === "lebanon" ? "/lebanon" : section.base + s.slug}">${s.country}</a>`).join("")}</div>
     </div>`,
   ].filter(Boolean);
-  const flag = FLAGS[{ "saudi-arabia": "sa", uae: "ae", qatar: "qa", kuwait: "kw", bahrain: "bh", oman: "om", iraq: "iq", syria: "sy", jordan: "jo", egypt: "eg", morocco: "ma", tunisia: "tn", algeria: "dz", libya: "ly", nigeria: "ng", kenya: "ke", ghana: "gh" }[e.slug]] || "";
+  const flag = FLAGS[{ "saudi-arabia": "sa", uae: "ae", qatar: "qa", kuwait: "kw", bahrain: "bh", oman: "om", iraq: "iq", syria: "sy", jordan: "jo", egypt: "eg", morocco: "ma", tunisia: "tn", algeria: "dz", libya: "ly", "south-africa": "za", nigeria: "ng", kenya: "ke", ghana: "gh" }[e.slug]] || "";
   const pic = sample(c);
   return `
   <section class="product-hero ct-hero${pic ? "" : " ct-solo"}">
@@ -162,6 +163,9 @@ ${e.notice ? `
   <section>
     <div class="container"><div class="mw-notice"><h2>${e.notice.title}</h2><p>${e.notice.text}</p></div></div>
   </section>` : ""}
+${STORY.has(e.slug) ? `${STORY.start(e.slug)}
+<!--shot-->
+${STORY.story(e.slug, name)}` : ""}
 ${blocks.map((b, i) => `
   <section${i % 2 === 0 ? ' class="section-alt"' : ""}>${b}
   </section>`).join("\n")}

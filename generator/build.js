@@ -277,10 +277,16 @@ function articleWords(b) {
 
 function emit(relPath, opts) {
   // Module pages get a sample screen straight after their header.
+  const guide = opts.path && opts.bodyHtml && require("./templates/countryStory").forPage(opts.path.replace(/\/$/, ""));
+  if (guide) {
+    const i = opts.bodyHtml.indexOf("</section>") + 10;
+    opts = { ...opts, bodyHtml: opts.bodyHtml.slice(0, i) + guide + "\n<!--shot-->" + opts.bodyHtml.slice(i) };
+  }
   if (opts.path && opts.bodyHtml && opts.path !== "/solutions/erp-solutions-lebanon") {
     const shot = moduleShot.trust(opts.path) + moduleShot(opts.path);
     if (shot) {
-      const i = opts.bodyHtml.indexOf("</section>");
+      // Country pages with an example show the screen between the two parts.
+      const at = opts.bodyHtml.indexOf("<!--shot-->"), i = at > -1 ? at - 10 : opts.bodyHtml.indexOf("</section>");
       if (i > -1) opts = { ...opts, bodyHtml: opts.bodyHtml.slice(0, i + 10) + shot + opts.bodyHtml.slice(i + 10) };
     }
   }
@@ -288,7 +294,7 @@ function emit(relPath, opts) {
     // Put decision guidance near the page opening, rather than hiding it behind generic related links.
     const growth = marketGrowth(opts.path);
     if (growth) {
-      const firstSection = opts.path.startsWith("/blog/") ? -1 : opts.bodyHtml.indexOf("</section>");
+      const firstSection = opts.path.startsWith("/blog/") || opts.bodyHtml.includes("<!--shot-->") ? -1 : opts.bodyHtml.indexOf("</section>");
       opts = { ...opts, bodyHtml: firstSection === -1 ? opts.bodyHtml + growth : opts.bodyHtml.slice(0, firstSection + 10) + growth + opts.bodyHtml.slice(firstSection + 10) };
     }
     const links = buyerGuide(opts.path) + regionalLinks(opts.path);

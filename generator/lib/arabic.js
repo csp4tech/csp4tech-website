@@ -138,6 +138,8 @@ function toArabic(html, page) {
           const ar = v && t(v);
           return ar == null || ar === "" ? m : ` ${a}="${attr(ar)}"`;
         })
+        // The message that is ready to send on WhatsApp.
+        .replace(/(wa\.me\/\d+\?text=)([^"]+)/, (m, a, v) => a + encodeURIComponent(t(decodeURIComponent(v)) || decodeURIComponent(v)))
         .replace("text-align:left", "text-align:right")
         .replace(/(\shref=")(\/[^"#]*)/, (m, a, h) => a + (links[strip(h)] || h));
       continue;

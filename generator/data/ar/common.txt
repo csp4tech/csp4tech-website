@@ -191,3 +191,11 @@ Questions about Zoho Books in Lebanon => أسئلة عن Zoho Books في لبن�
 # Shared ERP Lebanon index card
 ERP Software in Lebanon => نظام ERP في لبنان
 Connect finance, inventory, sales and operations with ERP software in Lebanon. CSP4TECH implements Zoho One, Odoo and Business Central with local support. => اربط المالية والمخزون والمبيعات والعمليات مع نظام ERP في لبنان. تنفذ CSP4TECH حلول Zoho One وOdoo وBusiness Central مع دعم محلي.
+# Shown on the South Africa page and on the list of countries; ready WhatsApp messages
+ERP and CRM Systems in South Africa => أنظمة ERP وإدارة العملاء في جنوب أفريقيا
+We set up ERP on Zoho One for companies in Johannesburg, Cape Town, Durban and across South Africa: sales, stock, accounting and staff in one system, with 15% VAT and the VAT201 report. => نجهّز نظام ERP على Zoho One للشركات في جوهانسبرغ وكيب تاون وديربان وكل جنوب أفريقيا: المبيعات والمخزون والمحاسبة والموظفون في نظام واحد، مع ضريبة 15% وتقرير VAT201.
+Hello CSP4TECH, I'd like to talk to your team in Beirut, Lebanon. => مرحباً CSP4TECH، أود التحدث مع فريقكم في بيروت، لبنان.
+Hello CSP4TECH, I'd like to talk to your team in Riyadh, Saudi Arabia. => مرحباً CSP4TECH، أود التحدث مع فريقكم في الرياض، السعودية.
+Hello CSP4TECH, I'd like to talk to your team in Noida, India. => مرحباً CSP4TECH، أود التحدث مع فريقكم في نويدا، الهند.
+Hello CSP4TECH, I'd like to talk to your team in United Arab Emirates. => مرحباً CSP4TECH، أود التحدث مع فريقكم عن الإمارات.
+Hello CSP4TECH, which Zoho app should I start with? => مرحباً CSP4TECH، بأي تطبيق من Zoho أبدأ؟

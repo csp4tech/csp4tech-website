@@ -269,3 +269,9 @@ html[data-theme="dark"] :is(.lbc-out .lbc-total :is(th, td), .lbc-list tfoot :is
 /* Homepage "Systems we implement": real logos keep a white tile */
 html[data-theme="dark"] .sy-ic { background: #fff; } html[data-theme="dark"] .sy-ic img { background: none; padding: 0; }
 html[data-theme="dark"] .sy-id :is(.sy-zoho, .sy-odoo) img { box-sizing: content-box; padding: 6px 10px; border-radius: 10px; background: #fff; }
+
+/* Country pages: start guide and the four example screens */
+html[data-theme="dark"] .ost-table, html[data-theme="dark"] .ost-tabs label { background: #131C26; border-color: #263443; } html[data-theme="dark"] .ost-table td b { color: #5EEAD4; } html[data-theme="dark"] .ost-text .is-now dt { color: #5EEAD4; }
+html[data-theme="dark"] .ost > input:nth-of-type(1):checked ~ .ost-tabs > :nth-child(1), html[data-theme="dark"] .ost > input:nth-of-type(2):checked ~ .ost-tabs > :nth-child(2), html[data-theme="dark"] .ost > input:nth-of-type(3):checked ~ .ost-tabs > :nth-child(3), html[data-theme="dark"] .ost > input:nth-of-type(4):checked ~ .ost-tabs > :nth-child(4) { border-color: #5EEAD4; background: #1E2A36; }
+html[data-theme="dark"] .ost-logo { background: #fff; } html[data-theme="dark"] .ost-logo img { background: none; padding: 0; }
+html[data-theme="dark"] .ost-app { background: #131C26; border-color: #263443; color: #E7EDF3; } html[data-theme="dark"] .ost-app :is(h4, strong, b, td, dd):not(.ost-ok) { color: #E7EDF3; } html[data-theme="dark"] .ost-app :is(strong.ost-ok, .ost-kv div:nth-child(3) dd) { color: #5EEAD4; } html[data-theme="dark"] .ost-app :is(small, thead th, dt) { color: #A9B7C6; } html[data-theme="dark"] .ost-app .ost-sum .is-total td { border-top-color: #A9B7C6 !important; } html[data-theme="dark"] .ost-alert em { background: #2A4470; }

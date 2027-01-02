@@ -1,4 +1,4 @@
-// Nigeria, Kenya and Ghana (29 Dec 2026). The owner asked for English-speaking
+// Nigeria, Kenya and Ghana (29 Dec 2026), South Africa (2 Jan 2027). The owner asked for English-speaking
 // countries. No office, staff or clients there: never claim any.
 // Sources, checked 29 Dec 2026: PwC tax summaries (Nigeria, Kenya, Ghana);
 // NRS e-invoicing timetable of 17 Feb 2026; KRA VAT guidance (KES 5 million;
@@ -160,6 +160,54 @@ const markets = [
       { q: "Can the system calculate Ghanaian payroll?", a: "Zoho Payroll does not cover Ghana. We build the payroll in Zoho Creator with PAYE and SSNIT, and your accountant approves the rules before the first salary." },
     ]),
   },
+  {
+    // Checked 2 Jan 2027: SARS (VAT thresholds since 1 April 2026, 15% rate, VAT
+    // modernisation FAQ), Zoho Books South Africa edition (zoho.com/za/books).
+    slug: "south-africa", country: "South Africa", kicker: "South Africa",
+    title: "ERP Software in South Africa: Sales, Stock, Accounting and Payroll",
+    metaTitle: "Zoho Partner for South Africa | CRM & ZAR Accounting",
+    metaDescription: "ERP software and CRM for companies in South Africa: Zoho Books South Africa edition with 15% VAT and VAT201, rand accounts, stock, HR and payroll.",
+    cardTitle: "ERP and CRM Systems in South Africa",
+    facts: FACTS("ZAR"),
+    intro: [
+      "We set up ERP on Zoho One for companies in Johannesburg, Cape Town, Durban and across South Africa: sales, stock, accounting and staff in one system, with 15% VAT and the VAT201 report.",
+      "We manage your project in South Africa online and in English, during your working day. Visits can be arranged.",
+    ],
+    local: [
+      { title: "VAT and the VAT201", text: "The South Africa edition of Zoho Books has the local VAT rates. It prepares the VAT201 report from your invoices and expenses, and your accountant checks it before you file." },
+      { title: "Rand and foreign currencies", text: "Accounts in rand, with dollars, euros and pounds for imports and exports. Exchange differences are recorded for you." },
+      { title: "Several branches or companies", text: "Each branch sees its own sales and stock. Each company keeps its own accounts, with one report for the group." },
+      { title: "Payroll built for South Africa", text: "Zoho Payroll has no South Africa edition. We build the salary sheet in Zoho Creator, with PAYE, UIF and SDL rules that your HR team can update." },
+    ],
+    zoho: "We recommend starting with the South Africa edition of Zoho Books and Zoho CRM, then adding Zoho Inventory for warehouses and Zoho People for staff. All of them are part of Zoho One.",
+    software: "We build customer portals, mobile apps and connections to payment services and banks. WhatsApp can be connected to your CRM, so each conversation stays with the customer's record.",
+    zohoApps: ["books", "crm", "inventory", "people", "analytics"],
+    sectorCards: [
+      { t: "Wholesale and distribution", d: "Several warehouses, price lists for each customer, credit limits and deliveries, with the margin of each order." },
+      { t: "Manufacturing and workshops", d: "Raw materials, work orders and finished goods, so you know the real cost of each product." },
+      { t: "Professional services", d: "Proposals, hours, projects and invoices together, with the profit of each client." },
+      { t: "Shops and online stores", d: "Shops and the website sell from one stock list, and every sale reaches the accounts." },
+    ],
+    atAGlance: GLANCE("Wholesalers, workshops, service companies and shops that want one system instead of several files.", "15% VAT in rand, and the VAT201 report from the South Africa edition of Zoho Books.", "Employee files, leave and attendance in Zoho People, with a salary sheet built for PAYE, UIF and SDL.", "Johannesburg, Cape Town or Durban"),
+    compliance: {
+      asOf: "January 2027", sourceLabel: "VAT page of the South African Revenue Service (SARS)", sourceUrl: "https://www.sars.gov.za/types-of-tax/value-added-tax/",
+      note: NOTE,
+      rows: [
+        ["VAT", "15%"],
+        ["VAT registration", "Required above ZAR 2.3 million of taxable sales in 12 months, optional from ZAR 120,000 (since 1 April 2026)"],
+        ["E-invoicing", "Not mandatory. SARS plans to introduce it in phases from 2030, after consultation."],
+        ["Corporate income tax", "27%"],
+        ["UIF", "1% from the employee and 1% from the employer, on pay up to ZAR 17,712 a month"],
+        ["Skills levy (SDL)", "1% of pay from the employer, when yearly payroll is above ZAR 500,000"],
+      ],
+    },
+    faqs: FAQ("South Africa", "Johannesburg", [
+      { q: "What is the best ERP software for a company in South Africa?", a: "It depends on your size and your work. For most small and medium companies we recommend Zoho One, because its accounting app has a South Africa edition. For factories with detailed production we also look at Odoo." },
+      { q: "Does Zoho Books prepare the VAT201 in South Africa?", a: "Yes. The South Africa edition of Zoho Books prepares the VAT201 report from your transactions. Your accountant checks it before you file it with SARS." },
+      { q: "When must a company register for VAT in South Africa?", a: "When its taxable sales are above ZAR 2.3 million in 12 months. The limit was ZAR 1 million until 31 March 2026 (checked January 2027)." },
+      { q: "Can the system calculate South African payroll?", a: "Zoho Payroll does not cover South Africa. We build the payroll in Zoho Creator with PAYE, UIF and SDL, and your accountant approves the rules before the first salary." },
+    ]),
+  },
 ].map((m) => ({ ...m, cardText: m.intro[0] }));
 
 const f = (v) => v.toLocaleString("en-US");
@@ -192,6 +240,14 @@ const pages = {
     inv: ["Volta Office Supplies", "Kumasi Hotels Ltd", "GHS", 2, [["VAT", 15], ["NHIL", 2.5], ["GETFund", 2.5]]],
     dash: ["Volta Office Supplies", "GHS", "Accra, Kumasi and Tema branches, in cedis.", ["Kumasi Hotels Ltd", "Tema Shipping", "Takoradi Stores", "Tamale Foods"], 3, "20% on sales"],
     example: { title: "SSNIT, calculated for each employee", text: ["In Ghana the employer pays 13% and the employee 5.5% of the basic salary. Allowances are not part of this calculation, so payroll must keep them separate.", "We build this sheet in Zoho Creator. It calculates the month, prepares the payslips and posts the total to your accounts."], links: [["HR software", "/solutions/human-resource-software"], ["Zoho Creator", "/zoho-products/creator"]], head: "Social security on one salary", ...pay("GHS", 5000, [["Social security", 5.5, 13]]) },
+  },
+  "south-africa": {
+    ...base, cities: ["Johannesburg", "Cape Town", "Durban", "Pretoria", "Gqeberha"],
+    points: ["Zoho Books South Africa edition, with the VAT201", "Rand, dollars and euros in one system", "System, training and support in English"],
+    mid: ["15% VAT, VAT201 report", "ZAR, USD, EUR and GBP", "One group report", "PAYE, UIF and SDL"],
+    inv: ["Cape Office Supplies", "Durban Hotels Group", "ZAR", 2, 15],
+    dash: ["Cape Office Supplies", "ZAR", "Cape Town, Johannesburg and Durban branches, in rand.", ["Durban Hotels Group", "Pretoria Clinics", "Gauteng Stores", "Karoo Farms"], 4, "15% on sales"],
+    example: { title: "UIF and SDL, calculated for each employee", text: ["In South Africa the employee and the employer each pay 1% for UIF, up to a monthly limit. The employer also pays the 1% skills levy when yearly payroll is above ZAR 500,000.", "We build this sheet in Zoho Creator. It calculates the month, prepares the payslips and posts the total to your accounts."], links: [["HR software", "/solutions/human-resource-software"], ["Zoho Creator", "/zoho-products/creator"]], head: "Contributions on one salary", ...pay("ZAR", 15000, [["UIF", 1, 1], ["SDL", 0, 1]]) },
   },
 };
 module.exports = { markets, pages };

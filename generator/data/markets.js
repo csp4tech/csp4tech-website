@@ -451,35 +451,6 @@ module.exports = [
     ]
   },
   {
-    slug: "south-africa",
-    country: "South Africa",
-    kicker: "South Africa",
-    title: "Zoho Implementation for South Africa",
-    metaTitle: "Zoho for South Africa, From Beirut",
-    metaDescription:
-      "Zoho implementation for companies in South Africa, delivered remotely from Beirut with good time overlap, ZAR accounting and English-first rollouts.",
-    facts: { dataCentre: "No in-country region — chosen at sign-up", currency: "ZAR", week: "Saturday–Sunday weekend", languages: "English" },
-    intro: [
-      "South Africa sits close to Beirut time, which makes it one of the more straightforward markets for us to serve remotely. Projects run in English from first workshop to handover, and the Saturday-Sunday week matches ours, so there is no calendar translation to do.",
-      "What South African companies usually bring us is a consolidation problem: several disconnected tools, a sales pipeline nobody trusts, and management waiting a week for numbers. Zoho fits that well, and the work is mostly disciplined configuration, careful data migration and reporting that gets used after go-live rather than admired once."
-    ],
-    local: [
-      { title: "Shared working hours", text: "South African time is close to Beirut time, so a remote engagement feels like working with a team a city away rather than a continent away, and support does not queue overnight." },
-      { title: "English-first delivery", text: "English is the working language of the South African businesses we talk to, so configuration, documentation, training and support all happen in one language with no translation layer in between." },
-      { title: "ZAR with export exposure", text: "Books and reporting are built around ZAR, with multi-currency where you buy or sell abroad and exchange differences handled in a way your auditor can follow." },
-      { title: "Hosting region is a decision", text: "There is no Zoho data centre in South Africa, so the region your account sits in is chosen at sign-up from the regions Zoho operates. We put that choice in writing, alongside any data protection obligations you confirm with your own legal advisor." }
-    ],
-    zoho: "South African projects usually centre on Zoho CRM with Zoho Desk for support, Zoho People for HR records, and Zoho Analytics pulling the whole picture into dashboards management can read without asking anyone. Where there is an online sales channel we add Zoho Commerce or integrate with the store you already run. Configuration, migration, testing and handover are all done remotely on a Saturday-Sunday calendar.",
-    software: "Beyond Zoho we build custom web and mobile applications, integrations and AI features. In South Africa that commonly means tying Zoho to an existing ERP, payment gateway or logistics platform, or replacing a spreadsheet process with a proper application that enforces its own rules. The AI work stays practical: lead scoring based on your own history, document extraction, and support replies drafted for a person to approve before they go out.",
-    zohoApps: ["crm", "desk", "people", "analytics", "commerce"],
-    faqs: [
-      { q: "Are you actually based in South Africa?", a: "No. Our offices are in Beirut Digital District, Riyadh and Noida, and South African clients are served remotely from there. We have no South African entity, no local team and no local office, and we do not promise on-site attendance; travel would be by arrangement only." },
-      { q: "Does the distance cause scheduling problems?", a: "Very little. South African time is close to Beirut time and both of us take a Saturday-Sunday weekend, so meetings, testing and support land in normal working hours on both sides." },
-      { q: "Where will our Zoho data be stored?", a: "Zoho has no data centre in South Africa, so the hosting region is chosen when your account is created from the regions Zoho does operate. We go through the options with you and record the decision, and any data protection obligations are confirmed with your legal advisor." },
-      { q: "Can you support us after go-live from that far away?", a: "Yes. Support is remote and scheduled, with agreed response windows that make use of the time overlap. We also train internal administrators during the project, so routine changes do not have to wait for us." }
-    ]
-  },
-  {
     slug: "uk",
     country: "United Kingdom",
     kicker: "United Kingdom",
